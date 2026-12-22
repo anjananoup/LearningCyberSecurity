@@ -1,0 +1,514 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>থ্রেট মডেলিং: বিপদ আসার আগেই খাতায় তোলা · নাজমা খালার সাইবার পাঠশালা</title><meta name="description" content="বাংলায় গল্পে গল্পে সাইবার নিরাপত্তা শেখো, একদম শুরু থেকে">
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><a href="../index.html"><b>নাজমা খালার সাইবার পাঠশালা</b></a></div>
+<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="../index.html">নাজমা খালার <span>সাইবার</span> পাঠশালা</a><small>গল্পে গল্পে সাইবার নিরাপত্তা</small><ol><li><a data-page="index" href="index.html"><b></b><span>ভূমিকা</span></a></li>
+<li class="part">প্রথম ভাগ · ভিত্তি</li>
+<li><a data-page="01-security-ki" href="01-security-ki.html"><b>১</b><span>সাইবার নিরাপত্তা কী</span></a></li>
+<li><a data-page="02-password" href="02-password.html"><b>২</b><span>পাসওয়ার্ড আর MFA</span></a></li>
+<li><a data-page="03-phishing" href="03-phishing.html"><b>৩</b><span>ফিশিং আর প্রতারণা</span></a></li>
+<li class="part">দ্বিতীয় ভাগ · নেটওয়ার্ক</li>
+<li><a data-page="04-internet" href="04-internet.html"><b>৪</b><span>ইন্টারনেট কীভাবে চলে</span></a></li>
+<li><a data-page="05-network" href="05-network.html"><b>৫</b><span>নেটওয়ার্কের নিরাপত্তা</span></a></li>
+<li class="part">তৃতীয় ভাগ · ক্রিপ্টোগ্রাফি</li>
+<li><a data-page="06-crypto" href="06-crypto.html"><b>৬</b><span>ক্রিপ্টোগ্রাফি</span></a></li>
+<li><a data-page="07-https" href="07-https.html"><b>৭</b><span>HTTPS আর সার্টিফিকেট</span></a></li>
+<li class="part">চতুর্থ ভাগ · যন্ত্র আর অ্যাপ</li>
+<li><a data-page="08-device" href="08-device.html"><b>৮</b><span>যন্ত্রের নিরাপত্তা</span></a></li>
+<li><a data-page="09-malware" href="09-malware.html"><b>৯</b><span>ম্যালওয়্যার</span></a></li>
+<li><a data-page="10-web" href="10-web.html"><b>১০</b><span>ওয়েব অ্যাপের নিরাপত্তা</span></a></li>
+<li><a data-page="11-cloud" href="11-cloud.html"><b>১১</b><span>ক্লাউড আর ব্যাকআপ</span></a></li>
+<li class="part">পঞ্চম ভাগ · প্রতিরক্ষা</li>
+<li><a data-page="12-soc" href="12-soc.html"><b>১২</b><span>লগ, মনিটরিং আর SOC</span></a></li>
+<li><a data-page="13-incident" href="13-incident.html"><b>১৩</b><span>ইনসিডেন্ট রেসপন্স</span></a></li>
+<li><a data-page="14-risk-law" href="14-risk-law.html"><b>১৪</b><span>ঝুঁকি, নীতি আর আইন</span></a></li>
+<li class="part">ষষ্ঠ ভাগ · আক্রমণকারীর চোখে আর সামনের পথ</li>
+<li><a data-page="15-ethical-hacking" href="15-ethical-hacking.html"><b>১৫</b><span>এথিক্যাল হ্যাকিং</span></a></li>
+<li><a data-page="16-career" href="16-career.html"><b>১৬</b><span>ক্যারিয়ার</span></a></li>
+<li class="part deep">গভীরে যাও · বিস্তারিত শাখা</li>
+<li><a data-page="t-1-encoding" href="t-1-encoding.html"><b>◆</b><span>সংখ্যা আর এনকোডিং</span></a></li>
+<li><a data-page="t-2-linux" href="t-2-linux.html"><b>◆</b><span>Linux কমান্ড লাইন</span></a></li>
+<li><a data-page="t-3-hash" href="t-3-hash.html"><b>◆</b><span>হ্যাশ আর পাসওয়ার্ড</span></a></li>
+<li><a data-page="t-4-rsa" href="t-4-rsa.html"><b>◆</b><span>পাবলিক কী-র অঙ্ক</span></a></li>
+<li><a data-page="t-5-wireshark" href="t-5-wireshark.html"><b>◆</b><span>প্যাকেট ধরে দেখা</span></a></li>
+<li><a data-page="t-6-sqli" href="t-6-sqli.html"><b>◆</b><span>SQL ইনজেকশন</span></a></li>
+<li><a data-page="t-7-xss" href="t-7-xss.html"><b>◆</b><span>XSS আর ব্রাউজার</span></a></li>
+<li><a data-page="t-8-mobile" href="t-8-mobile.html"><b>◆</b><span>মোবাইল নিরাপত্তা</span></a></li>
+<li><a data-page="t-9-wireless-iot" href="t-9-wireless-iot.html"><b>◆</b><span>ওয়্যারলেস আর IoT</span></a></li>
+<li><a data-page="t-10-forensics" href="t-10-forensics.html"><b>◆</b><span>ডিজিটাল ফরেনসিক</span></a></li>
+<li><a data-page="t-11-threat-model" href="t-11-threat-model.html" aria-current="page"><b>◆</b><span>থ্রেট মডেলিং</span></a></li>
+<li><a data-page="t-12-privacy" href="t-12-privacy.html"><b>◆</b><span>গোপনীয়তা ও পদচিহ্ন</span></a></li>
+<li><a data-page="t-13-ai-security" href="t-13-ai-security.html"><b>◆</b><span>AI আর নিরাপত্তা</span></a></li>
+<li><a data-page="t-14-secure-code" href="t-14-secure-code.html"><b>◆</b><span>নিরাপদ কোড</span></a></li></ol>
+<p class="side-links"><a href="../index.html">⌂ মূল পাতা</a><a href="glossary.html">📚 শব্দের মানে</a><a href="quiz.html">✏️ সব কুইজ এক জায়গায়</a><a href="https://github.com/anjananoup/LearningCyberSecurity">GitHub</a></p></nav>
+<main><div class="kicker">গভীরে যাও · শাখা ১১</div><h1>থ্রেট মডেলিং: বিপদ আসার আগেই খাতায় তোলা</h1><p class="subtitle">চারটা প্রশ্ন, একটা ছবি আর STRIDE দিয়ে দোকানের দুর্বল জায়গা খোঁজা</p><p class="backlinks">যুক্ত অধ্যায়: <a href="01-security-ki.html">অধ্যায় ১: সাইবার নিরাপত্তা কী</a> · <a href="14-risk-law.html">অধ্যায় ১৪: ঝুঁকি, নীতি আর আইন</a></p><div class="box sum">
+<p><span class="t">এই পাতা কাদের জন্য</span></p>
+<p>প্রথম অধ্যায় (CIA, সম্পদ, হুমকি, দুর্বলতা, ঝুঁকি) পড়া থাকলেই চলবে। চতুর্দশ অধ্যায়ের ঝুঁকির খাতা দেখা থাকলে আরও ভালো। শিখবে: থ্রেট মডেলিং কী আর কেন, চারটা মূল প্রশ্ন, ডেটা-ফ্লো ডায়াগ্রাম আঁকা, বিশ্বাসের সীমানা, STRIDE দিয়ে হুমকি খোঁজা, আর কোন হুমকি আগে সামলাবে তা ঠিক করা। পড়তে লাগবে ২০ মিনিট।</p>
+</div>
+<p>ঈদের পরের এক বিকেল। নাজমা খালা নতুন পরিকল্পনা করছেন: ওয়েবসাইটে সরাসরি বিকাশে টাকা নেওয়ার ব্যবস্থা, আর অর্ডার এলে শিউলি অফিসের ল্যাপটপ থেকে দেখবে। ওয়েবসাইট বানানো ছেলেটা বলেছে, "আপা, দুই দিনে চালু করে দিব।"</p>
+<p>মিতু বলল, "চালুর আগে আমাকে এক ঘণ্টা দাও, খালা। শিউলি, একটা বড় কাগজ আর তিন রঙের কলম আনো।"</p>
+<p>খালা ভ্রু কোঁচকালেন। "এখনো তো কিছু হয়নি, আগেই বিপদ খুঁজবি?"</p>
+<p>"ঠিক তাই। বাড়ি বানানোর আগে নকশায় দেখে নিই কোথায় জানালা, কোথায় গ্রিল লাগবে। দেয়াল উঠে যাওয়ার পর জানালা কাটা অনেক কঠিন আর খরচের। নিরাপত্তায় এই কাজের নাম <strong>থ্রেট মডেলিং</strong>।"</p>
+<h2 id="_1">থ্রেট মডেলিং মানে কী</h2>
+<div class="box math">
+<p><span class="t">মূল ধারণা: থ্রেট মডেলিং</span></p>
+<p><strong>থ্রেট মডেলিং</strong> <em>(Threat Modeling)</em> হলো একটা ব্যবস্থার (অ্যাপ, ওয়েবসাইট, দোকানের কাজের ধারা) ছবি এঁকে পরিকল্পিতভাবে খুঁজে বের করা: কোথায় কী ভুল হতে পারে, তার মধ্যে কোনগুলো সবচেয়ে জরুরি, আর তার বিরুদ্ধে কী করা হবে। এটা একবারের কাজ না। ব্যবস্থা বদলালে মডেলও বদলায়।</p>
+</div>
+<p>এর জন্য দামি সফটওয়্যার লাগে না। একটা কাগজ, কয়েকজন মানুষ যারা ব্যবস্থাটা চেনে, আর চারটা প্রশ্ন।</p>
+<h2 id="_2">চারটা প্রশ্ন</h2>
+<p>থ্রেট মডেলিংয়ের সবচেয়ে প্রচলিত কাঠামো চারটা সোজা প্রশ্নে দাঁড়িয়ে। নিরাপত্তা বিশেষজ্ঞ অ্যাডাম শোস্ট্যাক এই চার প্রশ্ন জনপ্রিয় করেন, আর বিশেষজ্ঞদের লেখা "থ্রেট মডেলিং ম্যানিফেস্টো"-ও এগুলোকে ভিত্তি ধরে।</p>
+<table>
+<thead>
+<tr>
+<th>প্রশ্ন</th>
+<th>মানে</th>
+<th>খালার দোকানে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>১. <strong>আমরা কী বানাচ্ছি?</strong></td>
+<td>ব্যবস্থার ছবি আঁকো: কে আছে, তথ্য কোথা থেকে কোথায় যায়</td>
+<td>ওয়েবসাইট, বিকাশ পেমেন্ট, অর্ডারের ডেটাবেস, অফিসের ল্যাপটপ</td>
+</tr>
+<tr>
+<td>২. <strong>কী ভুল হতে পারে?</strong></td>
+<td>ছবির প্রতিটা অংশে হুমকি খোঁজো</td>
+<td>কেউ দাম বদলে দিল? অন্যের ঠিকানা দেখল? অ্যাডমিন পাসওয়ার্ড চুরি?</td>
+</tr>
+<tr>
+<td>৩. <strong>আমরা কী করব?</strong></td>
+<td>প্রতিটা হুমকির জন্য সিদ্ধান্ত: কমাও, সরাও, অন্যকে দাও, নাকি মেনে নাও</td>
+<td>MFA, প্লাগইন আপডেট, সার্ভারে দাম যাচাই</td>
+</tr>
+<tr>
+<td>৪. <strong>কাজটা কি ঠিকমতো হলো?</strong></td>
+<td>ফিরে দেখো: যা ঠিক করেছিলে তা হয়েছে? কিছু বাদ পড়ল?</td>
+<td>চালুর আগে পরীক্ষা, তিন মাস পর আবার বসা</td>
+</tr>
+</tbody>
+</table>
+<p>"চারটা প্রশ্ন তো রান্নার মতো," খালা বললেন। "কী রাঁধব, কী পুড়তে পারে, পুড়লে কী করব, খেয়ে দেখলাম ঠিক হলো কিনা।"</p>
+<p>মিতু হাসল। "এর চেয়ে ভালো করে আমি বোঝাতে পারতাম না।"</p>
+<h2 id="_3">প্রশ্ন ১: আমরা কী বানাচ্ছি? ছবি আঁকো</h2>
+<p>প্রথম কাজ ব্যবস্থার একটা ছবি। সবচেয়ে প্রচলিত ছবির নাম <strong>ডেটা-ফ্লো ডায়াগ্রাম</strong> বা <strong>DFD</strong> <em>(Data Flow Diagram)</em>। এতে মাত্র পাঁচ রকম জিনিস:</p>
+<table>
+<thead>
+<tr>
+<th>চিহ্ন</th>
+<th>নাম</th>
+<th>মানে</th>
+<th>উদাহরণ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>চারকোনা বাক্স</td>
+<td><strong>বাইরের পক্ষ</strong> <em>(External Entity)</em></td>
+<td>যাদের তুমি নিয়ন্ত্রণ করো না</td>
+<td>খদ্দের, বিকাশ, কুরিয়ার</td>
+</tr>
+<tr>
+<td>বৃত্ত</td>
+<td><strong>প্রক্রিয়া</strong> <em>(Process)</em></td>
+<td>যে কিছু কাজ করে, তথ্য বদলায়</td>
+<td>ওয়েবসাইট, অর্ডার প্রসেস করার অংশ</td>
+</tr>
+<tr>
+<td>দুই সমান্তরাল রেখা</td>
+<td><strong>তথ্যভান্ডার</strong> <em>(Data Store)</em></td>
+<td>যেখানে তথ্য জমা থাকে</td>
+<td>অর্ডারের ডেটাবেস, Google Sheet</td>
+</tr>
+<tr>
+<td>তীর</td>
+<td><strong>তথ্যের প্রবাহ</strong> <em>(Data Flow)</em></td>
+<td>তথ্য কোথা থেকে কোথায় যায়</td>
+<td>খদ্দেরের অর্ডার, পেমেন্টের অনুরোধ</td>
+</tr>
+<tr>
+<td>ভাঙা রেখা</td>
+<td><strong>বিশ্বাসের সীমানা</strong> <em>(Trust Boundary)</em></td>
+<td>যেখানে নিয়ন্ত্রণ বা বিশ্বাসের মাত্রা বদলায়</td>
+<td>ইন্টারনেট আর সার্ভারের মাঝখান</td>
+</tr>
+</tbody>
+</table>
+<p>শিউলি কাগজে আঁকল, মিতু শুধরে দিল। শেষে দাঁড়াল এরকম:</p>
+<figure>
+<svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
+<defs><marker id="ah11" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1f2d2b"/></marker><marker id="ah11s" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M8,0 L0,4 L8,8 z" fill="#1f2d2b"/></marker></defs>
+<rect x="200" y="80" width="180" height="210" rx="6" fill="#f3effa" stroke="#7b5cc4" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="290" y="282" text-anchor="middle" font-size="11" fill="#7b5cc4">বিশ্বাসের সীমানা: হোস্টিং সার্ভার</text>
+<rect x="10" y="20" width="140" height="46" rx="6" fill="#fff6e8" stroke="#c0561f" stroke-width="2"/>
+<text x="80" y="48" text-anchor="middle">অফিসের ল্যাপটপ</text>
+<path d="M150 43 L290 43 L290 99" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#ah11)"/>
+<text x="220" y="36" text-anchor="middle" font-size="12">অ্যাডমিন লগইন</text>
+<rect x="10" y="125" width="110" height="50" rx="6" fill="#fff6e8" stroke="#c0561f" stroke-width="2"/>
+<text x="65" y="155" text-anchor="middle">খদ্দেরের ফোন</text>
+<line x1="120" y1="150" x2="239" y2="150" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#ah11)"/>
+<text x="160" y="141" text-anchor="middle" font-size="12">অর্ডার, ঠিকানা</text>
+<circle cx="290" cy="150" r="48" fill="#e8eef7" stroke="#1d4e89" stroke-width="2"/>
+<text x="290" y="148" text-anchor="middle" fill="#1d4e89" font-weight="700">ওয়েবসাইট</text>
+<text x="290" y="166" text-anchor="middle" font-size="11" fill="#5b6b67">WooCommerce</text>
+<line x1="290" y1="201" x2="290" y2="219" stroke="#1f2d2b" stroke-width="1.6" marker-start="url(#ah11s)" marker-end="url(#ah11)"/>
+<line x1="235" y1="224" x2="345" y2="224" stroke="#2e8b57" stroke-width="2"/>
+<line x1="235" y1="254" x2="345" y2="254" stroke="#2e8b57" stroke-width="2"/>
+<text x="290" y="244" text-anchor="middle" fill="#2e8b57">অর্ডার ডেটাবেস</text>
+<line x1="338" y1="150" x2="467" y2="150" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#ah11)"/>
+<text x="386" y="141" font-size="12">পেমেন্ট অনুরোধ</text>
+<rect x="470" y="125" width="120" height="50" rx="6" fill="#fff6e8" stroke="#c0561f" stroke-width="2"/>
+<text x="530" y="155" text-anchor="middle">বিকাশ পেমেন্ট</text>
+<g font-size="11" fill="#5b6b67">
+<rect x="410" y="212" width="16" height="11" fill="#fff6e8" stroke="#c0561f"/><text x="432" y="222">বাইরের পক্ষ</text>
+<circle cx="418" cy="238" r="7" fill="#e8eef7" stroke="#1d4e89"/><text x="432" y="242">প্রক্রিয়া</text>
+<line x1="410" y1="253" x2="426" y2="253" stroke="#2e8b57" stroke-width="2"/><line x1="410" y1="261" x2="426" y2="261" stroke="#2e8b57" stroke-width="2"/><text x="432" y="261">তথ্যভান্ডার</text>
+<line x1="410" y1="279" x2="426" y2="279" stroke="#7b5cc4" stroke-width="2" stroke-dasharray="4 3"/><text x="432" y="283">বিশ্বাসের সীমানা</text>
+</g>
+</svg>
+<figcaption>খালার নতুন ব্যবস্থার ডেটা-ফ্লো ডায়াগ্রাম। প্রতিটা তীর যেখানে ভাঙা রেখা পার হচ্ছে, সেখানে বিশেষ নজর দিতে হবে।</figcaption>
+</figure>
+
+<p>"ভাঙা রেখাটা কেন এত জরুরি?" শিউলি জিজ্ঞেস করল।</p>
+<p>"বিশ্বাসের সীমানা মানে বাড়ির গেট। গেটের ভেতরে তুমি নিয়ম ঠিক করো। গেটের বাইরে থেকে যা আসে, তার ওপর তোমার নিয়ন্ত্রণ নেই। খদ্দেরের ফোন থেকে যে অর্ডার আসে, সেটা আসলে খদ্দেরের পাঠানো নাকি কেউ বদলে পাঠিয়েছে, ওয়েবসাইট জানে না। তাই <strong>যে তীর সীমানা পার হয়, সেখানেই বেশির ভাগ হুমকি লুকিয়ে থাকে।</strong> গেটে দারোয়ান বসাতে হয় ঠিক ওইখানে।"</p>
+<div class="box think">
+<p><span class="t">নিজে ভাবো</span></p>
+<p>ছবিতে Google Sheet নেই। অথচ শিউলি প্রতিদিন অর্ডার ল্যাপটপ থেকে Google Sheet-এ তোলে, আর কামাল ফোন থেকে সেই Sheet দেখে প্যাকেট বাঁধে। ছবিতে Sheet যোগ করলে কী কী নতুন তীর আর কয়টা নতুন বিশ্বাসের সীমানা আসবে?</p>
+<details>
+<summary>উত্তর দেখো</summary>
+<p>Google Sheet একটা <strong>তথ্যভান্ডার</strong>, কিন্তু সেটা Google-এর সার্ভারে, তাই তার চারপাশে আলাদা একটা বিশ্বাসের সীমানা (খালার নিয়ন্ত্রণ শুধু অ্যাকাউন্ট আর শেয়ার সেটিং পর্যন্ত)।</p>
+<p>নতুন তীর অন্তত দুটো: ল্যাপটপ থেকে Sheet-এ (লেখা), আর Sheet থেকে কামালের ফোনে (পড়া)। কামালের ফোন নিজেই আরেকটা বাইরের পক্ষ, যেটা অফিসের বাইরে ঘোরে, হারাতে পারে।</p>
+<p>এই যোগ করার অভ্যাসটাই আসল লাভ। ছবি আঁকতে গিয়ে প্রায়ই এমন তথ্যের পথ বেরিয়ে আসে যা কেউ মাথায় রাখেনি। আর Sheet-টা "লিংক থাকলে যে কেউ দেখতে পারবে" করে শেয়ার করা আছে কিনা, সেই প্রশ্নও এখান থেকেই ওঠে।</p>
+</details>
+</div>
+<h2 id="stride">প্রশ্ন ২: কী ভুল হতে পারে? STRIDE</h2>
+<p>"এবার হুমকি খুঁজব," মিতু বলল। "কিন্তু 'কী কী খারাপ হতে পারে' বলে বসে থাকলে মাথা ফাঁকা হয়ে যায়। তাই একটা চেকলিস্ট ব্যবহার করি, নাম <strong>STRIDE</strong>।"</p>
+<p>STRIDE তৈরি হয়েছিল মাইক্রোসফটে, ১৯৯০-এর দশকের শেষে। ছয়টা ইংরেজি শব্দের প্রথম অক্ষর দিয়ে নাম। প্রতিটা অক্ষর একটা নিরাপত্তা গুণ ভাঙার কথা বলে, আর তার বেশ কয়েকটা প্রথম অধ্যায়ের CIA-র সঙ্গে সরাসরি মেলে।</p>
+<table>
+<thead>
+<tr>
+<th>অক্ষর</th>
+<th>হুমকি</th>
+<th>কোন গুণ ভাঙে</th>
+<th>এক কথায়</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S</strong></td>
+<td><strong>ভান করা</strong> <em>(Spoofing)</em></td>
+<td>যাচাই <em>(Authentication)</em></td>
+<td>অন্য কেউ সেজে ঢোকা</td>
+</tr>
+<tr>
+<td><strong>T</strong></td>
+<td><strong>বদলে দেওয়া</strong> <em>(Tampering)</em></td>
+<td>অখণ্ডতা <em>(Integrity)</em></td>
+<td>তথ্য বা কোড চুপচাপ বদলানো</td>
+</tr>
+<tr>
+<td><strong>R</strong></td>
+<td><strong>অস্বীকার</strong> <em>(Repudiation)</em></td>
+<td>অস্বীকার-রোধ <em>(Non-repudiation)</em></td>
+<td>"আমি তো করিনি!" আর প্রমাণ নেই</td>
+</tr>
+<tr>
+<td><strong>I</strong></td>
+<td><strong>তথ্য ফাঁস</strong> <em>(Information Disclosure)</em></td>
+<td>গোপনীয়তা <em>(Confidentiality)</em></td>
+<td>যার দেখার কথা না, সে দেখল</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td><strong>সেবা অচল</strong> <em>(Denial of Service)</em></td>
+<td>প্রাপ্যতা <em>(Availability)</em></td>
+<td>দরকারের সময় সেবা বন্ধ</td>
+</tr>
+<tr>
+<td><strong>E</strong></td>
+<td><strong>অধিকার বেড়ে যাওয়া</strong> <em>(Elevation of Privilege)</em></td>
+<td>অনুমতি <em>(Authorization)</em></td>
+<td>সাধারণ ব্যবহারকারী অ্যাডমিনের ক্ষমতা পেয়ে গেল</td>
+</tr>
+</tbody>
+</table>
+<p>এবার ছবির প্রতিটা অংশের সামনে এই ছয়টা প্রশ্ন ধরো। এক ঘণ্টায় মিতু, শিউলি আর খালা মিলে এই তালিকা বানাল:</p>
+<table>
+<thead>
+<tr>
+<th>হুমকি</th>
+<th>দোকানে কেমন দেখাবে</th>
+<th>কোথায় (ছবির কোন অংশ)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S</strong> ভান করা</td>
+<td>চোর ফিশিং দিয়ে খালার ওয়েবসাইটের অ্যাডমিন পাসওয়ার্ড নিয়ে অ্যাডমিন সেজে ঢুকল</td>
+<td>ল্যাপটপ থেকে ওয়েবসাইটের তীর</td>
+</tr>
+<tr>
+<td><strong>S</strong> ভান করা</td>
+<td>কেউ নকল "পেমেন্ট সফল" বার্তা পাঠাল, ওয়েবসাইট ভাবল বিকাশ পাঠিয়েছে</td>
+<td>বিকাশ আর ওয়েবসাইটের মাঝের প্রবাহ</td>
+</tr>
+<tr>
+<td><strong>T</strong> বদলে দেওয়া</td>
+<td>চালাক খদ্দের অর্ডারের সময় দাম ৩,৫০০ থেকে বদলে ৩৫ টাকা করে পাঠাল</td>
+<td>খদ্দের থেকে ওয়েবসাইটের তীর</td>
+</tr>
+<tr>
+<td><strong>R</strong> অস্বীকার</td>
+<td>খদ্দের বলল "আমি অর্ডারই দিইনি", বা কেউ ডিসকাউন্ট দিয়ে বলল "আমি দিইনি", আর কোনো লগ নেই</td>
+<td>ওয়েবসাইট, ডেটাবেস</td>
+</tr>
+<tr>
+<td><strong>I</strong> তথ্য ফাঁস</td>
+<td>অর্ডার নম্বর একটা বদলে দিলে অন্যের নাম-ঠিকানা দেখা যায় (<a href="10-web.html">অধ্যায় ১০</a>-এর গল্প)</td>
+<td>ওয়েবসাইট থেকে খদ্দেরের দিকে</td>
+</tr>
+<tr>
+<td><strong>I</strong> তথ্য ফাঁস</td>
+<td>ডেটাবেসের ব্যাকআপ ফাইল সার্ভারের খোলা ফোল্ডারে পড়ে আছে</td>
+<td>অর্ডার ডেটাবেস</td>
+</tr>
+<tr>
+<td><strong>D</strong> সেবা অচল</td>
+<td>ঈদের রাতে হাজার হাজার ভুয়া অনুরোধে সাইট বসে গেল, বা সস্তা হোস্টিং ভিড় সামলাতে পারল না</td>
+<td>ওয়েবসাইট</td>
+</tr>
+<tr>
+<td><strong>E</strong> অধিকার বেড়ে যাওয়া</td>
+<td>পুরোনো, আপডেট না করা কোনো প্লাগইনের ফাঁক দিয়ে সাধারণ খদ্দের-অ্যাকাউন্ট অ্যাডমিনের ক্ষমতা পেয়ে গেল</td>
+<td>ওয়েবসাইট</td>
+</tr>
+</tbody>
+</table>
+<p>খালা তালিকাটা দেখে বললেন, "বাপরে! এখনো তো চালুই করিনি।"</p>
+<p>"সেই জন্যই তো এখন করছি। কাগজে আট লাইন লেখা সস্তা। চালুর পর আট লাইনের ক্ষতি অনেক দামি।"</p>
+<div class="box math">
+<p><span class="t">মূল ধারণা: STRIDE কীভাবে খাটাবে</span></p>
+<ul>
+<li>ছবির <strong>প্রতিটা উপাদান</strong> (প্রতিটা প্রক্রিয়া, তথ্যভান্ডার, তীর) ধরে ছয়টা অক্ষরের প্রশ্ন করো: "এখানে কেউ কি ভান করতে পারে? বদলাতে পারে? অস্বীকার করতে পারে? ফাঁস করতে পারে? অচল করতে পারে? বাড়তি ক্ষমতা পেতে পারে?"</li>
+<li>সব প্রশ্ন সব জায়গায় খাটে না। তথ্যভান্ডারে "ভান করা" তেমন খাটে না, কিন্তু "বদলে দেওয়া", "ফাঁস" আর "অচল" খুব খাটে।</li>
+<li><strong>বিশ্বাসের সীমানা পার হওয়া তীর</strong> দিয়ে শুরু করো। সবচেয়ে বেশি হুমকি সেখানেই।</li>
+<li>লক্ষ্য নিখুঁত তালিকা না। লক্ষ্য এমন হুমকি খুঁজে পাওয়া যা না খুঁজলে কেউ ভাবত না।</li>
+</ul>
+</div>
+<h2 id="_4">প্রশ্ন ৩: আমরা কী করব?</h2>
+<p>প্রতিটা হুমকির সামনে চার রকম সিদ্ধান্ত নেওয়া যায়। এগুলো চতুর্দশ অধ্যায়ের ঝুঁকি সামলানোর চার পথের সঙ্গে মেলে।</p>
+<table>
+<thead>
+<tr>
+<th>সিদ্ধান্ত</th>
+<th>মানে</th>
+<th>দোকানে উদাহরণ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>কমাও</strong> <em>(Mitigate)</em></td>
+<td>প্রতিরোধ ব্যবস্থা বসাও</td>
+<td>অ্যাডমিন লগইনে MFA, প্লাগইন নিয়মিত আপডেট</td>
+</tr>
+<tr>
+<td><strong>সরাও</strong> <em>(Eliminate)</em></td>
+<td>ঝুঁকির জিনিসটাই বাদ দাও</td>
+<td>যে প্লাগইন কেউ ব্যবহার করে না, সেটা মুছে ফেলো; খদ্দেরের জন্মতারিখ জমা রাখারই দরকার নেই, নিও না</td>
+</tr>
+<tr>
+<td><strong>অন্যকে দাও</strong> <em>(Transfer)</em></td>
+<td>ঝুঁকিটা যে ভালো সামলায়, তার হাতে দাও</td>
+<td>কার্ড বা মোবাইল ওয়ালেটের তথ্য নিজের সার্ভারে না রেখে পেমেন্ট প্রতিষ্ঠানের নিজস্ব পেমেন্ট পাতায় পাঠানো</td>
+</tr>
+<tr>
+<td><strong>মেনে নাও</strong> <em>(Accept)</em></td>
+<td>জেনে-বুঝে, লিখে রেখে কিছু না করা</td>
+<td>"ছোট ভিড়ে সাইট মিনিট দশেক ধীর হলে মেনে নেব, পেজ তো চালু থাকবে"</td>
+</tr>
+</tbody>
+</table>
+<p>কোনটা আগে করবে? প্রথম অধ্যায়ের হিসাব: <strong>ঝুঁকি ≈ সম্ভাবনা × প্রভাব</strong>। মিতুরা প্রতিটা লাইনে ১ থেকে ৫ নম্বর দিল (নম্বরগুলো গল্পের, তাদের নিজেদের আন্দাজ):</p>
+<table>
+<thead>
+<tr>
+<th>হুমকি</th>
+<th>সম্ভাবনা</th>
+<th>প্রভাব</th>
+<th>ঝুঁকি</th>
+<th>কী করা হবে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>অ্যাডমিন পাসওয়ার্ড চুরি (S)</td>
+<td>৪</td>
+<td>৫</td>
+<td><strong>২০</strong></td>
+<td>MFA বা পাসকি, পাসওয়ার্ড ম্যানেজার, অ্যাডমিন শুধু দুজন</td>
+</tr>
+<tr>
+<td>দাম বদলে অর্ডার (T)</td>
+<td>৩</td>
+<td>৪</td>
+<td><strong>১২</strong></td>
+<td>দাম সবসময় সার্ভারে নিজের ডেটাবেস থেকে হিসাব, খদ্দেরের পাঠানো দাম বিশ্বাস নয়</td>
+</tr>
+<tr>
+<td>পুরোনো প্লাগইন দিয়ে অ্যাডমিন হওয়া (E)</td>
+<td>৩</td>
+<td>৫</td>
+<td><strong>১৫</strong></td>
+<td>অদরকারি প্লাগইন মুছে ফেলা, বাকিগুলো স্বয়ংক্রিয় আপডেট</td>
+</tr>
+<tr>
+<td>নকল "পেমেন্ট সফল" বার্তা (S)</td>
+<td>২</td>
+<td>৪</td>
+<td>৮</td>
+<td>পেমেন্টের ফল বিকাশের কাছ থেকে সরাসরি যাচাই করা, অফিসিয়াল প্লাগইন ব্যবহার</td>
+</tr>
+<tr>
+<td>অন্যের অর্ডার দেখা (I)</td>
+<td>৩</td>
+<td>৪</td>
+<td><strong>১২</strong></td>
+<td>প্রতিটা অর্ডার দেখানোর আগে "এটা কি এই খদ্দেরের?" চেক</td>
+</tr>
+<tr>
+<td>ঈদের রাতে সাইট অচল (D)</td>
+<td>৩</td>
+<td>৩</td>
+<td>৯</td>
+<td>ভালো হোস্টিং, আর বিকল্প হিসেবে পেজে অর্ডার নেওয়ার প্রস্তুতি</td>
+</tr>
+<tr>
+<td>লগ না থাকায় অস্বীকার (R)</td>
+<td>২</td>
+<td>২</td>
+<td>৪</td>
+<td>প্রত্যেকের আলাদা অ্যাকাউন্ট, সাইটের কার্যকলাপের লগ চালু</td>
+</tr>
+</tbody>
+</table>
+<p>"দেখো," মিতু বলল, "ওয়েবসাইট বানানো ছেলেটাকে এখন শুধু 'নিরাপদ করে দিও' বললে চলবে না। আমরা তাকে পরিষ্কার পাঁচটা কাজ দিতে পারি, গুরুত্বের ক্রমে।"</p>
+<div class="box think">
+<p><span class="t">নিজে ভাবো</span></p>
+<p>"দাম বদলে অর্ডার" হুমকির প্রতিকার হিসেবে ওয়েবসাইট বানানো ছেলেটা বলল, "আপা চিন্তা করবেন না, আমি পেজে জাভাস্ক্রিপ্ট দিয়ে দামের ঘরটা লক করে দিচ্ছি, খদ্দের বদলাতে পারবে না।" এতে কি সমস্যার সমাধান হলো? বিশ্বাসের সীমানার ধারণা দিয়ে ব্যাখ্যা করো।</p>
+<details>
+<summary>উত্তর দেখো</summary>
+<p>না। জাভাস্ক্রিপ্ট চলে <strong>খদ্দেরের ফোনে বা ব্রাউজারে</strong>, মানে বিশ্বাসের সীমানার <strong>বাইরে</strong>। সেখানে খদ্দেরের পূর্ণ নিয়ন্ত্রণ: সে ব্রাউজারের টুল দিয়ে বা অনুরোধটা মাঝপথে ধরে দাম বদলে পাঠাতে পারে। পেজের লক শুধু সাধারণ মানুষকে আটকায়, ইচ্ছুক প্রতারককে না।</p>
+<p>আসল সমাধান সীমানার <strong>ভেতরে</strong>: সার্ভার খদ্দেরের পাঠানো দাম বিশ্বাসই করবে না। সে শুধু নেবে কোন পণ্য আর কয়টা, তারপর দাম নিজের ডেটাবেস থেকে বসাবে। নিয়মটা মনে রাখো: <strong>সীমানার বাইরে থেকে আসা সব কিছু সার্ভারে আবার যাচাই করো।</strong></p>
+</details>
+</div>
+<h2 id="_5">প্রশ্ন ৪: কাজটা কি ঠিকমতো হলো?</h2>
+<p>শেষ প্রশ্নটা সবচেয়ে বেশি বাদ পড়ে। অথচ এটা ছাড়া বাকি তিনটা কাগজেই থেকে যায়।</p>
+<ul>
+<li><strong>তালিকা ধরে মিলিয়ে দেখো।</strong> ওপরের প্রতিটা "কী করা হবে" কি সত্যিই হয়েছে? MFA চালু হয়েছে? অদরকারি প্লাগইন মোছা হয়েছে? প্রতিটা লাইনের পাশে টিক বা ক্রস।</li>
+<li><strong>পরীক্ষা করো।</strong> চালুর আগে একটা পরীক্ষামূলক অ্যাকাউন্ট দিয়ে নিজে দেখো: অন্যের অর্ডার নম্বর দিলে কী দেখায়? (নিজের সাইটে, নিজের বানানো পরীক্ষার অর্ডার দিয়ে।) আরও গভীর পরীক্ষা অনুমতি নিয়ে পেশাদারকে দিয়ে করানো যায়, যেমনটা <a href="15-ethical-hacking.html">অধ্যায় ১৫</a>-এ দেখবে।</li>
+<li><strong>কী বাদ পড়ল খোঁজো।</strong> ছবিতে কোনো তীর কি আঁকা হয়নি? কামালের ফোন? কুরিয়ারের পোর্টাল?</li>
+<li><strong>আবার কবে বসবে, ঠিক করো।</strong> নতুন কিছু যোগ হলে (নতুন পেমেন্ট পদ্ধতি, নতুন কর্মী, নতুন অ্যাপ), অথবা বছরে অন্তত একবার। আর কোনো ঘটনা ঘটলে (<a href="13-incident.html">অধ্যায় ১৩</a>), তার শিক্ষা মডেলে যোগ করো।</li>
+</ul>
+<h2 id="_6">আরও কয়েকটা পদ্ধতি, এক নজরে</h2>
+<p>STRIDE ছাড়াও থ্রেট মডেলিংয়ের আরও পদ্ধতি আছে। নামগুলো জেনে রাখো, পরে খুঁজে নিতে পারবে:</p>
+<ul>
+<li><strong>অ্যাটাক ট্রি</strong> <em>(Attack Tree)</em>: গাছের মতো ছবি। গোড়ায় আক্রমণকারীর লক্ষ্য ("বিকাশের টাকা সরানো"), ডালে ডালে সেখানে পৌঁছানোর নানা পথ ("পিন জানা", "সিম তুলে নেওয়া", "ফোন চুরি")। কোন ডাল সবচেয়ে সহজ, সেটা দেখায়।</li>
+<li><strong>LINDDUN</strong>: গোপনীয়তার হুমকি খোঁজার জন্য বানানো চেকলিস্ট। খদ্দেরের ব্যক্তিগত তথ্য নিয়ে কাজ করলে কাজে লাগে।</li>
+<li><strong>PASTA</strong>: ব্যবসার লক্ষ্য থেকে শুরু করে ধাপে ধাপে ঝুঁকি বিশ্লেষণের একটা বড়, আনুষ্ঠানিক পদ্ধতি।</li>
+</ul>
+<p>ছোট দোকান বা ছোট অ্যাপের জন্য চার প্রশ্ন, একটা DFD আর STRIDE যথেষ্টর চেয়েও বেশি।</p>
+<div class="box lab">
+<p><span class="t">হাতে-কলমে: নিজের বাসার থ্রেট মডেল</span></p>
+<p>একটা কাগজ নাও, আধা ঘণ্টা সময় দাও। বিষয়: তোমার পরিবারের অনলাইন জীবন।</p>
+<ol>
+<li>
+<p><strong>ছবি আঁকো।</strong> বাইরের পক্ষ: পরিবারের সদস্যরা, ব্যাংক বা মোবাইল ব্যাংকিং। প্রক্রিয়া: প্রত্যেকের ফোন, বাসার Wi-Fi রাউটার, ল্যাপটপ। তথ্যভান্ডার: ছবির ব্যাকআপ, ইমেইল। তীর দিয়ে দেখাও কোন ফোন কোথায় যুক্ত। বিশ্বাসের সীমানা আঁকো বাসার নেটওয়ার্ক আর ইন্টারনেটের মাঝে।</p>
+</li>
+<li>
+<p><strong>STRIDE চালাও।</strong> অন্তত প্রতি অক্ষরে একটা হুমকি লেখো। যেমন S: কেউ আব্বুর নাম দিয়ে ফোন করে টাকা চাইল। I: ছোট ভাইয়ের ফোন হারাল, লক নেই।</p>
+</li>
+<li>
+<p><strong>নম্বর দাও আর ঠিক করো।</strong> সম্ভাবনা × প্রভাব। সবচেয়ে বড় তিনটার জন্য একটা করে কাজ লেখো।</p>
+</li>
+<li>
+<p><strong>তারিখ লেখো।</strong> তিন মাস পরের একটা তারিখ, যেদিন আবার দেখবে কাজগুলো হয়েছে কিনা।</p>
+</li>
+</ol>
+<p>এটা শুধু নিজের পরিবারের জন্য, নিজেদের যন্ত্র নিয়ে। অন্য কারও বাসা বা প্রতিষ্ঠানের নেটওয়ার্ক তাদের অনুমতি ছাড়া পরীক্ষা করবে না।</p>
+</div>
+<section class="quiz"><h2 id="quiz">ছোট্ট কুইজ: নিজেকে যাচাই করো</h2><p class="quiz-note">উত্তরে চাপ দাও। সঙ্গে সঙ্গে দেখবে ঠিক হলো কিনা, আর কেন।</p><div class="q"><p class="qt"><b>১.</b> থ্রেট মডেলিংয়ের চার প্রশ্নের প্রথমটা কী?</p><div class="opts"><button type="button" data-ok="0">আক্রমণকারী কে?</button><button type="button" data-ok="1">আমরা কী বানাচ্ছি?</button><button type="button" data-ok="0">কত টাকা খরচ হবে?</button><button type="button" data-ok="0">কোন অ্যান্টিভাইরাস কিনব?</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> আগে ব্যবস্থার ছবি আঁকতে হয়। কী আছে আর তথ্য কোথা থেকে কোথায় যায় না জানলে কী ভুল হতে পারে তা খোঁজা যায় না।</p></div><div class="q"><p class="qt"><b>২.</b> কেউ অর্ডার নম্বর বদলে অন্য খদ্দেরের নাম-ঠিকানা দেখে ফেলছে। STRIDE-এর কোন অক্ষর?</p><div class="opts"><button type="button" data-ok="0">S (ভান করা)</button><button type="button" data-ok="0">D (সেবা অচল)</button><button type="button" data-ok="0">R (অস্বীকার)</button><button type="button" data-ok="1">I (তথ্য ফাঁস)</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> যার দেখার অধিকার নেই সে তথ্য দেখছে, তাই এটা তথ্য ফাঁস, যা গোপনীয়তা ভাঙে।</p></div><div class="q"><p class="qt"><b>৩.</b> ডেটা-ফ্লো ডায়াগ্রামে বিশেষ নজর দিতে হয় কোথায়?</p><div class="opts"><button type="button" data-ok="1">যে তীরগুলো বিশ্বাসের সীমানা পার হয়</button><button type="button" data-ok="0">শুধু সবচেয়ে বড় বৃত্তটায়</button><button type="button" data-ok="0">যে বাক্সগুলোর নাম ইংরেজিতে</button><button type="button" data-ok="0">কোথাও না, সব জায়গা সমান</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> বিশ্বাসের সীমানা মানে নিয়ন্ত্রণ বদলের জায়গা। বাইরে থেকে আসা তথ্য বদলানো বা নকল হতে পারে, তাই বেশির ভাগ হুমকি সেখানে।</p></div><p class="score" hidden></p></section>
+<div class="box sum">
+<p><span class="t">এই শাখার সারকথা</span></p>
+<ul>
+<li><strong>থ্রেট মডেলিং</strong> মানে চালুর আগেই, ছবি এঁকে, পরিকল্পিতভাবে খুঁজে বের করা কী ভুল হতে পারে আর কী করা হবে। ব্যবস্থা বদলালে মডেলও বদলায়।</li>
+<li><strong>চার প্রশ্ন:</strong> কী বানাচ্ছি? কী ভুল হতে পারে? কী করব? কাজটা ঠিকমতো হলো?</li>
+<li><strong>DFD</strong>-তে পাঁচ চিহ্ন: বাইরের পক্ষ, প্রক্রিয়া, তথ্যভান্ডার, তথ্যের প্রবাহ, <strong>বিশ্বাসের সীমানা</strong>। সীমানা পার হওয়া তীরে সবচেয়ে বেশি হুমকি।</li>
+<li><strong>STRIDE</strong>: ভান করা, বদলে দেওয়া, অস্বীকার, তথ্য ফাঁস, সেবা অচল, অধিকার বেড়ে যাওয়া। প্রতিটা উপাদানে ছয় প্রশ্ন।</li>
+<li>প্রতিটা হুমকিতে চার সিদ্ধান্ত: <strong>কমাও, সরাও, অন্যকে দাও, মেনে নাও</strong>। অগ্রাধিকার ঠিক করো <strong>সম্ভাবনা × প্রভাব</strong> দিয়ে।</li>
+<li>সীমানার বাইরে থেকে আসা কিছু বিশ্বাস কোরো না, সার্ভারে আবার যাচাই করো।</li>
+</ul>
+</div><div class="done-row"><button id="done-btn" data-slug="t-11-threat-model" type="button">এই পাতা পড়া শেষ ✓</button></div><div class="pager"><a class="" href="t-10-forensics.html"><small>← আগে</small>ডিজিটাল ফরেনসিক</a><a class="next" href="t-12-privacy.html"><small>পরে →</small>গোপনীয়তা ও পদচিহ্ন</a></div></main></div>
+<script>
+(function(){
+  var KEY='lcs-done';
+  var BN=function(s){return String(s).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})};
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+  function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  function paint(){
+    var done=load();
+    document.querySelectorAll('[data-page]').forEach(function(a){
+      a.classList.toggle('done',done.indexOf(a.dataset.page)>=0)});
+    var b=document.getElementById('done-btn');
+    if(b){var on=done.indexOf(b.dataset.slug)>=0;
+      b.textContent=on?'✓ পড়া শেষ (আবার না-পড়া করতে চাপো)':'এই পাতা পড়া শেষ ✓';
+      b.classList.toggle('on',on)}
+    var bar=document.getElementById('prog-bar');
+    if(bar){var total=+bar.dataset.total,n=done.filter(function(s){return /^\d\d-/.test(s)}).length;
+      bar.style.width=Math.round(100*n/total)+'%';
+      document.getElementById('prog-text').textContent=BN(n+' / '+total)+' অধ্যায় শেষ';
+      var next=document.querySelector('[data-chapter]:not(.done)');
+      var go=document.getElementById('continue');
+      if(go&&next){go.href=next.getAttribute('href');go.querySelector('span').textContent=next.dataset.title;}
+      if(go&&!next){go.querySelector('span').textContent='সব অধ্যায় শেষ! এবার শাখাগুলো ঘুরে দেখো';go.href='#deep';}
+    }
+  }
+  var b=document.getElementById('done-btn');
+  if(b)b.onclick=function(){var d=load(),i=d.indexOf(b.dataset.slug);
+    if(i>=0)d.splice(i,1);else d.push(b.dataset.slug);save(d);paint();};
+  paint();
+  // quizzes
+  document.querySelectorAll('.quiz').forEach(function(sec){
+    var qs=sec.querySelectorAll('.q'),score=sec.querySelector('.score');
+    qs.forEach(function(q){
+      q.querySelectorAll('button').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          if(q.classList.contains('answered'))return;
+          q.classList.add('answered');
+          var right=btn.dataset.ok==='1';
+          q.classList.add(right?'right':'wrong');
+          btn.classList.add(right?'yes':'no');
+          q.querySelectorAll('button').forEach(function(o){o.disabled=true;if(o.dataset.ok==='1')o.classList.add('yes')});
+          var w=q.querySelector('.why');if(w)w.hidden=false;
+          var answered=sec.querySelectorAll('.q.answered').length;
+          if(score&&answered===qs.length){
+            var r=sec.querySelectorAll('.q.right').length;
+            score.hidden=false;
+            score.textContent=BN(qs.length)+'টির মধ্যে '+BN(r)+'টি ঠিক। '+(r===qs.length?'দারুণ! পুরো নম্বর।':(r>=qs.length/2?'ভালো হয়েছে। ভুলগুলোর ব্যাখ্যা আরেকবার পড়ে নাও।':'চিন্তা নেই, অধ্যায়টা আরেকবার চোখ বুলিয়ে আবার চেষ্টা করো।'));
+          }
+        });
+      });
+    });
+  });
+  // glossary search
+  var gs=document.getElementById('gsearch');
+  if(gs)gs.addEventListener('input',function(){
+    var v=gs.value.trim().toLowerCase(),shown=0;
+    document.querySelectorAll('.term').forEach(function(t){
+      var on=!v||t.textContent.toLowerCase().indexOf(v)>=0;t.hidden=!on;if(on)shown++});
+    document.getElementById('gcount').textContent=BN(shown)+'টি শব্দ';
+  });
+  var side=document.querySelector('nav.side');
+  document.querySelectorAll('nav.side a').forEach(function(a){a.addEventListener('click',function(){side&&side.classList.remove('open')})});
+})();
+</script>
+</body></html>

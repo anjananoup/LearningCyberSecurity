@@ -1,0 +1,412 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ডিজিটাল ফরেনসিক: যন্ত্রের সাক্ষ্য · নাজমা খালার সাইবার পাঠশালা</title><meta name="description" content="বাংলায় গল্পে গল্পে সাইবার নিরাপত্তা শেখো, একদম শুরু থেকে">
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><a href="../index.html"><b>নাজমা খালার সাইবার পাঠশালা</b></a></div>
+<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="../index.html">নাজমা খালার <span>সাইবার</span> পাঠশালা</a><small>গল্পে গল্পে সাইবার নিরাপত্তা</small><ol><li><a data-page="index" href="index.html"><b></b><span>ভূমিকা</span></a></li>
+<li class="part">প্রথম ভাগ · ভিত্তি</li>
+<li><a data-page="01-security-ki" href="01-security-ki.html"><b>১</b><span>সাইবার নিরাপত্তা কী</span></a></li>
+<li><a data-page="02-password" href="02-password.html"><b>২</b><span>পাসওয়ার্ড আর MFA</span></a></li>
+<li><a data-page="03-phishing" href="03-phishing.html"><b>৩</b><span>ফিশিং আর প্রতারণা</span></a></li>
+<li class="part">দ্বিতীয় ভাগ · নেটওয়ার্ক</li>
+<li><a data-page="04-internet" href="04-internet.html"><b>৪</b><span>ইন্টারনেট কীভাবে চলে</span></a></li>
+<li><a data-page="05-network" href="05-network.html"><b>৫</b><span>নেটওয়ার্কের নিরাপত্তা</span></a></li>
+<li class="part">তৃতীয় ভাগ · ক্রিপ্টোগ্রাফি</li>
+<li><a data-page="06-crypto" href="06-crypto.html"><b>৬</b><span>ক্রিপ্টোগ্রাফি</span></a></li>
+<li><a data-page="07-https" href="07-https.html"><b>৭</b><span>HTTPS আর সার্টিফিকেট</span></a></li>
+<li class="part">চতুর্থ ভাগ · যন্ত্র আর অ্যাপ</li>
+<li><a data-page="08-device" href="08-device.html"><b>৮</b><span>যন্ত্রের নিরাপত্তা</span></a></li>
+<li><a data-page="09-malware" href="09-malware.html"><b>৯</b><span>ম্যালওয়্যার</span></a></li>
+<li><a data-page="10-web" href="10-web.html"><b>১০</b><span>ওয়েব অ্যাপের নিরাপত্তা</span></a></li>
+<li><a data-page="11-cloud" href="11-cloud.html"><b>১১</b><span>ক্লাউড আর ব্যাকআপ</span></a></li>
+<li class="part">পঞ্চম ভাগ · প্রতিরক্ষা</li>
+<li><a data-page="12-soc" href="12-soc.html"><b>১২</b><span>লগ, মনিটরিং আর SOC</span></a></li>
+<li><a data-page="13-incident" href="13-incident.html"><b>১৩</b><span>ইনসিডেন্ট রেসপন্স</span></a></li>
+<li><a data-page="14-risk-law" href="14-risk-law.html"><b>১৪</b><span>ঝুঁকি, নীতি আর আইন</span></a></li>
+<li class="part">ষষ্ঠ ভাগ · আক্রমণকারীর চোখে আর সামনের পথ</li>
+<li><a data-page="15-ethical-hacking" href="15-ethical-hacking.html"><b>১৫</b><span>এথিক্যাল হ্যাকিং</span></a></li>
+<li><a data-page="16-career" href="16-career.html"><b>১৬</b><span>ক্যারিয়ার</span></a></li>
+<li class="part deep">গভীরে যাও · বিস্তারিত শাখা</li>
+<li><a data-page="t-1-encoding" href="t-1-encoding.html"><b>◆</b><span>সংখ্যা আর এনকোডিং</span></a></li>
+<li><a data-page="t-2-linux" href="t-2-linux.html"><b>◆</b><span>Linux কমান্ড লাইন</span></a></li>
+<li><a data-page="t-3-hash" href="t-3-hash.html"><b>◆</b><span>হ্যাশ আর পাসওয়ার্ড</span></a></li>
+<li><a data-page="t-4-rsa" href="t-4-rsa.html"><b>◆</b><span>পাবলিক কী-র অঙ্ক</span></a></li>
+<li><a data-page="t-5-wireshark" href="t-5-wireshark.html"><b>◆</b><span>প্যাকেট ধরে দেখা</span></a></li>
+<li><a data-page="t-6-sqli" href="t-6-sqli.html"><b>◆</b><span>SQL ইনজেকশন</span></a></li>
+<li><a data-page="t-7-xss" href="t-7-xss.html"><b>◆</b><span>XSS আর ব্রাউজার</span></a></li>
+<li><a data-page="t-8-mobile" href="t-8-mobile.html"><b>◆</b><span>মোবাইল নিরাপত্তা</span></a></li>
+<li><a data-page="t-9-wireless-iot" href="t-9-wireless-iot.html"><b>◆</b><span>ওয়্যারলেস আর IoT</span></a></li>
+<li><a data-page="t-10-forensics" href="t-10-forensics.html" aria-current="page"><b>◆</b><span>ডিজিটাল ফরেনসিক</span></a></li>
+<li><a data-page="t-11-threat-model" href="t-11-threat-model.html"><b>◆</b><span>থ্রেট মডেলিং</span></a></li>
+<li><a data-page="t-12-privacy" href="t-12-privacy.html"><b>◆</b><span>গোপনীয়তা ও পদচিহ্ন</span></a></li>
+<li><a data-page="t-13-ai-security" href="t-13-ai-security.html"><b>◆</b><span>AI আর নিরাপত্তা</span></a></li>
+<li><a data-page="t-14-secure-code" href="t-14-secure-code.html"><b>◆</b><span>নিরাপদ কোড</span></a></li></ol>
+<p class="side-links"><a href="../index.html">⌂ মূল পাতা</a><a href="glossary.html">📚 শব্দের মানে</a><a href="quiz.html">✏️ সব কুইজ এক জায়গায়</a><a href="https://github.com/anjananoup/LearningCyberSecurity">GitHub</a></p></nav>
+<main><div class="kicker">গভীরে যাও · শাখা ১০</div><h1>ডিজিটাল ফরেনসিক: যন্ত্রের সাক্ষ্য</h1><p class="subtitle">প্রমাণ না নষ্ট করে খোঁজা, আর এমনভাবে রাখা যাতে কেউ প্রশ্ন তুলতে না পারে</p><p class="backlinks">যুক্ত অধ্যায়: <a href="13-incident.html">অধ্যায় ১৩: ইনসিডেন্ট রেসপন্স</a></p><div class="box sum">
+<p><span class="t">এই পাতা কাদের জন্য</span></p>
+<p>ত্রয়োদশ অধ্যায় (ইনসিডেন্ট রেসপন্স) পড়া থাকলে ভালো, দ্বাদশ অধ্যায়ের লগ আর ইভেন্ট আইডি মনে থাকলে আরও ভালো। হ্যাশ কী, সেটা <a href="06-crypto.html">অধ্যায় ৬</a> বা <a href="t-3-hash.html">শাখা: হ্যাশ</a> থেকে জানা থাকলে সুবিধা। শিখবে: ডিজিটাল প্রমাণের ধরন, কোনটা আগে তুলতে হয় (উদ্বায়িতার ক্রম), হুবহু কপি আর রাইট ব্লকার, হ্যাশ দিয়ে প্রমাণের অখণ্ডতা, টাইমলাইন, Windows-এর পরিচিত আর্টিফ্যাক্ট, চেইন অব কাস্টডি, আর কয়েকটা টুলের নাম। পড়তে লাগবে ২০ মিনিট।</p>
+</div>
+<p>ঈদের এক সপ্তাহ পর। মিতুর বাসার পড়ার টেবিলে সিল করা একটা খাম, তার ওপর সাঁটা চেইন অব কাস্টডির কাগজ। শিউলি এসেছে নিজের আগ্রহে।</p>
+<p>"আপা, ওই রাতে তুমি ল্যাপটপ ছোঁয়ার আগে এত কপি-টপি করলে কেন? সোজা ঢুকে দেখলেই তো হতো।"</p>
+<p>মিতু খামটা তুলে ধরল। "টিভিতে খুনের তদন্ত দেখেছ? পুলিশ আসার আগে কেউ লাশ সরিয়ে ফেললে, ঘর মুছে ফেললে, তদন্ত আর হয় না। কম্পিউটারও একটা ঘটনাস্থল। তুমি যত ঘাঁটবে, তত নতুন দাগ পড়বে, পুরোনো দাগ মুছবে। প্রমাণ না নষ্ট করে খোঁজার বিদ্যাটার নাম <strong>ডিজিটাল ফরেনসিক</strong> <em>(Digital Forensics)</em>।"</p>
+<h2 id="_1">১. ডিজিটাল ফরেনসিক কী</h2>
+<div class="box math">
+<p><span class="t">মূল ধারণা</span></p>
+<p><strong>ডিজিটাল ফরেনসিক</strong> হলো কম্পিউটার, ফোন, নেটওয়ার্ক বা ক্লাউড থেকে প্রমাণ এমনভাবে সংগ্রহ, সংরক্ষণ, বিশ্লেষণ আর উপস্থাপন করা, যাতে প্রমাণটা বিশ্বাসযোগ্য থাকে, দরকার হলে আদালতেও। চারটা মূল নীতি:</p>
+<ol>
+<li><strong>আসল প্রমাণ যতটা সম্ভব অক্ষত রাখো।</strong> কাজ করো কপিতে।</li>
+<li><strong>প্রতিটা কাজ লিখে রাখো।</strong> কে, কখন, কী করল, কোন টুলে।</li>
+<li><strong>অখণ্ডতা প্রমাণ করো।</strong> হ্যাশ দিয়ে দেখাও যে কপি আর আসল হুবহু এক।</li>
+<li><strong>অন্য কেউ একই কাজ করলে একই ফল পাবে</strong>, এমনভাবে কাজ করো।</li>
+</ol>
+</div>
+<p>ফরেনসিক বিজ্ঞানের একটা পুরোনো কথা আছে, ফরাসি বিজ্ঞানী এডমন্ড লোকার্ডের নামে পরিচিত: যেকোনো সংস্পর্শে একটা চিহ্ন রেখে যায়। চোর ঘরে ঢুকলে পায়ের ছাপ ফেলে, কম্পিউটারে ঢুকলে ফেলে লগইনের রেকর্ড, চালানো প্রোগ্রামের ছাপ, ফাইলের সময়ের দাগ। ফরেনসিক বিশ্লেষকের কাজ সেই চিহ্ন খুঁজে গল্পটা জোড়া লাগানো।</p>
+<h2 id="_2">২. প্রমাণের ধরন</h2>
+<table>
+<thead>
+<tr>
+<th>প্রমাণ</th>
+<th>কোথায় থাকে</th>
+<th>উদ্বায়ী?</th>
+<th>খালার ঘটনায়</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>মেমোরি (RAM)</td>
+<td>চালু কম্পিউটারের ভেতরে</td>
+<td>হ্যাঁ, বন্ধ করলে মুছে যায়</td>
+<td>চলমান প্রোগ্রাম, খোলা সংযোগ</td>
+</tr>
+<tr>
+<td>নেটওয়ার্ক সংযোগের অবস্থা</td>
+<td>চালু কম্পিউটার আর রাউটার</td>
+<td>হ্যাঁ</td>
+<td>কোন IP-র সঙ্গে সংযোগ ছিল</td>
+</tr>
+<tr>
+<td>ডিস্ক</td>
+<td>হার্ডডিস্ক বা SSD</td>
+<td>না, কিন্তু ব্যবহারে বদলায়</td>
+<td>ফাইল, এনক্রিপ্টেড ফাইল, অস্থায়ী ফাইল</td>
+</tr>
+<tr>
+<td>লগ</td>
+<td>কম্পিউটার, সার্ভার, রাউটার, ক্লাউড</td>
+<td>মাঝামাঝি, পুরোনো লগ নতুন লগের নিচে চাপা পড়ে মুছে যায়</td>
+<td><code>4625</code>, <code>4624</code>, <code>7045</code></td>
+</tr>
+<tr>
+<td>ক্লাউড আর অনলাইন অ্যাকাউন্ট</td>
+<td>সেবাদাতার সার্ভারে</td>
+<td>সেবার নিয়মমতো কিছু দিন থাকে</td>
+<td>Gmail আর Facebook-এর লগইন ইতিহাস</td>
+</tr>
+<tr>
+<td>মোবাইল ফোন</td>
+<td>ফোনের মেমোরি আর ক্লাউড ব্যাকআপ</td>
+<td>না, কিন্তু অ্যাপ নিজে মুছতে পারে</td>
+<td>প্রতারণার মেসেজ, কল লিস্ট</td>
+</tr>
+<tr>
+<td>বাস্তব জিনিস</td>
+<td>টেবিলে, দেয়ালে</td>
+<td>না</td>
+<td>দেয়ালে সাঁটা পাসওয়ার্ডের কাগজ</td>
+</tr>
+</tbody>
+</table>
+<p>শেষ সারিটা হাসির মনে হলেও সত্যি। ফরেনসিক শুধু যন্ত্রের ভেতরে না। মনিটরের পাশে সাঁটা কাগজ, রাউটারের গায়ের স্টিকার, দোকানের মেরামতের রসিদ, সবই সূত্র।</p>
+<h2 id="_3">৩. উদ্বায়িতার ক্রম: কোনটা আগে তুলবে</h2>
+<p>"ওই রাতে তুমি ল্যাপটপ বন্ধ করতে দাওনি, মেমোরির কপি আগে নিলে। কেন?" শিউলি জানতে চাইল।</p>
+<p>"কারণ কিছু প্রমাণ কয়েক সেকেন্ডে মুছে যায়, কিছু বছরের পর বছর থাকে। যেটা আগে মুছবে, সেটা আগে তুলতে হয়।" একে বলে <strong>উদ্বায়িতার ক্রম</strong> <em>(Order of Volatility)</em>। ২০০২ সালে প্রকাশিত ইন্টারনেটের একটা নির্দেশিকা, RFC 3227 <em>(Guidelines for Evidence Collection and Archiving)</em>, এই ক্রমটা এভাবে দেয়, সবচেয়ে ক্ষণস্থায়ী থেকে সবচেয়ে টেকসই:</p>
+<figure>
+<svg viewBox="0 0 600 290" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
+<g fill="#fff6e8" stroke="#c0561f"><rect x="40" y="10" width="140" height="30" rx="5"/></g>
+<g fill="#fff6e8" stroke="#c0561f"><rect x="40" y="48" width="210" height="30" rx="5"/></g>
+<g fill="#f3effa" stroke="#7b5cc4"><rect x="40" y="86" width="280" height="30" rx="5"/><rect x="40" y="124" width="340" height="30" rx="5"/></g>
+<g fill="#e8eef7" stroke="#1d4e89"><rect x="40" y="162" width="400" height="30" rx="5"/><rect x="40" y="200" width="450" height="30" rx="5"/><rect x="40" y="238" width="500" height="30" rx="5"/></g>
+<g fill="#1f2d2b"><text x="52" y="30">১. রেজিস্টার, ক্যাশ</text><text x="52" y="68">২. মেমোরি, চলমান প্রক্রিয়া, সংযোগ</text><text x="52" y="106">৩. অস্থায়ী ফাইল সিস্টেম</text><text x="52" y="144">৪. ডিস্ক</text><text x="52" y="182">৫. দূরের লগ আর মনিটরিং ডেটা</text><text x="52" y="220">৬. যন্ত্রের সংযোগ আর নেটওয়ার্কের নকশা</text><text x="52" y="258">৭. আর্কাইভ (পুরোনো ব্যাকআপ মিডিয়া)</text></g>
+<line x1="575" y1="15" x2="575" y2="262" stroke="#5b6b67" stroke-width="2"/>
+<polygon points="569,252 575,266 581,252" fill="#5b6b67"/>
+<text x="560" y="30" text-anchor="end" fill="#c0561f" font-size="12">দ্রুত মুছে যায়</text>
+<text x="560" y="284" text-anchor="end" fill="#1d4e89" font-size="12">দীর্ঘদিন থাকে</text>
+</svg>
+<figcaption>RFC 3227-এর উদ্বায়িতার ক্রম, সরল বাংলায়। ওপরেরগুলো আগে তুলতে হয়, কারণ সেগুলো আগে হারায়।</figcaption>
+</figure>
+
+<p>রেজিস্টার আর ক্যাশ প্রসেসরের ভেতরের ক্ষণিকের স্মৃতি, সাধারণ তদন্তে এগুলো আলাদা করে তোলা প্রায় অসম্ভব। বাস্তবে বিশ্লেষক মেমোরি থেকে শুরু করেন। একটা জিনিস মনে রাখো: মেমোরির কপি নিতেও কম্পিউটারে একটা প্রোগ্রাম চালাতে হয়, যা নিজেও মেমোরিতে একটু জায়গা নেয়। ফরেনসিকে শূন্য প্রভাব বলে কিছু নেই, আছে <strong>সবচেয়ে কম প্রভাব আর পুরো নথিভুক্তি</strong>।</p>
+<h2 id="_4">৪. হুবহু কপি: ইমেজিং আর রাইট ব্লকার</h2>
+<p>"কপি তো আমিও করতে পারি, সব ফাইল সিলেক্ট করে পেনড্রাইভে পেস্ট," শিউলি বলল।</p>
+<p>"ওটা ফাইলের কপি, ডিস্কের না। তুমি যখন একটা ফাইল মুছে ফেলো, ডিস্ক সাধারণত সঙ্গে সঙ্গে লেখাটা মোছে না, শুধু জায়গাটাকে খালি বলে চিহ্ন দেয়। নতুন কিছু না লেখা পর্যন্ত পুরোনো টুকরো পড়ে থাকে। কপি-পেস্টে সেই টুকরো আসে না। ফরেনসিক কপিতে আসে।"</p>
+<blockquote>
+<p>ফাইল কপি করা মানে বইয়ের লেখা অধ্যায়গুলো ফটোকপি করা। ডিস্কের <strong>ইমেজ</strong> <em>(Disk Image)</em> মানে বইয়ের প্রতিটা পাতা, মার্জিনে পেন্সিলের দাগ, ছিঁড়ে ফেলা পাতার খোঁচা, মলাটের ভেতরের লেখা, সব হুবহু ফটোকপি।</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>সাধারণ ফাইল কপি</th>
+<th>ফরেনসিক ইমেজ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>কী আসে</td>
+<td>শুধু চোখে দেখা ফাইল</td>
+<td>ডিস্কের প্রতিটা বাইট, খালি জায়গা আর মোছা টুকরোসহ</td>
+</tr>
+<tr>
+<td>ফাইলের সময়ের দাগ</td>
+<td>বদলে যেতে পারে</td>
+<td>হুবহু থাকে</td>
+</tr>
+<tr>
+<td>অখণ্ডতা প্রমাণ</td>
+<td>কঠিন</td>
+<td>হ্যাশ দিয়ে সহজ</td>
+</tr>
+<tr>
+<td>প্রচলিত ধরন</td>
+<td>ফোল্ডার</td>
+<td>কাঁচা <code>raw</code> বা <code>dd</code> ইমেজ, আর ফরেনসিকের জন্য বানানো <code>E01</code> ধরন</td>
+</tr>
+</tbody>
+</table>
+<p>আরেকটা সমস্যা: কোনো ডিস্ক শুধু কম্পিউটারে লাগালেই অপারেটিং সিস্টেম তাতে নিজে থেকে কিছু লিখে ফেলতে পারে, যেমন সূচি বা সময়ের দাগ। তাই আসল ডিস্ক থেকে কপি নেওয়ার সময় মাঝখানে বসানো হয় একটা <strong>রাইট ব্লকার</strong> <em>(Write Blocker)</em>। এটা ডিস্ক থেকে পড়তে দেয়, কিন্তু ডিস্কে লেখার যেকোনো চেষ্টা আটকে দেয়। হার্ডওয়্যারের ছোট যন্ত্র যেমন আছে, সফটওয়্যারের রাইট ব্লকারও আছে।</p>
+<figure>
+<svg viewBox="0 0 600 150" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
+<defs><marker id="f10" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#2e8b57"/></marker></defs>
+<rect x="20" y="45" width="130" height="60" rx="8" fill="#fff6e8" stroke="#c0561f" stroke-width="2"/>
+<text x="85" y="72" text-anchor="middle" fill="#1f2d2b">আসল ডিস্ক</text>
+<text x="85" y="92" text-anchor="middle" fill="#5b6b67" font-size="12">প্রমাণ</text>
+<rect x="235" y="45" width="130" height="60" rx="8" fill="#f3effa" stroke="#7b5cc4" stroke-width="2"/>
+<text x="300" y="72" text-anchor="middle" fill="#7b5cc4" font-weight="700">রাইট ব্লকার</text>
+<text x="300" y="92" text-anchor="middle" fill="#5b6b67" font-size="12">শুধু পড়া চলে</text>
+<rect x="450" y="45" width="130" height="60" rx="8" fill="#e8eef7" stroke="#1d4e89" stroke-width="2"/>
+<text x="515" y="72" text-anchor="middle" fill="#1f2d2b">বিশ্লেষকের</text>
+<text x="515" y="92" text-anchor="middle" fill="#1f2d2b">কম্পিউটার</text>
+<line x1="150" y1="65" x2="230" y2="65" stroke="#2e8b57" stroke-width="2" marker-end="url(#f10)"/>
+<line x1="365" y1="65" x2="445" y2="65" stroke="#2e8b57" stroke-width="2" marker-end="url(#f10)"/>
+<text x="190" y="55" text-anchor="middle" fill="#2e8b57" font-size="12">পড়া</text>
+<text x="405" y="55" text-anchor="middle" fill="#2e8b57" font-size="12">পড়া</text>
+<line x1="445" y1="88" x2="370" y2="88" stroke="#c0561f" stroke-width="2"/>
+<line x1="360" y1="80" x2="376" y2="96" stroke="#c0561f" stroke-width="3"/><line x1="376" y1="80" x2="360" y2="96" stroke="#c0561f" stroke-width="3"/>
+<text x="408" y="122" text-anchor="middle" fill="#c0561f" font-size="12">লেখার চেষ্টা আটকানো</text>
+</svg>
+<figcaption>রাইট ব্লকার একমুখী দরজার মতো: তথ্য বের হতে দেয়, ঢুকতে দেয় না। ইমেজ নেওয়ার পর বিশ্লেষণ চলে ইমেজের কপিতে।</figcaption>
+</figure>
+
+<h2 id="_5">৫. হ্যাশ: প্রমাণের আঙুলের ছাপ</h2>
+<p>ইমেজ নেওয়ার সঙ্গে সঙ্গে তার একটা <strong>হ্যাশ</strong> হিসাব করে লিখে রাখা হয়, সাধারণত <code>SHA-256</code>। হ্যাশের একটা গুণ এখানে কাজে লাগে: ফাইলের একটা বাইট বদলালেও হ্যাশ পুরো বদলে যায় (<a href="t-3-hash.html">শাখা: হ্যাশ</a>)। তাই ছয় মাস পর আদালতে বা অন্য বিশেষজ্ঞের কাছে প্রমাণটা গেলে আবার হ্যাশ হিসাব করে মিলিয়ে দেখা যায়। মিললে প্রমাণ হয় যে মাঝখানে কেউ কিছু বদলায়নি।</p>
+<div class="box lab">
+<p><span class="t">হাতে-কলমে: এক টাকার বদল, পুরো নতুন ছাপ</span></p>
+<p>নিজের কম্পিউটারে করো। Linux, macOS বা Windows-এর WSL-এ:</p>
+<pre><code class="language-bash">printf 'invoice-1052: 2 saree, 3400 taka\n' &gt; invoice.txt
+sha256sum invoice.txt
+printf 'invoice-1052: 2 saree, 3500 taka\n' &gt; invoice.txt
+sha256sum invoice.txt
+</code></pre>
+<pre><code class="language-text">c304f41200cc82118cfe9c4eddea0ac0c18925d94cdfb924b419e43882d0b823  invoice.txt
+1869307f374e74466a8595afc811e640c62f56bc3b5e40961cc2c86220639d5a  invoice.txt
+</code></pre>
+<p>শুধু <code>3400</code> থেকে <code>3500</code>, একটা অক্ষর বদল, অথচ হ্যাশে কোনো মিল নেই। ঠিক এই কমান্ড চালালে তুমিও হুবহু এই দুটো হ্যাশ পাবে, কারণ ফাইলের বাইট একই।</p>
+<p>Windows PowerShell-এ যেকোনো ফাইলের হ্যাশ দেখতে:</p>
+<pre><code class="language-powershell">Get-FileHash .\invoice.txt -Algorithm SHA256
+</code></pre>
+<p>Notepad-এ বানানো ফাইলের বাইট একটু আলাদা হতে পারে (লাইনের শেষের চিহ্ন বা এনকোডিং), তাই সেখানে হ্যাশও আলাদা আসবে। পরীক্ষাটা একই: একটা অক্ষর বদলাও, আবার চালাও।</p>
+</div>
+<h2 id="_6">৬. টাইমলাইন: সময় ধরে গল্প সাজানো</h2>
+<p><a href="13-incident.html">অধ্যায় ১৩</a>-এ মিতু যে টাইমলাইন বানিয়েছিল, সেটা ফরেনসিকের সবচেয়ে কাজের ফলগুলোর একটা। নানা উৎসের সময়ের দাগ এক তালিকায় সাজালে গল্প নিজেই বেরিয়ে আসে।</p>
+<p>সময়ের দাগ আসে অনেক জায়গা থেকে:</p>
+<ul>
+<li><strong>ফাইল সিস্টেম:</strong> Windows-এর NTFS প্রতিটা ফাইলের জন্য কয়েকটা সময় রাখে: কখন তৈরি, কখন শেষ বদলানো, কখন শেষ পড়া, আর কখন ফাইলের বিবরণ-তথ্য বদলেছে। বিশ্লেষকেরা সংক্ষেপে বলেন <strong>MACB</strong> <em>(Modified, Accessed, Changed, Born)</em>।</li>
+<li><strong>ইভেন্ট লগ:</strong> প্রতিটা ঘটনার সময়।</li>
+<li><strong>ব্রাউজারের ইতিহাস:</strong> কোন পাতা কখন খোলা হয়েছিল।</li>
+<li><strong>বাইরের লগ:</strong> রাউটার, ওয়েব সার্ভার, Gmail বা Facebook-এর লগইন ইতিহাস।</li>
+</ul>
+<div class="box warn">
+<p><span class="t">সাবধান: সময়ের ফাঁদ</span></p>
+<p><strong>সময় অঞ্চল</strong> <em>(Time Zone)</em>: অনেক যন্ত্র আর সেবা লগ লেখে UTC-তে, আর বাংলাদেশের সময় UTC থেকে ৬ ঘণ্টা এগিয়ে। এক লগে রাত ১টা ১২ আর আরেক লগে আগের দিন সন্ধ্যা ৭টা ১২ হয়তো একই মুহূর্ত। সব সময় এক অঞ্চলে এনে মেলাও, আর লিখে রাখো কোনটা ব্যবহার করেছ।</p>
+<p><strong>ভুল ঘড়ি:</strong> কোনো যন্ত্রের ঘড়ি কয়েক মিনিট এগিয়ে বা পিছিয়ে থাকতে পারে।</p>
+<p><strong>জাল সময়:</strong> দক্ষ আক্রমণকারী ফাইলের সময়ের দাগ ইচ্ছে করে বদলে দিতে পারে। তাই একটা উৎসের ওপর ভরসা না করে কয়েকটা উৎস মিলিয়ে দেখো।</p>
+</div>
+<h2 id="windows-">৭. Windows-এর পরিচিত আর্টিফ্যাক্ট</h2>
+<p>যন্ত্রের ভেতরে ব্যবহারকারী বা প্রোগ্রামের কাজের যে ছাপ থেকে যায়, তাকে বলে <strong>আর্টিফ্যাক্ট</strong> <em>(Artifact)</em>। কয়েকটা পরিচিত আর্টিফ্যাক্ট:</p>
+<table>
+<thead>
+<tr>
+<th>আর্টিফ্যাক্ট</th>
+<th>কোথায় (মোটামুটি)</th>
+<th>কী বলে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ইভেন্ট লগ</td>
+<td><code>C:\Windows\System32\winevt\Logs\</code> (যেমন <code>Security.evtx</code>)</td>
+<td>লগইন, সার্ভিস ইনস্টল, লগ মোছা</td>
+</tr>
+<tr>
+<td>প্রিফেচ</td>
+<td><code>C:\Windows\Prefetch\</code></td>
+<td>কোন প্রোগ্রাম চালানো হয়েছিল, কতবার, শেষ কবে (Windows সাধারণত এটা চালু রাখে)</td>
+</tr>
+<tr>
+<td>রেজিস্ট্রি</td>
+<td>Windows-এর সেটিংসের ভান্ডার</td>
+<td>কোন প্রোগ্রাম চালু হওয়ার সময় নিজে চলে (টিকে থাকার কৌশল), কোন USB লাগানো হয়েছিল</td>
+</tr>
+<tr>
+<td>রিসাইকেল বিন</td>
+<td>প্রতিটা ড্রাইভের <code>$Recycle.Bin</code></td>
+<td>কী মোছা হয়েছিল, কখন, আগে কোথায় ছিল</td>
+</tr>
+<tr>
+<td>শর্টকাট আর সাম্প্রতিক ফাইলের তালিকা</td>
+<td>ব্যবহারকারীর প্রোফাইলের ভেতরে</td>
+<td>কোন ফাইল খোলা হয়েছিল, এমনকি সেটা এখন না থাকলেও</td>
+</tr>
+<tr>
+<td>নির্ধারিত কাজ আর সার্ভিস</td>
+<td>Task Scheduler, সার্ভিসের তালিকা</td>
+<td>আক্রমণকারীর বসানো স্বয়ংক্রিয় কাজ</td>
+</tr>
+<tr>
+<td>ব্রাউজারের ইতিহাস, ডাউনলোড, কুকি</td>
+<td>ব্রাউজারের প্রোফাইল ফোল্ডার</td>
+<td>কোন সাইট খোলা হয়েছিল, কী নামানো হয়েছিল</td>
+</tr>
+</tbody>
+</table>
+<p>খালার ঘটনায় প্রিফেচ থেকে দেখা গিয়েছিল একটা অচেনা নামের প্রোগ্রাম চাঁদরাতের সন্ধ্যায় প্রথমবার চলেছে, আর System লগের <code>7045</code> জানিয়েছিল তিন রাত আগে একটা নতুন সার্ভিস বসেছে। দুটো আলাদা উৎস একই গল্প বলছে, তাই ভরসা বাড়ল। (ঘটনার খুঁটিনাটি গল্পের।)</p>
+<h2 id="_7">৮. চেইন অব কাস্টডি</h2>
+<p>শিউলি খামের ওপরের কাগজটা পড়ল। "এটা না থাকলে কী হতো?"</p>
+<p>"ধরো মামলা হলো। আসামির উকিল বলল, 'এই ডিস্কটা যে সেই ল্যাপটপেরই, কে বলল? মাঝখানে দশ দিন কোথায় ছিল? কেউ কিছু ঢুকিয়ে দেয়নি তার প্রমাণ কী?' উত্তর দিতে না পারলে প্রমাণ যত শক্তই হোক, দুর্বল হয়ে যায়।"</p>
+<p><strong>চেইন অব কাস্টডি</strong> <em>(Chain of Custody)</em> প্রমাণের জীবনবৃত্তান্ত। একটা ভালো রেকর্ডে থাকে:</p>
+<ul>
+<li>প্রমাণের পরিচয়: কী জিনিস, ক্রমিক নম্বর, কোথা থেকে নেওয়া।</li>
+<li>কখন, কে সংগ্রহ করল, কোন পদ্ধতি আর কোন টুলে।</li>
+<li>সংগ্রহের সময়ের হ্যাশ।</li>
+<li>প্রতিটা হাতবদল: তারিখ, সময়, কে দিল, কে নিল, কেন।</li>
+<li>কোথায় রাখা হয়েছে (তালাবন্ধ আলমারি, সিল করা খাম)।</li>
+<li>প্রতিবার খোলার সময় আবার হ্যাশ মেলানো হয়েছে কিনা।</li>
+</ul>
+<blockquote>
+<p>দোকানে টাকার ব্যাগ এক কর্মচারী থেকে আরেকজনের হাতে গেলে খাতায় সই করিয়ে নেওয়ার মতো। ব্যাগে কম টাকা পাওয়া গেলে খাতা দেখে বোঝা যায় কার হাত থেকে কার হাতে কখন গিয়েছিল।</p>
+</blockquote>
+<h2 id="_8">৯. কয়েকটা টুলের নাম</h2>
+<p>পেশাদার ফরেনসিক বিশ্লেষকেরা অনেক টুল ব্যবহার করেন। এখানে শুধু নাম আর কাজ, যাতে পরে খুঁজে পড়তে পারো:</p>
+<table>
+<thead>
+<tr>
+<th>টুল</th>
+<th>কাজ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Autopsy</strong></td>
+<td>ডিস্ক ইমেজ বিশ্লেষণের বিনা মূল্যের ওপেন সোর্স টুল, The Sleuth Kit-এর ওপর বানানো। ফাইল, মোছা ফাইল, ব্রাউজারের ইতিহাস, টাইমলাইন এক জায়গায় দেখায়</td>
+</tr>
+<tr>
+<td><strong>FTK Imager</strong></td>
+<td>বিনা মূল্যের ইমেজিং টুল। ডিস্ক বা মেমোরির কপি নেয়, সঙ্গে হ্যাশ হিসাব করে</td>
+</tr>
+<tr>
+<td><strong>Volatility</strong></td>
+<td>মেমোরির কপি বিশ্লেষণের ওপেন সোর্স ফ্রেমওয়ার্ক। কোন প্রক্রিয়া চলছিল, কোন সংযোগ খোলা ছিল, তা বের করে</td>
+</tr>
+</tbody>
+</table>
+<p>শেখার জন্য ইন্টারনেটে প্রশিক্ষণের উদ্দেশ্যে বানানো নমুনা ডিস্ক ইমেজ আর অনুশীলনী পাওয়া যায়, আর CTF প্রতিযোগিতায় (<a href="15-ethical-hacking.html">অধ্যায় ১৫</a>) ফরেনসিকের আলাদা বিভাগ থাকে। নিজের অনুশীলন সেগুলো দিয়েই করো।</p>
+<div class="box warn">
+<p><span class="t">আইন ও নৈতিকতা</span></p>
+<p>ফরেনসিকের কৌশল দিয়ে অন্যের গোপন জীবনে ঢুকে পড়া খুব সহজ, আর ঠিক সেই কারণেই সীমা মানা জরুরি।</p>
+<ul>
+<li><strong>শুধু নিজের যন্ত্রে, বা লিখিত অনুমতি নিয়ে।</strong> পরিবারের সদস্য, সঙ্গী, সহকর্মী বা কর্মচারীর ফোন-কম্পিউটার অনুমতি ছাড়া ঘাঁটা অন্যায়, অনেক ক্ষেত্রে অপরাধ। "সন্দেহ হচ্ছিল" কোনো অজুহাত না।</li>
+<li><strong>আইনি মামলায় প্রমাণ সংগ্রহ</strong> পুলিশ বা আদালত-স্বীকৃত বিশেষজ্ঞের কাজ। নিজে ঘাঁটলে প্রমাণ নষ্ট হতে পারে, মামলাও দুর্বল হতে পারে। এমন অবস্থায় যন্ত্রটা অক্ষত রেখে কর্তৃপক্ষের সঙ্গে যোগাযোগ করো।</li>
+<li><strong>যা পাবে, তা গোপন রাখো।</strong> তদন্তে অন্যের ব্যক্তিগত ছবি, মেসেজ, তথ্য চোখে পড়তে পারে। কাজের বাইরে সেগুলো দেখা, রাখা বা কাউকে বলা পেশাদার নৈতিকতার গুরুতর লঙ্ঘন।</li>
+</ul>
+</div>
+<p>মিতু খামটা আবার আলমারিতে তুলে রাখল, চেইন অব কাস্টডির কাগজে তারিখ আর সময় দিয়ে নতুন একটা লাইন লিখল: "দেখানো হলো শিউলিকে, শিক্ষার জন্য, খাম খোলা হয়নি।"</p>
+<p>শিউলি হেসে বলল, "এটাও লিখতে হয়?"</p>
+<p>"সবকিছু লিখতে হয়। ফরেনসিকে যা লেখা নেই, তা ঘটেনি।"</p>
+<section class="quiz"><h2 id="quiz">ছোট্ট কুইজ: নিজেকে যাচাই করো</h2><p class="quiz-note">উত্তরে চাপ দাও। সঙ্গে সঙ্গে দেখবে ঠিক হলো কিনা, আর কেন।</p><div class="q"><p class="qt"><b>১.</b> চালু কম্পিউটার থেকে প্রমাণ তোলার সময় কোনটা আগে তুলতে হয়?</p><div class="opts"><button type="button" data-ok="0">পুরোনো ব্যাকআপ টেপ</button><button type="button" data-ok="0">হার্ডডিস্কের ফাইল</button><button type="button" data-ok="1">মেমোরি আর চলমান সংযোগের তথ্য</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> উদ্বায়িতার ক্রম অনুযায়ী যা আগে মুছে যায় তা আগে তোলা হয়। কম্পিউটার বন্ধ হলেই মেমোরির তথ্য হারায়, ডিস্ক আর আর্কাইভ অনেক দিন থাকে।</p></div><div class="q"><p class="qt"><b>২.</b> রাইট ব্লকারের কাজ কী?</p><div class="opts"><button type="button" data-ok="0">ডিস্কের তথ্য এনক্রিপ্ট করা</button><button type="button" data-ok="1">ডিস্ক থেকে পড়তে দেওয়া কিন্তু তাতে কিছু লেখা আটকানো</button><button type="button" data-ok="0">মোছা ফাইল ফিরিয়ে আনা</button><button type="button" data-ok="0">ডিস্কের হ্যাশ হিসাব করা</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> রাইট ব্লকার একমুখী দরজার মতো, যাতে কপি নেওয়ার সময় আসল প্রমাণে কোনো পরিবর্তন না হয়।</p></div><div class="q"><p class="qt"><b>৩.</b> ছয় মাস পর ডিস্ক ইমেজের SHA-256 হ্যাশ আবার হিসাব করে আগের লেখা হ্যাশের সঙ্গে মিলে গেল। এর মানে কী?</p><div class="opts"><button type="button" data-ok="0">ইমেজে কোনো ম্যালওয়্যার নেই</button><button type="button" data-ok="0">আক্রমণকারীর পরিচয় নিশ্চিত হলো</button><button type="button" data-ok="1">ইমেজটা নেওয়ার পর থেকে একটা বাইটও বদলায়নি</button><button type="button" data-ok="0">ইমেজটা এনক্রিপ্ট করা আছে</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> হ্যাশ মিললে অখণ্ডতা প্রমাণ হয়, মানে কপিটা হুবহু আগের মতো আছে। ভেতরে কী আছে বা কে দোষী, তা হ্যাশ বলে না।</p></div><p class="score" hidden></p></section>
+<div class="box sum">
+<p><span class="t">এই শাখার সারকথা</span></p>
+<ul>
+<li><strong>ডিজিটাল ফরেনসিক</strong> মানে প্রমাণ না নষ্ট করে সংগ্রহ, সংরক্ষণ, বিশ্লেষণ আর উপস্থাপন। কাজ হয় কপিতে, সব লেখা থাকে।</li>
+<li>প্রমাণের ধরন: মেমোরি, নেটওয়ার্ক অবস্থা, ডিস্ক, লগ, ক্লাউড, ফোন, এমনকি দেয়ালে সাঁটা কাগজ।</li>
+<li><strong>উদ্বায়িতার ক্রম</strong> (RFC 3227): যা আগে হারায়, তা আগে তোলো। মেমোরি আগে, আর্কাইভ পরে।</li>
+<li><strong>ফরেনসিক ইমেজ</strong> ডিস্কের প্রতিটা বাইট কপি করে, মোছা টুকরোসহ। <strong>রাইট ব্লকার</strong> আসল ডিস্কে লেখা আটকায়।</li>
+<li><strong>হ্যাশ</strong> (সাধারণত <code>SHA-256</code>) দিয়ে প্রমাণ হয় যে কপি বদলায়নি।</li>
+<li><strong>টাইমলাইন</strong> গল্প জোড়ে। সময় অঞ্চল, ভুল ঘড়ি আর জাল সময়ের দাগ থেকে সাবধান।</li>
+<li>পরিচিত <strong>আর্টিফ্যাক্ট</strong>: ইভেন্ট লগ, প্রিফেচ, রেজিস্ট্রি, রিসাইকেল বিন, ব্রাউজারের ইতিহাস।</li>
+<li><strong>চেইন অব কাস্টডি</strong> প্রমাণের জীবনবৃত্তান্ত। টুলের নাম: Autopsy, FTK Imager, Volatility।</li>
+<li>শুধু নিজের যন্ত্রে বা অনুমতি নিয়ে। মামলার প্রমাণ কর্তৃপক্ষের হাতে।</li>
+</ul>
+</div><div class="done-row"><button id="done-btn" data-slug="t-10-forensics" type="button">এই পাতা পড়া শেষ ✓</button></div><div class="pager"><a class="" href="t-9-wireless-iot.html"><small>← আগে</small>ওয়্যারলেস আর IoT</a><a class="next" href="t-11-threat-model.html"><small>পরে →</small>থ্রেট মডেলিং</a></div></main></div>
+<script>
+(function(){
+  var KEY='lcs-done';
+  var BN=function(s){return String(s).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})};
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+  function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  function paint(){
+    var done=load();
+    document.querySelectorAll('[data-page]').forEach(function(a){
+      a.classList.toggle('done',done.indexOf(a.dataset.page)>=0)});
+    var b=document.getElementById('done-btn');
+    if(b){var on=done.indexOf(b.dataset.slug)>=0;
+      b.textContent=on?'✓ পড়া শেষ (আবার না-পড়া করতে চাপো)':'এই পাতা পড়া শেষ ✓';
+      b.classList.toggle('on',on)}
+    var bar=document.getElementById('prog-bar');
+    if(bar){var total=+bar.dataset.total,n=done.filter(function(s){return /^\d\d-/.test(s)}).length;
+      bar.style.width=Math.round(100*n/total)+'%';
+      document.getElementById('prog-text').textContent=BN(n+' / '+total)+' অধ্যায় শেষ';
+      var next=document.querySelector('[data-chapter]:not(.done)');
+      var go=document.getElementById('continue');
+      if(go&&next){go.href=next.getAttribute('href');go.querySelector('span').textContent=next.dataset.title;}
+      if(go&&!next){go.querySelector('span').textContent='সব অধ্যায় শেষ! এবার শাখাগুলো ঘুরে দেখো';go.href='#deep';}
+    }
+  }
+  var b=document.getElementById('done-btn');
+  if(b)b.onclick=function(){var d=load(),i=d.indexOf(b.dataset.slug);
+    if(i>=0)d.splice(i,1);else d.push(b.dataset.slug);save(d);paint();};
+  paint();
+  // quizzes
+  document.querySelectorAll('.quiz').forEach(function(sec){
+    var qs=sec.querySelectorAll('.q'),score=sec.querySelector('.score');
+    qs.forEach(function(q){
+      q.querySelectorAll('button').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          if(q.classList.contains('answered'))return;
+          q.classList.add('answered');
+          var right=btn.dataset.ok==='1';
+          q.classList.add(right?'right':'wrong');
+          btn.classList.add(right?'yes':'no');
+          q.querySelectorAll('button').forEach(function(o){o.disabled=true;if(o.dataset.ok==='1')o.classList.add('yes')});
+          var w=q.querySelector('.why');if(w)w.hidden=false;
+          var answered=sec.querySelectorAll('.q.answered').length;
+          if(score&&answered===qs.length){
+            var r=sec.querySelectorAll('.q.right').length;
+            score.hidden=false;
+            score.textContent=BN(qs.length)+'টির মধ্যে '+BN(r)+'টি ঠিক। '+(r===qs.length?'দারুণ! পুরো নম্বর।':(r>=qs.length/2?'ভালো হয়েছে। ভুলগুলোর ব্যাখ্যা আরেকবার পড়ে নাও।':'চিন্তা নেই, অধ্যায়টা আরেকবার চোখ বুলিয়ে আবার চেষ্টা করো।'));
+          }
+        });
+      });
+    });
+  });
+  // glossary search
+  var gs=document.getElementById('gsearch');
+  if(gs)gs.addEventListener('input',function(){
+    var v=gs.value.trim().toLowerCase(),shown=0;
+    document.querySelectorAll('.term').forEach(function(t){
+      var on=!v||t.textContent.toLowerCase().indexOf(v)>=0;t.hidden=!on;if(on)shown++});
+    document.getElementById('gcount').textContent=BN(shown)+'টি শব্দ';
+  });
+  var side=document.querySelector('nav.side');
+  document.querySelectorAll('nav.side a').forEach(function(a){a.addEventListener('click',function(){side&&side.classList.remove('open')})});
+})();
+</script>
+</body></html>

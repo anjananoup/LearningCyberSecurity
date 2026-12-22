@@ -1,0 +1,433 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>নিরাপদ কোড লেখা · নাজমা খালার সাইবার পাঠশালা</title><meta name="description" content="বাংলায় গল্পে গল্পে সাইবার নিরাপত্তা শেখো, একদম শুরু থেকে">
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><a href="../index.html"><b>নাজমা খালার সাইবার পাঠশালা</b></a></div>
+<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="../index.html">নাজমা খালার <span>সাইবার</span> পাঠশালা</a><small>গল্পে গল্পে সাইবার নিরাপত্তা</small><ol><li><a data-page="index" href="index.html"><b></b><span>ভূমিকা</span></a></li>
+<li class="part">প্রথম ভাগ · ভিত্তি</li>
+<li><a data-page="01-security-ki" href="01-security-ki.html"><b>১</b><span>সাইবার নিরাপত্তা কী</span></a></li>
+<li><a data-page="02-password" href="02-password.html"><b>২</b><span>পাসওয়ার্ড আর MFA</span></a></li>
+<li><a data-page="03-phishing" href="03-phishing.html"><b>৩</b><span>ফিশিং আর প্রতারণা</span></a></li>
+<li class="part">দ্বিতীয় ভাগ · নেটওয়ার্ক</li>
+<li><a data-page="04-internet" href="04-internet.html"><b>৪</b><span>ইন্টারনেট কীভাবে চলে</span></a></li>
+<li><a data-page="05-network" href="05-network.html"><b>৫</b><span>নেটওয়ার্কের নিরাপত্তা</span></a></li>
+<li class="part">তৃতীয় ভাগ · ক্রিপ্টোগ্রাফি</li>
+<li><a data-page="06-crypto" href="06-crypto.html"><b>৬</b><span>ক্রিপ্টোগ্রাফি</span></a></li>
+<li><a data-page="07-https" href="07-https.html"><b>৭</b><span>HTTPS আর সার্টিফিকেট</span></a></li>
+<li class="part">চতুর্থ ভাগ · যন্ত্র আর অ্যাপ</li>
+<li><a data-page="08-device" href="08-device.html"><b>৮</b><span>যন্ত্রের নিরাপত্তা</span></a></li>
+<li><a data-page="09-malware" href="09-malware.html"><b>৯</b><span>ম্যালওয়্যার</span></a></li>
+<li><a data-page="10-web" href="10-web.html"><b>১০</b><span>ওয়েব অ্যাপের নিরাপত্তা</span></a></li>
+<li><a data-page="11-cloud" href="11-cloud.html"><b>১১</b><span>ক্লাউড আর ব্যাকআপ</span></a></li>
+<li class="part">পঞ্চম ভাগ · প্রতিরক্ষা</li>
+<li><a data-page="12-soc" href="12-soc.html"><b>১২</b><span>লগ, মনিটরিং আর SOC</span></a></li>
+<li><a data-page="13-incident" href="13-incident.html"><b>১৩</b><span>ইনসিডেন্ট রেসপন্স</span></a></li>
+<li><a data-page="14-risk-law" href="14-risk-law.html"><b>১৪</b><span>ঝুঁকি, নীতি আর আইন</span></a></li>
+<li class="part">ষষ্ঠ ভাগ · আক্রমণকারীর চোখে আর সামনের পথ</li>
+<li><a data-page="15-ethical-hacking" href="15-ethical-hacking.html"><b>১৫</b><span>এথিক্যাল হ্যাকিং</span></a></li>
+<li><a data-page="16-career" href="16-career.html"><b>১৬</b><span>ক্যারিয়ার</span></a></li>
+<li class="part deep">গভীরে যাও · বিস্তারিত শাখা</li>
+<li><a data-page="t-1-encoding" href="t-1-encoding.html"><b>◆</b><span>সংখ্যা আর এনকোডিং</span></a></li>
+<li><a data-page="t-2-linux" href="t-2-linux.html"><b>◆</b><span>Linux কমান্ড লাইন</span></a></li>
+<li><a data-page="t-3-hash" href="t-3-hash.html"><b>◆</b><span>হ্যাশ আর পাসওয়ার্ড</span></a></li>
+<li><a data-page="t-4-rsa" href="t-4-rsa.html"><b>◆</b><span>পাবলিক কী-র অঙ্ক</span></a></li>
+<li><a data-page="t-5-wireshark" href="t-5-wireshark.html"><b>◆</b><span>প্যাকেট ধরে দেখা</span></a></li>
+<li><a data-page="t-6-sqli" href="t-6-sqli.html"><b>◆</b><span>SQL ইনজেকশন</span></a></li>
+<li><a data-page="t-7-xss" href="t-7-xss.html"><b>◆</b><span>XSS আর ব্রাউজার</span></a></li>
+<li><a data-page="t-8-mobile" href="t-8-mobile.html"><b>◆</b><span>মোবাইল নিরাপত্তা</span></a></li>
+<li><a data-page="t-9-wireless-iot" href="t-9-wireless-iot.html"><b>◆</b><span>ওয়্যারলেস আর IoT</span></a></li>
+<li><a data-page="t-10-forensics" href="t-10-forensics.html"><b>◆</b><span>ডিজিটাল ফরেনসিক</span></a></li>
+<li><a data-page="t-11-threat-model" href="t-11-threat-model.html"><b>◆</b><span>থ্রেট মডেলিং</span></a></li>
+<li><a data-page="t-12-privacy" href="t-12-privacy.html"><b>◆</b><span>গোপনীয়তা ও পদচিহ্ন</span></a></li>
+<li><a data-page="t-13-ai-security" href="t-13-ai-security.html"><b>◆</b><span>AI আর নিরাপত্তা</span></a></li>
+<li><a data-page="t-14-secure-code" href="t-14-secure-code.html" aria-current="page"><b>◆</b><span>নিরাপদ কোড</span></a></li></ol>
+<p class="side-links"><a href="../index.html">⌂ মূল পাতা</a><a href="glossary.html">📚 শব্দের মানে</a><a href="quiz.html">✏️ সব কুইজ এক জায়গায়</a><a href="https://github.com/anjananoup/LearningCyberSecurity">GitHub</a></p></nav>
+<main><div class="kicker">গভীরে যাও · শাখা ১৪</div><h1>নিরাপদ কোড লেখা</h1><p class="subtitle">শুরু থেকেই নিরাপত্তা: ইনপুট যাচাই, গোপন চাবি, নির্ভরতা, ভুল বার্তা আর লগ</p><p class="backlinks">যুক্ত অধ্যায়: <a href="10-web.html">অধ্যায় ১০: ওয়েব অ্যাপের নিরাপত্তা</a> · <a href="11-cloud.html">অধ্যায় ১১: ক্লাউড আর ব্যাকআপ</a></p><div class="box sum">
+<p><span class="t">এই পাতা কাদের জন্য</span></p>
+<p>যারা নিজে কোড লেখে বা লেখা শিখছে, আর যারা অন্যকে দিয়ে কোড লেখায় (খালার মতো, ফ্রিল্যান্সার দিয়ে)। <a href="10-web.html">দশম</a> আর <a href="11-cloud.html">একাদশ অধ্যায়</a> পড়া থাকলে ভালো; <a href="t-6-sqli.html">SQL ইনজেকশন</a> আর <a href="t-7-xss.html">XSS</a> শাখা পড়া থাকলে আরও ভালো। শিখবে: নিরাপদ সফটওয়্যার তৈরির ধাপ, ইনপুট যাচাইয়ের সঠিক পদ্ধতি, পাসওয়ার্ড আর API চাবি কোডের বাইরে রাখা, লাইব্রেরির দুর্বলতা আর সাপ্লাই চেইন, নিরাপদ ভুল বার্তা, গোপন তথ্য ছাড়া লগ লেখা, আর কোড রিভিউ, SAST, DAST। পড়তে লাগবে ২৫ মিনিট।</p>
+</div>
+<p>ঈদের পর খালা সিদ্ধান্ত নিলেন, অর্ডার ট্র্যাকিং পাতাটা নতুন করে বানাবেন, সঙ্গে বিকাশ পেমেন্ট যাচাই আর খদ্দেরের জন্য SMS-এ অর্ডারের খবর। এবার আর "যে সস্তায় করে দেয়" না। মিতুকে বললেন, "নতুন ফ্রিল্যান্সারকে কাজ দেওয়ার আগে একটা তালিকা বানিয়ে দে, কী কী মানতে হবে। দোকান বানানোর সময় যেমন বলে দিই, শাটার কেমন হবে, তালা কোথায় বসবে।"</p>
+<p>শিউলিও পাশে বসল। সে এখন Python শিখছে, আর ঠিক করেছে খালার জন্য একটা ছোট স্ক্রিপ্ট নিজে লিখবে, যা Google Sheet থেকে কুরিয়ারের তালিকা বানাবে।</p>
+<p>মিতু বলল, "তাহলে দুজনের জন্যই একটা পাঠ। নিরাপদ কোড মানে একটা জাদুর লাইন না, কয়েকটা অভ্যাস। একটা একটা করে দেখি।"</p>
+<h2 id="_1">১. নিরাপত্তা শেষে না, শুরু থেকে</h2>
+<p>বেশির ভাগ মানুষ সফটওয়্যার বানায় এভাবে: আগে বানাও, চালু করো, তারপর কেউ গলদ দেখালে জোড়াতালি দাও। শাড়িঘরের পুরোনো ট্র্যাকিং পাতা ঠিক এভাবেই তৈরি। অথচ নকশার সময়েই "অন্যের অর্ডার কেউ দেখতে পারবে কি?" প্রশ্নটা করলে IDOR গলদটা জন্মই নিত না।</p>
+<p>সফটওয়্যার তৈরির ধাপগুলোকে বলে <strong>SDLC</strong> <em>(Software Development Life Cycle)</em>। প্রতিটা ধাপে নিরাপত্তার কাজ জুড়ে দিলে তাকে বলে <strong>নিরাপদ SDLC</strong> <em>(Secure SDLC)</em>:</p>
+<table>
+<thead>
+<tr>
+<th>ধাপ</th>
+<th>সাধারণ কাজ</th>
+<th>নিরাপত্তার কাজ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>চাহিদা</td>
+<td>কী বানাতে হবে</td>
+<td>কী তথ্য সামলাবে, কার কী অনুমতি, কোন আইন বা নিয়ম খাটে</td>
+</tr>
+<tr>
+<td>নকশা</td>
+<td>কীভাবে বানাবে</td>
+<td>থ্রেট মডেলিং: কী ভুল হতে পারে (<a href="t-11-threat-model.html">শাখা: থ্রেট মডেলিং</a>)</td>
+</tr>
+<tr>
+<td>কোড লেখা</td>
+<td>কোড</td>
+<td>নিরাপদ প্যাটার্ন, গোপন চাবি বাইরে, পরীক্ষিত লাইব্রেরি</td>
+</tr>
+<tr>
+<td>পরীক্ষা</td>
+<td>ঠিকমতো চলে কি না</td>
+<td>ভুল কাজ ঠেকায় কি না: অন্যের অর্ডার, অদ্ভুত ইনপুট, কোড স্ক্যান</td>
+</tr>
+<tr>
+<td>চালু করা</td>
+<td>সার্ভারে তোলা</td>
+<td>নিরাপদ সেটিং, HTTPS, ডিবাগ বন্ধ, ন্যূনতম অনুমতি</td>
+</tr>
+<tr>
+<td>রক্ষণাবেক্ষণ</td>
+<td>নতুন সুবিধা</td>
+<td>আপডেট, লগ দেখা, গলদ জানানোর পথ, দ্রুত প্যাচ</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
+<defs><marker id="s14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b6b67"/></marker></defs>
+<circle cx="300" cy="130" r="58" fill="#e8eef7" stroke="#1d4e89"/>
+<text x="300" y="126" text-anchor="middle" fill="#1d4e89" font-weight="700">নিরাপত্তা</text>
+<text x="300" y="146" text-anchor="middle" fill="#1d4e89">প্রতিটা ধাপে</text>
+<rect x="245" y="10" width="110" height="40" rx="8" fill="#fff6e8" stroke="#c0561f"/><text x="300" y="35" text-anchor="middle" fill="#1f2d2b">চাহিদা</text>
+<rect x="420" y="60" width="130" height="40" rx="8" fill="#fff6e8" stroke="#c0561f"/><text x="485" y="85" text-anchor="middle" fill="#1f2d2b">নকশা + থ্রেট মডেল</text>
+<rect x="420" y="160" width="130" height="40" rx="8" fill="#fff6e8" stroke="#c0561f"/><text x="485" y="185" text-anchor="middle" fill="#1f2d2b">কোড + রিভিউ</text>
+<rect x="245" y="210" width="110" height="40" rx="8" fill="#fff6e8" stroke="#c0561f"/><text x="300" y="235" text-anchor="middle" fill="#1f2d2b">পরীক্ষা</text>
+<rect x="50" y="160" width="130" height="40" rx="8" fill="#fff6e8" stroke="#c0561f"/><text x="115" y="185" text-anchor="middle" fill="#1f2d2b">চালু করা</text>
+<rect x="50" y="60" width="130" height="40" rx="8" fill="#fff6e8" stroke="#c0561f"/><text x="115" y="85" text-anchor="middle" fill="#1f2d2b">রক্ষণাবেক্ষণ</text>
+<path d="M355 30 Q420 35 450 58" fill="none" stroke="#5b6b67" stroke-width="2" marker-end="url(#s14)"/>
+<path d="M485 100 L485 158" fill="none" stroke="#5b6b67" stroke-width="2" marker-end="url(#s14)"/>
+<path d="M450 202 Q420 228 357 230" fill="none" stroke="#5b6b67" stroke-width="2" marker-end="url(#s14)"/>
+<path d="M245 230 Q180 228 150 202" fill="none" stroke="#5b6b67" stroke-width="2" marker-end="url(#s14)"/>
+<path d="M115 160 L115 102" fill="none" stroke="#5b6b67" stroke-width="2" marker-end="url(#s14)"/>
+<path d="M150 58 Q180 35 243 30" fill="none" stroke="#5b6b67" stroke-width="2" marker-end="url(#s14)"/>
+</svg>
+<figcaption>নিরাপদ SDLC: নিরাপত্তা একটা শেষ ধাপ না, চক্রের প্রতিটা ধাপের ভেতরে।</figcaption>
+</figure>
+
+<p>খালা বললেন, "বুঝলাম। বাড়ি বানানোর পর দেয়াল ভেঙে পাইপ বসানোর চেয়ে নকশার সময় পাইপের জায়গা রাখা সস্তা।" ঠিক তাই। গলদ যত দেরিতে ধরা পড়ে, সারাতে তত বেশি কাজ, আর চালু হওয়ার পর ধরা পড়লে সঙ্গে খদ্দেরের ক্ষতিও।</p>
+<h2 id="_2">২. ইনপুট যাচাই: দরজায় পরিচয়পত্র দেখা</h2>
+<p>প্রোগ্রামারদের একটা পুরোনো উপদেশ: <strong>বাইরে থেকে আসা কোনো তথ্যে অন্ধ ভরসা কোরো না।</strong> ফর্ম, লিংকের প্যারামিটার, কুকি, হেডার, আপলোড করা ফাইল, এমনকি অন্য সেবার API থেকে আসা উত্তর, সবই "বাইরের"।</p>
+<p><strong>ইনপুট যাচাই</strong> <em>(Input Validation)</em> মানে তথ্যটা যেমন হওয়ার কথা তেমন কি না দেখা। দুটো নীতি:</p>
+<ul>
+<li><strong>অনুমোদিত তালিকা</strong> <em>(Allowlist)</em>, নিষিদ্ধ তালিকা <em>(Denylist)</em> না। "কী কী খারাপ" তার তালিকা কখনো সম্পূর্ণ হয় না। বরং বলো "শুধু এগুলোই চলবে": অর্ডার নম্বর মানে ১ থেকে ৯টা ইংরেজি অঙ্ক, জেলা মানে ৬৪টা নামের একটা।</li>
+<li><strong>যাচাই সার্ভারে।</strong> ব্রাউজারের যাচাই খদ্দেরের সুবিধার জন্য, নিরাপত্তার জন্য না।</li>
+</ul>
+<p>শিউলির স্ক্রিপ্টের জন্য মিতু একটা উদাহরণ লিখে দিল:</p>
+<pre><code class="language-python">import re
+
+ORDER_RE = re.compile(r&quot;[0-9]{1,9}&quot;)
+PHONE_RE = re.compile(r&quot;01[3-9][0-9]{8}&quot;)      # বাংলাদেশের মোবাইল: 01, তারপর 3-9, মোট ১১ অঙ্ক
+
+def clean_order_id(raw: str) -&gt; int:
+    if not ORDER_RE.fullmatch(raw):
+        raise ValueError(&quot;অর্ডার নম্বর শুধু অঙ্ক হবে&quot;)
+    return int(raw)
+
+def clean_phone(raw: str) -&gt; str:
+    phone = raw.strip().replace(&quot; &quot;, &quot;&quot;).replace(&quot;-&quot;, &quot;&quot;)
+    if phone.startswith(&quot;+88&quot;):
+        phone = phone[3:]                        # +8801712... থেকে 01712...
+    if not PHONE_RE.fullmatch(phone):
+        raise ValueError(&quot;সঠিক মোবাইল নম্বর দিন&quot;)
+    return phone
+</code></pre>
+<p>একটা মজার ফাঁদ আছে, বিশেষ করে বাংলায় যারা কাজ করে তাদের জন্য। অনেকে অঙ্ক যাচাই করতে Python-এর <code>raw.isdigit()</code> ব্যবহার করে। কিন্তু <code>"১০৪৫".isdigit()</code> উত্তর দেয় <code>True</code>, কারণ বাংলা অঙ্কও ইউনিকোডে "অঙ্ক"। আর <code>int("১০৪৫")</code> খুশিমনে <code>1045</code> বানিয়ে দেয়। এখানে হয়তো ক্ষতি নেই, কিন্তু কোডের এক অংশ ধরে নিচ্ছে "শুধু ইংরেজি অঙ্ক আসবে" আর আরেক অংশ অন্য কিছু মেনে নিচ্ছে, এমন অমিল থেকেই অনেক গলদ জন্মায়। তাই ওপরের মতো স্পষ্ট নিয়ম (<code>[0-9]</code>) লেখা ভালো। (<a href="t-1-encoding.html">শাখা: এনকোডিং</a>-এ ইউনিকোডের আরও গল্প।)</p>
+<div class="box math">
+<p><span class="t">মূল ধারণা</span></p>
+<p>তিনটা আলাদা কাজ, প্রায়ই গুলিয়ে ফেলা হয়:</p>
+<ul>
+<li><strong>যাচাই</strong> <em>(Validation)</em>: তথ্য নিয়ম মানে কি না দেখা, না মানলে ফেরত। ঢোকার সময়।</li>
+<li><strong>স্যানিটাইজেশন</strong> <em>(Sanitization)</em>: অনুমোদিত অংশ রেখে বাকি ছেঁটে ফেলা, যেমন রিভিউতে শুধু মোটা আর তালিকার ট্যাগ রাখা।</li>
+<li><strong>এনকোডিং</strong> <em>(Encoding)</em>: তথ্য যেখানে যাচ্ছে (HTML, SQL, শেল কমান্ড), সেখানে যেন শুধু তথ্য হিসেবেই পড়া হয়। বের হওয়ার সময়।</li>
+</ul>
+<p>যাচাই প্রথম পাহারা, কিন্তু একা যথেষ্ট না। রিভিউ বা ঠিকানার মতো খোলা লেখায় প্রায় যেকোনো চিহ্নই বৈধ। তাই ইনজেকশনের আসল প্রতিরক্ষা সব সময় গন্তব্যে: SQL-এ <strong>প্যারামিটারাইজড কোয়েরি</strong>, HTML-এ <strong>আউটপুট এনকোডিং</strong>।</p>
+</div>
+<h2 id="_3">৩. অনুমতি প্রতিটা দরজায়</h2>
+<p>পুরোনো ট্র্যাকিং পাতার গলদ মনে আছে? নতুন কোডের জন্য মিতুর নিয়ম:</p>
+<ul>
+<li><strong>ডিফল্টে নিষেধ।</strong> প্রতিটা পাতা আর প্রতিটা API ধরে নেবে "অনুমতি নেই", যতক্ষণ কোড প্রমাণ না করে।</li>
+<li><strong>এক জায়গায় অনুমতির নিয়ম।</strong> প্রতিটা পাতায় আলাদা করে লিখলে কোথাও না কোথাও ভুলে যাবে। একটা ফাংশন, যেমন <code>can_view_order(user, order)</code>, আর সব জায়গায় সেটাই ডাকা।</li>
+<li><strong>দুই অ্যাকাউন্ট দিয়ে পরীক্ষা।</strong> খদ্দের ক আর খদ্দের খ বানাও। ক-এর অর্ডারের লিংক খ-এর লগইনে খুলে দেখো। এই একটা পরীক্ষা থাকলে শাড়িঘরের গলদ চালুর আগেই ধরা পড়ত।</li>
+</ul>
+<h2 id="_4">৪. গোপন চাবি কোডের বাইরে</h2>
+<p>বিকাশ পেমেন্ট যাচাই আর SMS পাঠাতে নতুন কোডের লাগবে কয়েকটা <strong>API চাবি</strong> <em>(API Key)</em> আর গোপন টোকেন। এগুলো পাসওয়ার্ডের মতো: যার হাতে চাবি, সে তোমার নামে পেমেন্ট সেবায় প্রশ্ন করতে বা তোমার খরচে হাজারটা SMS পাঠাতে পারে।</p>
+<p>সবচেয়ে প্রচলিত ভুল, চাবি সরাসরি কোডে লিখে রাখা:</p>
+<pre><code class="language-python"># দুর্বল: চাবি কোডের ভেতর। কোড যেখানে যায়, চাবিও সেখানে যায়।
+SMS_API_KEY = &quot;sk_live_9f8e7d6c5b4a...&quot;
+</code></pre>
+<p>কোড যায় ফ্রিল্যান্সারের ল্যাপটপে, GitHub-এ, ব্যাকআপে, স্ক্রিনশটে। ভুলে পাবলিক GitHub-এ উঠে গেলে স্বয়ংক্রিয় বট খুব দ্রুত এমন চাবি খুঁজে বের করে। নিরাপদ পথ:</p>
+<pre><code class="language-python"># নিরাপদ: চাবি আসে সার্ভারের পরিবেশ থেকে, কোডে শুধু নাম
+import os
+
+SMS_API_KEY = os.environ[&quot;SMS_API_KEY&quot;]     # না থাকলে প্রোগ্রাম চালুই হবে না
+</code></pre>
+<p>চাবি রাখার জায়গা:</p>
+<ul>
+<li><strong>পরিবেশ চলক</strong> <em>(Environment Variable)</em>: সার্ভার বা হোস্টিং প্যানেলে সেট করা।</li>
+<li><strong><code>.env</code> ফাইল</strong>, নিজের কম্পিউটারে কাজের সুবিধার জন্য, কিন্তু সেই ফাইলের নাম অবশ্যই <code>.gitignore</code>-এ, যাতে Git কখনো সেটা না তোলে।</li>
+<li><strong>গোপন-তথ্য ব্যবস্থাপক</strong> <em>(Secret Manager)</em>: ক্লাউড সেবাগুলোর নিজস্ব ব্যবস্থা (<a href="11-cloud.html">অধ্যায় ১১</a>)।</li>
+</ul>
+<p>আর যদি চাবি ফাঁস হয়েই যায়? <strong>প্রথম কাজ চাবি বাতিল করে নতুন চাবি নেওয়া</strong> <em>(Rotate)</em>। শুধু ফাইল থেকে মুছে নতুন কমিট দিলে লাভ নেই: Git-এর ইতিহাসে পুরোনো সংস্করণ থেকে যায়, আর কেউ আগেই কপি নিয়ে থাকতে পারে। GitHub-এর মতো সেবায় <strong>সিক্রেট স্ক্যানিং</strong> <em>(Secret Scanning)</em> আছে, আর নিজের কম্পিউটারে <code>gitleaks</code>-এর মতো টুল কমিটের আগে চাবি খুঁজে সতর্ক করে।</p>
+<div class="box think">
+<p><span class="t">নিজে ভাবো</span></p>
+<p>শিউলি ভুলে Google Sheet-এর API চাবিসহ স্ক্রিপ্টটা নিজের পাবলিক GitHub রিপোজিটরিতে তুলে ফেলল। দশ মিনিট পরে টের পেয়ে ফাইল থেকে চাবি মুছে নতুন কমিট দিল। এখন কি সে নিশ্চিন্ত?</p>
+<details>
+<summary>উত্তর দেখো</summary>
+<p>না। পুরোনো কমিটে চাবি এখনো আছে, যে-কেউ ইতিহাস খুলে দেখতে পারে, আর দশ মিনিটে কোনো বট আগেই নিয়ে গিয়ে থাকতে পারে। ঠিক কাজ: সঙ্গে সঙ্গে Google-এর কনসোল থেকে সেই চাবি বাতিল করে নতুন চাবি নেওয়া, চাবির ব্যবহার-লগ দেখা কেউ ব্যবহার করেছে কি না, তারপর নতুন চাবি পরিবেশ চলকে রাখা আর <code>.env</code> ফাইল <code>.gitignore</code>-এ যোগ করা। ইতিহাস পরিষ্কার করা যায়, কিন্তু সেটা চাবি বদলানোর বদলি না।</p>
+</details>
+</div>
+<h2 id="_5">৫. নির্ভরতা আর সাপ্লাই চেইন</h2>
+<p>শিউলির ছোট্ট স্ক্রিপ্টও কয়েকটা বাইরের লাইব্রেরি নামায়, আর সেই লাইব্রেরিগুলো আবার আরও লাইব্রেরি নামায়। আধুনিক সফটওয়্যারের বেশির ভাগ কোড আসলে অন্যের লেখা। একে বলে <strong>নির্ভরতা</strong> <em>(Dependency)</em>। এর যেকোনো একটায় গলদ থাকলে, বা কেউ ইচ্ছা করে বিষ মেশালে, তোমার সফটওয়্যারও আক্রান্ত। এটাই OWASP Top 10:2025-এর <strong>সফটওয়্যার সাপ্লাই চেইন</strong> ঝুঁকি (<a href="10-web.html">দশম অধ্যায়</a>)।</p>
+<p>দুটো সত্যিকারের, ভালোভাবে নথিভুক্ত ঘটনা মোটা দাগে:</p>
+<ul>
+<li><strong>Log4Shell (ডিসেম্বর ২০২১):</strong> Java-র বহুল ব্যবহৃত লগ লেখার লাইব্রেরি Log4j-এ এমন এক গুরুতর দুর্বলতা পাওয়া যায় (<code>CVE-2021-44228</code>), যা দিয়ে দূর থেকে সার্ভারে কোড চালানো সম্ভব ছিল। অনেক প্রতিষ্ঠান জানতই না তাদের কোন কোন সফটওয়্যারের ভেতরে Log4j লুকিয়ে আছে, তাই আগে সেটা খুঁজে বের করাই হয়ে দাঁড়ায় বড় কাজ।</li>
+<li><strong>xz ব্যাকডোর (মার্চ ২০২৪):</strong> Linux-এ ব্যবহৃত একটা কম্প্রেশন লাইব্রেরির (<code>xz</code>) নতুন দুটো সংস্করণে লুকানো দরজা ঢোকানো হয়েছিল (<code>CVE-2024-3094</code>)। কেউ একজন বছরের পর বছর ধরে প্রকল্পে বিশ্বস্ত অবদানকারী হয়ে উঠে তারপর এটা করেছিল বলে ধারণা করা হয়। এক প্রকৌশলী অন্য কাজ করতে গিয়ে সামান্য ধীরগতি দেখে সন্দেহ করেন, আর বড় পরিসরে ছড়ানোর আগেই ধরা পড়ে।</li>
+</ul>
+<p>প্রথমটা শেখায়: <strong>জানতে হবে কী কী ব্যবহার করছ।</strong> দ্বিতীয়টা শেখায়: <strong>বিশ্বস্ত উৎসও আক্রান্ত হতে পারে</strong>, তাই নজর রাখা আর দ্রুত সাড়া দেওয়া জরুরি।</p>
+<p>করণীয়:</p>
+<table>
+<thead>
+<tr>
+<th>অভ্যাস</th>
+<th>কীভাবে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>কম নির্ভরতা</td>
+<td>দশ লাইনের কাজের জন্য নতুন লাইব্রেরি না</td>
+</tr>
+<tr>
+<td>সঠিক নাম আর উৎস</td>
+<td>প্যাকেজের নাম বানান মিলিয়ে, অফিসিয়াল রেজিস্ট্রি থেকে। আসল নামের কাছাকাছি নামে ভুয়া প্যাকেজ ছাড়া হয়, একে বলে <strong>টাইপোস্কোয়াটিং</strong> <em>(Typosquatting)</em></td>
+</tr>
+<tr>
+<td>সংস্করণ বেঁধে রাখা</td>
+<td><strong>লকফাইল</strong> <em>(Lockfile)</em>: <code>package-lock.json</code>, বা Python-এ নির্দিষ্ট সংস্করণসহ <code>requirements.txt</code>। যাতে প্রতিবার একই জিনিস বসে</td>
+</tr>
+<tr>
+<td>জানা দুর্বলতা খোঁজা</td>
+<td><code>npm audit</code> (JavaScript), <code>pip-audit</code> (Python), GitHub-এর Dependabot জাতীয় স্বয়ংক্রিয় সতর্কতা</td>
+</tr>
+<tr>
+<td>তালিকা রাখা</td>
+<td>কোন সফটওয়্যারে কী কী উপাদান, তার তালিকা, যাকে বলে <strong>SBOM</strong> <em>(Software Bill of Materials)</em>। পরের Log4Shell-এ এক ঘণ্টায় উত্তর পাবে "আমরা আক্রান্ত কি না"</td>
+</tr>
+<tr>
+<td>নিয়মিত আপডেট</td>
+<td>নিরাপত্তা আপডেট দ্রুত, আপডেটের পর পরীক্ষা</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_6">৬. ভুল বার্তা আর ঝামেলার মুহূর্ত</h2>
+<p>নতুন কোডে বিকাশ পেমেন্ট যাচাইয়ের অংশটা নিয়ে মিতু সবচেয়ে বেশি সাবধান। <a href="10-web.html">দশম অধ্যায়ের</a> <strong>ফেইল-ক্লোজড</strong> নীতি মনে করো। কোডে দেখতে এরকম (পেমেন্ট সেবার ফাংশনগুলোর নাম এখানে বানানো):</p>
+<pre><code class="language-python">import logging
+log = logging.getLogger(&quot;payments&quot;)
+
+def confirm_payment(order, trx_id):
+    try:
+        result = payment_gateway.verify(trx_id, timeout=10)   # বানানো উদাহরণ-ফাংশন
+    except Exception:
+        log.exception(&quot;পেমেন্ট যাচাই ব্যর্থ, order=%s&quot;, order.id)   # বিস্তারিত শুধু লগে
+        order.status = &quot;payment_pending&quot;                       # নিশ্চিত না, তাই আটকে রাখো
+        return &quot;পেমেন্ট এখনো যাচাই হয়নি। কিছুক্ষণ পরে আবার দেখুন।&quot;
+
+    if result.ok and result.amount == order.total:
+        order.status = &quot;paid&quot;
+        return &quot;পেমেন্ট পাওয়া গেছে, ধন্যবাদ!&quot;
+    order.status = &quot;payment_failed&quot;
+    return &quot;পেমেন্ট মেলেনি। প্রয়োজনে আমাদের পেজে যোগাযোগ করুন।&quot;
+</code></pre>
+<p>তিনটা জিনিস খেয়াল করো:</p>
+<ol>
+<li><strong>কোনো ব্যতিক্রমে "পরিশোধিত" না।</strong> ঝামেলা হলে অবস্থা "যাচাই বাকি", পরে আবার চেষ্টা।</li>
+<li><strong>অঙ্কও মেলানো হলো।</strong> শুধু "পেমেন্ট হয়েছে কি না" না, "পুরো টাকা হয়েছে কি না"। ১২০০ টাকার অর্ডারে ১০ টাকার লেনদেন নম্বর দিয়ে ধোঁকা দেওয়ার চেষ্টা এতে আটকায়।</li>
+<li><strong>খদ্দের পায় সাধারণ বার্তা, বিস্তারিত যায় লগে।</strong> খদ্দেরকে ত্রুটির পূর্ণ বিবরণ, ফাইলের পথ বা ডেটাবেসের বার্তা দেখালে সেটা আক্রমণকারীর জন্য মানচিত্র।</li>
+</ol>
+<h2 id="_7">৭. লগ লেখো, কিন্তু গোপন কথা না</h2>
+<p><a href="12-soc.html">অধ্যায় ১২</a>-তে দেখবে লগ ছাড়া আক্রমণ টের পাওয়া প্রায় অসম্ভব। শাড়িঘরের পুরোনো সাইটে লগ ছিল, কিন্তু কেউ দেখত না, আর দরকারি ঘটনা আলাদা করে লেখাও হতো না। আবার উল্টো বিপদও আছে: লগে এমন তথ্য লেখা, যা নিজেই চুরির জিনিস।</p>
+<table>
+<thead>
+<tr>
+<th>লেখো</th>
+<th>লিখবে না</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>লগইন সফল আর ব্যর্থ (কে, কখন, কোন IP থেকে)</td>
+<td>পাসওয়ার্ড, ভুল পাসওয়ার্ডও না</td>
+</tr>
+<tr>
+<td>অনুমতি না থাকায় আটকে দেওয়া অনুরোধ</td>
+<td>OTP, পিন</td>
+</tr>
+<tr>
+<td>অ্যাডমিনের পরিবর্তন (নতুন ব্যবহারকারী, সেটিং বদল)</td>
+<td>পুরো সেশন টোকেন বা API চাবি</td>
+</tr>
+<tr>
+<td>পেমেন্টের অবস্থা বদল আর লেনদেন নম্বর</td>
+<td>কার্ডের পুরো নম্বর, NID নম্বর</td>
+</tr>
+<tr>
+<td>অস্বাভাবিক ঘটনা (এক IP থেকে শত শত অর্ডার চাওয়া)</td>
+<td>দরকারের বেশি ব্যক্তিগত তথ্য, যেমন পুরো ঠিকানা</td>
+</tr>
+</tbody>
+</table>
+<p>ফোন নম্বরের মতো তথ্য দরকার হলে আংশিক ঢেকে লেখো:</p>
+<pre><code class="language-python">def mask_phone(phone: str) -&gt; str:
+    return phone[:3] + &quot;*****&quot; + phone[-3:]      # 01712345678 থেকে 017*****678
+</code></pre>
+<p>আরেকটা সূক্ষ্ম বিপদ: ব্যবহারকারীর লেখা লগে বসালে কেউ লেখার ভেতরে নতুন লাইনের চিহ্ন দিয়ে ভুয়া লগ-লাইন বানাতে পারে, যেমন "admin সফলভাবে লগইন করেছে"। একে বলে <strong>লগ ইনজেকশন</strong> <em>(Log Injection)</em>। প্রতিকার: লগে বসানোর আগে নতুন লাইনের চিহ্ন বদলে দাও, বা কাঠামোবদ্ধ লগ (যেমন JSON) ব্যবহার করো।</p>
+<h2 id="sast-dast">৮. কোড রিভিউ, SAST, DAST</h2>
+<p>মানুষ ভুল করে, তাই নিরাপদ দল ধরে নেয় ভুল থাকবে, আর কয়েক রকম জাল পাতে:</p>
+<table>
+<thead>
+<tr>
+<th>পদ্ধতি</th>
+<th>কী করে</th>
+<th>উদাহরণ টুল</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>কোড রিভিউ</strong> <em>(Code Review)</em></td>
+<td>আরেকজন মানুষ কোড পড়ে, বিশেষ করে অনুমতি, ইনপুট, গোপন চাবির জায়গাগুলো</td>
+<td>দলের সহকর্মী, GitHub-এর Pull Request</td>
+</tr>
+<tr>
+<td><strong>SAST</strong> <em>(Static Application Security Testing)</em></td>
+<td>কোড না চালিয়ে সোর্স কোড পড়ে ঝুঁকিপূর্ণ প্যাটার্ন খোঁজে, যেমন জোড়া লাগানো SQL</td>
+<td>Semgrep, Python-এর জন্য Bandit</td>
+</tr>
+<tr>
+<td><strong>SCA</strong> <em>(Software Composition Analysis)</em></td>
+<td>নির্ভরতাগুলোর জানা দুর্বলতা খোঁজে</td>
+<td><code>npm audit</code>, <code>pip-audit</code>, Dependabot</td>
+</tr>
+<tr>
+<td><strong>DAST</strong> <em>(Dynamic Application Security Testing)</em></td>
+<td>চলমান অ্যাপে বাইরে থেকে অনুরোধ পাঠিয়ে আচরণ দেখে</td>
+<td>ZAP</td>
+</tr>
+<tr>
+<td><strong>সিক্রেট স্ক্যানিং</strong></td>
+<td>কোড আর ইতিহাসে চাবি-পাসওয়ার্ড খোঁজে</td>
+<td>gitleaks, GitHub secret scanning</td>
+</tr>
+</tbody>
+</table>
+<p>কোনো টুলই সব ধরে না। SAST প্রায়ই ভুল সতর্কতা দেয়, আবার IDOR-এর মতো "যুক্তির" গলদ টুল প্রায়ই ধরতে পারে না, কারণ টুল জানে না কোন অর্ডার কার। সেখানে মানুষের রিভিউ আর দুই-অ্যাকাউন্ট পরীক্ষাই ভরসা।</p>
+<div class="box warn">
+<p><span class="t">সাবধান</span></p>
+<p>DAST টুল আর স্ক্যানার একটা চলমান সাইটে হাজার হাজার আক্রমণাত্মক অনুরোধ পাঠায়। এগুলো চালাবে <strong>শুধু নিজের সাইট বা নিজের পরীক্ষার কপিতে</strong> (যেমন নিজের কম্পিউটারে চালানো Juice Shop, বা সাইটের আলাদা টেস্ট কপি), আর নিজের সাইট হলেও হোস্টিং কোম্পানির নিয়ম দেখে নাও। অনুমতি ছাড়া অন্যের সাইটে স্ক্যানার চালানো বাংলাদেশসহ প্রায় সব দেশে অপরাধ হতে পারে, আর সাইট বসিয়েও দিতে পারে। আসল দোকানের সাইটে নয়, পরীক্ষার কপিতে চালানোই ভালো অভ্যাস।</p>
+</div>
+<h2 id="_8">৯. ফ্রিল্যান্সারের জন্য তালিকা</h2>
+<p>সন্ধ্যায় মিতু খালার কথামতো তালিকাটা লিখে দিল। খালা সেটা প্রিন্ট করে চুক্তির সঙ্গে জুড়ে দিলেন।</p>
+<div class="box math">
+<p><span class="t">শাড়িঘরের নিরাপদ কোডের দশ শর্ত</span></p>
+<ol>
+<li><strong>প্রতিটা পাতা আর API-তে সার্ভারে অনুমতি যাচাই</strong>, ডিফল্টে নিষেধ। দুই খদ্দেরের অ্যাকাউন্ট দিয়ে পরীক্ষা করে দেখাতে হবে।</li>
+<li><strong>সব ডেটাবেস কোয়েরি প্যারামিটারাইজড</strong> (<code>$wpdb-&gt;prepare</code> বা সমতুল্য)। জোড়া লাগানো কোয়েরি চলবে না।</li>
+<li><strong>সব আউটপুট জায়গা বুঝে এনকোড</strong> (<code>esc_html</code>, <code>esc_attr</code>, <code>esc_url</code>)।</li>
+<li><strong>সব ফর্মে CSRF সুরক্ষা</strong> (WordPress নন্স)।</li>
+<li><strong>ইনপুট যাচাই সার্ভারে</strong>, অনুমোদিত তালিকা দিয়ে।</li>
+<li><strong>কোনো পাসওয়ার্ড বা API চাবি কোডে না</strong>; কাজ শেষে ফ্রিল্যান্সারের সব অ্যাক্সেস বন্ধ, চাবি বদল।</li>
+<li><strong>শুধু অফিসিয়াল উৎসের, হালনাগাদ প্লাগইন আর লাইব্রেরি</strong>; ব্যবহৃত সবকিছুর তালিকা জমা দিতে হবে।</li>
+<li><strong>ঝামেলায় ফেইল-ক্লোজড</strong>; খদ্দেরকে সাধারণ ভুল বার্তা, বিস্তারিত লগে।</li>
+<li><strong>নিরাপত্তার ঘটনা লগে</strong>, কিন্তু পাসওয়ার্ড, OTP, পুরো টোকেন লগে না।</li>
+<li><strong>চালুর আগে পরীক্ষার কপিতে পরীক্ষা</strong>: ডিবাগ বন্ধ, অপ্রয়োজনীয় ফাইল নেই, HTTPS চালু।</li>
+</ol>
+</div>
+<p>আরও গভীরে যেতে চাইলে OWASP-এর বিনা পয়সার <strong>Cheat Sheet Series</strong> (<a href="https://cheatsheetseries.owasp.org/">cheatsheetseries.owasp.org</a>) প্রতিটা বিষয়ে (ইনপুট যাচাই, সেশন, পাসওয়ার্ড সংরক্ষণ, লগিং) সংক্ষিপ্ত আর ব্যবহারিক নির্দেশনা দেয়। আর পুরো অ্যাপ কতটা নিরাপদ, তা মাপার বিস্তারিত চেকলিস্ট হিসেবে OWASP-এর <strong>ASVS</strong> <em>(Application Security Verification Standard)</em> ব্যবহার হয়।</p>
+<p>শিউলি তালিকাটার একটা ছবি তুলে নিজের ফোনে রাখল। "আপা, আমার স্ক্রিপ্টেও তো এর অর্ধেক খাটে।"</p>
+<p>"পুরোটাই খাটে," মিতু হাসল। "শুধু ছোট মাপে।"</p>
+<section class="quiz"><h2 id="quiz">ছোট্ট কুইজ: নিজেকে যাচাই করো</h2><p class="quiz-note">উত্তরে চাপ দাও। সঙ্গে সঙ্গে দেখবে ঠিক হলো কিনা, আর কেন।</p><div class="q"><p class="qt"><b>১.</b> ভুল করে পাবলিক GitHub-এ API চাবি উঠে গেছে। সবচেয়ে জরুরি প্রথম কাজ কোনটা?</p><div class="opts"><button type="button" data-ok="0">ফাইল থেকে চাবি মুছে নতুন কমিট দেওয়া</button><button type="button" data-ok="1">চাবিটা বাতিল করে নতুন চাবি নেওয়া, তারপর ব্যবহার-লগ দেখা</button><button type="button" data-ok="0">রিপোজিটরির নাম বদলে দেওয়া</button><button type="button" data-ok="0">কাউকে না জানিয়ে অপেক্ষা করা</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> Git-এর ইতিহাসে চাবি থেকে যায়, আর কেউ আগেই নিয়ে থাকতে পারে। চাবি বাতিল করলে তবেই পুরোনো চাবি অকেজো হয়।</p></div><div class="q"><p class="qt"><b>২.</b> নিচের কোনটা লগে লেখা উচিত না?</p><div class="opts"><button type="button" data-ok="0">ব্যর্থ লগইনের সময় আর IP ঠিকানা</button><button type="button" data-ok="0">অ্যাডমিন নতুন ব্যবহারকারী বানাল, সেই ঘটনা</button><button type="button" data-ok="1">খদ্দেরের পাঠানো OTP আর পাসওয়ার্ড</button><button type="button" data-ok="0">পেমেন্টের অবস্থা &quot;যাচাই বাকি&quot; থেকে &quot;পরিশোধিত&quot; হলো</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> লগ নিজেও ফাঁস হতে পারে, তাই পাসওয়ার্ড, OTP, পুরো টোকেনের মতো গোপন তথ্য লগে থাকা চলবে না। ঘটনা লেখো, গোপন কথা না।</p></div><div class="q"><p class="qt"><b>৩.</b> সাইটের কোডে IDOR-এর মতো &quot;কার জিনিস কে দেখবে&quot; ধরনের গলদ ধরার সবচেয়ে কার্যকর উপায় কোনটা?</p><div class="opts"><button type="button" data-ok="0">শুধু একটা SAST টুল চালানো</button><button type="button" data-ok="0">নির্ভরতার দুর্বলতা স্ক্যান করা</button><button type="button" data-ok="1">মানুষের কোড রিভিউ আর দুটো আলাদা অ্যাকাউন্ট দিয়ে পরীক্ষা</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> স্বয়ংক্রিয় টুল জানে না কোন অর্ডার কার, তাই যুক্তির গলদ প্রায়ই ধরতে পারে না। দুই অ্যাকাউন্টে অন্যের জিনিস খোলার চেষ্টা আর মানুষের রিভিউ এখানে সবচেয়ে কাজের।</p></div><p class="score" hidden></p></section>
+<div class="box sum">
+<p><span class="t">এই শাখার সারকথা</span></p>
+<ul>
+<li><strong>নিরাপদ SDLC:</strong> চাহিদা থেকে রক্ষণাবেক্ষণ, প্রতিটা ধাপে নিরাপত্তা। নকশার সময় ধরা গলদ সবচেয়ে সস্তা।</li>
+<li><strong>ইনপুট যাচাই</strong> সার্ভারে, <strong>অনুমোদিত তালিকা</strong> দিয়ে। যাচাই, স্যানিটাইজেশন আর এনকোডিং তিনটা আলাদা কাজ; ইনজেকশনের আসল প্রতিরক্ষা গন্তব্যে (প্যারামিটার, এনকোডিং)। বাংলা অঙ্কের মতো ইউনিকোডের ফাঁদ মনে রাখো।</li>
+<li><strong>অনুমতি:</strong> ডিফল্টে নিষেধ, এক জায়গায় নিয়ম, দুই অ্যাকাউন্টে পরীক্ষা।</li>
+<li><strong>গোপন চাবি</strong> কোডে না: পরিবেশ চলক, <code>.gitignore</code>-এ <code>.env</code>, সিক্রেট ম্যানেজার। ফাঁস হলে আগে চাবি বদল।</li>
+<li><strong>সাপ্লাই চেইন:</strong> কম নির্ভরতা, সঠিক নাম, লকফাইল, <code>npm audit</code>/<code>pip-audit</code>, SBOM, দ্রুত আপডেট। Log4Shell আর xz দেখিয়েছে কেন।</li>
+<li><strong>ঝামেলায় ফেইল-ক্লোজড</strong>, খদ্দেরকে সাধারণ বার্তা, বিস্তারিত লগে। লগে ঘটনা লেখো, পাসওয়ার্ড-OTP-টোকেন না।</li>
+<li><strong>কোড রিভিউ, SAST, SCA, DAST, সিক্রেট স্ক্যানিং</strong> মিলিয়ে জাল পাতো; স্ক্যানার শুধু নিজের সাইট বা পরীক্ষার কপিতে।</li>
+</ul>
+</div><div class="done-row"><button id="done-btn" data-slug="t-14-secure-code" type="button">এই পাতা পড়া শেষ ✓</button></div><div class="pager"><a class="" href="t-13-ai-security.html"><small>← আগে</small>AI আর নিরাপত্তা</a><span></span></div></main></div>
+<script>
+(function(){
+  var KEY='lcs-done';
+  var BN=function(s){return String(s).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})};
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+  function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  function paint(){
+    var done=load();
+    document.querySelectorAll('[data-page]').forEach(function(a){
+      a.classList.toggle('done',done.indexOf(a.dataset.page)>=0)});
+    var b=document.getElementById('done-btn');
+    if(b){var on=done.indexOf(b.dataset.slug)>=0;
+      b.textContent=on?'✓ পড়া শেষ (আবার না-পড়া করতে চাপো)':'এই পাতা পড়া শেষ ✓';
+      b.classList.toggle('on',on)}
+    var bar=document.getElementById('prog-bar');
+    if(bar){var total=+bar.dataset.total,n=done.filter(function(s){return /^\d\d-/.test(s)}).length;
+      bar.style.width=Math.round(100*n/total)+'%';
+      document.getElementById('prog-text').textContent=BN(n+' / '+total)+' অধ্যায় শেষ';
+      var next=document.querySelector('[data-chapter]:not(.done)');
+      var go=document.getElementById('continue');
+      if(go&&next){go.href=next.getAttribute('href');go.querySelector('span').textContent=next.dataset.title;}
+      if(go&&!next){go.querySelector('span').textContent='সব অধ্যায় শেষ! এবার শাখাগুলো ঘুরে দেখো';go.href='#deep';}
+    }
+  }
+  var b=document.getElementById('done-btn');
+  if(b)b.onclick=function(){var d=load(),i=d.indexOf(b.dataset.slug);
+    if(i>=0)d.splice(i,1);else d.push(b.dataset.slug);save(d);paint();};
+  paint();
+  // quizzes
+  document.querySelectorAll('.quiz').forEach(function(sec){
+    var qs=sec.querySelectorAll('.q'),score=sec.querySelector('.score');
+    qs.forEach(function(q){
+      q.querySelectorAll('button').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          if(q.classList.contains('answered'))return;
+          q.classList.add('answered');
+          var right=btn.dataset.ok==='1';
+          q.classList.add(right?'right':'wrong');
+          btn.classList.add(right?'yes':'no');
+          q.querySelectorAll('button').forEach(function(o){o.disabled=true;if(o.dataset.ok==='1')o.classList.add('yes')});
+          var w=q.querySelector('.why');if(w)w.hidden=false;
+          var answered=sec.querySelectorAll('.q.answered').length;
+          if(score&&answered===qs.length){
+            var r=sec.querySelectorAll('.q.right').length;
+            score.hidden=false;
+            score.textContent=BN(qs.length)+'টির মধ্যে '+BN(r)+'টি ঠিক। '+(r===qs.length?'দারুণ! পুরো নম্বর।':(r>=qs.length/2?'ভালো হয়েছে। ভুলগুলোর ব্যাখ্যা আরেকবার পড়ে নাও।':'চিন্তা নেই, অধ্যায়টা আরেকবার চোখ বুলিয়ে আবার চেষ্টা করো।'));
+          }
+        });
+      });
+    });
+  });
+  // glossary search
+  var gs=document.getElementById('gsearch');
+  if(gs)gs.addEventListener('input',function(){
+    var v=gs.value.trim().toLowerCase(),shown=0;
+    document.querySelectorAll('.term').forEach(function(t){
+      var on=!v||t.textContent.toLowerCase().indexOf(v)>=0;t.hidden=!on;if(on)shown++});
+    document.getElementById('gcount').textContent=BN(shown)+'টি শব্দ';
+  });
+  var side=document.querySelector('nav.side');
+  document.querySelectorAll('nav.side a').forEach(function(a){a.addEventListener('click',function(){side&&side.classList.remove('open')})});
+})();
+</script>
+</body></html>

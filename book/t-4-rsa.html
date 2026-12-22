@@ -1,0 +1,441 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাবলিক কী-র অঙ্ক · নাজমা খালার সাইবার পাঠশালা</title><meta name="description" content="বাংলায় গল্পে গল্পে সাইবার নিরাপত্তা শেখো, একদম শুরু থেকে">
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><a href="../index.html"><b>নাজমা খালার সাইবার পাঠশালা</b></a></div>
+<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="../index.html">নাজমা খালার <span>সাইবার</span> পাঠশালা</a><small>গল্পে গল্পে সাইবার নিরাপত্তা</small><ol><li><a data-page="index" href="index.html"><b></b><span>ভূমিকা</span></a></li>
+<li class="part">প্রথম ভাগ · ভিত্তি</li>
+<li><a data-page="01-security-ki" href="01-security-ki.html"><b>১</b><span>সাইবার নিরাপত্তা কী</span></a></li>
+<li><a data-page="02-password" href="02-password.html"><b>২</b><span>পাসওয়ার্ড আর MFA</span></a></li>
+<li><a data-page="03-phishing" href="03-phishing.html"><b>৩</b><span>ফিশিং আর প্রতারণা</span></a></li>
+<li class="part">দ্বিতীয় ভাগ · নেটওয়ার্ক</li>
+<li><a data-page="04-internet" href="04-internet.html"><b>৪</b><span>ইন্টারনেট কীভাবে চলে</span></a></li>
+<li><a data-page="05-network" href="05-network.html"><b>৫</b><span>নেটওয়ার্কের নিরাপত্তা</span></a></li>
+<li class="part">তৃতীয় ভাগ · ক্রিপ্টোগ্রাফি</li>
+<li><a data-page="06-crypto" href="06-crypto.html"><b>৬</b><span>ক্রিপ্টোগ্রাফি</span></a></li>
+<li><a data-page="07-https" href="07-https.html"><b>৭</b><span>HTTPS আর সার্টিফিকেট</span></a></li>
+<li class="part">চতুর্থ ভাগ · যন্ত্র আর অ্যাপ</li>
+<li><a data-page="08-device" href="08-device.html"><b>৮</b><span>যন্ত্রের নিরাপত্তা</span></a></li>
+<li><a data-page="09-malware" href="09-malware.html"><b>৯</b><span>ম্যালওয়্যার</span></a></li>
+<li><a data-page="10-web" href="10-web.html"><b>১০</b><span>ওয়েব অ্যাপের নিরাপত্তা</span></a></li>
+<li><a data-page="11-cloud" href="11-cloud.html"><b>১১</b><span>ক্লাউড আর ব্যাকআপ</span></a></li>
+<li class="part">পঞ্চম ভাগ · প্রতিরক্ষা</li>
+<li><a data-page="12-soc" href="12-soc.html"><b>১২</b><span>লগ, মনিটরিং আর SOC</span></a></li>
+<li><a data-page="13-incident" href="13-incident.html"><b>১৩</b><span>ইনসিডেন্ট রেসপন্স</span></a></li>
+<li><a data-page="14-risk-law" href="14-risk-law.html"><b>১৪</b><span>ঝুঁকি, নীতি আর আইন</span></a></li>
+<li class="part">ষষ্ঠ ভাগ · আক্রমণকারীর চোখে আর সামনের পথ</li>
+<li><a data-page="15-ethical-hacking" href="15-ethical-hacking.html"><b>১৫</b><span>এথিক্যাল হ্যাকিং</span></a></li>
+<li><a data-page="16-career" href="16-career.html"><b>১৬</b><span>ক্যারিয়ার</span></a></li>
+<li class="part deep">গভীরে যাও · বিস্তারিত শাখা</li>
+<li><a data-page="t-1-encoding" href="t-1-encoding.html"><b>◆</b><span>সংখ্যা আর এনকোডিং</span></a></li>
+<li><a data-page="t-2-linux" href="t-2-linux.html"><b>◆</b><span>Linux কমান্ড লাইন</span></a></li>
+<li><a data-page="t-3-hash" href="t-3-hash.html"><b>◆</b><span>হ্যাশ আর পাসওয়ার্ড</span></a></li>
+<li><a data-page="t-4-rsa" href="t-4-rsa.html" aria-current="page"><b>◆</b><span>পাবলিক কী-র অঙ্ক</span></a></li>
+<li><a data-page="t-5-wireshark" href="t-5-wireshark.html"><b>◆</b><span>প্যাকেট ধরে দেখা</span></a></li>
+<li><a data-page="t-6-sqli" href="t-6-sqli.html"><b>◆</b><span>SQL ইনজেকশন</span></a></li>
+<li><a data-page="t-7-xss" href="t-7-xss.html"><b>◆</b><span>XSS আর ব্রাউজার</span></a></li>
+<li><a data-page="t-8-mobile" href="t-8-mobile.html"><b>◆</b><span>মোবাইল নিরাপত্তা</span></a></li>
+<li><a data-page="t-9-wireless-iot" href="t-9-wireless-iot.html"><b>◆</b><span>ওয়্যারলেস আর IoT</span></a></li>
+<li><a data-page="t-10-forensics" href="t-10-forensics.html"><b>◆</b><span>ডিজিটাল ফরেনসিক</span></a></li>
+<li><a data-page="t-11-threat-model" href="t-11-threat-model.html"><b>◆</b><span>থ্রেট মডেলিং</span></a></li>
+<li><a data-page="t-12-privacy" href="t-12-privacy.html"><b>◆</b><span>গোপনীয়তা ও পদচিহ্ন</span></a></li>
+<li><a data-page="t-13-ai-security" href="t-13-ai-security.html"><b>◆</b><span>AI আর নিরাপত্তা</span></a></li>
+<li><a data-page="t-14-secure-code" href="t-14-secure-code.html"><b>◆</b><span>নিরাপদ কোড</span></a></li></ol>
+<p class="side-links"><a href="../index.html">⌂ মূল পাতা</a><a href="glossary.html">📚 শব্দের মানে</a><a href="quiz.html">✏️ সব কুইজ এক জায়গায়</a><a href="https://github.com/anjananoup/LearningCyberSecurity">GitHub</a></p></nav>
+<main><div class="kicker">গভীরে যাও · শাখা ৪</div><h1>পাবলিক কী-র অঙ্ক</h1><p class="subtitle">ঘড়ির অঙ্ক দিয়ে RSA আর ডিফি-হেলম্যান, নিজের হাতে হিসাব করে</p><p class="backlinks">যুক্ত অধ্যায়: <a href="06-crypto.html">অধ্যায় ৬: ক্রিপ্টোগ্রাফি</a> · <a href="07-https.html">অধ্যায় ৭: HTTPS আর সার্টিফিকেট</a></p><div class="box sum">
+<p><span class="t">এই পাতা কাদের জন্য</span></p>
+<p>অধ্যায় ৬ (ক্রিপ্টোগ্রাফি) পড়া থাকলে ভালো, অধ্যায় ৭ (HTTPS) হলে আরও ভালো। লাগবে শুধু স্কুলের গুণ-ভাগ আর একটু ধৈর্য, একটা খাতা-কলম। শিখবে: ঘড়ির অঙ্ক (মডুলার অ্যারিথমেটিক), বড় ঘাতের হিসাব ছোট রাখার কৌশল, ছোট মৌলিক সংখ্যা দিয়ে পুরো RSA নিজের হাতে (চাবি বানানো, তালা, খোলা, সই), ডিফি-হেলম্যান সংখ্যায়, আর কেন আসল চাবি এত বড়, উপবৃত্তীয় বক্ররেখা আর কোয়ান্টাম কম্পিউটারের প্রশ্ন। পড়তে লাগবে ২৫ মিনিট, হাতে হিসাব করলে আরেকটু বেশি।</p>
+</div>
+<p>অধ্যায় ৬-এর ডাকবাক্সের গল্প শুনে রাফি সন্তুষ্ট হয়নি। "আপা, কম্পিউটারে তো ফোকর নেই, আছে শুধু সংখ্যা। এক সংখ্যায় তালা, আরেক সংখ্যায় খোলা, অথচ প্রথমটা জেনেও দ্বিতীয়টা বের করা যায় না? এটা কীভাবে সম্ভব?"</p>
+<p>মিতু খাতা টেনে নিল। "চল, ছোট সংখ্যা দিয়ে নিজের হাতে একটা RSA বানাই। শেষে দেখবি, পুরো জাদুটা স্কুলের গুণ-ভাগ আর একটা ঘড়ি।"</p>
+<h2 id="_1">১. ঘড়ির অঙ্ক</h2>
+<p>"এখন সকাল নটা। পাঁচ ঘণ্টা পরে কটা বাজবে?"</p>
+<p>"দুটো।" রাফি একটুও না ভেবে বলল।</p>
+<p>"কিন্তু ৯ + ৫ = ১৪, দুই তো না।"</p>
+<p>"ঘড়িতে ১২-র পর আবার ১ থেকে শুরু হয়, তাই ১৪ থেকে ১২ বাদ দিলে ২।"</p>
+<p>"তুই এইমাত্র <strong>মডুলার অ্যারিথমেটিক</strong> <em>(Modular Arithmetic)</em> করলি। ১৪-কে ১২ দিয়ে ভাগ করলে ভাগশেষ ২। এটা লেখা হয় ১৪ mod ১২ = ২।"</p>
+<figure>
+<svg viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
+<circle cx="130" cy="120" r="90" fill="#e8eef7" stroke="#1d4e89" stroke-width="2"/>
+<g fill="#1f2d2b" text-anchor="middle"><text x="130" y="53">১২</text><text x="166" y="63">১</text><text x="192" y="89">২</text><text x="202" y="125">৩</text><text x="192" y="161">৪</text><text x="166" y="187">৫</text><text x="130" y="197">৬</text><text x="94" y="187">৭</text><text x="68" y="161">৮</text><text x="58" y="125">৯</text><text x="68" y="89">১০</text><text x="94" y="63">১১</text></g>
+<path d="M80 120 A50 50 0 0 1 173.3 95" fill="none" stroke="#c0561f" stroke-width="2.5"/>
+<path d="M172.5 86 L173.3 95 L165.5 90" fill="none" stroke="#c0561f" stroke-width="2.5"/>
+<circle cx="80" cy="120" r="4" fill="#c0561f"/>
+<text x="130" y="128" text-anchor="middle" fill="#c0561f" font-weight="700">+৫</text>
+<text x="260" y="70" fill="#1f2d2b" font-weight="700">৯ + ৫ = ১৪, কিন্তু ঘড়িতে ২</text>
+<text x="260" y="95" fill="#1f2d2b">১৪ mod ১২ = ২ (১৪ ÷ ১২ = ১, ভাগশেষ ২)</text>
+<text x="260" y="130" fill="#5b6b67">সিজার সাইফারও ঘড়ির অঙ্ক, ২৬ ঘরের ঘড়ি:</text>
+<text x="260" y="152" fill="#5b6b67">Y (২৪) + ৩ = ২৭, আর ২৭ mod ২৬ = ১ = B</text>
+<text x="260" y="187" fill="#1d4e89">mod মানে: ভাগ করো, ভাগফল ফেলে দাও,</text>
+<text x="260" y="209" fill="#1d4e89">শুধু ভাগশেষ রাখো</text>
+</svg>
+<figcaption>ঘড়ির অঙ্ক: সংখ্যা একটা নির্দিষ্ট সীমা পেরোলে আবার শূন্য থেকে ঘুরে আসে।</figcaption>
+</figure>
+
+<p>আরও দুটো: ১৭ mod ৫ = ২ (৫ × ৩ = ১৫, বাকি ২), আর ৩৪৩ mod ৫৫ = ১৩ (৫৫ × ৬ = ৩৩০, বাকি ১৩)।</p>
+<p>একটা দারুণ সুবিধা আছে: <strong>গুণ করার মাঝপথেই mod নিয়ে সংখ্যা ছোট রাখা যায়</strong>, উত্তর বদলায় না। যেমন (১৩ × ১৩) mod ৫৫: ১৬৯ mod ৫৫ = ৪। আবার ৪ × ১৩ = ৫২, যা ১৩³ mod ৫৫-এর সমান। পুরো ১৩³ = ২১৯৭ হিসাব না করেও।</p>
+<h2 id="_2">২. বড় ঘাত, ছোট হিসাব</h2>
+<p>RSA-তে আমাদের লাগবে ১৩²⁷ mod ৫৫ ধরনের হিসাব। ১৩²⁷ সংখ্যাটা ৩১ অঙ্কের! কিন্তু বারবার বর্গ করে আর মাঝপথে mod নিয়ে এটা খাতাতেই হয়। এই কৌশলের নাম <strong>বর্গ-আর-গুণ</strong> <em>(Square-and-Multiply)</em>।</p>
+<p><strong>ধাপ ১: বারবার বর্গ করো, প্রতিবার mod ৫৫।</strong></p>
+<table>
+<thead>
+<tr>
+<th>ঘাত</th>
+<th>হিসাব</th>
+<th>mod ৫৫</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>১৩¹</td>
+<td>১৩</td>
+<td>১৩</td>
+</tr>
+<tr>
+<td>১৩²</td>
+<td>১৩ × ১৩ = ১৬৯</td>
+<td>১৬৯ − ১৬৫ = <strong>৪</strong></td>
+</tr>
+<tr>
+<td>১৩⁴</td>
+<td>৪ × ৪ = ১৬</td>
+<td><strong>১৬</strong></td>
+</tr>
+<tr>
+<td>১৩⁸</td>
+<td>১৬ × ১৬ = ২৫৬</td>
+<td>২৫৬ − ২২০ = <strong>৩৬</strong></td>
+</tr>
+<tr>
+<td>১৩¹⁶</td>
+<td>৩৬ × ৩৬ = ১২৯৬</td>
+<td>১২৯৬ − ১২৬৫ = <strong>৩১</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>ধাপ ২: ঘাতটাকে দুইয়ের ঘাতের যোগফলে ভাঙো।</strong> ২৭ = ১৬ + ৮ + ২ + ১। তাই ১৩²⁷ = ১৩¹⁶ × ১৩⁸ × ১৩² × ১৩¹।</p>
+<p><strong>ধাপ ৩: একটা একটা করে গুণ করো, প্রতিবার mod ৫৫।</strong></p>
+<ul>
+<li>৩১ × ৩৬ = ১১১৬ → ১১১৬ − ১১০০ = <strong>১৬</strong></li>
+<li>১৬ × ৪ = ৬৪ → ৬৪ − ৫৫ = <strong>৯</strong></li>
+<li>৯ × ১৩ = ১১৭ → ১১৭ − ১১০ = <strong>৭</strong></li>
+</ul>
+<p>তাহলে ১৩²⁷ mod ৫৫ = <strong>৭</strong>। মাত্র সাতটা ছোট গুণ, কোনো সংখ্যা চার অঙ্কের বেশি হলো না। কম্পিউটার ঠিক এভাবেই ৬০০ অঙ্কের সংখ্যার ঘাত হিসাব করে চোখের পলকে।</p>
+<h2 id="_3">৩. একমুখী রাস্তা: গুণ সহজ, ভাঙা কঠিন</h2>
+<p>"৬১ × ৫৩ কত?" মিতু জিজ্ঞেস করল। রাফি ক্যালকুলেটরে টিপে এক সেকেন্ডে বলল, "৩২৩৩।"</p>
+<p>"এবার উল্টোটা: ৩২৩৩ কোন দুটো মৌলিক সংখ্যার গুণফল?" রাফি ২, ৩, ৫, ৭, ১১ দিয়ে ভাগ করে চলল। ৩২৩৩-এর বর্গমূল প্রায় ৫৬.৯, তাই ৫৬ পর্যন্ত সব মৌলিক সংখ্যা চেষ্টা করতে হবে। ষোলো নম্বর চেষ্টায়, ৫৩-তে গিয়ে মিলল।</p>
+<p>"চার অঙ্কের সংখ্যায় ষোলোটা চেষ্টা। আসল RSA-র সংখ্যা ২০৪৮ বিটের, মানে দশমিকে <strong>৬১৭ অঙ্ক</strong>। এত বড় সংখ্যাকে দুটো মৌলিক উৎপাদকে ভাঙার কোনো দ্রুত উপায় মানুষের জানা নেই। এখানেই RSA-র নিরাপত্তা।"</p>
+<blockquote>
+<p>মিতুর উপমা: দুই রং মেশানো সহজ, মেশানো রং থেকে আলাদা করা কঠিন। দুটো মৌলিক সংখ্যা গুণ করা সহজ, গুণফল থেকে তাদের খুঁজে বের করা কঠিন। এমন রাস্তাকে বলে <strong>একমুখী ফাংশন</strong> <em>(One-way Function)</em>, যাওয়া সহজ, ফেরা প্রায় অসম্ভব।</p>
+</blockquote>
+<p>কতটা কঠিন? ২০২০ সালে গবেষকেরা RSA-250 নামের একটা ২৫০ অঙ্কের (৮২৯ বিটের) সংখ্যা ভাঙেন, তাতে লেগেছিল মোটামুটি ২,৭০০ বছরের সমান কম্পিউটার-কোরের সময় (<a href="https://cse.ucsd.edu/node/2053">UC San Diego-র খবর</a>)। আজকের সাধারণ RSA চাবি এর চেয়ে অনেক বড়।</p>
+<h2 id="-rsa">৪. হাতে-কলমে খেলনা RSA</h2>
+<p>এবার আসল কাজ। খুব ছোট দুটো মৌলিক সংখ্যা দিয়ে শিউলির জন্য একজোড়া চাবি বানাই।</p>
+<p><strong>ধাপ ১, দুটো মৌলিক সংখ্যা বাছো:</strong> p = ৫, q = ১১। এই দুটো গোপন।</p>
+<p><strong>ধাপ ২, n বানাও:</strong> n = p × q = ৫ × ১১ = <strong>৫৫</strong>। এটা পাবলিক, এটাই আমাদের "ঘড়ি"।</p>
+<p><strong>ধাপ ৩, φ বানাও:</strong> φ = (p − ১) × (q − ১) = ৪ × ১০ = <strong>৪০</strong>। (গ্রিক অক্ষর φ, উচ্চারণ "ফাই"। এটাও গোপন। p আর q জানলে সহজে বের হয়, শুধু n জানলে হয় না।)</p>
+<p><strong>ধাপ ৪, পাবলিক ঘাত e বাছো:</strong> এমন একটা সংখ্যা, যার সঙ্গে ৪০-এর ১ ছাড়া কোনো সাধারণ উৎপাদক নেই। ৪০ = ২ × ২ × ২ × ৫, তাই ২ বা ৫ দিয়ে ভাগ যায় এমন কিছু চলবে না। নিই e = <strong>৩</strong>।</p>
+<p><strong>ধাপ ৫, প্রাইভেট ঘাত d বের করো:</strong> এমন d খুঁজি যাতে (e × d) mod ৪০ = ১। মানে ৩ × d এমন হবে যে ৪০ দিয়ে ভাগ করলে ১ বাকি থাকে। ৪১ চেষ্টা করি: ৩ দিয়ে যায় না। ৮১: ৮১ ÷ ৩ = ২৭। মিলেছে! ৩ × ২৭ = ৮১ = ২ × ৪০ + ১। তাই d = <strong>২৭</strong>।</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>কী</th>
+<th>কার কাছে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>পাবলিক কী</strong></td>
+<td>(e = ৩, n = ৫৫)</td>
+<td>সবাই জানে, ডাকবাক্সের ফোকর</td>
+</tr>
+<tr>
+<td><strong>প্রাইভেট কী</strong></td>
+<td>(d = ২৭, n = ৫৫)</td>
+<td>শুধু শিউলি, পোস্টমাস্টারের চাবি</td>
+</tr>
+<tr>
+<td>ফেলে দেওয়া গোপন</td>
+<td>p = ৫, q = ১১, φ = ৪০</td>
+<td>চাবি বানানো শেষে কারও লাগে না, ফাঁস হলে বিপদ</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_4">তালা দেওয়া</h3>
+<p>মামুন ভাই শিউলিকে একটা গোপন সংখ্যা পাঠাতে চান: m = <strong>৭</strong> (ধরো এটা কোনো পিনের একটা অঙ্ক, বা আসল জীবনে একটা AES চাবির টুকরো)। তিনি শিউলির পাবলিক কী নেবেন:</p>
+<p><strong>c = mᵉ mod n = ৭³ mod ৫৫ = ৩৪৩ mod ৫৫ = ১৩</strong></p>
+<p>মামুন ভাই খোলা রাস্তায় পাঠালেন <strong>১৩</strong>। পথে কেউ দেখলেও শুধু ১৩ দেখবে।</p>
+<h3 id="_5">খোলা</h3>
+<p>শিউলি নিজের প্রাইভেট কী নেবে:</p>
+<p><strong>m = cᵈ mod n = ১৩²⁷ mod ৫৫</strong></p>
+<p>এটা আমরা দ্বিতীয় অংশে বর্গ-আর-গুণ দিয়ে এইমাত্র হিসাব করেছি: <strong>৭</strong>। আসল সংখ্যা ফিরে এল!</p>
+<div class="box math">
+<p><span class="t">মূল ধারণা: কেন ফিরে আসে</span></p>
+<p>তালা দিতে ঘাত e, খুলতে ঘাত d, তাই মোট ঘাত e × d = ৮১। আর আমরা d বেছেছিলাম এমনভাবে যে e × d = ১ + (৪০-এর গুণিতক)। গণিতবিদ অয়লারের একটা উপপাদ্য বলে, এরকম ঘড়িতে φ-বার ঘাত দিলে (এখানে ৪০) সংখ্যা ঘুরে আবার শুরুর জায়গায় আসে, যেন কিছুই হয়নি। তাই m⁸¹ = m¹ × (m⁴⁰)² এর mod ৫৫ ঠিক m-ই থাকে।</p>
+<p>চোর কেন d বের করতে পারে না? d বানাতে লেগেছিল φ = ৪০, আর φ বানাতে লেগেছিল p আর q। চোর জানে শুধু n = ৫৫। তাকে ৫৫ ভেঙে ৫ আর ১১ বের করতে হবে, মানে তৃতীয় অংশের সেই কঠিন কাজ।</p>
+</div>
+<div class="box think">
+<p><span class="t">নিজে করো</span></p>
+<p>একই চাবি (e = ৩, n = ৫৫) দিয়ে মামুন ভাই পাঠাতে চান m = ২। সাইফারটেক্সট c কত? তারপর শিউলি d = ২৭ দিয়ে খুললে ফেরত ২ আসে কিনা দেখো।</p>
+<details>
+<summary>উত্তর দেখো</summary>
+<p>তালা: ২³ = ৮, তাই c = <strong>৮</strong>।</p>
+<p>খোলা: ৮²⁷ mod ৫৫। বর্গ: ৮² = ৬৪ → ৯; ৮⁴ = ৮১ → ২৬; ৮⁸ = ৬৭৬ → ১৬; ৮¹⁶ = ২৫৬ → ৩৬। তারপর ২৭ = ১৬ + ৮ + ২ + ১ ধরে গুণ: ৩৬ × ১৬ = ৫৭৬ → ২৬; ২৬ × ৯ = ২৩৪ → ১৪; ১৪ × ৮ = ১১২ → <strong>২</strong>। ফিরে এসেছে।</p>
+<p>খেয়াল করো, c = ৮ দেখেই চোর আন্দাজ করতে পারত m = ২, কারণ ৮ তো ২-এর ঘন। খেলনা RSA-র এই দুর্বলতার কথা একটু পরেই।</p>
+</details>
+</div>
+<h2 id="_6">৫. একই চাবিতে সই</h2>
+<p>অধ্যায় ৬-এ বলেছিলাম, ডাকবাক্সের খেলা উল্টো করে খেললেই সই হয়। সংখ্যায় দেখি।</p>
+<p>শিউলি মামুন ভাইকে লিখবে "১৪৫ নম্বরের ঠিকানা বদলায়নি"। বার্তাটার হ্যাশ নেওয়া হলো, আর ধরো খেলনা ঘড়িতে (mod ৫৫) সেই হ্যাশ দাঁড়াল h = <strong>৯</strong>।</p>
+<p><strong>সই বানানো (শিউলির প্রাইভেট কী দিয়ে):</strong> s = hᵈ mod n = ৯²⁷ mod ৫৫। বর্গ করি: ৯² = ৮১ → ২৬; ৯⁴ = ৬৭৬ → ১৬; ৯⁸ = ২৫৬ → ৩৬; ৯¹⁶ = ১২৯৬ → ৩১। তারপর ২৭ = ১৬ + ৮ + ২ + ১ ধরে গুণ: ৩১ × ৩৬ = ১১১৬ → ১৬; ১৬ × ২৬ = ৪১৬ → ৩১; ৩১ × ৯ = ২৭৯ → <strong>৪</strong>। শিউলি পাঠাল বার্তা আর সই s = <strong>৪</strong>।</p>
+<p><strong>যাচাই (শিউলির পাবলিক কী দিয়ে, যে কেউ পারে):</strong> sᵉ mod n = ৪³ mod ৫৫ = ৬৪ mod ৫৫ = <strong>৯</strong>।</p>
+<p>মামুন ভাই নিজে বার্তার হ্যাশ বানিয়ে পেলেন ৯। মিলেছে, সই খাঁটি। বার্তার একটা অক্ষর বদলালে হ্যাশ আর ৯ থাকত না, আর বড় সংখ্যায় প্রাইভেট কী ছাড়া মেলানো সই বানানো যায় না।</p>
+<h2 id="_7">৬. একটু বড় খেলনা: বইয়ের ক্লাসিক উদাহরণ</h2>
+<p>অনেক বইয়ে একটা পরিচিত উদাহরণ আছে: p = ৬১, q = ৫৩। তাহলে n = <strong>৩২৩৩</strong>, φ = ৬০ × ৫২ = <strong>৩১২০</strong>, e = <strong>১৭</strong> (৩১২০ = ২⁴ × ৩ × ৫ × ১৩, ১৭-র সঙ্গে সাধারণ উৎপাদক নেই), আর d = <strong>২৭৫৩</strong>। যাচাই: ১৭ × ২৭৫৩ = ৪৬৮০১ = ১৫ × ৩১২০ + ১। m = ৬৫ হলে c = ৬৫¹⁷ mod ৩২৩৩ = <strong>২৭৯০</strong>। এত বড় ঘাত হাতে না করে Python-কে দিয়ে করাই।</p>
+<div class="box lab">
+<p><span class="t">হাতে-কলমে</span></p>
+<p>নিজের কম্পিউটারে Python খোলো (বা যেকোনো অনলাইন Python নোটবুক)। <code>pow(ভিত্তি, ঘাত, mod)</code> ঠিক বর্গ-আর-গুণ কৌশলেই হিসাব করে।</p>
+<pre><code class="language-python"># খেলনা RSA ১: p=5, q=11
+print(pow(7, 3, 55))      # তালা: 13
+print(pow(13, 27, 55))    # খোলা: 7
+print(pow(3, -1, 40))     # d বের করা: 27  (Python 3.8 বা নতুন লাগবে)
+
+# খেলনা RSA ২: p=61, q=53
+n, phi, e = 61 * 53, 60 * 52, 17
+d = pow(e, -1, phi)
+print(n, phi, d)          # 3233 3120 2753
+c = pow(65, e, n)
+print(c, pow(c, d, n))    # 2790 65
+</code></pre>
+<p><code>pow(e, -1, phi)</code> হলো ধাপ ৫-এর কাজ: এমন d খোঁজা যাতে e × d mod φ = ১। এবার নিজে অন্য দুটো ছোট মৌলিক সংখ্যা নিয়ে চাবি বানিয়ে দেখো।</p>
+</div>
+<div class="box warn">
+<p><span class="t">সাবধান: খেলনা খেলনাই</span></p>
+<p>এই হিসাব শুধু বোঝার জন্য। আসল কাজে কখনো নিজের বানানো RSA ব্যবহার কোরো না:</p>
+<ul>
+<li><strong>সংখ্যা ছোট:</strong> ৫৫ বা ৩২৩৩ যে কেউ মুহূর্তে ভাঙবে। আসল চাবি অন্তত ২০৪৮ বিট।</li>
+<li><strong>"বইয়ের RSA" নির্ধারণমূলক:</strong> একই m সব সময় একই c দেয়, তাই "হ্যাঁ" আর "না" দুটোই তালা দিয়ে মিলিয়ে নিলেই উত্তর বেরিয়ে যায়। আসল ব্যবস্থায় এলোমেলো প্যাডিং মেশানো হয় (এনক্রিপশনে OAEP, সইয়ে PSS)।</li>
+<li><strong>খুঁটিনাটিতে ফাঁদ:</strong> মৌলিক সংখ্যা বাছাই বা হিসাবের সময়ের মতো ছোট জিনিস থেকেও গোপন তথ্য ফাঁস হতে পারে।</li>
+</ul>
+<p>সব সময় পরীক্ষিত লাইব্রেরি আর প্রচলিত প্রোটোকল (TLS, Signal-এর মতো) ব্যবহার করো।</p>
+</div>
+<h2 id="-">৭. ডিফি-হেলম্যান, সংখ্যায়</h2>
+<p>অধ্যায় ৬-এর রং মেশানো মনে আছে? এবার রঙের বদলে ঘড়ির অঙ্ক।</p>
+<p><strong>খোলাখুলি ঠিক হলো (সাধারণ রং):</strong> একটা মৌলিক সংখ্যা p = <strong>২৩</strong> (ঘড়ি), আর একটা ভিত্তি g = <strong>৫</strong>।</p>
+<p><strong>গোপন রং:</strong> শিউলি মনে মনে বাছল a = <strong>৬</strong>, মামুন ভাই b = <strong>১৫</strong>। কেউ কাউকে বলল না।</p>
+<p><strong>মেশানো রং বানানো:</strong></p>
+<ul>
+<li>শিউলি: A = gᵃ mod p = ৫⁶ mod ২৩। ৫² = ২৫ → ২; ৫⁴ = ২ × ২ = ৪; ৫⁶ = ৫⁴ × ৫² = ৪ × ২ = <strong>৮</strong>।</li>
+<li>মামুন: B = gᵇ mod p = ৫¹⁵ mod ২৩। ৫⁸ = ৪ × ৪ = ১৬। ১৫ = ৮ + ৪ + ২ + ১, তাই ১৬ × ৪ × ২ × ৫ = ৬৪০ → ৬৪০ − ৬২১ = <strong>১৯</strong>।</li>
+</ul>
+<p>খোলা রাস্তায় শিউলি পাঠাল ৮, মামুন পাঠালেন ১৯।</p>
+<p><strong>নিজের গোপন রং মেশানো:</strong></p>
+<ul>
+<li>শিউলি: Bᵃ mod p = ১৯⁶ mod ২৩। ১৯² = ৩৬১ → ৩৬১ − ৩৪৫ = ১৬; ১৯⁴ = ১৬ × ১৬ = ২৫৬ → ২৫৬ − ২৫৩ = ৩; ১৯⁶ = ৩ × ১৬ = ৪৮ → ৪৮ − ৪৬ = <strong>২</strong>।</li>
+<li>মামুন: Aᵇ mod p = ৮¹⁵ mod ২৩। ৮² = ৬৪ → ১৮; ৮⁴ = ১৮ × ১৮ = ৩২৪ → ৩২৪ − ৩২২ = ২; ৮⁸ = ২ × ২ = ৪। তারপর ৪ × ২ × ১৮ × ৮ = ১১৫২ → ১১৫২ − ১১৫০ = <strong>২</strong>।</li>
+</ul>
+<p>দুজনের হাতে একই গোপন সংখ্যা: <strong>২</strong>। এটা কখনো তারে যায়নি।</p>
+<table>
+<thead>
+<tr>
+<th>রং-উপমা</th>
+<th>সংখ্যায়</th>
+<th>কে জানে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>সাধারণ হলুদ</td>
+<td>p = ২৩, g = ৫</td>
+<td>সবাই</td>
+</tr>
+<tr>
+<td>শিউলির গোপন লাল</td>
+<td>a = ৬</td>
+<td>শুধু শিউলি</td>
+</tr>
+<tr>
+<td>মামুনের গোপন নীল</td>
+<td>b = ১৫</td>
+<td>শুধু মামুন</td>
+</tr>
+<tr>
+<td>কমলা (হলুদ + লাল)</td>
+<td>A = ৮</td>
+<td>সবাই (খোলা রাস্তায় গেছে)</td>
+</tr>
+<tr>
+<td>সবুজ (হলুদ + নীল)</td>
+<td>B = ১৯</td>
+<td>সবাই</td>
+</tr>
+<tr>
+<td>বাদামি (তিন রং)</td>
+<td>গোপন চাবি = ২</td>
+<td>শুধু দুজন</td>
+</tr>
+</tbody>
+</table>
+<p>আড়ি পাতা লোকটা জানে ২৩, ৫, ৮ আর ১৯। চাবি পেতে তাকে বের করতে হবে কোন a-র জন্য ৫ᵃ mod ২৩ = ৮। ঘড়ির অঙ্কে ঘাতগুলো কেমন এলোমেলো লাফায়, দেখো:</p>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th>১</th>
+<th>২</th>
+<th>৩</th>
+<th>৪</th>
+<th>৫</th>
+<th>৬</th>
+<th>৭</th>
+<th>৮</th>
+<th>৯</th>
+<th>১০</th>
+<th>১১</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>৫ᵏ mod ২৩</td>
+<td>৫</td>
+<td>২</td>
+<td>১০</td>
+<td>৪</td>
+<td>২০</td>
+<td><strong>৮</strong></td>
+<td>১৭</td>
+<td>১৬</td>
+<td>১১</td>
+<td>৯</td>
+<td>২২</td>
+</tr>
+</tbody>
+</table>
+<p>কোনো সোজা নিয়ম নেই, একটা একটা চেষ্টা করেই খুঁজতে হয়। ২৩-এর ঘড়িতে সেটা খেলা। কিন্তু p যদি ২০৪৮ বিটের হয়, চেষ্টা করার মতো সময় মহাবিশ্বেও নেই। এই কঠিন কাজের নাম <strong>ডিসক্রিট লগারিদম সমস্যা</strong> <em>(Discrete Logarithm Problem)</em>।</p>
+<div class="box think">
+<p><span class="t">নিজে ভাবো</span></p>
+<p>ডিফি-হেলম্যান নিজে বলে না অপর প্রান্তে কে আছে। পাবলিক Wi-Fi-র একজন আক্রমণকারী যদি শিউলির ৮ আটকে নিজের সংখ্যা মামুনকে পাঠায়, আর মামুনের ১৯ আটকে নিজের সংখ্যা শিউলিকে পাঠায়, কী হবে? TLS এই বিপদ কীভাবে ঠেকায়?</p>
+<details>
+<summary>উত্তর দেখো</summary>
+<p>আক্রমণকারী দুজনের সঙ্গে আলাদা দুটো চাবি বানিয়ে মাঝে বসে সব পড়বে: ম্যান-ইন-দ্য-মিডল (অধ্যায় ৫)। TLS-এ সার্ভার তার ডিফি-হেলম্যান সংখ্যায় নিজের প্রাইভেট কী দিয়ে <strong>সই</strong> করে, সঙ্গে দেয় CA-র সই করা <strong>সার্টিফিকেট</strong> (অধ্যায় ৭)। আক্রমণকারীর ঢোকানো সংখ্যায় সই মিলবে না। তাই চাবি বিনিময় আর পরিচয় যাচাই সব সময় একসঙ্গে লাগে।</p>
+</details>
+</div>
+<h2 id="_8">৮. উপবৃত্তীয় বক্ররেখা: ছোট চাবি, একই শক্তি</h2>
+<p><strong>উপবৃত্তীয় বক্ররেখা ক্রিপ্টোগ্রাফি</strong> <em>(Elliptic Curve Cryptography, ECC)</em>-তে ঘড়ির সংখ্যার বদলে একটা বিশেষ বক্ররেখার বিন্দু নিয়ে "যোগ" করা হয়। সেখানেও সামনে যাওয়া সহজ, পেছনে ফেরা কঠিন, কিন্তু অনেক ছোট চাবিতে একই নিরাপত্তা: NIST-এর হিসাবে প্রায় ২৫৬ বিটের ECC চাবি মোটামুটি ৩০৭২ বিটের RSA-র সমান শক্ত। ছোট চাবি মানে দ্রুত হিসাব আর কম ব্যাটারি, তাই আজকের TLS 1.3 আর মেসেজিং অ্যাপে চাবি বিনিময় সাধারণত বক্ররেখার ডিফি-হেলম্যানে হয়, যেমন X25519।</p>
+<h2 id="_9">৯. কোয়ান্টাম কম্পিউটার এলে কী হবে</h2>
+<p>রাফি জিজ্ঞেস করল, "শুনেছি কোয়ান্টাম কম্পিউটার নাকি সব এনক্রিপশন ভেঙে দেবে?"</p>
+<p>"সব না, কিন্তু এই শাখার সবগুলো, হ্যাঁ।" মিতু বুঝিয়ে বলল:</p>
+<ul>
+<li>১৯৯৪ সালে পিটার শোর একটা অ্যালগরিদম দেখান, যা যথেষ্ট বড় আর নির্ভুল কোয়ান্টাম কম্পিউটারে বড় সংখ্যাকে দ্রুত উৎপাদকে ভাঙবে, ডিসক্রিট লগারিদমও বের করবে। তখন RSA, ডিফি-হেলম্যান আর ECC তিনটাই অনিরাপদ।</li>
+<li>এমন কোয়ান্টাম কম্পিউটার এখনো তৈরি হয়নি, কবে হবে কেউ নিশ্চিত জানে না। তবু চিন্তা এখনই, কারণ কেউ আজকের এনক্রিপ্টেড তথ্য জমিয়ে রেখে পরে খুলতে পারে: <strong>"এখন জমাও, পরে খোলো"</strong> <em>(Harvest Now, Decrypt Later)</em>।</li>
+<li>AES আর SHA-256-এ কোয়ান্টামের প্রভাব অনেক কম, বড় চাবি (যেমন AES-256) নিলেই চলে।</li>
+</ul>
+<p>সমাধান হিসেবে এসেছে <strong>পোস্ট-কোয়ান্টাম ক্রিপ্টোগ্রাফি</strong> <em>(Post-Quantum Cryptography)</em>: এমন নতুন অঙ্ক, যা সাধারণ কম্পিউটারেই চলে কিন্তু কোয়ান্টাম কম্পিউটারও ভাঙতে পারবে বলে জানা নেই। ২০২৪ সালের ১৩ আগস্ট NIST প্রথম তিনটা মান চূড়ান্ত করে (<a href="https://csrc.nist.gov/news/2024/postquantum-cryptography-fips-approved">NIST-এর ঘোষণা</a>):</p>
+<table>
+<thead>
+<tr>
+<th>মান</th>
+<th>নাম</th>
+<th>কাজ</th>
+<th>ভিত্তি</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FIPS 203</td>
+<td>ML-KEM</td>
+<td>চাবি বিনিময় (ডিফি-হেলম্যানের জায়গায়)</td>
+<td>ল্যাটিস, মানে বহুমাত্রিক জালির অঙ্ক</td>
+</tr>
+<tr>
+<td>FIPS 204</td>
+<td>ML-DSA</td>
+<td>ডিজিটাল সই</td>
+<td>ল্যাটিস</td>
+</tr>
+<tr>
+<td>FIPS 205</td>
+<td>SLH-DSA</td>
+<td>ডিজিটাল সই</td>
+<td>শুধু হ্যাশ ফাংশন</td>
+</tr>
+</tbody>
+</table>
+<p>অনেক ব্রাউজার আর সার্ভার ইতিমধ্যে TLS-এ পুরোনো বক্ররেখার কী বিনিময় আর ML-KEM মিলিয়ে (হাইব্রিড পদ্ধতিতে) ব্যবহার শুরু করেছে, যাতে একটা ভাঙলেও অন্যটা পাহারা দেয়। NIST ধাপে ধাপে সরে আসার সময়সূচিও প্রকাশ করেছে (NIST IR 8547)। তোমার আমার শিক্ষা: সফটওয়্যার হালনাগাদ রাখো, নতুন তালা হালনাগাদের পথেই আসে।</p>
+<section class="quiz"><h2 id="quiz">ছোট্ট কুইজ: নিজেকে যাচাই করো</h2><p class="quiz-note">উত্তরে চাপ দাও। সঙ্গে সঙ্গে দেখবে ঠিক হলো কিনা, আর কেন।</p><div class="q"><p class="qt"><b>১.</b> ২৯ mod ৮ কত?</p><div class="opts"><button type="button" data-ok="0">৩</button><button type="button" data-ok="1">৫</button><button type="button" data-ok="0">৮</button><button type="button" data-ok="0">২৯</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> ৮ × ৩ = ২৪, আর ২৯ − ২৪ = ৫। mod মানে ভাগশেষ।</p></div><div class="q"><p class="qt"><b>২.</b> খেলনা RSA-তে p = ৫, q = ১১, e = ৩ হলে প্রাইভেট ঘাত d = ২৭ কেন?</p><div class="opts"><button type="button" data-ok="1">কারণ ৩ × ২৭ = ৮১, আর ৮১-কে φ = ৪০ দিয়ে ভাগ করলে ভাগশেষ ১</button><button type="button" data-ok="0">কারণ ২৭ হলো ৫৫-এর অর্ধেকের কাছাকাছি</button><button type="button" data-ok="0">কারণ ২৭ = ৩ × ৩ × ৩, তাই e-এর ঘন</button><button type="button" data-ok="0">কারণ যেকোনো বিজোড় সংখ্যা d হতে পারে</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> d এমনভাবে বাছা হয় যে e × d mod φ = ১। তাহলেই তালা দিয়ে খুললে আসল সংখ্যা ফিরে আসে।</p></div><div class="q"><p class="qt"><b>৩.</b> ডিফি-হেলম্যানে আড়ি পাতা লোক p, g, A আর B সব দেখে। তবু গোপন চাবি পায় না কেন?</p><div class="opts"><button type="button" data-ok="0">কারণ A আর B এনক্রিপ্ট করে পাঠানো হয়</button><button type="button" data-ok="0">কারণ p আর g প্রতি সেকেন্ডে বদলায়</button><button type="button" data-ok="1">কারণ A থেকে গোপন a বের করা (ডিসক্রিট লগারিদম) বড় সংখ্যায় কার্যত অসম্ভব</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> গোপন চাবি বানাতে a বা b-র একটা লাগবেই। ঘড়ির অঙ্কে ঘাত থেকে পেছনে ফেরার দ্রুত উপায় জানা নেই, আর সংখ্যা বড় হলে সব চেষ্টা করাও অসম্ভব।</p></div><p class="score" hidden></p></section>
+<div class="box sum">
+<p><span class="t">এই শাখার সারকথা</span></p>
+<ul>
+<li><strong>ঘড়ির অঙ্ক</strong> (mod): ভাগ করে শুধু ভাগশেষ রাখা। গুণের মাঝপথে mod নিলে সংখ্যা ছোট থাকে, আর <strong>বর্গ-আর-গুণ</strong> দিয়ে বিশাল ঘাতও খাতায় হয়।</li>
+<li><strong>একমুখী রাস্তা:</strong> দুটো মৌলিক সংখ্যা গুণ করা সহজ, গুণফল ভাঙা কঠিন। এটাই RSA-র ভিত্তি।</li>
+<li><strong>খেলনা RSA:</strong> p = ৫, q = ১১ → n = ৫৫, φ = ৪০, e = ৩, d = ২৭। তালা: ৭³ mod ৫৫ = ১৩। খোলা: ১৩²⁷ mod ৫৫ = ৭।</li>
+<li><strong>সই:</strong> প্রাইভেট ঘাতে হ্যাশ তোলা (৯²⁷ mod ৫৫ = ৪), পাবলিক ঘাতে যাচাই (৪³ mod ৫৫ = ৯)।</li>
+<li><strong>ডিফি-হেলম্যান:</strong> p = ২৩, g = ৫, a = ৬, b = ১৫ → A = ৮, B = ১৯, দুজনের গোপন চাবি ২। নিরাপত্তা <strong>ডিসক্রিট লগারিদমের</strong> কাঠিন্যে। পরিচয় যাচাইয়ের জন্য সই লাগে।</li>
+<li>খেলনা সংখ্যা আর প্যাডিং ছাড়া RSA কখনো আসল কাজে না। আসল চাবি ২০৪৮ বিট বা বড়, অথবা ছোট কিন্তু সমান শক্ত <strong>ECC</strong>।</li>
+<li>বড় <strong>কোয়ান্টাম কম্পিউটার</strong> RSA, ডিফি-হেলম্যান আর ECC ভাঙতে পারবে। তাই এসেছে <strong>পোস্ট-কোয়ান্টাম</strong> মান (FIPS 203, 204, 205; ২০২৪)। সফটওয়্যার হালনাগাদ রাখো।</li>
+</ul>
+</div><div class="done-row"><button id="done-btn" data-slug="t-4-rsa" type="button">এই পাতা পড়া শেষ ✓</button></div><div class="pager"><a class="" href="t-3-hash.html"><small>← আগে</small>হ্যাশ আর পাসওয়ার্ড</a><a class="next" href="t-5-wireshark.html"><small>পরে →</small>প্যাকেট ধরে দেখা</a></div></main></div>
+<script>
+(function(){
+  var KEY='lcs-done';
+  var BN=function(s){return String(s).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})};
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+  function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  function paint(){
+    var done=load();
+    document.querySelectorAll('[data-page]').forEach(function(a){
+      a.classList.toggle('done',done.indexOf(a.dataset.page)>=0)});
+    var b=document.getElementById('done-btn');
+    if(b){var on=done.indexOf(b.dataset.slug)>=0;
+      b.textContent=on?'✓ পড়া শেষ (আবার না-পড়া করতে চাপো)':'এই পাতা পড়া শেষ ✓';
+      b.classList.toggle('on',on)}
+    var bar=document.getElementById('prog-bar');
+    if(bar){var total=+bar.dataset.total,n=done.filter(function(s){return /^\d\d-/.test(s)}).length;
+      bar.style.width=Math.round(100*n/total)+'%';
+      document.getElementById('prog-text').textContent=BN(n+' / '+total)+' অধ্যায় শেষ';
+      var next=document.querySelector('[data-chapter]:not(.done)');
+      var go=document.getElementById('continue');
+      if(go&&next){go.href=next.getAttribute('href');go.querySelector('span').textContent=next.dataset.title;}
+      if(go&&!next){go.querySelector('span').textContent='সব অধ্যায় শেষ! এবার শাখাগুলো ঘুরে দেখো';go.href='#deep';}
+    }
+  }
+  var b=document.getElementById('done-btn');
+  if(b)b.onclick=function(){var d=load(),i=d.indexOf(b.dataset.slug);
+    if(i>=0)d.splice(i,1);else d.push(b.dataset.slug);save(d);paint();};
+  paint();
+  // quizzes
+  document.querySelectorAll('.quiz').forEach(function(sec){
+    var qs=sec.querySelectorAll('.q'),score=sec.querySelector('.score');
+    qs.forEach(function(q){
+      q.querySelectorAll('button').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          if(q.classList.contains('answered'))return;
+          q.classList.add('answered');
+          var right=btn.dataset.ok==='1';
+          q.classList.add(right?'right':'wrong');
+          btn.classList.add(right?'yes':'no');
+          q.querySelectorAll('button').forEach(function(o){o.disabled=true;if(o.dataset.ok==='1')o.classList.add('yes')});
+          var w=q.querySelector('.why');if(w)w.hidden=false;
+          var answered=sec.querySelectorAll('.q.answered').length;
+          if(score&&answered===qs.length){
+            var r=sec.querySelectorAll('.q.right').length;
+            score.hidden=false;
+            score.textContent=BN(qs.length)+'টির মধ্যে '+BN(r)+'টি ঠিক। '+(r===qs.length?'দারুণ! পুরো নম্বর।':(r>=qs.length/2?'ভালো হয়েছে। ভুলগুলোর ব্যাখ্যা আরেকবার পড়ে নাও।':'চিন্তা নেই, অধ্যায়টা আরেকবার চোখ বুলিয়ে আবার চেষ্টা করো।'));
+          }
+        });
+      });
+    });
+  });
+  // glossary search
+  var gs=document.getElementById('gsearch');
+  if(gs)gs.addEventListener('input',function(){
+    var v=gs.value.trim().toLowerCase(),shown=0;
+    document.querySelectorAll('.term').forEach(function(t){
+      var on=!v||t.textContent.toLowerCase().indexOf(v)>=0;t.hidden=!on;if(on)shown++});
+    document.getElementById('gcount').textContent=BN(shown)+'টি শব্দ';
+  });
+  var side=document.querySelector('nav.side');
+  document.querySelectorAll('nav.side a').forEach(function(a){a.addEventListener('click',function(){side&&side.classList.remove('open')})});
+})();
+</script>
+</body></html>

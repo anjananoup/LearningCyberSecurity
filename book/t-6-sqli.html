@@ -1,0 +1,374 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SQL ইনজেকশন বিস্তারিত · নাজমা খালার সাইবার পাঠশালা</title><meta name="description" content="বাংলায় গল্পে গল্পে সাইবার নিরাপত্তা শেখো, একদম শুরু থেকে">
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><a href="../index.html"><b>নাজমা খালার সাইবার পাঠশালা</b></a></div>
+<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="../index.html">নাজমা খালার <span>সাইবার</span> পাঠশালা</a><small>গল্পে গল্পে সাইবার নিরাপত্তা</small><ol><li><a data-page="index" href="index.html"><b></b><span>ভূমিকা</span></a></li>
+<li class="part">প্রথম ভাগ · ভিত্তি</li>
+<li><a data-page="01-security-ki" href="01-security-ki.html"><b>১</b><span>সাইবার নিরাপত্তা কী</span></a></li>
+<li><a data-page="02-password" href="02-password.html"><b>২</b><span>পাসওয়ার্ড আর MFA</span></a></li>
+<li><a data-page="03-phishing" href="03-phishing.html"><b>৩</b><span>ফিশিং আর প্রতারণা</span></a></li>
+<li class="part">দ্বিতীয় ভাগ · নেটওয়ার্ক</li>
+<li><a data-page="04-internet" href="04-internet.html"><b>৪</b><span>ইন্টারনেট কীভাবে চলে</span></a></li>
+<li><a data-page="05-network" href="05-network.html"><b>৫</b><span>নেটওয়ার্কের নিরাপত্তা</span></a></li>
+<li class="part">তৃতীয় ভাগ · ক্রিপ্টোগ্রাফি</li>
+<li><a data-page="06-crypto" href="06-crypto.html"><b>৬</b><span>ক্রিপ্টোগ্রাফি</span></a></li>
+<li><a data-page="07-https" href="07-https.html"><b>৭</b><span>HTTPS আর সার্টিফিকেট</span></a></li>
+<li class="part">চতুর্থ ভাগ · যন্ত্র আর অ্যাপ</li>
+<li><a data-page="08-device" href="08-device.html"><b>৮</b><span>যন্ত্রের নিরাপত্তা</span></a></li>
+<li><a data-page="09-malware" href="09-malware.html"><b>৯</b><span>ম্যালওয়্যার</span></a></li>
+<li><a data-page="10-web" href="10-web.html"><b>১০</b><span>ওয়েব অ্যাপের নিরাপত্তা</span></a></li>
+<li><a data-page="11-cloud" href="11-cloud.html"><b>১১</b><span>ক্লাউড আর ব্যাকআপ</span></a></li>
+<li class="part">পঞ্চম ভাগ · প্রতিরক্ষা</li>
+<li><a data-page="12-soc" href="12-soc.html"><b>১২</b><span>লগ, মনিটরিং আর SOC</span></a></li>
+<li><a data-page="13-incident" href="13-incident.html"><b>১৩</b><span>ইনসিডেন্ট রেসপন্স</span></a></li>
+<li><a data-page="14-risk-law" href="14-risk-law.html"><b>১৪</b><span>ঝুঁকি, নীতি আর আইন</span></a></li>
+<li class="part">ষষ্ঠ ভাগ · আক্রমণকারীর চোখে আর সামনের পথ</li>
+<li><a data-page="15-ethical-hacking" href="15-ethical-hacking.html"><b>১৫</b><span>এথিক্যাল হ্যাকিং</span></a></li>
+<li><a data-page="16-career" href="16-career.html"><b>১৬</b><span>ক্যারিয়ার</span></a></li>
+<li class="part deep">গভীরে যাও · বিস্তারিত শাখা</li>
+<li><a data-page="t-1-encoding" href="t-1-encoding.html"><b>◆</b><span>সংখ্যা আর এনকোডিং</span></a></li>
+<li><a data-page="t-2-linux" href="t-2-linux.html"><b>◆</b><span>Linux কমান্ড লাইন</span></a></li>
+<li><a data-page="t-3-hash" href="t-3-hash.html"><b>◆</b><span>হ্যাশ আর পাসওয়ার্ড</span></a></li>
+<li><a data-page="t-4-rsa" href="t-4-rsa.html"><b>◆</b><span>পাবলিক কী-র অঙ্ক</span></a></li>
+<li><a data-page="t-5-wireshark" href="t-5-wireshark.html"><b>◆</b><span>প্যাকেট ধরে দেখা</span></a></li>
+<li><a data-page="t-6-sqli" href="t-6-sqli.html" aria-current="page"><b>◆</b><span>SQL ইনজেকশন</span></a></li>
+<li><a data-page="t-7-xss" href="t-7-xss.html"><b>◆</b><span>XSS আর ব্রাউজার</span></a></li>
+<li><a data-page="t-8-mobile" href="t-8-mobile.html"><b>◆</b><span>মোবাইল নিরাপত্তা</span></a></li>
+<li><a data-page="t-9-wireless-iot" href="t-9-wireless-iot.html"><b>◆</b><span>ওয়্যারলেস আর IoT</span></a></li>
+<li><a data-page="t-10-forensics" href="t-10-forensics.html"><b>◆</b><span>ডিজিটাল ফরেনসিক</span></a></li>
+<li><a data-page="t-11-threat-model" href="t-11-threat-model.html"><b>◆</b><span>থ্রেট মডেলিং</span></a></li>
+<li><a data-page="t-12-privacy" href="t-12-privacy.html"><b>◆</b><span>গোপনীয়তা ও পদচিহ্ন</span></a></li>
+<li><a data-page="t-13-ai-security" href="t-13-ai-security.html"><b>◆</b><span>AI আর নিরাপত্তা</span></a></li>
+<li><a data-page="t-14-secure-code" href="t-14-secure-code.html"><b>◆</b><span>নিরাপদ কোড</span></a></li></ol>
+<p class="side-links"><a href="../index.html">⌂ মূল পাতা</a><a href="glossary.html">📚 শব্দের মানে</a><a href="quiz.html">✏️ সব কুইজ এক জায়গায়</a><a href="https://github.com/anjananoup/LearningCyberSecurity">GitHub</a></p></nav>
+<main><div class="kicker">গভীরে যাও · শাখা ৬</div><h1>SQL ইনজেকশন বিস্তারিত</h1><p class="subtitle">খদ্দেরের লেখা কীভাবে ডেটাবেসের হুকুম হয়ে যায়, আর কীভাবে চিরতরে আটকাতে হয়</p><p class="backlinks">যুক্ত অধ্যায়: <a href="10-web.html">অধ্যায় ১০: ওয়েব অ্যাপের নিরাপত্তা</a></p><div class="box sum">
+<p><span class="t">এই পাতা কাদের জন্য</span></p>
+<p><a href="10-web.html">দশম অধ্যায়</a> পড়া থাকলে ভালো, বিশেষ করে ইনজেকশনের অংশ। প্রোগ্রামিং জানা লাগবে না, তবে Python-এর একটা ছোট উদাহরণ নিজের কম্পিউটারে চালাতে পারলে বেশি মজা পাবে। শিখবে: SQL-এর একদম গোড়ার কথা, জোড়া লাগানো কোয়েরি কেন ভাঙে, লগইন এড়ানোর পাঠ্যবইয়ের উদাহরণ, UNION আর ব্লাইন্ড SQL ইনজেকশনের ধারণা, আর PHP ও Python-এ সঠিক প্রতিরোধ। পড়তে লাগবে ২০ মিনিট।</p>
+</div>
+<p>অর্ডার ট্র্যাকিংয়ের ঝামেলা মেটার পরের শুক্রবার। শিউলি অনলাইনে একটা ফ্রি Python কোর্স শুরু করেছে। দুপুরে মিতুকে ধরল, "আপা, সেদিন যে <code>' OR '1'='1</code> দেখালে, ওটা আমার মাথায় ঘুরছে। একটা উদ্ধৃতিচিহ্ন দিয়ে পুরো লগইন খুলে যায় কীভাবে?"</p>
+<p>মিতু হাসল। "আজ তোমাকে ডেটাবেসের ভাষা একটু শেখাই। তারপর নিজের ল্যাপটপে নিজেই দেখবে, কোনো আসল সাইট না ছুঁয়ে।"</p>
+<h2 id="sql">১. SQL, এক মিনিটে</h2>
+<p>ডেটাবেস তথ্য রাখে <strong>টেবিল</strong> <em>(Table)</em>-এ, অনেকটা খালার Google Sheet-এর মতো: প্রতিটা সারি একটা অর্ডার বা একজন খদ্দের, প্রতিটা কলাম একটা তথ্য। ধরো <code>orders</code> টেবিলটা এরকম (তথ্যগুলো গল্পের):</p>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>customer</th>
+<th>city</th>
+<th>item</th>
+<th>price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1043</td>
+<td>সুমি</td>
+<td>খুলনা</td>
+<td>তাঁতের শাড়ি</td>
+<td>1800</td>
+</tr>
+<tr>
+<td>1044</td>
+<td>রেহানা</td>
+<td>সিলেট</td>
+<td>জামদানি</td>
+<td>6500</td>
+</tr>
+<tr>
+<td>1045</td>
+<td>রুবিনা</td>
+<td>চট্টগ্রাম</td>
+<td>সুতির থ্রি-পিস</td>
+<td>1450</td>
+</tr>
+</tbody>
+</table>
+<p>ডেটাবেসকে প্রশ্ন করার ভাষা <strong>SQL</strong> <em>(Structured Query Language)</em>। সবচেয়ে বেশি ব্যবহার হয় <code>SELECT</code>:</p>
+<pre><code class="language-sql">SELECT customer, city FROM orders WHERE id = 1045;
+</code></pre>
+<p>মানে: "<code>orders</code> টেবিল থেকে সেই সারির <code>customer</code> আর <code>city</code> দাও, যার <code>id</code> হলো ১০৪৫।" উত্তর আসবে: রুবিনা, চট্টগ্রাম।</p>
+<p>আরও চারটা জিনিস জানলেই আজকের কাজ চলবে:</p>
+<ul>
+<li><strong>লেখা থাকে একক উদ্ধৃতিচিহ্নের ভেতর:</strong> <code>WHERE city = 'সিলেট'</code>। সংখ্যা উদ্ধৃতি ছাড়া: <code>WHERE id = 1045</code>।</li>
+<li><strong>AND আর OR</strong> দিয়ে শর্ত জোড়া যায়। AND আগে খাটে, যেমন অঙ্কে গুণ যোগের আগে।</li>
+<li><strong><code>*</code></strong> মানে সব কলাম: <code>SELECT * FROM orders</code>।</li>
+<li><strong><code>--</code></strong> (দুটো হাইফেন আর একটা স্পেস) মানে মন্তব্য: এর পরের লেখা ডেটাবেস পড়ে না।</li>
+</ul>
+<h2 id="_1">২. জোড়া লাগানো কোয়েরি কেন ভাঙে</h2>
+<p>সমস্যা শুরু হয় যখন প্রোগ্রামার ব্যবহারকারীর লেখা সরাসরি কোয়েরির ভেতর জুড়ে দেয়, লেখার টুকরো জোড়ার মতো করে:</p>
+<pre><code class="language-python"># দুর্বল কোড: ব্যবহারকারীর লেখা সরাসরি জোড়া হচ্ছে
+query = &quot;SELECT * FROM orders WHERE id = &quot; + order_id
+</code></pre>
+<p>খদ্দের ঠিকঠাক <code>1045</code> লিখলে সব ঠিক। কিন্তু ডেটাবেস জানে না কোন অংশ প্রোগ্রামার লিখেছে আর কোন অংশ খদ্দের। তার কাছে পুরোটাই একটা হুকুম। তাই কেউ যদি <code>order_id</code>-এর জায়গায় লেখে <code>1045 OR 1=1</code>, কোয়েরি হয়ে যায়:</p>
+<pre><code class="language-sql">SELECT * FROM orders WHERE id = 1045 OR 1=1;
+</code></pre>
+<p><code>1=1</code> সব সারিতে সত্য, তাই এবার ফেরত আসবে <strong>সব</strong> অর্ডার। খদ্দেরের "তথ্য" কোয়েরির "কাঠামো" বদলে দিয়েছে। এটাই SQL ইনজেকশনের মূল কথা।</p>
+<figure>
+<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
+<text x="20" y="30" fill="#1f2d2b" font-weight="700">প্রোগ্রামার যা ভেবেছিল</text>
+<rect x="20" y="42" width="330" height="36" rx="6" fill="#e8eef7" stroke="#1d4e89"/>
+<text x="30" y="65" fill="#1d4e89" font-family="monospace">SELECT * FROM orders WHERE id =</text>
+<rect x="360" y="42" width="90" height="36" rx="6" fill="#fff6e8" stroke="#c0561f"/>
+<text x="405" y="65" text-anchor="middle" fill="#c0561f" font-family="monospace">1045</text>
+<text x="465" y="65" fill="#5b6b67" font-size="12">শুধু তথ্য</text>
+<text x="20" y="115" fill="#1f2d2b" font-weight="700">ইনজেকশনের পর যা হলো</text>
+<rect x="20" y="127" width="330" height="36" rx="6" fill="#e8eef7" stroke="#1d4e89"/>
+<text x="30" y="150" fill="#1d4e89" font-family="monospace">SELECT * FROM orders WHERE id =</text>
+<rect x="360" y="127" width="60" height="36" rx="6" fill="#fff6e8" stroke="#c0561f"/>
+<text x="390" y="150" text-anchor="middle" fill="#c0561f" font-family="monospace">1045</text>
+<rect x="425" y="127" width="155" height="36" rx="6" fill="#ffffff" stroke="#c0561f" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="502" y="150" text-anchor="middle" fill="#c0561f" font-family="monospace">OR 1=1</text>
+<text x="300" y="195" text-anchor="middle" fill="#c0561f" font-weight="700">তথ্যের ঘর থেকে লেখা উপচে হুকুমের অংশ হয়ে গেছে</text>
+</svg>
+<figcaption>নীল অংশ প্রোগ্রামারের হুকুম, কমলা অংশ ব্যবহারকারীর তথ্য। জোড়া লাগালে ডেটাবেস দুটোর সীমানা আর দেখতে পায় না।</figcaption>
+</figure>
+
+<h3 id="_2">লগইন এড়ানোর পাঠ্যবইয়ের উদাহরণ</h3>
+<p>লগইন ফর্মের দুর্বল কোড প্রায়ই এমন কোয়েরি বানায়:</p>
+<pre><code class="language-sql">SELECT * FROM users WHERE username = 'নাম' AND password = 'পাসওয়ার্ড';
+</code></pre>
+<p>কোনো সারি ফেরত এলে কোড ধরে নেয় লগইন ঠিক আছে। এবার পাসওয়ার্ডের ঘরে লেখা হলো <code>' OR '1'='1</code>। জোড়া লাগার পর:</p>
+<pre><code class="language-sql">SELECT * FROM users WHERE username = 'nazma' AND password = '' OR '1'='1';
+</code></pre>
+<p>ধাপে ধাপে পড়ো:</p>
+<ol>
+<li>প্রথম <code>'</code> পাসওয়ার্ডের উদ্ধৃতি আগেভাগে বন্ধ করে দিল, পাসওয়ার্ড দাঁড়াল ফাঁকা।</li>
+<li>তারপর এলো <code>OR '1'='1</code>, আর শেষের <code>'</code> প্রোগ্রামারের নিজের বসানো উদ্ধৃতিচিহ্ন দিয়েই বন্ধ হলো।</li>
+<li>AND আগে খাটে, তাই শর্ত দাঁড়াল: (নাম nazma <strong>এবং</strong> পাসওয়ার্ড ফাঁকা) <strong>অথবা</strong> ('1' সমান '1')।</li>
+<li>দ্বিতীয় অংশ সব সারিতে সত্য। তাই টেবিলের সব ব্যবহারকারী ফেরত আসে, আর কোড প্রথম সারিটা নিয়ে লগইন করিয়ে দেয়।</li>
+</ol>
+<p>আসল সাইটে পাসওয়ার্ড সাদা লেখায় না রেখে হ্যাশ করে রাখার কথা (<a href="t-3-hash.html">শাখা: হ্যাশ</a>)। তখন পাসওয়ার্ডের ঘরে এই কৌশল খাটে না ঠিকই, কিন্তু নামের ঘর জোড়া লাগানো থাকলে সেখান দিয়েও একই খেলা চলে। আসল সমস্যা হ্যাশ না থাকা না, আসল সমস্যা <strong>জোড়া লাগানো</strong>।</p>
+<div class="box warn">
+<p><span class="t">আইন ও নৈতিকতা</span></p>
+<p>এই পাতার উদাহরণগুলো বোঝার জন্য আর নিজের কোড ঠিক করার জন্য। কোনো আসল ওয়েবসাইটের সার্চ বক্স, লগইন ফর্ম বা লিংকে উদ্ধৃতিচিহ্ন বা <code>OR 1=1</code> লিখে "দেখি কী হয়" করাও অনুমতিহীন প্রবেশের চেষ্টা, যা বাংলাদেশসহ প্রায় সব দেশে অপরাধ। চাকরির ইন্টারভিউয়ে "আমি অমুক সাইটে চেষ্টা করেছিলাম" বললে প্রশংসা না, সন্দেহ পাবে।</p>
+<p>অনুশীলন করো শুধু নিচের নিরাপদ জায়গায়: এই পাতার Python উদাহরণ (তোমার নিজের কম্পিউটারে, নিজের বানানো ডেটাবেসে), <strong>DVWA</strong>, <strong>OWASP Juice Shop</strong>, আর <strong>PortSwigger Web Security Academy</strong>-র SQL ইনজেকশন ল্যাব।</p>
+</div>
+<h2 id="_3">৩. নিজের কম্পিউটারে দেখো</h2>
+<p>Python-এর সঙ্গে <code>sqlite3</code> নামে একটা ছোট ডেটাবেস আসে। নিচের কোড কম্পিউটারের মেমোরিতে একটা খেলনা ডেটাবেস বানায়, কোনো ফাইল বা ইন্টারনেট লাগে না। পাসওয়ার্ডগুলো বানানো, আর বোঝার সুবিধার জন্য সাদা লেখায় রাখা।</p>
+<pre><code class="language-python">import sqlite3
+
+db = sqlite3.connect(&quot;:memory:&quot;)          # মেমোরিতে খেলনা ডেটাবেস
+db.execute(&quot;CREATE TABLE users (id INTEGER, username TEXT, password TEXT)&quot;)
+db.execute(&quot;INSERT INTO users VALUES (1, 'nazma', 'ChaRpaaTaa-Shari-42')&quot;)
+db.execute(&quot;INSERT INTO users VALUES (2, 'shiuli', 'Ilish-Bhaja-Monday-7')&quot;)
+
+def login_unsafe(u, p):                   # দুর্বল: জোড়া লাগানো
+    q = &quot;SELECT id, username FROM users WHERE username = '&quot; + u + &quot;' AND password = '&quot; + p + &quot;'&quot;
+    print(&quot;কোয়েরি:&quot;, q)
+    return db.execute(q).fetchone()
+
+def login_safe(u, p):                     # নিরাপদ: প্যারামিটার
+    q = &quot;SELECT id, username FROM users WHERE username = ? AND password = ?&quot;
+    return db.execute(q, (u, p)).fetchone()
+
+print(login_unsafe(&quot;nazma&quot;, &quot;ভুল-পাসওয়ার্ড&quot;))
+print(login_unsafe(&quot;nazma&quot;, &quot;' OR '1'='1&quot;))
+print(login_safe(&quot;nazma&quot;, &quot;' OR '1'='1&quot;))
+</code></pre>
+<p>চালালে আসে:</p>
+<pre><code class="language-text">কোয়েরি: SELECT id, username FROM users WHERE username = 'nazma' AND password = 'ভুল-পাসওয়ার্ড'
+None
+কোয়েরি: SELECT id, username FROM users WHERE username = 'nazma' AND password = '' OR '1'='1'
+(1, 'nazma')
+None
+</code></pre>
+<p>ভুল পাসওয়ার্ডে <code>None</code>, মানে লগইন হয়নি, ঠিক আছে। কিন্তু <code>' OR '1'='1</code> দিলে দুর্বল ফাংশন খুশিমনে <code>(1, 'nazma')</code> ফেরত দিল। আর নিরাপদ ফাংশন একই লেখা পেয়েও <code>None</code>, কারণ সে পুরো <code>' OR '1'='1</code> লেখাটাকে একটা অদ্ভুত পাসওয়ার্ড হিসেবে খুঁজেছে, যা কারও নেই।</p>
+<p>শিউলি চোখ বড় করে বলল, "একটা লাইনের তফাত!"</p>
+<p>"হ্যাঁ। আর এই এক লাইনের তফাতই পৃথিবীর বহু বড় তথ্য ফাঁসের পেছনে।"</p>
+<div class="box think">
+<p><span class="t">নিজে ভাবো</span></p>
+<p><code>login_unsafe</code>-এ পাসওয়ার্ড ঠিক রেখে নামের ঘরে কেউ লিখল <code>nazma' --</code> (শেষে একটা স্পেসসহ)। কোয়েরি কেমন দাঁড়াবে, আর কী হবে?</p>
+<details>
+<summary>উত্তর দেখো</summary>
+<p>কোয়েরি হবে: <code>SELECT id, username FROM users WHERE username = 'nazma' -- ' AND password = '...'</code>। <code>--</code>-এর পরের সবকিছু মন্তব্য হয়ে গেল, পাসওয়ার্ডের শর্তটাই আর নেই। তাই পাসওয়ার্ড যা-ই দেওয়া হোক, nazma হিসেবে লগইন হয়ে যায়। এজন্যই পাসওয়ার্ড হ্যাশ থাকলেও জোড়া লাগানো কোয়েরি নিরাপদ না।</p>
+</details>
+</div>
+<h2 id="_4">৪. আরও গভীরে: আক্রমণের কয়েকটা রূপ (ধারণা)</h2>
+<p>লগইন এড়ানো শুধু শুরু। প্রতিরক্ষা বুঝতে আক্রমণের রূপগুলো মোটা দাগে চেনা দরকার। খুঁটিনাটি পদ্ধতি এখানে দেওয়া হচ্ছে না, ল্যাবে শিখবে।</p>
+<table>
+<thead>
+<tr>
+<th>রূপ</th>
+<th>কী ঘটে</th>
+<th>দোকানের তুলনা</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>UNION-ভিত্তিক</strong></td>
+<td><code>UNION</code> দিয়ে মূল কোয়েরির সঙ্গে আরেকটা কোয়েরি জুড়ে দেওয়া হয়, যাতে পাতায় অন্য টেবিলের তথ্যও (যেমন ব্যবহারকারী তালিকা) ভেসে ওঠে</td>
+<td>অর্ডারের রসিদ চাইতে গিয়ে সঙ্গে ক্যাশবাক্সের হিসাবও ছাপিয়ে নেওয়া</td>
+</tr>
+<tr>
+<td><strong>ত্রুটি-ভিত্তিক</strong> <em>(Error-based)</em></td>
+<td>ইচ্ছা করে ভুল কোয়েরি বানিয়ে ডেটাবেসের ত্রুটি বার্তা থেকে টেবিলের নাম বা তথ্য বের করা</td>
+<td>কর্মচারী রেগে গিয়ে "আলমারির তিন নম্বর তাকে ওটা নেই!" বলে ফেলল</td>
+</tr>
+<tr>
+<td><strong>ব্লাইন্ড, হ্যাঁ/না</strong> <em>(Boolean-based Blind)</em></td>
+<td>পাতায় তথ্য দেখায় না, কিন্তু শর্ত সত্য হলে পাতা একরকম, মিথ্যা হলে আরেকরকম। হাজারটা হ্যাঁ/না প্রশ্ন করে তথ্য অক্ষরে অক্ষরে বের করা হয়</td>
+<td>"বিশ প্রশ্ন" খেলা: শুধু মাথা নাড়ানো দেখে আন্দাজ</td>
+</tr>
+<tr>
+<td><strong>ব্লাইন্ড, সময়-ভিত্তিক</strong> <em>(Time-based Blind)</em></td>
+<td>পাতা একদম একই থাকে, কিন্তু শর্ত সত্য হলে ডেটাবেসকে কয়েক সেকেন্ড অপেক্ষা করানো হয়। উত্তর আসতে দেরি মানে "হ্যাঁ"</td>
+<td>কর্মচারী মুখে কিছু বলে না, কিন্তু উত্তর "হ্যাঁ" হলে একটু দেরিতে দরজা খোলে</td>
+</tr>
+<tr>
+<td><strong>দ্বিতীয়-ধাপ</strong> <em>(Second-order)</em></td>
+<td>ক্ষতিকর লেখা আজ নিরাপদে জমা হলো, পরে অন্য কোনো কোড সেটা ডেটাবেস থেকে তুলে জোড়া লাগিয়ে কোয়েরি বানাল</td>
+<td>পার্সেলের ভেতর রাখা চিরকুট, যেটা গুদামে গিয়ে কেউ খুলে পড়ে মেনে চলল</td>
+</tr>
+</tbody>
+</table>
+<p>দুটো শিক্ষা আছে এই তালিকায়:</p>
+<ul>
+<li><strong>"পাতায় কিছু দেখা যায় না" মানে নিরাপদ না।</strong> ব্লাইন্ড ইনজেকশন ধীর, কিন্তু স্বয়ংক্রিয় টুল দিয়ে পুরো ডেটাবেস বের করা সম্ভব।</li>
+<li><strong>ডেটাবেস থেকে তোলা তথ্যও "বাইরের তথ্য"।</strong> দ্বিতীয়-ধাপের আক্রমণ দেখায়, নিজের ডেটাবেসের লেখাকেও কোয়েরিতে জোড়া লাগানো চলে না।</li>
+</ul>
+<h2 id="_5">৫. প্রতিরোধ: সঠিক পথ</h2>
+<h3 id="_6">মূল অস্ত্র: প্যারামিটারাইজড কোয়েরি</h3>
+<p>কোয়েরির কাঠামো আগে পাঠাও, তথ্য পরে আলাদা করে। ডেটাবেস তখন তথ্যকে কখনো হুকুম হিসেবে পড়ে না। প্রায় সব ভাষায় এর ব্যবস্থা আছে।</p>
+<p><strong>PHP (PDO):</strong></p>
+<pre><code class="language-php">// নিরাপদ: নামযুক্ত প্যারামিটার
+$stmt = $pdo-&gt;prepare('SELECT customer, city FROM orders WHERE id = :id AND customer_id = :cid');
+$stmt-&gt;execute([':id' =&gt; $orderId, ':cid' =&gt; $currentUserId]);
+$order = $stmt-&gt;fetch();
+</code></pre>
+<p>খেয়াল করো, এখানে মালিকানার শর্তও আছে (<a href="10-web.html">দশম অধ্যায়ের</a> IDOR মেরামত)। ইনজেকশন আর অ্যাক্সেস নিয়ন্ত্রণ, দুটোই একসঙ্গে।</p>
+<p><strong>WordPress:</strong></p>
+<pre><code class="language-php">// নিরাপদ: $wpdb-&gt;prepare, %d মানে পূর্ণসংখ্যা, %s মানে লেখা
+global $wpdb;
+$row = $wpdb-&gt;get_row( $wpdb-&gt;prepare(
+    &quot;SELECT * FROM {$wpdb-&gt;prefix}shg_reviews WHERE id = %d&quot;, $review_id
+) );
+</code></pre>
+<p><strong>Python:</strong></p>
+<pre><code class="language-python"># নিরাপদ: sqlite3-এ ?, অনেক অন্য ডেটাবেস লাইব্রেরিতে %s
+cur.execute(&quot;SELECT customer, city FROM orders WHERE id = ?&quot;, (order_id,))
+
+# দুর্বল: f-string দিয়ে জোড়া লাগানোও জোড়া লাগানোই
+cur.execute(f&quot;SELECT customer, city FROM orders WHERE id = {order_id}&quot;)   # কখনো না
+</code></pre>
+<p>শেষ লাইনটা গুরুত্বপূর্ণ। আধুনিক দেখতে f-string বা <code>.format()</code> দিয়ে কোয়েরি বানানো আর <code>+</code> দিয়ে জোড়া লাগানো একই ভুল।</p>
+<h3 id="orm">ORM: সুবিধা আছে, ফাঁকও আছে</h3>
+<p>অনেক ফ্রেমওয়ার্ক <strong>ORM</strong> <em>(Object-Relational Mapper)</em> দেয়, যেখানে SQL না লিখে কোডেই প্রশ্ন করা যায়, যেমন Django-তে <code>Order.objects.filter(id=order_id)</code>। ORM ভেতরে প্যারামিটারই ব্যবহার করে, তাই সাধারণ ব্যবহারে নিরাপদ। কিন্তু ORM-এর ভেতরেও "কাঁচা SQL" লেখার সুবিধা থাকে, আর সেখানে জোড়া লাগালে আবার একই বিপদ:</p>
+<pre><code class="language-python"># দুর্বল
+Order.objects.raw(f&quot;SELECT * FROM shop_order WHERE city = '{city}'&quot;)
+# নিরাপদ: প্যারামিটার আলাদা তালিকায়
+Order.objects.raw(&quot;SELECT * FROM shop_order WHERE city = %s&quot;, [city])
+</code></pre>
+<h3 id="_7">যা প্যারামিটার হতে পারে না: অনুমোদিত তালিকা</h3>
+<p>প্যারামিটার শুধু <strong>মান</strong> <em>(Value)</em>-এর জন্য। টেবিলের নাম, কলামের নাম, বা সাজানোর দিক (<code>ASC</code>/<code>DESC</code>) প্যারামিটার হিসেবে পাঠানো যায় না। ধরো খদ্দের ঠিক করবে পণ্য দামে সাজাবে না নামে। তখন ব্যবহারকারীর লেখা সরাসরি বসিয়ো না, আগে থেকে ঠিক করা তালিকা থেকে বেছে নাও:</p>
+<pre><code class="language-python">SORT_COLUMNS = {&quot;price&quot;: &quot;price&quot;, &quot;name&quot;: &quot;item&quot;}      # অনুমোদিত তালিকা
+column = SORT_COLUMNS.get(user_choice, &quot;item&quot;)          # তালিকার বাইরে কিছু এলে ডিফল্ট
+cur.execute(f&quot;SELECT item, price FROM products ORDER BY {column}&quot;)
+</code></pre>
+<p>এখানে f-string থাকলেও নিরাপদ, কারণ <code>column</code>-এ শুধু আমাদের নিজের লেখা দুটো শব্দের একটাই আসতে পারে।</p>
+<h3 id="_8">বাড়তি স্তর: একটা তালায় ভরসা নয়</h3>
+<p>প্যারামিটারাইজড কোয়েরি মূল সমাধান। তার ওপর আরও কয়েকটা স্তর রাখলে কোথাও একটা ভুল থেকে গেলেও ক্ষতি কম হয়:</p>
+<ul>
+<li><strong>ইনপুট যাচাই:</strong> অর্ডার নম্বর মানে শুধু অঙ্ক, ফোন নম্বর মানে ১১টা অঙ্ক। যা হওয়ার কথা না, তা শুরুতেই ফেরত। (যাচাই সাহায্য করে, কিন্তু প্যারামিটারের বদলি না।)</li>
+<li><strong>ন্যূনতম অধিকারের ডেটাবেস ব্যবহারকারী:</strong> ওয়েবসাইট যে ডেটাবেস অ্যাকাউন্ট দিয়ে চলে, তার যেন টেবিল মুছে ফেলা বা অন্য ডেটাবেস দেখার অধিকার না থাকে। শুধু যতটুকু দরকার। ইনজেকশন হলেও ক্ষতির সীমা ছোট থাকে।</li>
+<li><strong>ত্রুটি বার্তা লুকাও:</strong> খদ্দেরকে "কিছু একটা ভুল হয়েছে", বিস্তারিত শুধু সার্ভারের লগে। এতে ত্রুটি-ভিত্তিক আক্রমণ কঠিন হয়।</li>
+<li><strong>WAF</strong> <em>(Web Application Firewall)</em>: ওয়েবসাইটের সামনে বসানো একটা ছাঁকনি, যা পরিচিত আক্রমণের ধরন দেখলে অনুরোধ আটকায়। কাজের, কিন্তু চালাক আক্রমণকারী প্রায়ই ঘুরপথ বের করে। WAF হলো দারোয়ান, দুর্বল তালা সারানোর বদলি না।</li>
+<li><strong>লগ আর সতর্কবার্তা:</strong> একই IP থেকে অদ্ভুত চিহ্নভরা অনেক অনুরোধ এলে কেউ যেন জানতে পারে (<a href="12-soc.html">অধ্যায় ১২</a>)।</li>
+</ul>
+<div class="box think">
+<p><span class="t">নিজে ভাবো</span></p>
+<p>এক ফ্রিল্যান্সার বলল, "আমি উদ্ধৃতিচিহ্ন <code>'</code> দেখলেই মুছে দিই, তাই আমার কোডে SQL ইনজেকশন হবে না।" তুমি দুটো কারণ দেখাও কেন এটা ভরসার যোগ্য না।</p>
+<details>
+<summary>উত্তর দেখো</summary>
+<p>এক, সংখ্যার কোয়েরিতে উদ্ধৃতিচিহ্ন লাগেই না: <code>WHERE id = 1045 OR 1=1</code>-এ একটাও <code>'</code> নেই। দুই, নিষিদ্ধ চিহ্নের তালিকা বানালে কিছু না কিছু বাদ পড়েই (মন্তব্য চিহ্ন, ভিন্ন এনকোডিং, ডেটাবেসভেদে আলাদা নিয়ম), আর আসল নামেও উদ্ধৃতিচিহ্ন থাকতে পারে, যেমন ইংরেজি নাম O'Brien। চিহ্ন মোছা অনুমানের খেলা; প্যারামিটারাইজড কোয়েরি নিয়মের নিশ্চয়তা।</p>
+</details>
+</div>
+<div class="box lab">
+<p><span class="t">হাতে-কলমে</span></p>
+<ol>
+<li>
+<p>ওপরের Python উদাহরণটা নিজের কম্পিউটারে চালাও। তারপর <code>login_unsafe</code>-এ নামের ঘরে <code>nazma' --</code> দিয়ে দেখো। শেষে <code>login_unsafe</code>-কে নিজে প্যারামিটার দিয়ে ঠিক করো আর আবার চালাও।</p>
+</li>
+<li>
+<p><strong>PortSwigger Web Security Academy</strong>-র SQL injection অংশে (<a href="https://portswigger.net/web-security/sql-injection">portswigger.net/web-security/sql-injection</a>) শুরুর স্তরের <em>(Apprentice)</em> ল্যাবগুলো দিয়ে শুরু করো, যেমন যেটায় লুকানো পণ্যের তথ্য বের করতে হয় আর যেটায় লগইন এড়াতে হয়। ল্যাবগুলো বিনা খরচে, শুধু অ্যাকাউন্ট খুলতে হয়, আর প্রতিটা ল্যাব এই কাজের জন্যই বানানো আলাদা সাইটে চলে।</p>
+</li>
+<li>
+<p>নিজের কম্পিউটারে <strong>DVWA</strong> বসালে তার "SQL Injection" অংশে নিরাপত্তার স্তর low, medium, high বদলে দেখো প্রতিটায় কোড কীভাবে বদলায়। প্রতিটা স্তরের সোর্স কোড দেখার বোতাম আছে, ওটাই আসল শিক্ষা।</p>
+</li>
+</ol>
+</div>
+<section class="quiz"><h2 id="quiz">ছোট্ট কুইজ: নিজেকে যাচাই করো</h2><p class="quiz-note">উত্তরে চাপ দাও। সঙ্গে সঙ্গে দেখবে ঠিক হলো কিনা, আর কেন।</p><div class="q"><p class="qt"><b>১.</b> নিচের কোনটা SQL ইনজেকশনের বিরুদ্ধে মূল আর নির্ভরযোগ্য প্রতিরক্ষা?</p><div class="opts"><button type="button" data-ok="0">উদ্ধৃতিচিহ্ন দেখলেই মুছে দেওয়া</button><button type="button" data-ok="0">সাইটের সামনে একটা WAF বসানো</button><button type="button" data-ok="1">প্যারামিটারাইজড কোয়েরি বা প্রিপেয়ার্ড স্টেটমেন্ট</button><button type="button" data-ok="0">ডেটাবেসের টেবিলের নাম অদ্ভুত রাখা</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> প্যারামিটারাইজড কোয়েরিতে কাঠামো আর তথ্য আলাদা যায়, তাই তথ্য কখনো হুকুম হয় না। WAF আর ইনপুট যাচাই বাড়তি স্তর, বদলি না।</p></div><div class="q"><p class="qt"><b>২.</b> একটা পাতা কোনো তথ্য বা ত্রুটি দেখায় না, কিন্তু শর্ত সত্য হলে উত্তর আসতে কয়েক সেকেন্ড দেরি হয়। এটা কোন ধরনের আক্রমণের ধারণা?</p><div class="opts"><button type="button" data-ok="1">সময়-ভিত্তিক ব্লাইন্ড SQL ইনজেকশন</button><button type="button" data-ok="0">UNION-ভিত্তিক SQL ইনজেকশন</button><button type="button" data-ok="0">ত্রুটি-ভিত্তিক SQL ইনজেকশন</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> ব্লাইন্ড ইনজেকশনে পাতা কিছু দেখায় না; সময়-ভিত্তিক রূপে দেরিটাই &quot;হ্যাঁ&quot; উত্তরের সংকেত। তাই &quot;পাতায় কিছু দেখা যায় না&quot; মানে নিরাপদ না।</p></div><div class="q"><p class="qt"><b>৩.</b> খদ্দের পণ্য দাম বা নাম অনুযায়ী সাজাতে চায়, আর কলামের নাম প্যারামিটার হিসেবে পাঠানো যায় না। নিরাপদ উপায় কী?</p><div class="opts"><button type="button" data-ok="0">খদ্দেরের লেখা কলামের নাম সরাসরি কোয়েরিতে বসানো</button><button type="button" data-ok="0">কলামের নাম থেকে স্পেস মুছে বসানো</button><button type="button" data-ok="1">আগে থেকে ঠিক করা অনুমোদিত তালিকা থেকে কলাম বেছে নেওয়া, তালিকার বাইরে কিছু এলে ডিফল্ট</button><button type="button" data-ok="0">সাজানোর সুবিধাটা বাদ দিয়ে দেওয়াই একমাত্র উপায়</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> অনুমোদিত তালিকায় শুধু প্রোগ্রামারের নিজের লেখা মানই কোয়েরিতে যায়, তাই ব্যবহারকারী কাঠামো বদলাতে পারে না।</p></div><p class="score" hidden></p></section>
+<div class="box sum">
+<p><span class="t">এই শাখার সারকথা</span></p>
+<ul>
+<li>SQL দিয়ে ডেটাবেসকে প্রশ্ন করা হয়: <code>SELECT ... FROM ... WHERE ...</code>। লেখা থাকে উদ্ধৃতিচিহ্নে, AND আগে খাটে, <code>--</code> মন্তব্য।</li>
+<li>ব্যবহারকারীর লেখা কোয়েরিতে <strong>জোড়া লাগালে</strong> তথ্য উপচে হুকুম হয়ে যায়: <code>1045 OR 1=1</code> সব অর্ডার দেখায়, <code>' OR '1'='1</code> লগইন এড়ায়।</li>
+<li>আক্রমণের রূপ: UNION, ত্রুটি-ভিত্তিক, ব্লাইন্ড (হ্যাঁ/না আর সময়), দ্বিতীয়-ধাপ। পাতায় কিছু না দেখালেও বিপদ থাকে।</li>
+<li>মূল সমাধান <strong>প্যারামিটারাইজড কোয়েরি</strong> (PDO, <code>$wpdb-&gt;prepare</code>, Python-এ <code>?</code> বা <code>%s</code>)। f-string বা <code>+</code> দিয়ে কোয়েরি কখনো না। ORM-এর কাঁচা SQL-এও প্যারামিটার।</li>
+<li>যা প্যারামিটার হয় না (কলাম, টেবিল, সাজানোর দিক), তার জন্য <strong>অনুমোদিত তালিকা</strong>।</li>
+<li>বাড়তি স্তর: ইনপুট যাচাই, ন্যূনতম অধিকারের ডেটাবেস ব্যবহারকারী, ত্রুটি বার্তা লুকানো, WAF, লগ। অনুশীলন শুধু নিজের খেলনা ডেটাবেস আর বৈধ ল্যাবে।</li>
+</ul>
+</div><div class="done-row"><button id="done-btn" data-slug="t-6-sqli" type="button">এই পাতা পড়া শেষ ✓</button></div><div class="pager"><a class="" href="t-5-wireshark.html"><small>← আগে</small>প্যাকেট ধরে দেখা</a><a class="next" href="t-7-xss.html"><small>পরে →</small>XSS আর ব্রাউজার</a></div></main></div>
+<script>
+(function(){
+  var KEY='lcs-done';
+  var BN=function(s){return String(s).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})};
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+  function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  function paint(){
+    var done=load();
+    document.querySelectorAll('[data-page]').forEach(function(a){
+      a.classList.toggle('done',done.indexOf(a.dataset.page)>=0)});
+    var b=document.getElementById('done-btn');
+    if(b){var on=done.indexOf(b.dataset.slug)>=0;
+      b.textContent=on?'✓ পড়া শেষ (আবার না-পড়া করতে চাপো)':'এই পাতা পড়া শেষ ✓';
+      b.classList.toggle('on',on)}
+    var bar=document.getElementById('prog-bar');
+    if(bar){var total=+bar.dataset.total,n=done.filter(function(s){return /^\d\d-/.test(s)}).length;
+      bar.style.width=Math.round(100*n/total)+'%';
+      document.getElementById('prog-text').textContent=BN(n+' / '+total)+' অধ্যায় শেষ';
+      var next=document.querySelector('[data-chapter]:not(.done)');
+      var go=document.getElementById('continue');
+      if(go&&next){go.href=next.getAttribute('href');go.querySelector('span').textContent=next.dataset.title;}
+      if(go&&!next){go.querySelector('span').textContent='সব অধ্যায় শেষ! এবার শাখাগুলো ঘুরে দেখো';go.href='#deep';}
+    }
+  }
+  var b=document.getElementById('done-btn');
+  if(b)b.onclick=function(){var d=load(),i=d.indexOf(b.dataset.slug);
+    if(i>=0)d.splice(i,1);else d.push(b.dataset.slug);save(d);paint();};
+  paint();
+  // quizzes
+  document.querySelectorAll('.quiz').forEach(function(sec){
+    var qs=sec.querySelectorAll('.q'),score=sec.querySelector('.score');
+    qs.forEach(function(q){
+      q.querySelectorAll('button').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          if(q.classList.contains('answered'))return;
+          q.classList.add('answered');
+          var right=btn.dataset.ok==='1';
+          q.classList.add(right?'right':'wrong');
+          btn.classList.add(right?'yes':'no');
+          q.querySelectorAll('button').forEach(function(o){o.disabled=true;if(o.dataset.ok==='1')o.classList.add('yes')});
+          var w=q.querySelector('.why');if(w)w.hidden=false;
+          var answered=sec.querySelectorAll('.q.answered').length;
+          if(score&&answered===qs.length){
+            var r=sec.querySelectorAll('.q.right').length;
+            score.hidden=false;
+            score.textContent=BN(qs.length)+'টির মধ্যে '+BN(r)+'টি ঠিক। '+(r===qs.length?'দারুণ! পুরো নম্বর।':(r>=qs.length/2?'ভালো হয়েছে। ভুলগুলোর ব্যাখ্যা আরেকবার পড়ে নাও।':'চিন্তা নেই, অধ্যায়টা আরেকবার চোখ বুলিয়ে আবার চেষ্টা করো।'));
+          }
+        });
+      });
+    });
+  });
+  // glossary search
+  var gs=document.getElementById('gsearch');
+  if(gs)gs.addEventListener('input',function(){
+    var v=gs.value.trim().toLowerCase(),shown=0;
+    document.querySelectorAll('.term').forEach(function(t){
+      var on=!v||t.textContent.toLowerCase().indexOf(v)>=0;t.hidden=!on;if(on)shown++});
+    document.getElementById('gcount').textContent=BN(shown)+'টি শব্দ';
+  });
+  var side=document.querySelector('nav.side');
+  document.querySelectorAll('nav.side a').forEach(function(a){a.addEventListener('click',function(){side&&side.classList.remove('open')})});
+})();
+</script>
+</body></html>

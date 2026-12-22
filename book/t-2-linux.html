@@ -1,0 +1,572 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linux কমান্ড লাইন: নিরাপত্তাকর্মীর হাতিয়ার · নাজমা খালার সাইবার পাঠশালা</title><meta name="description" content="বাংলায় গল্পে গল্পে সাইবার নিরাপত্তা শেখো, একদম শুরু থেকে">
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><a href="../index.html"><b>নাজমা খালার সাইবার পাঠশালা</b></a></div>
+<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="../index.html">নাজমা খালার <span>সাইবার</span> পাঠশালা</a><small>গল্পে গল্পে সাইবার নিরাপত্তা</small><ol><li><a data-page="index" href="index.html"><b></b><span>ভূমিকা</span></a></li>
+<li class="part">প্রথম ভাগ · ভিত্তি</li>
+<li><a data-page="01-security-ki" href="01-security-ki.html"><b>১</b><span>সাইবার নিরাপত্তা কী</span></a></li>
+<li><a data-page="02-password" href="02-password.html"><b>২</b><span>পাসওয়ার্ড আর MFA</span></a></li>
+<li><a data-page="03-phishing" href="03-phishing.html"><b>৩</b><span>ফিশিং আর প্রতারণা</span></a></li>
+<li class="part">দ্বিতীয় ভাগ · নেটওয়ার্ক</li>
+<li><a data-page="04-internet" href="04-internet.html"><b>৪</b><span>ইন্টারনেট কীভাবে চলে</span></a></li>
+<li><a data-page="05-network" href="05-network.html"><b>৫</b><span>নেটওয়ার্কের নিরাপত্তা</span></a></li>
+<li class="part">তৃতীয় ভাগ · ক্রিপ্টোগ্রাফি</li>
+<li><a data-page="06-crypto" href="06-crypto.html"><b>৬</b><span>ক্রিপ্টোগ্রাফি</span></a></li>
+<li><a data-page="07-https" href="07-https.html"><b>৭</b><span>HTTPS আর সার্টিফিকেট</span></a></li>
+<li class="part">চতুর্থ ভাগ · যন্ত্র আর অ্যাপ</li>
+<li><a data-page="08-device" href="08-device.html"><b>৮</b><span>যন্ত্রের নিরাপত্তা</span></a></li>
+<li><a data-page="09-malware" href="09-malware.html"><b>৯</b><span>ম্যালওয়্যার</span></a></li>
+<li><a data-page="10-web" href="10-web.html"><b>১০</b><span>ওয়েব অ্যাপের নিরাপত্তা</span></a></li>
+<li><a data-page="11-cloud" href="11-cloud.html"><b>১১</b><span>ক্লাউড আর ব্যাকআপ</span></a></li>
+<li class="part">পঞ্চম ভাগ · প্রতিরক্ষা</li>
+<li><a data-page="12-soc" href="12-soc.html"><b>১২</b><span>লগ, মনিটরিং আর SOC</span></a></li>
+<li><a data-page="13-incident" href="13-incident.html"><b>১৩</b><span>ইনসিডেন্ট রেসপন্স</span></a></li>
+<li><a data-page="14-risk-law" href="14-risk-law.html"><b>১৪</b><span>ঝুঁকি, নীতি আর আইন</span></a></li>
+<li class="part">ষষ্ঠ ভাগ · আক্রমণকারীর চোখে আর সামনের পথ</li>
+<li><a data-page="15-ethical-hacking" href="15-ethical-hacking.html"><b>১৫</b><span>এথিক্যাল হ্যাকিং</span></a></li>
+<li><a data-page="16-career" href="16-career.html"><b>১৬</b><span>ক্যারিয়ার</span></a></li>
+<li class="part deep">গভীরে যাও · বিস্তারিত শাখা</li>
+<li><a data-page="t-1-encoding" href="t-1-encoding.html"><b>◆</b><span>সংখ্যা আর এনকোডিং</span></a></li>
+<li><a data-page="t-2-linux" href="t-2-linux.html" aria-current="page"><b>◆</b><span>Linux কমান্ড লাইন</span></a></li>
+<li><a data-page="t-3-hash" href="t-3-hash.html"><b>◆</b><span>হ্যাশ আর পাসওয়ার্ড</span></a></li>
+<li><a data-page="t-4-rsa" href="t-4-rsa.html"><b>◆</b><span>পাবলিক কী-র অঙ্ক</span></a></li>
+<li><a data-page="t-5-wireshark" href="t-5-wireshark.html"><b>◆</b><span>প্যাকেট ধরে দেখা</span></a></li>
+<li><a data-page="t-6-sqli" href="t-6-sqli.html"><b>◆</b><span>SQL ইনজেকশন</span></a></li>
+<li><a data-page="t-7-xss" href="t-7-xss.html"><b>◆</b><span>XSS আর ব্রাউজার</span></a></li>
+<li><a data-page="t-8-mobile" href="t-8-mobile.html"><b>◆</b><span>মোবাইল নিরাপত্তা</span></a></li>
+<li><a data-page="t-9-wireless-iot" href="t-9-wireless-iot.html"><b>◆</b><span>ওয়্যারলেস আর IoT</span></a></li>
+<li><a data-page="t-10-forensics" href="t-10-forensics.html"><b>◆</b><span>ডিজিটাল ফরেনসিক</span></a></li>
+<li><a data-page="t-11-threat-model" href="t-11-threat-model.html"><b>◆</b><span>থ্রেট মডেলিং</span></a></li>
+<li><a data-page="t-12-privacy" href="t-12-privacy.html"><b>◆</b><span>গোপনীয়তা ও পদচিহ্ন</span></a></li>
+<li><a data-page="t-13-ai-security" href="t-13-ai-security.html"><b>◆</b><span>AI আর নিরাপত্তা</span></a></li>
+<li><a data-page="t-14-secure-code" href="t-14-secure-code.html"><b>◆</b><span>নিরাপদ কোড</span></a></li></ol>
+<p class="side-links"><a href="../index.html">⌂ মূল পাতা</a><a href="glossary.html">📚 শব্দের মানে</a><a href="quiz.html">✏️ সব কুইজ এক জায়গায়</a><a href="https://github.com/anjananoup/LearningCyberSecurity">GitHub</a></p></nav>
+<main><div class="kicker">গভীরে যাও · শাখা ২</div><h1>Linux কমান্ড লাইন: নিরাপত্তাকর্মীর হাতিয়ার</h1><p class="subtitle">ফাইল, অনুমতি, ইউজার, লগ আর SSH: টার্মিনালে প্রথম পা</p><p class="backlinks">যুক্ত অধ্যায়: <a href="08-device.html">অধ্যায় ৮: যন্ত্রের নিরাপত্তা</a> · <a href="12-soc.html">অধ্যায় ১২: লগ, মনিটরিং আর SOC</a> · <a href="15-ethical-hacking.html">অধ্যায় ১৫: এথিক্যাল হ্যাকিং</a></p><div class="box sum">
+<p><span class="t">এই পাতা কাদের জন্য</span></p>
+<p><a href="08-device.html">অধ্যায় ৮</a> পড়া থাকলে ভালো (অ্যাকাউন্ট আর ন্যূনতম অধিকার), <a href="06-crypto.html">অধ্যায় ৬</a>-এর পাবলিক-প্রাইভেট কী মনে থাকলে আরও ভালো। আগে থেকে প্রোগ্রামিং বা Linux জানার দরকার নেই। শিখবে: নিরাপদে Linux কোথায় চালাবে, টার্মিনালের মূল কমান্ড, ফাইলের অনুমতি (<code>rwx</code>, <code>chmod</code>), ইউজার আর <code>sudo</code>, প্রসেস দেখা, লগ ফাইল থেকে সন্দেহজনক লগইন খুঁজে বের করা, আপডেট, আর পাসওয়ার্ড ছাড়া SSH কী দিয়ে লগইন। পড়তে আর হাতে-কলমে করতে লাগবে ৪০ মিনিট।</p>
+</div>
+<p>মিতুর অফিস থেকে ফেরার পর শিউলির মাথায় একটাই চিন্তা। SOC-এর বড় পর্দায় সে দেখেছিল কালো জানালায় সাদা অক্ষর দ্রুত গড়িয়ে যাচ্ছে, আর মিতু কয়েকটা শব্দ টাইপ করেই হাজার লাইনের মধ্যে থেকে একটা সন্দেহজনক লগইন খুঁজে বের করে ফেলছে।</p>
+<p>"আপু, ওই কালো জানালাটা কী? আমাকে শেখাবে?"</p>
+<p>মিতু হাসল। "ওটা Linux-এর টার্মিনাল। শুনতে ভয়ের লাগে, আসলে একটা চিঠি লেখার মতো: তুমি কম্পিউটারকে লিখে নির্দেশ দাও, সে লিখে উত্তর দেয়। শনিবার তোমার ল্যাপটপ নিয়ে এসো।"</p>
+<h2 id="linux">কেন নিরাপত্তার মানুষ Linux শেখে</h2>
+<p><strong>Linux</strong> হলো একটা বিনামূল্যের, ওপেন সোর্স অপারেটিং সিস্টেম পরিবার। Ubuntu, Debian, Fedora, এগুলো সবাই Linux-এর একেকটা সংস্করণ, যাকে বলে <strong>ডিস্ট্রিবিউশন</strong> <em>(Distribution)</em> বা ডিস্ট্রো।</p>
+<table>
+<thead>
+<tr>
+<th>কারণ</th>
+<th>ব্যাখ্যা</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ইন্টারনেটের বেশির ভাগ সার্ভার Linux-এ চলে</td>
+<td>খালার ওয়েবসাইট যে হোস্টিংয়ে, সেটাও খুব সম্ভবত Linux। সার্ভার রক্ষা করতে হলে সার্ভারের ভাষা জানতে হয়।</td>
+</tr>
+<tr>
+<td>লগ পড়া আর বিশ্লেষণ</td>
+<td>কয়েকটা কমান্ড জুড়ে লাখ লাইনের লগ থেকে দরকারি লাইন বের করা যায়</td>
+</tr>
+<tr>
+<td>নিরাপত্তার টুলগুলো</td>
+<td>Wireshark, nmap-এর মতো অনেক টুল Linux-এ সবচেয়ে স্বাভাবিকভাবে চলে, অনেক কিছু শুধু কমান্ড লাইনেই</td>
+</tr>
+<tr>
+<td>স্বয়ংক্রিয় করা</td>
+<td>একই কাজ রোজ করতে হলে কমান্ডগুলো একটা ফাইলে লিখে রাখা যায়</td>
+</tr>
+<tr>
+<td>ভেতরটা দেখা যায়</td>
+<td>সবকিছু ফাইল আর লেখা, তাই সিস্টেম কী করছে বোঝা সহজ</td>
+</tr>
+</tbody>
+</table>
+<p>নিরাপত্তার জন্য বিশেষভাবে সাজানো কিছু ডিস্ট্রোও আছে, যেমন Kali Linux। কিন্তু শুরুতে সাধারণ Ubuntu-ই সবচেয়ে ভালো। আগে গাড়ি চালানো শেখো, তারপর রেসিং কার।</p>
+<h2 id="linux_1">নিরাপদে Linux চালানোর তিন উপায়</h2>
+<p>নিজের ল্যাপটপের Windows মুছে ফেলার কোনো দরকার নেই।</p>
+<table>
+<thead>
+<tr>
+<th>উপায়</th>
+<th>কী</th>
+<th>কার জন্য</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>WSL</strong> <em>(Windows Subsystem for Linux)</em></td>
+<td>Windows-এর ভেতরেই Linux চালানো, মাইক্রোসফটের নিজস্ব সুবিধা</td>
+<td>Windows ব্যবহারকারী, সবচেয়ে সহজ শুরু</td>
+</tr>
+<tr>
+<td><strong>ভার্চুয়াল মেশিন</strong> <em>(Virtual Machine)</em></td>
+<td>VirtualBox-এর মতো সফটওয়্যার দিয়ে কম্পিউটারের ভেতরে আলাদা একটা "কম্পিউটার"</td>
+<td>যারা পুরো আলাদা, ভাঙলেও ক্ষতি নেই এমন ল্যাব চায় (<a href="15-ethical-hacking.html">অধ্যায় ১৫</a>)</td>
+</tr>
+<tr>
+<td><strong>লাইভ USB</strong></td>
+<td>পেনড্রাইভ থেকে সরাসরি Linux চালু, হার্ড ডিস্কে কিছু না বসিয়ে</td>
+<td>একবার চেখে দেখতে চাইলে</td>
+</tr>
+</tbody>
+</table>
+<p>শিউলির ল্যাপটপে Windows 11। মিতু তাকে Windows-এর PowerShell <strong>অ্যাডমিন হিসেবে</strong> খুলে লিখতে বলল:</p>
+<pre><code class="language-text">wsl --install
+</code></pre>
+<p>রিস্টার্টের পর Ubuntu চালু হলো, একটা ইউজার নাম আর পাসওয়ার্ড চাইল। শিউলি দিল ইউজার নাম <code>shiuli</code>। এই পাসওয়ার্ড Linux-এর ভেতরের, পরে <code>sudo</code>-র জন্য লাগবে, তাই ভুলে যাওয়া চলবে না।</p>
+<h2 id="_1">টার্মিনালে প্রথম পা</h2>
+<p>পর্দায় এল:</p>
+<pre><code class="language-text">shiuli@laptop:~$
+</code></pre>
+<p>এটাকে বলে <strong>প্রম্পট</strong> <em>(Prompt)</em>। মানে: ইউজার <code>shiuli</code>, কম্পিউটারের নাম <code>laptop</code>, এখন আছ <code>~</code> ফোল্ডারে (নিজের হোম ফোল্ডারের ডাকনাম), আর <code>$</code> মানে সাধারণ ইউজার। এর পরে যা টাইপ করবে, Enter চাপলে সেটাই নির্দেশ। এই পাতার বাকি উদাহরণে প্রম্পট বাদ দিয়ে শুধু কমান্ড লিখব।</p>
+<table>
+<thead>
+<tr>
+<th>কমান্ড</th>
+<th>কী করে</th>
+<th>মনে রাখার উপায়</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pwd</code></td>
+<td>এখন কোন ফোল্ডারে আছি</td>
+<td><em>print working directory</em></td>
+</tr>
+<tr>
+<td><code>ls</code></td>
+<td>ফোল্ডারে কী আছে</td>
+<td><em>list</em></td>
+</tr>
+<tr>
+<td><code>ls -l</code></td>
+<td>বিস্তারিত তালিকা: অনুমতি, মালিক, আকার, তারিখ</td>
+<td><em>long</em></td>
+</tr>
+<tr>
+<td><code>ls -a</code></td>
+<td>লুকানো ফাইলসহ (যাদের নাম <code>.</code> দিয়ে শুরু)</td>
+<td><em>all</em></td>
+</tr>
+<tr>
+<td><code>cd ফোল্ডার</code></td>
+<td>ফোল্ডারে ঢোকা; <code>cd ..</code> এক ধাপ ওপরে; <code>cd ~</code> বাড়ি ফেরা</td>
+<td><em>change directory</em></td>
+</tr>
+<tr>
+<td><code>mkdir নাম</code></td>
+<td>নতুন ফোল্ডার</td>
+<td><em>make directory</em></td>
+</tr>
+<tr>
+<td><code>cat ফাইল</code></td>
+<td>ছোট ফাইল পুরোটা দেখানো</td>
+<td><em>concatenate</em></td>
+</tr>
+<tr>
+<td><code>less ফাইল</code></td>
+<td>বড় ফাইল পাতা পাতা দেখা; <code>q</code> চাপলে বের হবে</td>
+<td></td>
+</tr>
+<tr>
+<td><code>head</code> / <code>tail</code></td>
+<td>ফাইলের শুরুর বা শেষের ১০ লাইন</td>
+<td></td>
+</tr>
+<tr>
+<td><code>cp</code>, <code>mv</code></td>
+<td>কপি, সরানো বা নাম বদল</td>
+<td><em>copy, move</em></td>
+</tr>
+<tr>
+<td><code>rm ফাইল</code></td>
+<td>মুছে ফেলা</td>
+<td><em>remove</em></td>
+</tr>
+<tr>
+<td><code>man কমান্ড</code></td>
+<td>কমান্ডের ব্যবহারবিধি; <code>q</code> চাপলে বের হবে</td>
+<td><em>manual</em></td>
+</tr>
+</tbody>
+</table>
+<div class="box warn">
+<p><span class="t">সাবধান: <code>rm</code>-এর কোনো রিসাইকেল বিন নেই</span></p>
+<p>Windows-এ মুছলে ফাইল রিসাইকেল বিনে যায়। Linux টার্মিনালে <code>rm</code> দিয়ে মুছলে সাধারণত সোজা চলে যায়। বিশেষ করে <code>rm -r</code> (ফোল্ডারসহ ভেতরের সব) আর <code>sudo</code>-র সঙ্গে খুব সাবধান। ইন্টারনেটে কেউ "এই কমান্ডটা চালাও, সমস্যা ঠিক হয়ে যাবে" বললে আগে বুঝে নাও কমান্ডটা কী করে। না বুঝে কারও দেওয়া কমান্ড চালানো আর না পড়ে কাগজে সই করা একই জিনিস।</p>
+</div>
+<h3 id="linux-">Linux-এর ফোল্ডারগুলো কোথায় কী</h3>
+<p>Linux-এ সবকিছু শুরু হয় একটা মূল ফোল্ডার <code>/</code> থেকে, যাকে বলে <strong>রুট ডিরেক্টরি</strong>। Windows-এর মতো <code>C:</code> বা <code>D:</code> নেই।</p>
+<table>
+<thead>
+<tr>
+<th>ফোল্ডার</th>
+<th>কী থাকে</th>
+<th>নিরাপত্তার চোখে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/home/shiuli</code></td>
+<td>শিউলির নিজের ফাইল</td>
+<td>প্রত্যেক ইউজারের নিজের ঘর</td>
+</tr>
+<tr>
+<td><code>/etc</code></td>
+<td>সিস্টেমের সেটিং ফাইল</td>
+<td>এখানে বদল মানে সিস্টেমের আচরণ বদল</td>
+</tr>
+<tr>
+<td><code>/var/log</code></td>
+<td>লগ ফাইল</td>
+<td>পাহারাদারের খাতা</td>
+</tr>
+<tr>
+<td><code>/tmp</code></td>
+<td>সাময়িক ফাইল</td>
+<td>সবাই লিখতে পারে, তাই আক্রমণকারীরাও প্রায়ই এখানে ফাইল রাখে</td>
+</tr>
+<tr>
+<td><code>/root</code></td>
+<td>root ইউজারের ঘর</td>
+<td>সাধারণ ইউজার ঢুকতে পারে না</td>
+</tr>
+<tr>
+<td><code>/usr/bin</code></td>
+<td>প্রোগ্রাম</td>
+<td>সাধারণত শুধু root বদলাতে পারে</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_2">ফাইলের অনুমতি: কে পড়বে, কে লিখবে, কে চালাবে</h2>
+<p>শিউলি একটা ফোল্ডার বানিয়ে ভেতরে একটা ফাইল রাখল, তারপর <code>ls -l</code> চালাল:</p>
+<pre><code class="language-text">-rw-r----- 1 shiuli shiuli 1240 Dec 20 10:15 orders.csv
+</code></pre>
+<p>এই একটা লাইনেই অনেক তথ্য। সবচেয়ে জরুরি প্রথম দশটা অক্ষর।</p>
+<figure>
+<svg viewBox="0 0 600 250" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
+<g font-family="monospace" font-size="26" text-anchor="middle">
+<text x="80" y="60" fill="#5b6b67">-</text>
+<text x="140" y="60" fill="#1d4e89">r</text><text x="175" y="60" fill="#1d4e89">w</text><text x="210" y="60" fill="#1d4e89">-</text>
+<text x="290" y="60" fill="#2e8b57">r</text><text x="325" y="60" fill="#2e8b57">-</text><text x="360" y="60" fill="#2e8b57">-</text>
+<text x="440" y="60" fill="#c0561f">-</text><text x="475" y="60" fill="#c0561f">-</text><text x="510" y="60" fill="#c0561f">-</text>
+</g>
+<rect x="120" y="72" width="110" height="6" fill="#1d4e89"/>
+<rect x="270" y="72" width="110" height="6" fill="#2e8b57"/>
+<rect x="420" y="72" width="110" height="6" fill="#c0561f"/>
+<text x="80" y="105" text-anchor="middle" fill="#5b6b67">ধরন</text>
+<text x="80" y="125" text-anchor="middle" fill="#5b6b67">- ফাইল</text>
+<text x="80" y="145" text-anchor="middle" fill="#5b6b67">d ফোল্ডার</text>
+<text x="175" y="105" text-anchor="middle" fill="#1d4e89" font-weight="700">মালিক (u)</text>
+<text x="175" y="125" text-anchor="middle" fill="#1f2d2b">shiuli</text>
+<text x="175" y="145" text-anchor="middle" fill="#1f2d2b">পড়া + লেখা</text>
+<text x="325" y="105" text-anchor="middle" fill="#2e8b57" font-weight="700">গ্রুপ (g)</text>
+<text x="325" y="125" text-anchor="middle" fill="#1f2d2b">গ্রুপের সদস্য</text>
+<text x="325" y="145" text-anchor="middle" fill="#1f2d2b">শুধু পড়া</text>
+<text x="475" y="105" text-anchor="middle" fill="#c0561f" font-weight="700">বাকি সবাই (o)</text>
+<text x="475" y="125" text-anchor="middle" fill="#1f2d2b">অন্য যেকোনো ইউজার</text>
+<text x="475" y="145" text-anchor="middle" fill="#1f2d2b">কিছুই না</text>
+<rect x="100" y="175" width="440" height="60" rx="8" fill="#e8eef7"/>
+<text x="320" y="200" text-anchor="middle" fill="#1f2d2b">r = পড়া = ৪ · w = লেখা = ২ · x = চালানো = ১</text>
+<text x="320" y="222" text-anchor="middle" fill="#1d4e89" font-weight="700">rw- = ৪+২ = ৬ · r-- = ৪ · --- = ০ · তাই 640</text>
+</svg>
+<figcaption>অনুমতির দশ অক্ষর: প্রথমটা ধরন, তারপর তিন অক্ষর করে মালিক, গ্রুপ আর বাকি সবার জন্য।</figcaption>
+</figure>
+
+<p>তিনটা অনুমতি, তিন দল মানুষের জন্য:</p>
+<ul>
+<li><code>r</code> <em>(read)</em>: পড়া। ফোল্ডারের বেলায় ভেতরের তালিকা দেখা।</li>
+<li><code>w</code> <em>(write)</em>: লেখা বা বদলানো। ফোল্ডারের বেলায় ভেতরে ফাইল বানানো বা মোছা।</li>
+<li><code>x</code> <em>(execute)</em>: প্রোগ্রাম হিসেবে চালানো। ফোল্ডারের বেলায় ভেতরে ঢোকা।</li>
+</ul>
+<blockquote>
+<p>মিতু বলল, "দোকানের আলমারির মতো ভাবো। মালিকের কাছে খোলার আর জিনিস রাখার চাবি, কর্মচারীরা কাচের ভেতর দিয়ে দেখতে পারে কিন্তু খুলতে পারে না, আর বাইরের লোক আলমারির কাছেই আসতে পারে না।"</p>
+</blockquote>
+<p>অনুমতি বদলায় <code>chmod</code> <em>(change mode)</em>। সংখ্যা দিয়ে লেখাই সবচেয়ে প্রচলিত: প্রতিটা দলের জন্য r=4, w=2, x=1 যোগ করো।</p>
+<table>
+<thead>
+<tr>
+<th>সংখ্যা</th>
+<th>অক্ষরে</th>
+<th>কখন</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>600</code></td>
+<td><code>rw-------</code></td>
+<td>শুধু মালিক পড়বে-লিখবে: গোপন ফাইল, SSH-এর প্রাইভেট কী</td>
+</tr>
+<tr>
+<td><code>640</code></td>
+<td><code>rw-r-----</code></td>
+<td>মালিক লিখবে, গ্রুপ পড়বে, বাকিরা কিছু না</td>
+</tr>
+<tr>
+<td><code>644</code></td>
+<td><code>rw-r--r--</code></td>
+<td>সবাই পড়তে পারবে, শুধু মালিক বদলাবে: সাধারণ ওয়েবপাতা</td>
+</tr>
+<tr>
+<td><code>755</code></td>
+<td><code>rwxr-xr-x</code></td>
+<td>সবাই চালাতে পারবে, শুধু মালিক বদলাবে: প্রোগ্রাম, ফোল্ডার</td>
+</tr>
+<tr>
+<td><code>777</code></td>
+<td><code>rwxrwxrwx</code></td>
+<td>সবাই সব পারে: প্রায় সব সময় ভুল আর বিপজ্জনক</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">chmod 600 secret.txt
+ls -l secret.txt
+</code></pre>
+<p>ফাইলের মালিক বদলায় <code>chown</code> <em>(change owner)</em>, সাধারণত <code>sudo</code> লাগে।</p>
+<div class="box think">
+<p><span class="t">নিজে ভাবো</span></p>
+<p>তানভীরের মতো একজন ডেভেলপার বলল, "ওয়েবসাইটের ফোল্ডারে ছবি আপলোড হচ্ছিল না, তাই পুরো ফোল্ডার <code>chmod -R 777</code> করে দিয়েছি, এখন সব চলে।" কেন এটা খারাপ সমাধান, আর <code>rwxr-x---</code> কোন সংখ্যা?</p>
+<details>
+<summary>উত্তর দেখো</summary>
+<p><code>777</code> মানে সার্ভারের যেকোনো ইউজার বা প্রোগ্রাম সেই ফোল্ডারের ফাইল বদলাতে পারবে। ওয়েবসাইটের কোনো দুর্বল প্লাগইন দিয়ে কেউ ঢুকলে সে সহজেই সাইটের ফাইলে ক্ষতিকর কোড বসাতে পারবে। ঠিক সমাধান হলো খুঁজে বের করা কোন ইউজার হিসেবে ওয়েব সার্ভার চলে, আর শুধু সেই ইউজার বা গ্রুপকে শুধু আপলোড ফোল্ডারে লেখার অনুমতি দেওয়া। এটাই ন্যূনতম অধিকার।</p>
+<p><code>rwxr-x---</code> = (৪+২+১)(৪+০+১)(০+০+০) = <strong>750</strong>।</p>
+</details>
+</div>
+<h2 id="root-sudo">ইউজার, root আর sudo</h2>
+<p>Linux-এ সবচেয়ে ক্ষমতাবান ইউজারের নাম <strong>root</strong>, যে সব ফাইল পড়তে-বদলাতে পারে, যেকোনো প্রোগ্রাম চালাতে পারে। Windows-এর অ্যাডমিনের চেয়েও বেশি ক্ষমতা। root-এর প্রম্পটে <code>$</code>-এর বদলে থাকে <code>#</code>।</p>
+<p>প্রতিদিন root হিসেবে কাজ করা বিপজ্জনক, ঠিক <a href="08-device.html">অধ্যায় ৮</a>-এর মতো। তাই সাধারণ ইউজার হিসেবে কাজ করো, আর শুধু দরকারি একটা কমান্ড root-এর ক্ষমতায় চালাতে আগে লেখো <code>sudo</code> <em>(superuser do)</em>:</p>
+<pre><code class="language-text">whoami
+id
+sudo apt update
+</code></pre>
+<p><code>whoami</code> দেখায় তুমি কে, <code>id</code> দেখায় কোন কোন গ্রুপে আছ। <code>sudo</code> প্রথমবার তোমার নিজের পাসওয়ার্ড চাইবে, root-এর নয়। আর সিস্টেম খাতায় লিখে রাখবে কে কখন কোন কমান্ড <code>sudo</code> দিয়ে চালাল। একটু পরে লগে আমরা এমন একটা লাইন দেখব।</p>
+<h3 id="_3">পাসওয়ার্ড কোথায় থাকে</h3>
+<pre><code class="language-text">cat /etc/passwd
+sudo cat /etc/shadow
+</code></pre>
+<p><code>/etc/passwd</code>-এ সব ইউজারের তালিকা, যা সবাই পড়তে পারে। কিন্তু পাসওয়ার্ড সেখানে নেই। পাসওয়ার্ডের <strong>হ্যাশ</strong> থাকে <code>/etc/shadow</code> ফাইলে, যা শুধু root পড়তে পারে। প্রথম কমান্ডটা সাধারণ ইউজার হিসেবেই চলবে, দ্বিতীয়টা <code>sudo</code> ছাড়া চলবে না: অনুমতির ব্যবস্থা নিজের চোখে দেখো। হ্যাশ কী আর কেন পাসওয়ার্ড এভাবে রাখা হয়, তা পাবে <a href="t-3-hash.html">শাখা: হ্যাশ</a>-এ।</p>
+<h2 id="_4">প্রসেস: এখন কী কী চলছে</h2>
+<p>চলমান প্রতিটা প্রোগ্রামকে বলে <strong>প্রসেস</strong> <em>(Process)</em>। প্রত্যেকটার একটা নম্বর থাকে, <strong>PID</strong> <em>(Process ID)</em>।</p>
+<table>
+<thead>
+<tr>
+<th>কমান্ড</th>
+<th>কী করে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ps aux</code></td>
+<td>সব প্রসেসের তালিকা: কোন ইউজার, PID, কতটা CPU আর মেমরি, কোন কমান্ড</td>
+</tr>
+<tr>
+<td><code>top</code></td>
+<td>চলমান তালিকা, কে বেশি খাটছে; <code>q</code> চাপলে বের হবে</td>
+</tr>
+<tr>
+<td><code>kill PID</code></td>
+<td>একটা প্রসেস বন্ধ করতে বলা</td>
+</tr>
+</tbody>
+</table>
+<p>নিরাপত্তার চোখে প্রশ্ন: এমন কোনো প্রসেস চলছে কি, যার নাম অচেনা, যে অস্বাভাবিক CPU খাচ্ছে (হয়তো লুকিয়ে ক্রিপ্টো-মাইনিং), বা যে <code>/tmp</code> থেকে চলছে? <a href="09-malware.html">অধ্যায় ৯</a>-এর "যন্ত্র হঠাৎ খুব স্লো" লক্ষণের কারণ খুঁজতে এটাই প্রথম জায়গা।</p>
+<h2 id="_5">লগ পড়া: হাজার লাইনে একটা সন্দেহ</h2>
+<p>এবার আসল মজা। Ubuntu আর Debian-এ লগইন আর <code>sudo</code>-র খবর সাধারণত লেখা হয় <code>/var/log/auth.log</code> ফাইলে। অনেক নতুন সিস্টেমে লগ রাখে <code>systemd</code>-এর journal, যা পড়া যায় <code>journalctl</code> দিয়ে। WSL-এ এসব লগ হয়তো খালি থাকবে, কারণ সেখানে কেউ বাইরে থেকে লগইন করে না। তাই আমরা নিজেরাই একটা নমুনা লগ বানাব।</p>
+<div class="box lab">
+<p><span class="t">হাতে-কলমে: নমুনা লগ বানিয়ে বিশ্লেষণ (১৫ মিনিট)</span></p>
+<p>নিজের Linux-এ (WSL বা VM) এই পুরোটা কপি করে টার্মিনালে বসাও। এটা <code>auth-sample.log</code> নামে একটা ফাইল বানাবে। IP ঠিকানাগুলো নথিপত্রে উদাহরণের জন্য সংরক্ষিত, কারও আসল ঠিকানা নয়।</p>
+<pre><code class="language-bash">cat &gt; auth-sample.log &lt;&lt;'EOF'
+Dec 20 02:14:07 shop-server sshd[1201]: Failed password for invalid user admin from 203.0.113.45 port 51122 ssh2
+Dec 20 02:14:09 shop-server sshd[1201]: Failed password for root from 203.0.113.45 port 51130 ssh2
+Dec 20 02:14:12 shop-server sshd[1203]: Failed password for root from 203.0.113.45 port 51144 ssh2
+Dec 20 02:15:40 shop-server sshd[1210]: Failed password for invalid user test from 198.51.100.77 port 60211 ssh2
+Dec 20 02:15:43 shop-server sshd[1210]: Failed password for invalid user oracle from 198.51.100.77 port 60219 ssh2
+Dec 20 02:16:01 shop-server sshd[1214]: Failed password for root from 203.0.113.45 port 51190 ssh2
+Dec 20 09:02:11 shop-server sshd[1302]: Accepted publickey for mitu from 192.0.2.10 port 40022 ssh2
+Dec 20 09:05:30 shop-server sudo:     mitu : TTY=pts/0 ; PWD=/home/mitu ; USER=root ; COMMAND=/usr/bin/apt update
+EOF
+</code></pre>
+<p>এবার একটা একটা করে চালাও:</p>
+<pre><code class="language-bash">grep &quot;Failed password&quot; auth-sample.log
+grep -c &quot;Failed password&quot; auth-sample.log
+grep &quot;Accepted&quot; auth-sample.log
+grep &quot;Failed password&quot; auth-sample.log | awk '{print $(NF-3)}' | sort | uniq -c | sort -nr
+</code></pre>
+<p>শেষ কমান্ডের ফল আসবে:</p>
+<pre><code class="language-text">      4 203.0.113.45
+      2 198.51.100.77
+</code></pre>
+</div>
+<p>কী হলো, ধাপে ধাপে:</p>
+<ul>
+<li><code>grep "লেখা" ফাইল</code> শুধু সেই লাইনগুলো দেখায় যেখানে লেখাটা আছে। হাজার লাইনের ভিড়ে চালুনির মতো।</li>
+<li><code>grep -c</code> শুধু গুনে দেয়: ৬টা ব্যর্থ চেষ্টা।</li>
+<li><code>|</code> চিহ্নের নাম <strong>পাইপ</strong> <em>(Pipe)</em>। এক কমান্ডের ফল পরের কমান্ডে পাঠায়, কারখানার কনভেয়র বেল্টের মতো।</li>
+<li><code>awk '{print $(NF-3)}'</code> প্রতিটা লাইন শব্দে ভাগ করে শেষ থেকে চতুর্থ শব্দটা দেয়। আমাদের লাইনের শেষটা "from IP port নম্বর ssh2", তাই সেটাই IP।</li>
+<li><code>sort</code> সাজায়, <code>uniq -c</code> একই রকম পাশাপাশি লাইন গুনে একটা করে দেখায়, শেষে <code>sort -nr</code> বড় সংখ্যা ওপরে আনে।</li>
+</ul>
+<p>ফল পড়ো: রাত দুটোর দিকে দুটো ঠিকানা থেকে মিনিট দুয়েকের মধ্যে ছয়বার ভুল পাসওয়ার্ড, <code>root</code>, <code>admin</code>, <code>test</code>, <code>oracle</code> এর মতো চেনা নাম আন্দাজ করে। এটা স্বয়ংক্রিয় <strong>পাসওয়ার্ড আন্দাজের আক্রমণ</strong> (<a href="02-password.html">অধ্যায় ২</a>)। আর সকাল নয়টায় মিতু ঢুকেছে <strong>পাসওয়ার্ডে নয়, পাবলিক কী দিয়ে</strong> (<code>Accepted publickey</code>), তারপর <code>sudo</code> দিয়ে আপডেট চালিয়েছে। শেষ লাইনটা দেখাচ্ছে <code>sudo</code> কীভাবে খাতায় সব লিখে রাখে।</p>
+<p><a href="12-soc.html">অধ্যায় ১২</a>-এর SIEM আসলে এই কাজটাই করে, শুধু লাখো যন্ত্রের লগে, স্বয়ংক্রিয়ভাবে, আর নিয়ম মিলে গেলে সতর্কবার্তা বাজিয়ে।</p>
+<div class="box think">
+<p><span class="t">নিজে ভাবো</span></p>
+<p><code>auth-sample.log</code> থেকে কোন কোন ইউজার নাম দিয়ে আন্দাজ করা হয়েছে, আর প্রতিটা কতবার, তা বের করার একটা কমান্ড লেখো। ইঙ্গিত: <code>grep -o</code> শুধু মিলে যাওয়া অংশটুকু দেখায়।</p>
+<details>
+<summary>উত্তর দেখো</summary>
+<p>অস্তিত্বহীন ইউজারের জন্য:</p>
+<pre><code class="language-bash">grep -o &quot;invalid user [a-z]*&quot; auth-sample.log | sort | uniq -c
+</code></pre>
+<p>ফল: <code>admin</code>, <code>oracle</code>, <code>test</code> একবার করে। আর <code>root</code>-এর জন্য আলাদা করে <code>grep -c "Failed password for root" auth-sample.log</code> দেবে ৩। শিক্ষা: আক্রমণকারী সবচেয়ে বেশি চেষ্টা করেছে <code>root</code>-এ, তাই অনেক সার্ভারে SSH দিয়ে সরাসরি root লগইন বন্ধ রাখা হয়।</p>
+</details>
+</div>
+<p>চলমান লগে নতুন লাইন আসার সঙ্গে সঙ্গে দেখতে চাইলে ব্যবহার করা হয় <code>tail -f ফাইল</code> (বের হতে Ctrl + C)। আসল সার্ভারে লগ পড়তে সাধারণত <code>sudo</code> লাগে, কারণ লগে সংবেদনশীল তথ্য থাকে।</p>
+<h2 id="_6">আপডেট: এক লাইনে সব</h2>
+<p><a href="08-device.html">অধ্যায় ৮</a>-এর আপডেটের শিক্ষা Linux-এ আরও সহজ। Ubuntu আর Debian-এ সব প্রোগ্রাম আর সিস্টেম একসঙ্গে আপডেট হয় <strong>প্যাকেজ ম্যানেজার</strong> <em>(Package Manager)</em> <code>apt</code> দিয়ে:</p>
+<pre><code class="language-bash">sudo apt update
+sudo apt upgrade
+</code></pre>
+<p>প্রথম লাইন খবর আনে কোন প্যাকেজের নতুন সংস্করণ আছে, দ্বিতীয় লাইন সেগুলো বসায়। প্যাকেজ আসে ডিস্ট্রোর অফিশিয়াল ভান্ডার <em>(Repository)</em> থেকে, যেখানে সই করা প্যাকেজ থাকে। অচেনা ওয়েবসাইট থেকে স্ক্রিপ্ট নামিয়ে সরাসরি চালানো, বা অচেনা ভান্ডার যোগ করা, Windows-এ অচেনা <code>.exe</code> চালানোর মতোই ঝুঁকির।</p>
+<h2 id="ssh">SSH: দূরের সার্ভারে নিরাপদে ঢোকা</h2>
+<p>খালার ওয়েবসাইট যদি কখনো নিজের ভাড়া সার্ভারে চলে (<a href="11-cloud.html">অধ্যায় ১১</a>-এর IaaS), সেখানে কাজ করতে হবে দূর থেকে। এর জন্য ব্যবহার হয় <strong>SSH</strong> <em>(Secure Shell)</em>: নেটওয়ার্কের ওপর এনক্রিপ্ট করা টার্মিনাল, সাধারণত port <code>22</code>-এ।</p>
+<pre><code class="language-text">ssh mitu@server-er-thikana
+</code></pre>
+<p>পাসওয়ার্ড দিয়ে SSH লগইন করা যায়, কিন্তু ওপরের লগেই দেখলে, ইন্টারনেটের স্বয়ংক্রিয় প্রোগ্রাম সারাক্ষণ পাসওয়ার্ড আন্দাজ করছে। তার চেয়ে ভালো <strong>SSH কী</strong> দিয়ে লগইন, যা <a href="06-crypto.html">অধ্যায় ৬</a>-এর পাবলিক-প্রাইভেট কী জোড়ার সরাসরি ব্যবহার।</p>
+<pre><code class="language-bash">ssh-keygen -t ed25519
+</code></pre>
+<p>এটা তোমার কম্পিউটারে দুটো ফাইল বানায় (সাধারণত <code>~/.ssh</code> ফোল্ডারে):</p>
+<ul>
+<li><code>id_ed25519</code>: <strong>প্রাইভেট কী</strong>। এটা তোমার চাবি, কাউকে দেবে না, কোথাও আপলোড করবে না। কী বানানোর সময় একটা পাসফ্রেজ দিয়ে রাখো, যাতে ফাইল চুরি হলেও সরাসরি কাজে না লাগে।</li>
+<li><code>id_ed25519.pub</code>: <strong>পাবলিক কী</strong>। এটা তালা, যা সার্ভারে লাগানো যায়, কেউ দেখলেও ক্ষতি নেই।</li>
+</ul>
+<p>পাবলিক কী সার্ভারে নিজের অ্যাকাউন্টের <code>~/.ssh/authorized_keys</code> ফাইলে বসাতে হয়, যার একটা সহজ উপায় <code>ssh-copy-id mitu@server-er-thikana</code>। এরপর লগইনের সময় সার্ভার একটা ধাঁধা পাঠায়, যা শুধু প্রাইভেট কী দিয়েই মেলানো যায়। পাসওয়ার্ড নেটওয়ার্কে যায়ই না।</p>
+<blockquote>
+<p>"পাসওয়ার্ড হলো দরজায় দাঁড়িয়ে গোপন সংকেত বলা: কেউ কান পাতলে শুনে ফেলতে পারে, কেউ আন্দাজও করতে পারে। SSH কী হলো এমন একটা তালা, যা শুধু তোমার পকেটের চাবিতেই খোলে, আর চাবিটা কখনো পকেট থেকে বেরও করতে হয় না।"</p>
+</blockquote>
+<p>কী দিয়ে লগইন ঠিকমতো চলছে নিশ্চিত হওয়ার পর সার্ভারের অ্যাডমিন সাধারণত SSH-এর সেটিং ফাইলে (<code>/etc/ssh/sshd_config</code>) পাসওয়ার্ড দিয়ে লগইন আর সরাসরি root লগইন বন্ধ করে দেন। এটা আগে না পরীক্ষা করে করলে নিজেই নিজের সার্ভার থেকে বাইরে আটকে যেতে পারো, তাই কাজটা শিখতে হয় নিজের অনুশীলনের VM-এ।</p>
+<p>প্রাইভেট কী ফাইলের অনুমতি হতে হবে <code>600</code>। অনুমতি বেশি খোলা থাকলে SSH নিজেই কী ব্যবহার করতে আপত্তি করে, ওপরের অনুমতির অংশ কাজে লাগল।</p>
+<div class="box warn">
+<p><span class="t">আইন ও নৈতিকতা</span></p>
+<p>এই পাতার সব কমান্ড চালাও <strong>নিজের</strong> কম্পিউটারে, নিজের WSL বা VM-এ, বা যে সার্ভারের মালিক তুমি বা যেখানে লিখিত অনুমতি আছে। অন্যের সার্ভারে SSH দিয়ে পাসওয়ার্ড আন্দাজ করা, বা খুঁজে পাওয়া কারও কী দিয়ে ঢোকা, বাংলাদেশসহ সব দেশে অপরাধ। আক্রমণের দিক থেকে অনুশীলন করতে চাইলে বৈধ প্ল্যাটফর্ম আর নিজের ল্যাবের কথা পাবে <a href="15-ethical-hacking.html">অধ্যায় ১৫</a>-এ।</p>
+</div>
+<h2 id="-">এক নজরে কমান্ড-খাতা</h2>
+<table>
+<thead>
+<tr>
+<th>কাজ</th>
+<th>কমান্ড</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>কোথায় আছি, কী আছে</td>
+<td><code>pwd</code>, <code>ls -la</code></td>
+</tr>
+<tr>
+<td>ফাইল দেখা</td>
+<td><code>cat</code>, <code>less</code>, <code>head</code>, <code>tail -f</code></td>
+</tr>
+<tr>
+<td>খোঁজা আর গোনা</td>
+<td><code>grep</code>, <code>grep -c</code>, <code>wc -l</code></td>
+</tr>
+<tr>
+<td>সাজানো আর গোনা</td>
+<td><code>sort</code>, <code>uniq -c</code>, <code>sort -nr</code></td>
+</tr>
+<tr>
+<td>অনুমতি</td>
+<td><code>ls -l</code>, <code>chmod 600</code>, <code>chown</code></td>
+</tr>
+<tr>
+<td>আমি কে, ক্ষমতা ধার</td>
+<td><code>whoami</code>, <code>id</code>, <code>sudo</code></td>
+</tr>
+<tr>
+<td>প্রসেস</td>
+<td><code>ps aux</code>, <code>top</code>, <code>kill</code></td>
+</tr>
+<tr>
+<td>আপডেট</td>
+<td><code>sudo apt update</code>, <code>sudo apt upgrade</code></td>
+</tr>
+<tr>
+<td>দূরে লগইন</td>
+<td><code>ssh-keygen -t ed25519</code>, <code>ssh-copy-id</code>, <code>ssh</code></td>
+</tr>
+</tbody>
+</table>
+<p>শিউলি সন্ধ্যা পর্যন্ত বসে রইল। শেষে নিজের খাতায় লিখল: "কালো জানালা আসলে ভয়ের না। ভয়ের হলো না বুঝে কমান্ড চালানো।" মিতু খাতাটা দেখে বলল, "এই লাইনটা যেকোনো ভালো সিস্টেম অ্যাডমিনের দেয়ালে টাঙানো থাকা উচিত।"</p>
+<section class="quiz"><h2 id="quiz">ছোট্ট কুইজ: নিজেকে যাচাই করো</h2><p class="quiz-note">উত্তরে চাপ দাও। সঙ্গে সঙ্গে দেখবে ঠিক হলো কিনা, আর কেন।</p><div class="q"><p class="qt"><b>১.</b> <code>ls -l</code> চালিয়ে একটা ফাইলের অনুমতি দেখা গেল <code>-rw-r--r--</code>। এর মানে কী?</p><div class="opts"><button type="button" data-ok="0">সবাই ফাইলটা পড়তে, লিখতে আর চালাতে পারে</button><button type="button" data-ok="1">মালিক পড়তে-লিখতে পারে, গ্রুপ আর বাকি সবাই শুধু পড়তে পারে</button><button type="button" data-ok="0">শুধু মালিক পড়তে পারে, আর কেউ কিছু পারে না</button><button type="button" data-ok="0">এটা একটা ফোল্ডার, যার ভেতরে কেউ ঢুকতে পারে না</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> প্রথম অক্ষর - মানে সাধারণ ফাইল। তারপর মালিক rw-, গ্রুপ r--, বাকিরা r--। সংখ্যায় এটা 644।</p></div><div class="q"><p class="qt"><b>২.</b> SSH-এর প্রাইভেট কী ফাইল কেমন রাখা উচিত?</p><div class="opts"><button type="button" data-ok="0"><code>777</code> অনুমতিতে, যাতে সব প্রোগ্রাম ব্যবহার করতে পারে</button><button type="button" data-ok="0">সার্ভারের authorized_keys ফাইলে কপি করে</button><button type="button" data-ok="1"><code>600</code> অনুমতিতে নিজের কম্পিউটারে, পাসফ্রেজ দিয়ে, কাউকে না দিয়ে</button><button type="button" data-ok="0">GitHub-এ ব্যাকআপ হিসেবে</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> সার্ভারে যায় শুধু পাবলিক কী। প্রাইভেট কী তোমার চাবি, শুধু তুমি পড়তে পারবে এমন অনুমতিতে রাখো।</p></div><div class="q"><p class="qt"><b>৩.</b> <code>grep &quot;Failed password&quot; auth.log | awk &#x27;{print $(NF-3)}&#x27; | sort | uniq -c | sort -nr</code> কমান্ডটা মোটামুটি কী করে?</p><div class="opts"><button type="button" data-ok="0">লগ ফাইল থেকে সব ব্যর্থ লাইন মুছে দেয়</button><button type="button" data-ok="0">আক্রমণকারী IP-গুলোকে স্বয়ংক্রিয়ভাবে ব্লক করে</button><button type="button" data-ok="0">সব সফল লগইনের ইউজার নাম দেখায়</button><button type="button" data-ok="1">ব্যর্থ লগইনের লাইন থেকে IP ঠিকানা বের করে, কোন IP কতবার এসেছে গুনে বেশি থেকে কম সাজায়</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> grep চালুনি, awk IP আলাদা করে, sort আর uniq -c গোনে, শেষ sort -nr বড় সংখ্যা ওপরে আনে। কমান্ডটা কিছু বদলায় না বা ব্লক করে না, শুধু দেখায়।</p></div><p class="score" hidden></p></section>
+<div class="box sum">
+<p><span class="t">এই শাখার সারকথা</span></p>
+<ul>
+<li>সার্ভার, লগ আর নিরাপত্তার টুলের জগৎ মূলত Linux-এর, তাই নিরাপত্তায় কাজ করতে হলে কমান্ড লাইন জানা জরুরি। নিরাপদে শুরু করো <strong>WSL</strong>, <strong>ভার্চুয়াল মেশিন</strong> বা লাইভ USB দিয়ে।</li>
+<li>মূল কমান্ড: <code>pwd</code>, <code>ls</code>, <code>cd</code>, <code>cat</code>, <code>less</code>, <code>cp</code>, <code>mv</code>, <code>rm</code> (রিসাইকেল বিন নেই), <code>man</code>। না বুঝে কারও দেওয়া কমান্ড চালাবে না।</li>
+<li><strong>অনুমতি:</strong> মালিক, গ্রুপ, বাকিরা; প্রত্যেকের r=4, w=2, x=1। <code>600</code> গোপন ফাইল, <code>644</code> সাধারণ ফাইল, <code>755</code> প্রোগ্রাম। <code>777</code> প্রায় সব সময় ভুল।</li>
+<li><strong>root</strong> সব পারে, তাই প্রতিদিন সাধারণ ইউজার, দরকারে <code>sudo</code>, যা সব কিছু খাতায় লেখে। পাসওয়ার্ডের হ্যাশ থাকে <code>/etc/shadow</code>-এ, শুধু root পড়তে পারে।</li>
+<li><code>ps aux</code>, <code>top</code> দিয়ে প্রসেস দেখা। <code>grep</code>, পাইপ <code>|</code>, <code>sort</code>, <code>uniq -c</code> দিয়ে লগ থেকে পাসওয়ার্ড আন্দাজের আক্রমণ খুঁজে বের করা।</li>
+<li><code>sudo apt update &amp;&amp; sudo apt upgrade</code> দিয়ে সব আপডেট, শুধু অফিশিয়াল ভান্ডার থেকে।</li>
+<li><strong>SSH কী</strong> (<code>ssh-keygen -t ed25519</code>) পাসওয়ার্ডের চেয়ে নিরাপদ: পাবলিক কী সার্ভারে, প্রাইভেট কী নিজের কাছে, <code>600</code> অনুমতিতে।</li>
+</ul>
+</div><div class="done-row"><button id="done-btn" data-slug="t-2-linux" type="button">এই পাতা পড়া শেষ ✓</button></div><div class="pager"><a class="" href="t-1-encoding.html"><small>← আগে</small>সংখ্যা আর এনকোডিং</a><a class="next" href="t-3-hash.html"><small>পরে →</small>হ্যাশ আর পাসওয়ার্ড</a></div></main></div>
+<script>
+(function(){
+  var KEY='lcs-done';
+  var BN=function(s){return String(s).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})};
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+  function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  function paint(){
+    var done=load();
+    document.querySelectorAll('[data-page]').forEach(function(a){
+      a.classList.toggle('done',done.indexOf(a.dataset.page)>=0)});
+    var b=document.getElementById('done-btn');
+    if(b){var on=done.indexOf(b.dataset.slug)>=0;
+      b.textContent=on?'✓ পড়া শেষ (আবার না-পড়া করতে চাপো)':'এই পাতা পড়া শেষ ✓';
+      b.classList.toggle('on',on)}
+    var bar=document.getElementById('prog-bar');
+    if(bar){var total=+bar.dataset.total,n=done.filter(function(s){return /^\d\d-/.test(s)}).length;
+      bar.style.width=Math.round(100*n/total)+'%';
+      document.getElementById('prog-text').textContent=BN(n+' / '+total)+' অধ্যায় শেষ';
+      var next=document.querySelector('[data-chapter]:not(.done)');
+      var go=document.getElementById('continue');
+      if(go&&next){go.href=next.getAttribute('href');go.querySelector('span').textContent=next.dataset.title;}
+      if(go&&!next){go.querySelector('span').textContent='সব অধ্যায় শেষ! এবার শাখাগুলো ঘুরে দেখো';go.href='#deep';}
+    }
+  }
+  var b=document.getElementById('done-btn');
+  if(b)b.onclick=function(){var d=load(),i=d.indexOf(b.dataset.slug);
+    if(i>=0)d.splice(i,1);else d.push(b.dataset.slug);save(d);paint();};
+  paint();
+  // quizzes
+  document.querySelectorAll('.quiz').forEach(function(sec){
+    var qs=sec.querySelectorAll('.q'),score=sec.querySelector('.score');
+    qs.forEach(function(q){
+      q.querySelectorAll('button').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          if(q.classList.contains('answered'))return;
+          q.classList.add('answered');
+          var right=btn.dataset.ok==='1';
+          q.classList.add(right?'right':'wrong');
+          btn.classList.add(right?'yes':'no');
+          q.querySelectorAll('button').forEach(function(o){o.disabled=true;if(o.dataset.ok==='1')o.classList.add('yes')});
+          var w=q.querySelector('.why');if(w)w.hidden=false;
+          var answered=sec.querySelectorAll('.q.answered').length;
+          if(score&&answered===qs.length){
+            var r=sec.querySelectorAll('.q.right').length;
+            score.hidden=false;
+            score.textContent=BN(qs.length)+'টির মধ্যে '+BN(r)+'টি ঠিক। '+(r===qs.length?'দারুণ! পুরো নম্বর।':(r>=qs.length/2?'ভালো হয়েছে। ভুলগুলোর ব্যাখ্যা আরেকবার পড়ে নাও।':'চিন্তা নেই, অধ্যায়টা আরেকবার চোখ বুলিয়ে আবার চেষ্টা করো।'));
+          }
+        });
+      });
+    });
+  });
+  // glossary search
+  var gs=document.getElementById('gsearch');
+  if(gs)gs.addEventListener('input',function(){
+    var v=gs.value.trim().toLowerCase(),shown=0;
+    document.querySelectorAll('.term').forEach(function(t){
+      var on=!v||t.textContent.toLowerCase().indexOf(v)>=0;t.hidden=!on;if(on)shown++});
+    document.getElementById('gcount').textContent=BN(shown)+'টি শব্দ';
+  });
+  var side=document.querySelector('nav.side');
+  document.querySelectorAll('nav.side a').forEach(function(a){a.addEventListener('click',function(){side&&side.classList.remove('open')})});
+})();
+</script>
+</body></html>

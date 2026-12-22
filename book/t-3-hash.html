@@ -1,0 +1,369 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>হ্যাশ আর পাসওয়ার্ড সংরক্ষণ · নাজমা খালার সাইবার পাঠশালা</title><meta name="description" content="বাংলায় গল্পে গল্পে সাইবার নিরাপত্তা শেখো, একদম শুরু থেকে">
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><a href="../index.html"><b>নাজমা খালার সাইবার পাঠশালা</b></a></div>
+<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="../index.html">নাজমা খালার <span>সাইবার</span> পাঠশালা</a><small>গল্পে গল্পে সাইবার নিরাপত্তা</small><ol><li><a data-page="index" href="index.html"><b></b><span>ভূমিকা</span></a></li>
+<li class="part">প্রথম ভাগ · ভিত্তি</li>
+<li><a data-page="01-security-ki" href="01-security-ki.html"><b>১</b><span>সাইবার নিরাপত্তা কী</span></a></li>
+<li><a data-page="02-password" href="02-password.html"><b>২</b><span>পাসওয়ার্ড আর MFA</span></a></li>
+<li><a data-page="03-phishing" href="03-phishing.html"><b>৩</b><span>ফিশিং আর প্রতারণা</span></a></li>
+<li class="part">দ্বিতীয় ভাগ · নেটওয়ার্ক</li>
+<li><a data-page="04-internet" href="04-internet.html"><b>৪</b><span>ইন্টারনেট কীভাবে চলে</span></a></li>
+<li><a data-page="05-network" href="05-network.html"><b>৫</b><span>নেটওয়ার্কের নিরাপত্তা</span></a></li>
+<li class="part">তৃতীয় ভাগ · ক্রিপ্টোগ্রাফি</li>
+<li><a data-page="06-crypto" href="06-crypto.html"><b>৬</b><span>ক্রিপ্টোগ্রাফি</span></a></li>
+<li><a data-page="07-https" href="07-https.html"><b>৭</b><span>HTTPS আর সার্টিফিকেট</span></a></li>
+<li class="part">চতুর্থ ভাগ · যন্ত্র আর অ্যাপ</li>
+<li><a data-page="08-device" href="08-device.html"><b>৮</b><span>যন্ত্রের নিরাপত্তা</span></a></li>
+<li><a data-page="09-malware" href="09-malware.html"><b>৯</b><span>ম্যালওয়্যার</span></a></li>
+<li><a data-page="10-web" href="10-web.html"><b>১০</b><span>ওয়েব অ্যাপের নিরাপত্তা</span></a></li>
+<li><a data-page="11-cloud" href="11-cloud.html"><b>১১</b><span>ক্লাউড আর ব্যাকআপ</span></a></li>
+<li class="part">পঞ্চম ভাগ · প্রতিরক্ষা</li>
+<li><a data-page="12-soc" href="12-soc.html"><b>১২</b><span>লগ, মনিটরিং আর SOC</span></a></li>
+<li><a data-page="13-incident" href="13-incident.html"><b>১৩</b><span>ইনসিডেন্ট রেসপন্স</span></a></li>
+<li><a data-page="14-risk-law" href="14-risk-law.html"><b>১৪</b><span>ঝুঁকি, নীতি আর আইন</span></a></li>
+<li class="part">ষষ্ঠ ভাগ · আক্রমণকারীর চোখে আর সামনের পথ</li>
+<li><a data-page="15-ethical-hacking" href="15-ethical-hacking.html"><b>১৫</b><span>এথিক্যাল হ্যাকিং</span></a></li>
+<li><a data-page="16-career" href="16-career.html"><b>১৬</b><span>ক্যারিয়ার</span></a></li>
+<li class="part deep">গভীরে যাও · বিস্তারিত শাখা</li>
+<li><a data-page="t-1-encoding" href="t-1-encoding.html"><b>◆</b><span>সংখ্যা আর এনকোডিং</span></a></li>
+<li><a data-page="t-2-linux" href="t-2-linux.html"><b>◆</b><span>Linux কমান্ড লাইন</span></a></li>
+<li><a data-page="t-3-hash" href="t-3-hash.html" aria-current="page"><b>◆</b><span>হ্যাশ আর পাসওয়ার্ড</span></a></li>
+<li><a data-page="t-4-rsa" href="t-4-rsa.html"><b>◆</b><span>পাবলিক কী-র অঙ্ক</span></a></li>
+<li><a data-page="t-5-wireshark" href="t-5-wireshark.html"><b>◆</b><span>প্যাকেট ধরে দেখা</span></a></li>
+<li><a data-page="t-6-sqli" href="t-6-sqli.html"><b>◆</b><span>SQL ইনজেকশন</span></a></li>
+<li><a data-page="t-7-xss" href="t-7-xss.html"><b>◆</b><span>XSS আর ব্রাউজার</span></a></li>
+<li><a data-page="t-8-mobile" href="t-8-mobile.html"><b>◆</b><span>মোবাইল নিরাপত্তা</span></a></li>
+<li><a data-page="t-9-wireless-iot" href="t-9-wireless-iot.html"><b>◆</b><span>ওয়্যারলেস আর IoT</span></a></li>
+<li><a data-page="t-10-forensics" href="t-10-forensics.html"><b>◆</b><span>ডিজিটাল ফরেনসিক</span></a></li>
+<li><a data-page="t-11-threat-model" href="t-11-threat-model.html"><b>◆</b><span>থ্রেট মডেলিং</span></a></li>
+<li><a data-page="t-12-privacy" href="t-12-privacy.html"><b>◆</b><span>গোপনীয়তা ও পদচিহ্ন</span></a></li>
+<li><a data-page="t-13-ai-security" href="t-13-ai-security.html"><b>◆</b><span>AI আর নিরাপত্তা</span></a></li>
+<li><a data-page="t-14-secure-code" href="t-14-secure-code.html"><b>◆</b><span>নিরাপদ কোড</span></a></li></ol>
+<p class="side-links"><a href="../index.html">⌂ মূল পাতা</a><a href="glossary.html">📚 শব্দের মানে</a><a href="quiz.html">✏️ সব কুইজ এক জায়গায়</a><a href="https://github.com/anjananoup/LearningCyberSecurity">GitHub</a></p></nav>
+<main><div class="kicker">গভীরে যাও · শাখা ৩</div><h1>হ্যাশ আর পাসওয়ার্ড সংরক্ষণ</h1><p class="subtitle">আঙুলের ছাপ, লবণ, আর ইচ্ছে করে ধীর হওয়ার বুদ্ধি</p><p class="backlinks">যুক্ত অধ্যায়: <a href="02-password.html">অধ্যায় ২: পাসওয়ার্ড আর MFA</a> · <a href="06-crypto.html">অধ্যায় ৬: ক্রিপ্টোগ্রাফি</a></p><div class="box sum">
+<p><span class="t">এই পাতা কাদের জন্য</span></p>
+<p>অধ্যায় ২ (পাসওয়ার্ড) আর অধ্যায় ৬ (ক্রিপ্টোগ্রাফি) পড়া থাকলে ভালো। শিখবে: ভালো হ্যাশের গুণগুলো কেন জরুরি, সংঘর্ষ কী আর MD5 ও SHA-1 কেন অবসরে, ওয়েবসাইট কীভাবে পাসওয়ার্ড রাখলে চুরি হলেও ক্ষতি কম হয় (লবণ, ধীর হ্যাশ), চোর চুরি করা হ্যাশ নিয়ে কী করে, আর <code>sha256sum</code> দিয়ে নিজের ডাউনলোড কীভাবে যাচাই করবে। পড়তে লাগবে ২০ মিনিট।</p>
+</div>
+<p>এক রাতে মিতু খালার WooCommerce সাইটের খদ্দের-তালিকা দেখছিল। প্রায় দুই হাজার খদ্দের অ্যাকাউন্ট খুলেছেন (সংখ্যাটা গল্পের)। শিউলি পাশে বসে জিজ্ঞেস করল, "আপা, এখানে সবার পাসওয়ার্ড আছে? আমরা দেখতে পারি?"</p>
+<p>"আছে, আবার নেই," মিতু হাসল। "সাইটের ডেটাবেসে কারও আসল পাসওয়ার্ড লেখা নেই। আছে শুধু পাসওয়ার্ডের আঙুলের ছাপ। কেন এমন, আর ছাপটা কীভাবে বানাতে হয় যাতে চোর ডেটাবেস নিয়ে গেলেও কাজে না লাগে, আজ সেই গল্প।"</p>
+<h2 id="_1">১. হ্যাশ, আবার একবার</h2>
+<p>অধ্যায় ৬-এ দেখেছ, <strong>হ্যাশ ফাংশন</strong> <em>(Hash Function)</em> যেকোনো মাপের তথ্য নিয়ে নির্দিষ্ট মাপের একটা ছাপ বানায়। <code>SHA-256</code> সব সময় দেয় ২৫৬ বিট, মানে হেক্সে ৬৪ অক্ষর। কয়েকটা আসল উদাহরণ (নিজের কম্পিউটারে <code>printf '%s' 'abc' | sha256sum</code> চালিয়ে মিলিয়ে নিতে পারো):</p>
+<table>
+<thead>
+<tr>
+<th>ইনপুট</th>
+<th>SHA-256 ছাপের প্রথম ১৬ অক্ষর</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>abc</code></td>
+<td><code>ba7816bf8f01cfea</code></td>
+</tr>
+<tr>
+<td><code>Nazma</code></td>
+<td><code>c85b4bd40b8c3759</code></td>
+</tr>
+<tr>
+<td><code>nazma</code> (ছোট হাতের n)</td>
+<td><code>b9305a8febd050d9</code></td>
+</tr>
+<tr>
+<td>(একদম খালি, কিছুই না)</td>
+<td><code>e3b0c44298fc1c14</code></td>
+</tr>
+<tr>
+<td><code>নাজমার শাড়িঘর</code> (UTF-8 বাইট)</td>
+<td><code>f905281be2a8921b</code></td>
+</tr>
+</tbody>
+</table>
+<p>বড় হাতের N বদলে ছোট হাতের n করতেই পুরো ছাপ আলাদা। বাংলা লেখারও ছাপ হয়, কারণ কম্পিউটারের কাছে বাংলাও শেষ পর্যন্ত বাইট (<a href="t-1-encoding.html">শাখা: সংখ্যা আর এনকোডিং</a>)।</p>
+<p>একটা ক্রিপ্টোগ্রাফিক হ্যাশের কাছে আমরা তিনটা কঠিন প্রতিশ্রুতি চাই:</p>
+<table>
+<thead>
+<tr>
+<th>প্রতিশ্রুতি</th>
+<th>মানে</th>
+<th>না থাকলে কী বিপদ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>প্রিইমেজ প্রতিরোধ</strong> <em>(Preimage Resistance)</em></td>
+<td>ছাপ দেখে এমন কোনো ইনপুট বের করা যাবে না যার ওই ছাপ</td>
+<td>পাসওয়ার্ডের ছাপ থেকে পাসওয়ার্ড বেরিয়ে যাবে</td>
+</tr>
+<tr>
+<td><strong>দ্বিতীয় প্রিইমেজ প্রতিরোধ</strong></td>
+<td>একটা নির্দিষ্ট ফাইল দেওয়া থাকলে, একই ছাপের অন্য ফাইল বানানো যাবে না</td>
+<td>আসল সফটওয়্যারের বদলে একই ছাপের ভুয়া ফাইল</td>
+</tr>
+<tr>
+<td><strong>সংঘর্ষ প্রতিরোধ</strong> <em>(Collision Resistance)</em></td>
+<td>একই ছাপের যেকোনো দুটো আলাদা ইনপুট খুঁজে পাওয়া যাবে না</td>
+<td>দুটো চুক্তিপত্র, একটায় সই নিয়ে অন্যটা দেখানো</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_2">২. সংঘর্ষ থাকবেই, তবু নিরাপদ কেন</h2>
+<p>শিউলি ভাবল। "ছাপ মাত্র ৬৪ অক্ষরের, কিন্তু দুনিয়ায় ফাইল তো অসীম। তাহলে কোনো না কোনো দুটো ফাইলের ছাপ তো মিলবেই?"</p>
+<p>"মিলবেই। দশটা খোপে এগারোটা কবুতর রাখলে কোনো একটা খোপে অন্তত দুটো থাকবে। একে বলে <strong>পিজিয়নহোল নীতি</strong> <em>(Pigeonhole Principle)</em>। সংঘর্ষ থাকে, প্রশ্ন হলো <strong>খুঁজে পাওয়া</strong> কতটা কঠিন।"</p>
+<p>এখানে একটা মজার ধাঁধা কাজে লাগে। একটা ক্লাসে কতজন থাকলে দুজনের জন্মদিন একই দিনে হওয়ার সম্ভাবনা অর্ধেকের বেশি? বেশিরভাগ মানুষ বলে ১৮০-র মতো। আসল উত্তর মাত্র <strong>২৩</strong>। হিসাব: ২৩ জনের সবার জন্মদিন আলাদা হওয়ার সম্ভাবনা (৩৬৫/৩৬৫) × (৩৬৪/৩৬৫) × ... × (৩৪৩/৩৬৫) ≈ ০.৪৯৩, তাই অন্তত দুজনের মেলার সম্ভাবনা ≈ ১ − ০.৪৯৩ = <strong>০.৫০৭</strong>। কারণ প্রতিটা জোড়াই একটা সুযোগ, আর ২৩ জনে জোড়া হয় ২৫৩টা।</p>
+<p>একে বলে <strong>জন্মদিনের প্যারাডক্স</strong> <em>(Birthday Paradox)</em>, আর হ্যাশে এর মানে: <em>n</em> বিটের ছাপে এলোমেলো চেষ্টায় সংঘর্ষ পেতে মোটামুটি ২^(<em>n</em>/২) বার চেষ্টা লাগে। SHA-256-এ সেটা ২¹²⁸, মানে অধ্যায় ৬-এর সেই ৩৯ অঙ্কের সংখ্যা। কার্যত অসম্ভব। কিন্তু ১২৮ বিটের হ্যাশে লাগত ২⁶⁴, যা আজকের দুনিয়ায় আর অসম্ভব না। তার ওপর অ্যালগরিদমে দুর্বলতা পেলে সংখ্যাটা আরও অনেক কমে যায়।</p>
+<h2 id="md5-sha-1">৩. MD5 আর SHA-1: অবসরপ্রাপ্ত পাহারাদার</h2>
+<table>
+<thead>
+<tr>
+<th>অ্যালগরিদম</th>
+<th>ছাপের মাপ</th>
+<th>অবস্থা</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MD5</code></td>
+<td>১২৮ বিট</td>
+<td>২০০৪ সাল থেকে সংঘর্ষ বানানোর কৌশল প্রকাশিত, এখন সাধারণ কম্পিউটারেই সম্ভব। নিরাপত্তার কাজে <strong>বাতিল</strong>।</td>
+</tr>
+<tr>
+<td><code>SHA-1</code></td>
+<td>১৬০ বিট</td>
+<td>২০১৭ সালের ফেব্রুয়ারিতে Google আর নেদারল্যান্ডসের গবেষণা প্রতিষ্ঠান CWI মিলে প্রথম বাস্তব সংঘর্ষ দেখায় (SHAttered): একই SHA-1 ছাপের দুটো আলাদা PDF। NIST ২০৩০ সালের ৩১ ডিসেম্বরের মধ্যে এটা পুরোপুরি বাদ দিতে বলেছে।</td>
+</tr>
+<tr>
+<td><code>SHA-256</code> (SHA-2 পরিবার)</td>
+<td>২৫৬ বিট</td>
+<td>আজকের মান, নিরাপদ।</td>
+</tr>
+<tr>
+<td><code>SHA-3</code></td>
+<td>বিভিন্ন মাপ</td>
+<td>নতুন পরিবার, ভিন্ন নকশায় বানানো, নিরাপদ।</td>
+</tr>
+</tbody>
+</table>
+<p>SHAttered-এর প্রকাশনা পড়তে পারো <a href="https://security.googleblog.com/2017/02/announcing-first-sha1-collision.html">Google-এর নিরাপত্তা ব্লগে</a>, আর NIST-এর সিদ্ধান্ত <a href="https://www.nist.gov/news-events/news/2022/12/nist-retires-sha-1-cryptographic-algorithm">nist.gov</a>-এ।</p>
+<p>পুরোনো সফটওয়্যারে MD5 এখনো দেখা যায়, যেমন দুর্ঘটনায় ফাইল নষ্ট হলো কিনা দেখার চেকসাম হিসেবে। সেখানে কেউ ইচ্ছে করে ঠকানোর চেষ্টা করছে না, তাই চলে। কিন্তু যেখানে প্রতিপক্ষ আছে, সই, সার্টিফিকেট, পাসওয়ার্ড, ডাউনলোড যাচাই, সেখানে MD5 বা SHA-1 নয়।</p>
+<h2 id="_3">৪. ওয়েবসাইট পাসওয়ার্ড কীভাবে রাখবে: চার ভুল আর এক ঠিক</h2>
+<p>ধরো একদিন চোর খালার সাইটের ডেটাবেস চুরি করল (অধ্যায় ১০-এর SQL ইনজেকশন বা পুরোনো প্লাগইনের ফাঁক দিয়ে)। পাসওয়ার্ড কীভাবে রাখা ছিল, তার ওপর নির্ভর করে ক্ষতি কত।</p>
+<h3 id="_4">ভুল ১: সরাসরি লিখে রাখা</h3>
+<p><code>rumana@... | Nazma1975</code>। চোর ডেটাবেস খুলেই সব পেয়ে গেল। আর মানুষ যেহেতু একই পাসওয়ার্ড অনেক জায়গায় দেয় (অধ্যায় ২), চোর এখন রুমানা আপার Gmail, Facebook-এও চেষ্টা করবে। একে বলে <strong>ক্রেডেনশিয়াল স্টাফিং</strong> <em>(Credential Stuffing)</em>।</p>
+<h3 id="_5">ভুল ২: এনক্রিপ্ট করে রাখা</h3>
+<p>শুনতে ভালো, কিন্তু এনক্রিপশন উল্টানো যায়। চাবিটা সার্ভারেই কোথাও থাকে, কারণ লগইনের সময় মেলাতে হবে। চোর সার্ভারে ঢুকতে পারলে চাবিও প্রায়ই পায়। আর সাইটের কর্মচারীও চাবি দিয়ে সবার পাসওয়ার্ড পড়তে পারে। পাসওয়ার্ড কারও পড়ার দরকারই নেই, শুধু মেলানোর দরকার।</p>
+<h3 id="_6">ভুল ৩: সাধারণ দ্রুত হ্যাশ</h3>
+<p>এবার ঠিক পথে এক পা: শুধু হ্যাশ রাখি। লগইনের সময় টাইপ করা পাসওয়ার্ডের হ্যাশ বানিয়ে মেলাই। কিন্তু তিনটা বিপদ:</p>
+<ul>
+<li><strong>একই পাসওয়ার্ড, একই ছাপ।</strong> দুজন খদ্দেরের পাসওয়ার্ড <code>123456</code> হলে দুজনের ঘরেই <code>8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92</code>। চোর এক নজরে বুঝবে কারা একই পাসওয়ার্ড দিয়েছে, আর একটা ভাঙলে সবগুলো ভাঙল।</li>
+<li><strong>আগে থেকে বানানো তালিকা।</strong> চোরেরা ফাঁস হওয়া কোটি কোটি পাসওয়ার্ডের হ্যাশ আগে থেকেই হিসাব করে রাখে। <code>password</code>-এর MD5 ছাপ <code>5f4dcc3b5aa765d61d8327deb882cf99</code> ইন্টারনেটে খুঁজলেই উত্তর বেরিয়ে আসে। এমন বিশাল আগাম তালিকার একটা চতুর, জায়গা বাঁচানো রূপের নাম <strong>রেইনবো টেবিল</strong> <em>(Rainbow Table)</em>।</li>
+<li><strong>দ্রুততা।</strong> SHA-256 বানানো হয়েছে দ্রুত চলার জন্য, বড় ফাইলের ছাপ চোখের পলকে। পাসওয়ার্ডের বেলায় এই দ্রুততাই শত্রু, কারণ চোরও চোখের পলকে কোটি কোটি আন্দাজ মেলাতে পারে।</li>
+</ul>
+<h3 id="_7">ভুল ৪: লবণ দেওয়া দ্রুত হ্যাশ</h3>
+<p>প্রথম দুটো বিপদের ওষুধ হলো <strong>সল্ট</strong> <em>(Salt)</em>, বাংলায় লবণ। প্রতিটা খদ্দেরের জন্য একটা এলোমেলো, অনন্য সংখ্যা বানিয়ে পাসওয়ার্ডের সঙ্গে মিশিয়ে তারপর হ্যাশ। সল্ট গোপন না, হ্যাশের পাশেই লেখা থাকে। তার কাজ শুধু প্রত্যেকের ছাপ আলাদা করা।</p>
+<p>একই পাসওয়ার্ড <code>Nazma1975</code>, দুই খদ্দের, দুই লবণ (বোঝার সুবিধার জন্য এখানে লবণ মাত্র ৪ অক্ষরের, আসলে অন্তত ১৬ এলোমেলো বাইট):</p>
+<table>
+<thead>
+<tr>
+<th>খদ্দের</th>
+<th>লবণ</th>
+<th>যা হ্যাশ হলো</th>
+<th>SHA-256 ছাপের শুরু</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>লবণ ছাড়া</td>
+<td>নেই</td>
+<td><code>Nazma1975</code></td>
+<td><code>00068c2b9db816f4...</code></td>
+</tr>
+<tr>
+<td>রুমানা</td>
+<td><code>k3P9</code></td>
+<td><code>k3P9Nazma1975</code></td>
+<td><code>d642a9438e372c20...</code></td>
+</tr>
+<tr>
+<td>তানিয়া</td>
+<td><code>Zq71</code></td>
+<td><code>Zq71Nazma1975</code></td>
+<td><code>d0747d5b9946edde...</code></td>
+</tr>
+</tbody>
+</table>
+<p>এখন একই পাসওয়ার্ড হলেও ছাপ আলাদা। আগাম বানানো তালিকা অকেজো, কারণ চোরকে প্রতিটা লবণের জন্য আলাদা করে হিসাব করতে হবে। তবে তৃতীয় বিপদ, দ্রুততা, রয়েই গেল। চোর একজন খদ্দেরকে টার্গেট করলে তার লবণ নিয়ে কোটি কোটি আন্দাজ দ্রুত মেলাতে পারবে।</p>
+<h3 id="_8">ঠিক পথ: লবণ দেওয়া, ইচ্ছে করে ধীর হ্যাশ</h3>
+<p>পাসওয়ার্ডের জন্য বিশেষভাবে বানানো হ্যাশ আছে, যেগুলো <strong>ইচ্ছে করে ধীর</strong>, আর কতটা ধীর তা ঠিক করে দেওয়া যায়। খদ্দেরের লগইনে একটা হ্যাশ বানাতে এক সেকেন্ডের ভগ্নাংশ লাগলে কেউ টেরও পায় না। কিন্তু চোরের কোটি কোটি আন্দাজে প্রতিটায় সেই সময় যোগ হলে খেলা বদলে যায়।</p>
+<figure>
+<svg viewBox="0 0 600 210" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
+<rect x="15" y="30" width="130" height="44" rx="8" fill="#e8eef7" stroke="#1d4e89"/><text x="80" y="50" text-anchor="middle" fill="#1f2d2b">পাসওয়ার্ড</text><text x="80" y="66" text-anchor="middle" fill="#5b6b67" font-size="12" font-family="monospace">Nazma1975</text>
+<rect x="15" y="110" width="130" height="44" rx="8" fill="#fff6e8" stroke="#c0561f"/><text x="80" y="130" text-anchor="middle" fill="#1f2d2b">এলোমেলো লবণ</text><text x="80" y="146" text-anchor="middle" fill="#5b6b67" font-size="12">প্রতিজনের আলাদা</text>
+<rect x="200" y="60" width="200" height="70" rx="10" fill="#f3effa" stroke="#7b5cc4"/><text x="295" y="88" text-anchor="middle" fill="#7b5cc4" font-weight="700">ধীর হ্যাশ</text><text x="295" y="108" text-anchor="middle" fill="#5b6b67" font-size="12">Argon2id / scrypt / bcrypt</text>
+<rect x="440" y="60" width="145" height="70" rx="10" fill="#fff" stroke="#2e8b57"/><text x="512" y="82" text-anchor="middle" fill="#2e8b57" font-weight="700">ডেটাবেসে যায়</text><text x="512" y="102" text-anchor="middle" fill="#1f2d2b" font-size="12">অ্যালগরিদম + খরচ</text><text x="512" y="118" text-anchor="middle" fill="#1f2d2b" font-size="12">+ লবণ + ছাপ</text>
+<g stroke="#1f2d2b" stroke-width="1.6" fill="none"><path d="M145 52 L194 82"/><path d="M186 81 L196 83 L190 75"/><path d="M145 132 L194 108"/><path d="M190 115 L196 107 L186 107"/><line x1="400" y1="95" x2="434" y2="95"/><path d="M428 90 L436 95 L428 100"/></g>
+<text x="300" y="175" text-anchor="middle" fill="#1f2d2b">আসল পাসওয়ার্ড কোথাও লেখা থাকে না</text>
+<text x="300" y="195" text-anchor="middle" fill="#5b6b67" font-size="12">লগইনের সময় টাইপ করা পাসওয়ার্ড + জমা রাখা লবণ দিয়ে আবার হ্যাশ করে মেলানো হয়</text>
+</svg>
+<figcaption>পাসওয়ার্ড রাখার ঠিক পদ্ধতি: প্রতিজনের আলাদা লবণ, পাসওয়ার্ডের জন্য বানানো ধীর হ্যাশ।</figcaption>
+</figure>
+
+<p>তিনটা পরিচিত নাম:</p>
+<ul>
+<li><strong>bcrypt</strong> (১৯৯৯): পুরোনো আর বহুল ব্যবহৃত। একটা "খরচ" <em>(cost)</em> সংখ্যা থাকে, প্রতি ১ বাড়ালে সময় দ্বিগুণ। তার ছাপ দেখতে এরকম: <code>$2b$12$</code> তারপর ২২ অক্ষরের লবণ আর ৩১ অক্ষরের ছাপ। <code>2b</code> হলো সংস্করণ, <code>12</code> হলো খরচ। একটা সীমাবদ্ধতা: বেশিরভাগ সংস্করণে পাসওয়ার্ডের প্রথম ৭২ বাইটের বেশি দেখে না।</li>
+<li><strong>scrypt</strong>: শুধু সময় না, অনেক <strong>মেমোরি</strong>ও খায়। চোর হাজার হাজার আন্দাজ একসঙ্গে চালাতে বিশেষ যন্ত্র বানালে প্রতিটার জন্য প্রচুর মেমোরি লাগবে, তাই খরচ বাড়ে।</li>
+<li><strong>Argon2</strong>: ২০১৫ সালের Password Hashing Competition-এর বিজয়ী, সময় আর মেমোরি দুটোই নিয়ন্ত্রণ করা যায়। এর <strong>Argon2id</strong> রূপটাই আজকের প্রথম পছন্দ।</li>
+</ul>
+<div class="box math">
+<p><span class="t">মূল ধারণা: OWASP কী বলে</span></p>
+<p>OWASP-এর <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">Password Storage Cheat Sheet</a> অনুযায়ী পছন্দের ক্রম:</p>
+<ol>
+<li><strong>Argon2id</strong>: অন্তত ১৯ মেবিবাইট মেমোরি, ২ বার পুনরাবৃত্তি, প্যারালেলিজম ১।</li>
+<li>Argon2id না পেলে <strong>scrypt</strong>।</li>
+<li>পুরোনো ব্যবস্থায় <strong>bcrypt</strong>, খরচ অন্তত ১০।</li>
+<li>সরকারি FIPS মান মানতে হলে <strong>PBKDF2</strong> (HMAC-SHA-256 দিয়ে ৬,০০,০০০ বার)।</li>
+</ol>
+<p>সংখ্যাগুলো সময়ের সঙ্গে বদলায়, কারণ কম্পিউটার দ্রুত হয়। নিজের সাইট বানালে সর্বশেষ সংস্করণটা দেখে নিও।</p>
+</div>
+<p>আর খালার সাইট? WordPress আগে phpass নামে একটা পুরোনো পদ্ধতিতে পাসওয়ার্ড হ্যাশ করত। ২০২৫ সালের WordPress ৬.৮ সংস্করণ থেকে ডিফল্ট হয়েছে bcrypt, আর পুরোনো হ্যাশগুলো খদ্দের পরের বার লগইন করলে নতুন পদ্ধতিতে বদলে যায়। আরেকটা কারণ, যেজন্য WordPress হালনাগাদ রাখা জরুরি।</p>
+<p>কেউ কেউ লবণের সঙ্গে <strong>পেপার</strong> <em>(Pepper)</em>, মানে মরিচও যোগ করে: সব পাসওয়ার্ডের জন্য একটা গোপন মান, যা ডেটাবেসে না রেখে আলাদা নিরাপদ জায়গায় রাখা হয়। শুধু ডেটাবেস চুরি হলে চোরের হাতে মরিচ থাকে না। এটা বাড়তি স্তর, ধীর হ্যাশের বিকল্প না।</p>
+<h2 id="_9">৫. চোরের হাতে হ্যাশ: অনলাইন আর অফলাইন আন্দাজ</h2>
+<p>অধ্যায় ২-এ আন্দাজ করে পাসওয়ার্ড ভাঙার কথা পড়েছ। সেখানে দুই রকম পরিস্থিতি আছে:</p>
+<ul>
+<li><strong>অনলাইন আন্দাজ:</strong> চোর আসল লগইন পাতায় একটার পর একটা পাসওয়ার্ড দিচ্ছে। সাইট পাঁচবার ভুলের পর থামিয়ে দিতে পারে, ক্যাপচা দিতে পারে, অ্যালার্ট পাঠাতে পারে। আন্দাজের গতি খুব কম।</li>
+<li><strong>অফলাইন আন্দাজ:</strong> চোর হ্যাশের তালিকা চুরি করে নিজের কম্পিউটারে নিয়ে গেছে। এখন কেউ থামানোর নেই। সে আন্দাজ করে, হ্যাশ বানায়, মেলায়, যত দ্রুত তার যন্ত্র পারে।</li>
+</ul>
+<p>অফলাইন আন্দাজে হ্যাশের গতিই সব। একটা উদাহরণ, যেখানে গতির সংখ্যাগুলো <strong>আমাদের অনুমান, হিসাব বোঝার জন্য</strong>, কোনো নির্দিষ্ট যন্ত্রের মাপ না:</p>
+<p>পাসওয়ার্ড ৮টা ছোট হাতের ইংরেজি অক্ষর। সম্ভাব্য পাসওয়ার্ড ২৬⁸ = ২,০৮,৮২,৭০,৬৪,৫৭৬টা (প্রায় ২০,৮৮৩ কোটি)।</p>
+<table>
+<thead>
+<tr>
+<th>হ্যাশের ধরন</th>
+<th>ধরে নিই সেকেন্ডে কত আন্দাজ</th>
+<th>সব চেষ্টা করতে সময়</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>দ্রুত হ্যাশ (সাধারণ SHA-256)</td>
+<td>১০০ কোটি (১০⁹)</td>
+<td>২,০৮,৮২,৭০,৬৪,৫৭৬ ÷ ১০⁹ ≈ ২০৯ সেকেন্ড, সাড়ে তিন মিনিট</td>
+</tr>
+<tr>
+<td>ধীর হ্যাশ (bcrypt বা Argon2id)</td>
+<td>১০ হাজার (১০⁴)</td>
+<td>২,০৮,৮২,৭০,৬৪,৫৭৬ ÷ ১০⁴ ≈ ২,০৮,৮২,৭০৬ সেকেন্ড ≈ ২৪২ দিন</td>
+</tr>
+</tbody>
+</table>
+<p>একই পাসওয়ার্ড, শুধু হ্যাশের পছন্দে সাড়ে তিন মিনিট বনাম আট মাস। আর পাসওয়ার্ড যদি চার-পাঁচ শব্দের লম্বা পাসফ্রেজ হয় (অধ্যায় ২), তাহলে ধীর হ্যাশে সময়টা হাজার হাজার বছরে চলে যায়।</p>
+<div class="box think">
+<p><span class="t">নিজে ভাবো</span></p>
+<p>একটা সাইট ধীর হ্যাশ আর লবণ দুটোই ঠিকঠাক ব্যবহার করে। তবু রাফির পাসওয়ার্ড <code>123456</code> দ্রুত ভেঙে গেল। কেন? আর রাফির কী শেখার আছে?</p>
+<details>
+<summary>উত্তর দেখো</summary>
+<p>চোর সব সম্ভাব্য পাসওয়ার্ড চেষ্টা করে না, শুরু করে সবচেয়ে জনপ্রিয় আর ফাঁস হওয়া পাসওয়ার্ডের তালিকা দিয়ে (ডিকশনারি আক্রমণ)। <code>123456</code> সেই তালিকার একদম ওপরে। সেকেন্ডে দশ হাজার আন্দাজেও প্রথম কয়েকটার মধ্যেই মিলে যাবে।</p>
+<p>ধীর হ্যাশ সময় কিনে দেয়, কিন্তু দুর্বল পাসওয়ার্ড বাঁচাতে পারে না। নিরাপত্তা দুই পক্ষের দায়: সাইট রাখবে ধীর হ্যাশে, আর রাফি দেবে লম্বা, অনন্য পাসফ্রেজ, ভালো হয় পাসওয়ার্ড ম্যানেজার দিয়ে বানানো।</p>
+</details>
+</div>
+<div class="box warn">
+<p><span class="t">আইন ও নৈতিকতা</span></p>
+<p>অন্যের অ্যাকাউন্টের হ্যাশ ভাঙার চেষ্টা, ফাঁস হওয়া ডেটাবেস জোগাড় করে কারও পাসওয়ার্ড বের করা, অনুমতি ছাড়া কারও সিস্টেমে আন্দাজ চালানো, এসব বাংলাদেশসহ প্রায় সব দেশে অপরাধ। হ্যাশ ভাঙার কৌশল শিখতে চাইলে শুধু নিজের বানানো হ্যাশে, বা picoCTF, TryHackMe-র মতো শেখার জন্য বানানো প্ল্যাটফর্মে অনুশীলন করো।</p>
+<p>নিজের পাসওয়ার্ড কোনো ফাঁসে পড়েছে কিনা দেখতে <a href="https://haveibeenpwned.com">haveibeenpwned.com</a> ব্যবহার করো (অধ্যায় ২)।</p>
+</div>
+<h2 id="-">৬. হাতে-কলমে: ডাউনলোড যাচাই</h2>
+<p>হ্যাশের সবচেয়ে কাজের ব্যবহার, যা তুমি আজই করতে পারো: ডাউনলোড করা ফাইল আসল কিনা মেলানো।</p>
+<div class="box lab">
+<p><span class="t">হাতে-কলমে</span></p>
+<p>ধরো শিউলি দোকানের ঈদের দামের তালিকা একটা ফাইলে লিখল, যার ভেতরে শুধু এক লাইন: <code>Eid sale price list</code>। Linux বা WSL-এ:</p>
+<pre><code class="language-bash">printf 'Eid sale price list\n' &gt; pricelist.txt
+sha256sum pricelist.txt
+</code></pre>
+<pre><code class="language-text">bb5429fae2d3657420ea2e90b0a025728208bf78fc9684019c38876f2423ecb9  pricelist.txt
+</code></pre>
+<p>তুমিও একই লাইন লিখে চালালে হুবহু এই ছাপ পাবে। এবার ফাইলে একটা অক্ষর বদলে আবার চালাও, ছাপ পুরো বদলে যাবে।</p>
+<p><strong>আসল সফটওয়্যারে:</strong> অনেক সফটওয়্যারের অফিশিয়াল ডাউনলোড পাতায় ফাইলের পাশে তার SHA-256 ছাপ দেওয়া থাকে (যেমন Linux বিতরণগুলো বা <a href="https://www.wireshark.org">Wireshark</a>)। ডাউনলোড শেষে:</p>
+<ul>
+<li>Linux: <code>sha256sum ফাইলের-নাম</code></li>
+<li>Mac: <code>shasum -a 256 ফাইলের-নাম</code></li>
+<li>Windows PowerShell: <code>Get-FileHash .\ফাইলের-নাম -Algorithm SHA256</code></li>
+</ul>
+<p>তোমার বের করা ছাপ আর পাতার ছাপ অক্ষরে অক্ষরে মিললে ফাইলটা পথে বদলায়নি। (PowerShell বড় হাতের অক্ষরে দেখায়, হেক্সে বড়-ছোট হাতের তফাত নেই।)</p>
+</div>
+<p>একটা সূক্ষ্ম কথা: ছাপটা তুমি কোথা থেকে নিলে? চোর যদি ডাউনলোড পাতাটাই দখল করে, সে ফাইলও বদলাবে, ছাপও বদলাবে। তাই ছাপ নাও অফিশিয়াল সাইট থেকে, HTTPS-এ (<a href="07-https.html">অধ্যায় ৭</a>)। আরও পাকা ব্যবস্থা হলো নির্মাতার <strong>ডিজিটাল সই</strong> মিলিয়ে দেখা, যেখানে ছাপটাই নির্মাতার প্রাইভেট কী দিয়ে সই করা থাকে (<a href="t-4-rsa.html">শাখা: পাবলিক কী-র অঙ্ক</a>)।</p>
+<section class="quiz"><h2 id="quiz">ছোট্ট কুইজ: নিজেকে যাচাই করো</h2><p class="quiz-note">উত্তরে চাপ দাও। সঙ্গে সঙ্গে দেখবে ঠিক হলো কিনা, আর কেন।</p><div class="q"><p class="qt"><b>১.</b> একটা সাইট প্রতিটা খদ্দেরের পাসওয়ার্ডের সঙ্গে আলাদা এলোমেলো লবণ মিশিয়ে হ্যাশ করে। এতে মূলত কোন বিপদ কমে?</p><div class="opts"><button type="button" data-ok="0">চোর অনলাইন লগইন পাতায় আন্দাজ করতে পারবে না</button><button type="button" data-ok="1">একই পাসওয়ার্ডের একই ছাপ হয় না, আর আগে থেকে বানানো হ্যাশ তালিকা বা রেইনবো টেবিল অকেজো হয়</button><button type="button" data-ok="0">পাসওয়ার্ড উল্টে বের করা যায়, কিন্তু শুধু অ্যাডমিন পারে</button><button type="button" data-ok="0">দুর্বল পাসওয়ার্ডও নিরাপদ হয়ে যায়</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> লবণ প্রত্যেকের ছাপ আলাদা করে, তাই এক হিসাবে সবার পাসওয়ার্ড মেলানো যায় না। কিন্তু দুর্বল পাসওয়ার্ড ডিকশনারি আক্রমণে তবু ভাঙতে পারে, তাই ধীর হ্যাশও দরকার।</p></div><div class="q"><p class="qt"><b>২.</b> পাসওয়ার্ড রাখার জন্য সাধারণ SHA-256-এর চেয়ে Argon2id ভালো কেন?</p><div class="opts"><button type="button" data-ok="0">Argon2id-এর ছাপ উল্টে পাসওয়ার্ড ফেরত আনা যায়</button><button type="button" data-ok="0">SHA-256 এখন ভাঙা, সংঘর্ষ পাওয়া গেছে</button><button type="button" data-ok="1">Argon2id ইচ্ছে করে ধীর আর মেমোরি-খেকো, তাই চুরি করা হ্যাশে অফলাইন আন্দাজ অনেক ধীর হয়</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> SHA-256 নিজে নিরাপদ, কিন্তু দ্রুত। পাসওয়ার্ডে সেই দ্রুততা চোরকে সুবিধা দেয়। Argon2id প্রতিটা আন্দাজের খরচ বাড়িয়ে দেয়।</p></div><div class="q"><p class="qt"><b>৩.</b> ২০১৭ সালে SHAttered গবেষণায় কী দেখানো হয়েছিল?</p><div class="opts"><button type="button" data-ok="0">MD5 দিয়ে পাসওয়ার্ড উল্টে বের করা যায়</button><button type="button" data-ok="0">SHA-256-এ প্রথম সংঘর্ষ পাওয়া গেছে</button><button type="button" data-ok="0">রেইনবো টেবিল দিয়ে যেকোনো হ্যাশ ভাঙা যায়</button><button type="button" data-ok="1">একই SHA-1 ছাপের দুটো আলাদা PDF ফাইল</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> Google আর CWI-র গবেষকেরা প্রথম বাস্তব SHA-1 সংঘর্ষ দেখান। এরপর নিরাপত্তার কাজে SHA-1 বাদ দেওয়া আরও জরুরি হয়ে পড়ে।</p></div><p class="score" hidden></p></section>
+<div class="box sum">
+<p><span class="t">এই শাখার সারকথা</span></p>
+<ul>
+<li>ক্রিপ্টোগ্রাফিক হ্যাশের তিন প্রতিশ্রুতি: <strong>প্রিইমেজ</strong>, <strong>দ্বিতীয় প্রিইমেজ</strong> আর <strong>সংঘর্ষ</strong> প্রতিরোধ।</li>
+<li>সংঘর্ষ থাকবেই (পিজিয়নহোল), কিন্তু <strong>জন্মদিনের প্যারাডক্স</strong> অনুযায়ী <em>n</em> বিটে খুঁজতে লাগে প্রায় ২^(<em>n</em>/২) চেষ্টা। SHA-256-এ ২¹²⁸, কার্যত অসম্ভব।</li>
+<li><strong>MD5</strong> আর <strong>SHA-1</strong> নিরাপত্তার কাজে বাতিল (SHAttered, ২০১৭; NIST-এর সময়সীমা ২০৩০)। ব্যবহার করো <strong>SHA-256</strong> বা <strong>SHA-3</strong>।</li>
+<li>পাসওয়ার্ড কখনো সরাসরি বা এনক্রিপ্ট করে না। রাখতে হবে <strong>প্রতিজনের আলাদা লবণ + ইচ্ছে করে ধীর হ্যাশ</strong> (Argon2id, scrypt, bcrypt) দিয়ে।</li>
+<li><strong>অফলাইন আন্দাজে</strong> হ্যাশের গতিই সব। ধীর হ্যাশ সময় কেনে, কিন্তু দুর্বল পাসওয়ার্ড বাঁচায় না: লম্বা, অনন্য পাসফ্রেজ লাগবেই।</li>
+<li>ডাউনলোড যাচাই: <code>sha256sum</code> বা <code>Get-FileHash</code>, আর ছাপ নাও অফিশিয়াল HTTPS পাতা থেকে।</li>
+</ul>
+</div><div class="done-row"><button id="done-btn" data-slug="t-3-hash" type="button">এই পাতা পড়া শেষ ✓</button></div><div class="pager"><a class="" href="t-2-linux.html"><small>← আগে</small>Linux কমান্ড লাইন</a><a class="next" href="t-4-rsa.html"><small>পরে →</small>পাবলিক কী-র অঙ্ক</a></div></main></div>
+<script>
+(function(){
+  var KEY='lcs-done';
+  var BN=function(s){return String(s).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})};
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+  function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  function paint(){
+    var done=load();
+    document.querySelectorAll('[data-page]').forEach(function(a){
+      a.classList.toggle('done',done.indexOf(a.dataset.page)>=0)});
+    var b=document.getElementById('done-btn');
+    if(b){var on=done.indexOf(b.dataset.slug)>=0;
+      b.textContent=on?'✓ পড়া শেষ (আবার না-পড়া করতে চাপো)':'এই পাতা পড়া শেষ ✓';
+      b.classList.toggle('on',on)}
+    var bar=document.getElementById('prog-bar');
+    if(bar){var total=+bar.dataset.total,n=done.filter(function(s){return /^\d\d-/.test(s)}).length;
+      bar.style.width=Math.round(100*n/total)+'%';
+      document.getElementById('prog-text').textContent=BN(n+' / '+total)+' অধ্যায় শেষ';
+      var next=document.querySelector('[data-chapter]:not(.done)');
+      var go=document.getElementById('continue');
+      if(go&&next){go.href=next.getAttribute('href');go.querySelector('span').textContent=next.dataset.title;}
+      if(go&&!next){go.querySelector('span').textContent='সব অধ্যায় শেষ! এবার শাখাগুলো ঘুরে দেখো';go.href='#deep';}
+    }
+  }
+  var b=document.getElementById('done-btn');
+  if(b)b.onclick=function(){var d=load(),i=d.indexOf(b.dataset.slug);
+    if(i>=0)d.splice(i,1);else d.push(b.dataset.slug);save(d);paint();};
+  paint();
+  // quizzes
+  document.querySelectorAll('.quiz').forEach(function(sec){
+    var qs=sec.querySelectorAll('.q'),score=sec.querySelector('.score');
+    qs.forEach(function(q){
+      q.querySelectorAll('button').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          if(q.classList.contains('answered'))return;
+          q.classList.add('answered');
+          var right=btn.dataset.ok==='1';
+          q.classList.add(right?'right':'wrong');
+          btn.classList.add(right?'yes':'no');
+          q.querySelectorAll('button').forEach(function(o){o.disabled=true;if(o.dataset.ok==='1')o.classList.add('yes')});
+          var w=q.querySelector('.why');if(w)w.hidden=false;
+          var answered=sec.querySelectorAll('.q.answered').length;
+          if(score&&answered===qs.length){
+            var r=sec.querySelectorAll('.q.right').length;
+            score.hidden=false;
+            score.textContent=BN(qs.length)+'টির মধ্যে '+BN(r)+'টি ঠিক। '+(r===qs.length?'দারুণ! পুরো নম্বর।':(r>=qs.length/2?'ভালো হয়েছে। ভুলগুলোর ব্যাখ্যা আরেকবার পড়ে নাও।':'চিন্তা নেই, অধ্যায়টা আরেকবার চোখ বুলিয়ে আবার চেষ্টা করো।'));
+          }
+        });
+      });
+    });
+  });
+  // glossary search
+  var gs=document.getElementById('gsearch');
+  if(gs)gs.addEventListener('input',function(){
+    var v=gs.value.trim().toLowerCase(),shown=0;
+    document.querySelectorAll('.term').forEach(function(t){
+      var on=!v||t.textContent.toLowerCase().indexOf(v)>=0;t.hidden=!on;if(on)shown++});
+    document.getElementById('gcount').textContent=BN(shown)+'টি শব্দ';
+  });
+  var side=document.querySelector('nav.side');
+  document.querySelectorAll('nav.side a').forEach(function(a){a.addEventListener('click',function(){side&&side.classList.remove('open')})});
+})();
+</script>
+</body></html>

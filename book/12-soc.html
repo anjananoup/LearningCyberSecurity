@@ -1,0 +1,742 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাহারাদারের ঘর: লগ, মনিটরিং আর SOC · নাজমা খালার সাইবার পাঠশালা</title><meta name="description" content="বাংলায় গল্পে গল্পে সাইবার নিরাপত্তা শেখো, একদম শুরু থেকে">
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><a href="../index.html"><b>নাজমা খালার সাইবার পাঠশালা</b></a></div>
+<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="../index.html">নাজমা খালার <span>সাইবার</span> পাঠশালা</a><small>গল্পে গল্পে সাইবার নিরাপত্তা</small><ol><li><a data-page="index" href="index.html"><b></b><span>ভূমিকা</span></a></li>
+<li class="part">প্রথম ভাগ · ভিত্তি</li>
+<li><a data-page="01-security-ki" href="01-security-ki.html"><b>১</b><span>সাইবার নিরাপত্তা কী</span></a></li>
+<li><a data-page="02-password" href="02-password.html"><b>২</b><span>পাসওয়ার্ড আর MFA</span></a></li>
+<li><a data-page="03-phishing" href="03-phishing.html"><b>৩</b><span>ফিশিং আর প্রতারণা</span></a></li>
+<li class="part">দ্বিতীয় ভাগ · নেটওয়ার্ক</li>
+<li><a data-page="04-internet" href="04-internet.html"><b>৪</b><span>ইন্টারনেট কীভাবে চলে</span></a></li>
+<li><a data-page="05-network" href="05-network.html"><b>৫</b><span>নেটওয়ার্কের নিরাপত্তা</span></a></li>
+<li class="part">তৃতীয় ভাগ · ক্রিপ্টোগ্রাফি</li>
+<li><a data-page="06-crypto" href="06-crypto.html"><b>৬</b><span>ক্রিপ্টোগ্রাফি</span></a></li>
+<li><a data-page="07-https" href="07-https.html"><b>৭</b><span>HTTPS আর সার্টিফিকেট</span></a></li>
+<li class="part">চতুর্থ ভাগ · যন্ত্র আর অ্যাপ</li>
+<li><a data-page="08-device" href="08-device.html"><b>৮</b><span>যন্ত্রের নিরাপত্তা</span></a></li>
+<li><a data-page="09-malware" href="09-malware.html"><b>৯</b><span>ম্যালওয়্যার</span></a></li>
+<li><a data-page="10-web" href="10-web.html"><b>১০</b><span>ওয়েব অ্যাপের নিরাপত্তা</span></a></li>
+<li><a data-page="11-cloud" href="11-cloud.html"><b>১১</b><span>ক্লাউড আর ব্যাকআপ</span></a></li>
+<li class="part">পঞ্চম ভাগ · প্রতিরক্ষা</li>
+<li><a data-page="12-soc" href="12-soc.html" aria-current="page"><b>১২</b><span>লগ, মনিটরিং আর SOC</span></a></li>
+<li><a data-page="13-incident" href="13-incident.html"><b>১৩</b><span>ইনসিডেন্ট রেসপন্স</span></a></li>
+<li><a data-page="14-risk-law" href="14-risk-law.html"><b>১৪</b><span>ঝুঁকি, নীতি আর আইন</span></a></li>
+<li class="part">ষষ্ঠ ভাগ · আক্রমণকারীর চোখে আর সামনের পথ</li>
+<li><a data-page="15-ethical-hacking" href="15-ethical-hacking.html"><b>১৫</b><span>এথিক্যাল হ্যাকিং</span></a></li>
+<li><a data-page="16-career" href="16-career.html"><b>১৬</b><span>ক্যারিয়ার</span></a></li>
+<li class="part deep">গভীরে যাও · বিস্তারিত শাখা</li>
+<li><a data-page="t-1-encoding" href="t-1-encoding.html"><b>◆</b><span>সংখ্যা আর এনকোডিং</span></a></li>
+<li><a data-page="t-2-linux" href="t-2-linux.html"><b>◆</b><span>Linux কমান্ড লাইন</span></a></li>
+<li><a data-page="t-3-hash" href="t-3-hash.html"><b>◆</b><span>হ্যাশ আর পাসওয়ার্ড</span></a></li>
+<li><a data-page="t-4-rsa" href="t-4-rsa.html"><b>◆</b><span>পাবলিক কী-র অঙ্ক</span></a></li>
+<li><a data-page="t-5-wireshark" href="t-5-wireshark.html"><b>◆</b><span>প্যাকেট ধরে দেখা</span></a></li>
+<li><a data-page="t-6-sqli" href="t-6-sqli.html"><b>◆</b><span>SQL ইনজেকশন</span></a></li>
+<li><a data-page="t-7-xss" href="t-7-xss.html"><b>◆</b><span>XSS আর ব্রাউজার</span></a></li>
+<li><a data-page="t-8-mobile" href="t-8-mobile.html"><b>◆</b><span>মোবাইল নিরাপত্তা</span></a></li>
+<li><a data-page="t-9-wireless-iot" href="t-9-wireless-iot.html"><b>◆</b><span>ওয়্যারলেস আর IoT</span></a></li>
+<li><a data-page="t-10-forensics" href="t-10-forensics.html"><b>◆</b><span>ডিজিটাল ফরেনসিক</span></a></li>
+<li><a data-page="t-11-threat-model" href="t-11-threat-model.html"><b>◆</b><span>থ্রেট মডেলিং</span></a></li>
+<li><a data-page="t-12-privacy" href="t-12-privacy.html"><b>◆</b><span>গোপনীয়তা ও পদচিহ্ন</span></a></li>
+<li><a data-page="t-13-ai-security" href="t-13-ai-security.html"><b>◆</b><span>AI আর নিরাপত্তা</span></a></li>
+<li><a data-page="t-14-secure-code" href="t-14-secure-code.html"><b>◆</b><span>নিরাপদ কোড</span></a></li></ol>
+<p class="side-links"><a href="../index.html">⌂ মূল পাতা</a><a href="glossary.html">📚 শব্দের মানে</a><a href="quiz.html">✏️ সব কুইজ এক জায়গায়</a><a href="https://github.com/anjananoup/LearningCyberSecurity">GitHub</a></p></nav>
+<main><div class="kicker">অধ্যায় ১২</div><h1>পাহারাদারের ঘর: লগ, মনিটরিং আর SOC</h1><p class="subtitle">যন্ত্রের রোজনামচা পড়ে বিপদ আগেভাগে ধরা</p><p>বৃহস্পতিবার, রাত এগারোটা। মতিঝিলের একটা উঁচু দালানের নিচে দাঁড়িয়ে নাজমা খালা শাড়ির আঁচল ঠিক করছেন। পাশে শিউলি, চোখে রাজ্যের কৌতূহল। মিতু গেট থেকে বেরিয়ে এসে দুজনের হাতে দুটো "ভিজিটর" কার্ড ধরিয়ে দিল।</p>
+<p>"আগেই বলে রাখি খালা, আমার ব্যাংকের নাম কাউকে বলবে না, আর ভেতরে ফোন বের করবে না। ভিজিটর গ্যালারি থেকে শুধু দেখবে। কোনো গ্রাহকের তথ্য পর্দায় থাকবে না, সেটা আগেই সরিয়ে রাখা হয়েছে।" (ব্যাংকটা গল্পের, এর কোনো নাম নেই।)</p>
+<p>খালা ভিজিটর খাতায় নাম, ফোন নম্বর, ঢোকার সময় লিখলেন। দারোয়ান কার্ড দেখে একটা যন্ত্রে ছোঁয়াল, টুক করে সবুজ বাতি জ্বলল।</p>
+<p>লিফটে উঠতে উঠতে মিতু হাসল। "খেয়াল করলে খালা? তুমি ঢোকার আগেই তিন জায়গায় তোমার নাম লেখা হয়ে গেছে। খাতায়, কার্ডের যন্ত্রে, আর গেটের ক্যামেরায়। আজ রাতে পুরো গল্পটা এই লেখালেখি নিয়েই।"</p>
+<h2 id="soc">পাহারাদারের ঘর: SOC কী জিনিস</h2>
+<p>কাচের দেয়ালের ওপাশে একটা আধো-অন্ধকার ঘর। সামনের দেয়ালজুড়ে বিশাল পর্দা: রঙিন গ্রাফ, মানচিত্রে জ্বলা-নেভা বিন্দু, আর একটা লম্বা তালিকা যেটা একটু পরপর নিচ থেকে ওপরে সরে যাচ্ছে। সারি সারি ডেস্কে ছয়জন মানুষ, প্রত্যেকের সামনে দুটো-তিনটে মনিটর।</p>
+<p>"এটাই <strong>SOC</strong> <em>(Security Operations Center)</em>," মিতু বলল। "বাংলায় বলতে পারো নিরাপত্তা পাহারার ঘর। ব্যাংকের হাজারো কম্পিউটার, সার্ভার, ATM, ফায়ারওয়াল, অ্যাপ, সবার খবর এখানে এসে জমা হয়। আমরা দিনরাত চব্বিশ ঘণ্টা পালা করে সেই খবর পড়ি, আর গোলমাল দেখলে ব্যবস্থা নিই।"</p>
+<p>খালা কিছুক্ষণ তাকিয়ে থেকে বললেন, "মার্কেটের CCTV রুমের মতো? যেখানে একজন বসে বসে সব দোকানের ক্যামেরা দেখে?"</p>
+<p>"একদম। তফাত হলো, CCTV রুমে ছবি দেখা হয়। এখানে ছবির বদলে আসে <strong>লগ</strong>। আর এত লগ আসে যে মানুষ একা চোখে দেখে কুলাতে পারে না, তাই যন্ত্র আগে ছেঁকে দেয়।"</p>
+<div class="box math">
+<p><span class="t">মূল ধারণা</span></p>
+<p><strong>SOC</strong> হলো একটা দল আর তার কাজের জায়গা, যারা প্রতিষ্ঠানের যন্ত্র আর নেটওয়ার্ক থেকে আসা তথ্য সারাক্ষণ নজরে রাখে, সন্দেহজনক কিছু ধরলে তদন্ত করে, আর দরকার হলে <strong>ইনসিডেন্ট রেসপন্স</strong> শুরু করে। তিনটা জিনিস মিলে SOC: <strong>মানুষ</strong> (বিশ্লেষক), <strong>প্রক্রিয়া</strong> (কী হলে কী করতে হবে তার লেখা নিয়ম), আর <strong>প্রযুক্তি</strong> (লগ জমা আর বিশ্লেষণের যন্ত্র)।</p>
+</div>
+<h2 id="_1">লগ: যন্ত্রের রোজনামচা</h2>
+<p>"লগ জিনিসটা কী, খুলে বলো তো," খালা বললেন।</p>
+<p>মিতু ভিজিটর খাতাটা দেখাল, যেটা খালা নিচে সই করে এসেছেন। "এটাই একটা লগ। প্রতিটা লাইনে কে এসেছে, কখন, কার কাছে, কখন গেছে। কম্পিউটারও ঠিক এভাবে নিজের খাতা রাখে। কেউ লগইন করল, ব্যর্থ হলো, একটা ফাইল খুলল, একটা প্রোগ্রাম চালু হলো, ওয়েবসাইটে কেউ একটা পাতা চাইল, সব একেকটা লাইন হয়ে লেখা থাকে।"</p>
+<blockquote>
+<p>লগ হলো যন্ত্রের রোজনামচা। দোকানের হিসাবের খাতায় যেমন লেখা থাকে কোন দিন কত টাকার কী বিক্রি হলো, লগে লেখা থাকে কোন মুহূর্তে কে কী করল আর ফল কী হলো।</p>
+</blockquote>
+<p>একটা ভালো লগ লাইন পাঁচটা প্রশ্নের উত্তর দেয়: <strong>কখন</strong> (সময়), <strong>কে</strong> (ব্যবহারকারী বা IP ঠিকানা), <strong>কোথায়</strong> (কোন যন্ত্রে বা কোন পাতায়), <strong>কী</strong> (কোন কাজ), আর <strong>ফল কী</strong> (সফল না ব্যর্থ)।</p>
+<table>
+<thead>
+<tr>
+<th>লগের উৎস</th>
+<th>কী লেখে</th>
+<th>খালার দোকানে কোনটা</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>অপারেটিং সিস্টেম</td>
+<td>লগইন, প্রোগ্রাম চালু, সেটিং বদল</td>
+<td>দোকানের Windows ল্যাপটপ</td>
+</tr>
+<tr>
+<td>ওয়েব সার্ভার</td>
+<td>কে কোন পাতা চাইল, উত্তর কী গেল</td>
+<td>WordPress সাইটের হোস্টিং</td>
+</tr>
+<tr>
+<td>ফায়ারওয়াল আর রাউটার</td>
+<td>কোন সংযোগ ঢুকতে দিল, কোনটা আটকাল</td>
+<td>অফিসের Wi-Fi রাউটার</td>
+</tr>
+<tr>
+<td>অ্যাপ আর ক্লাউড সেবা</td>
+<td>অ্যাকাউন্টে লগইন, পাসওয়ার্ড বদল, নতুন ডিভাইস</td>
+<td>Gmail, Facebook পেজ, কুরিয়ার পোর্টাল</td>
+</tr>
+<tr>
+<td>নিরাপত্তা সফটওয়্যার</td>
+<td>কোন ফাইল সন্দেহজনক, কী আটকানো হলো</td>
+<td>Windows Security</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_2">ওয়েব সার্ভারের এক লাইন, খুলে খুলে পড়া</h3>
+<p>মিতু ব্যাগ থেকে একটা প্রিন্ট করা কাগজ বের করল। "গত মাসে তোমার সাইটের হোস্টিং থেকে লগ নামিয়ে দেখেছিলাম। এরকম লাখো লাইন থাকে। একটা লাইন পড়তে শিখলে সব পড়তে পারবে।" (IP ঠিকানা আর সাইটের নাম উদাহরণ হিসেবে বদলে দেওয়া।)</p>
+<pre><code class="language-text">203.0.113.45 - - [14/Mar/2026:23:14:07 +0600] &quot;GET /my-account/orders/?order=1052 HTTP/1.1&quot; 200 5123 &quot;https://sharighor.example/cart/&quot; &quot;Mozilla/5.0 (Linux; Android 14) Chrome/124.0 Mobile&quot;
+</code></pre>
+<p>এই ধাঁচটার নাম <strong>কম্বাইন্ড লগ ফরম্যাট</strong> <em>(Combined Log Format)</em>। Apache আর Nginx, দুই জনপ্রিয় ওয়েব সার্ভারই সাধারণত এভাবে লেখে।</p>
+<table>
+<thead>
+<tr>
+<th>অংশ</th>
+<th>মান</th>
+<th>মানে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ক্লায়েন্টের IP</td>
+<td><code>203.0.113.45</code></td>
+<td>কোন ঠিকানা থেকে অনুরোধ এসেছে (ক্রেতার ফোন, বা তার মোবাইল অপারেটরের ঠিকানা)</td>
+</tr>
+<tr>
+<td>পরিচয়</td>
+<td><code>-</code></td>
+<td>পুরোনো একটা ঘর, প্রায় সব সময় ফাঁকা</td>
+</tr>
+<tr>
+<td>ব্যবহারকারী</td>
+<td><code>-</code></td>
+<td>সার্ভার-স্তরের লগইন থাকলে নাম, নইলে ফাঁকা। WordPress-এর লগইন এখানে আসে না</td>
+</tr>
+<tr>
+<td>সময়</td>
+<td><code>[14/Mar/2026:23:14:07 +0600]</code></td>
+<td>তারিখ, সময়, আর <code>+0600</code> মানে বাংলাদেশ সময় (UTC থেকে ৬ ঘণ্টা এগিয়ে)</td>
+</tr>
+<tr>
+<td>অনুরোধ</td>
+<td><code>"GET /my-account/orders/?order=1052 HTTP/1.1"</code></td>
+<td>পদ্ধতি (<code>GET</code> মানে পাতা চাওয়া, <code>POST</code> মানে তথ্য পাঠানো), কোন পাতা, আর প্রোটোকল</td>
+</tr>
+<tr>
+<td>স্ট্যাটাস কোড</td>
+<td><code>200</code></td>
+<td>সার্ভারের উত্তর: <code>200</code> ঠিক আছে, <code>302</code> অন্য পাতায় পাঠাও, <code>403</code> নিষেধ, <code>404</code> নেই, <code>500</code> সার্ভারের গোলমাল</td>
+</tr>
+<tr>
+<td>আকার</td>
+<td><code>5123</code></td>
+<td>কত বাইট পাঠানো হলো</td>
+</tr>
+<tr>
+<td>রেফারার</td>
+<td><code>"https://sharighor.example/cart/"</code></td>
+<td>ক্রেতা আগে কোন পাতায় ছিল</td>
+</tr>
+<tr>
+<td>ইউজার এজেন্ট</td>
+<td><code>"Mozilla/5.0 (Linux; Android 14) ..."</code></td>
+<td>কোন ব্রাউজার আর যন্ত্র বলে নিজেকে দাবি করছে</td>
+</tr>
+</tbody>
+</table>
+<p>শিউলি চোখ বড় করে বলল, "আপা, <code>order=1052</code>! এটাই তো সেই বাগ, যেটায় অর্ডার নম্বর বদলালে অন্যের ঠিকানা দেখা যেত।"</p>
+<p>"ঠিক ধরেছ। <a href="10-web.html">অধ্যায় ১০</a>-এ বাগটা সারানোর পর আমি লগে খুঁজেছিলাম, কেউ কি একটার পর একটা অর্ডার নম্বর বদলে বদলে দেখেছিল? এক IP থেকে <code>order=1050</code>, <code>1051</code>, <code>1052</code>... এভাবে টানা শত শত অনুরোধ থাকলে বুঝতাম কেউ তথ্য চুরি করেছে। লগে সেটা পাইনি, তাই আমরা নিশ্চিন্ত হতে পেরেছিলাম। লগ না থাকলে শুধু আন্দাজ করতে হতো।"</p>
+<div class="box warn">
+<p><span class="t">সাবধান</span></p>
+<p>লগের প্রতিটা ঘর বিশ্বাস করো না। ইউজার এজেন্ট আর রেফারার ক্লায়েন্ট নিজেই পাঠায়, তাই যে কেউ বানিয়ে লিখতে পারে। আক্রমণকারী নিজেকে "Googlebot" বলে দাবি করলেই সে Google হয়ে যায় না। আর IP ঠিকানা দিয়ে মানুষ চেনা যায় না: একই মোবাইল অপারেটরের অনেক গ্রাহক একই পাবলিক IP ভাগ করে নিতে পারে, আর কেউ VPN বা অন্যের হ্যাক করা যন্ত্র দিয়েও আসতে পারে।</p>
+</div>
+<h3 id="windows-">Windows-এর খাতা: ইভেন্ট লগ</h3>
+<p>"আমার ল্যাপটপও কি এমন খাতা রাখে?" খালা জানতে চাইলেন।</p>
+<p>"রাখে। নাম <strong>ইভেন্ট লগ</strong> <em>(Event Log)</em>। <strong>Event Viewer</strong> নামের একটা প্রোগ্রাম দিয়ে দেখা যায়। ভেতরে কয়েকটা আলাদা খাতা: <strong>Security</strong> (লগইন আর অনুমতির ব্যাপার), <strong>System</strong> (Windows নিজে আর তার সার্ভিস), <strong>Application</strong> (বিভিন্ন প্রোগ্রাম)। প্রতিটা ঘটনার একটা নম্বর থাকে, নাম <strong>ইভেন্ট আইডি</strong> <em>(Event ID)</em>। কয়েকটা নম্বর SOC-এর সবার মুখস্থ।"</p>
+<table>
+<thead>
+<tr>
+<th>ইভেন্ট আইডি</th>
+<th>খাতা</th>
+<th>কী ঘটেছে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>4624</code></td>
+<td>Security</td>
+<td>সফলভাবে লগইন হয়েছে</td>
+</tr>
+<tr>
+<td><code>4625</code></td>
+<td>Security</td>
+<td>লগইন ব্যর্থ হয়েছে</td>
+</tr>
+<tr>
+<td><code>4720</code></td>
+<td>Security</td>
+<td>নতুন ব্যবহারকারী অ্যাকাউন্ট তৈরি হয়েছে</td>
+</tr>
+<tr>
+<td><code>1102</code></td>
+<td>Security</td>
+<td>কেউ অডিট লগ মুছে ফেলেছে (খুব সন্দেহজনক)</td>
+</tr>
+<tr>
+<td><code>7045</code></td>
+<td>System</td>
+<td>নতুন সার্ভিস ইনস্টল হয়েছে</td>
+</tr>
+</tbody>
+</table>
+<p>মিতু একটা নমুনা <code>4625</code> ঘটনা দেখাল, Event Viewer-এ যেমন দেখায় (যন্ত্রের নাম আর IP উদাহরণ):</p>
+<pre><code class="language-text">An account failed to log on.
+
+Subject:
+    Security ID:            NULL SID
+    Account Name:           -
+    Account Domain:         -
+    Logon ID:               0x0
+
+Logon Type:                 3
+
+Account For Which Logon Failed:
+    Security ID:            NULL SID
+    Account Name:           administrator
+    Account Domain:         SHOP-LAPTOP
+
+Failure Information:
+    Failure Reason:         Unknown user name or bad password.
+    Status:                 0xC000006D
+    Sub Status:             0xC000006A
+
+Process Information:
+    Caller Process ID:      0x0
+    Caller Process Name:    -
+
+Network Information:
+    Workstation Name:       -
+    Source Network Address: 198.51.100.23
+    Source Port:            0
+
+Detailed Authentication Information:
+    Logon Process:          NtLmSsp
+    Authentication Package: NTLM
+</code></pre>
+<p>ভয় পাওয়ার কিছু নেই, ঘর ধরে ধরে পড়ি:</p>
+<table>
+<thead>
+<tr>
+<th>ঘর</th>
+<th>মান</th>
+<th>মানে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Subject</td>
+<td><code>NULL SID</code>, <code>-</code></td>
+<td>কোন প্রক্রিয়া লগইনের অনুরোধ জানিয়েছে। নেটওয়ার্ক থেকে আসা চেষ্টায় প্রায়ই এভাবে ফাঁকা থাকে</td>
+</tr>
+<tr>
+<td>Logon Type</td>
+<td><code>3</code></td>
+<td>কীভাবে লগইনের চেষ্টা: <code>2</code> মানে সামনে বসে কিবোর্ডে, <code>3</code> মানে নেটওয়ার্ক দিয়ে, <code>10</code> মানে রিমোট ডেস্কটপ দিয়ে</td>
+</tr>
+<tr>
+<td>Account Name</td>
+<td><code>administrator</code></td>
+<td>কোন অ্যাকাউন্টে ঢোকার চেষ্টা। আক্রমণকারীরা <code>administrator</code>, <code>admin</code> এর মতো চেনা নাম আগে চেষ্টা করে</td>
+</tr>
+<tr>
+<td>Account Domain</td>
+<td><code>SHOP-LAPTOP</code></td>
+<td>কোন যন্ত্র বা ডোমেইনের অ্যাকাউন্ট</td>
+</tr>
+<tr>
+<td>Failure Reason</td>
+<td><code>Unknown user name or bad password.</code></td>
+<td>মানুষের পড়ার মতো কারণ</td>
+</tr>
+<tr>
+<td>Status</td>
+<td><code>0xC000006D</code></td>
+<td>সাধারণ কারণ: নাম বা পাসওয়ার্ড ভুল</td>
+</tr>
+<tr>
+<td>Sub Status</td>
+<td><code>0xC000006A</code></td>
+<td>আরও নির্দিষ্ট: অ্যাকাউন্ট আছে, <strong>পাসওয়ার্ড ভুল</strong>। <code>0xC0000064</code> হলে মানে অ্যাকাউন্টটাই নেই</td>
+</tr>
+<tr>
+<td>Caller Process</td>
+<td><code>0x0</code>, <code>-</code></td>
+<td>স্থানীয় কোনো প্রোগ্রাম জড়িত নয়</td>
+</tr>
+<tr>
+<td>Source Network Address</td>
+<td><code>198.51.100.23</code></td>
+<td>চেষ্টাটা কোন IP থেকে এসেছে। তদন্তে সবচেয়ে কাজের ঘর</td>
+</tr>
+<tr>
+<td>Source Port</td>
+<td><code>0</code></td>
+<td>উৎসের পোর্ট, অনেক সময় ০ দেখায়</td>
+</tr>
+<tr>
+<td>Logon Process, Authentication Package</td>
+<td><code>NtLmSsp</code>, <code>NTLM</code></td>
+<td>কোন পদ্ধতিতে পরিচয় যাচাই হচ্ছিল</td>
+</tr>
+</tbody>
+</table>
+<p>"একটা <code>4625</code> মানে কিছুই না," মিতু বলল। "তুমি নিজেই দিনে দুবার পাসওয়ার্ড ভুল টাইপ করো। কিন্তু পাঁচ মিনিটে একই বাইরের IP থেকে পাঁচশোটা <code>4625</code>, তারপর একটা <code>4624</code>? ওটা মানে কেউ দরজায় হাজারটা চাবি ঘুরিয়ে শেষে একটা দিয়ে খুলে ফেলেছে।"</p>
+<div class="box lab">
+<p><span class="t">হাতে-কলমে: নিজের কম্পিউটারের খাতা দেখো</span></p>
+<p>শুধু নিজের Windows কম্পিউটারে করো।</p>
+<ol>
+<li>Start মেনুতে <code>Event Viewer</code> লিখে খোলো। Security খাতা দেখতে অ্যাডমিন অনুমতি লাগতে পারে।</li>
+<li>বাঁ দিকে <strong>Windows Logs → Security</strong> বেছে নাও।</li>
+<li>ডান দিকে <strong>Filter Current Log</strong> চাপো, Event IDs ঘরে <code>4624,4625</code> লিখে OK দাও।</li>
+<li>স্ক্রিন লক করে ইচ্ছে করে একবার ভুল পিন বা পাসওয়ার্ড দাও, তারপর ঠিকটা দিয়ে ঢোকো। ফিল্টার আবার চালিয়ে দেখো নতুন <code>4625</code> আর <code>4624</code> এসেছে কিনা, আর তাদের Logon Type কী।</li>
+</ol>
+<p>Linux ব্যবহার করলে <code>grep</code> দিয়ে লগ খোঁজার কৌশল আছে <a href="t-2-linux.html">শাখা: Linux কমান্ড লাইন</a>-এ।</p>
+</div>
+<h2 id="siem">SIEM: সব খাতা এক টেবিলে</h2>
+<p>"তোমাদের ব্যাংকে তো হাজারটা কম্পিউটার," খালা বললেন। "হাজারটা খাতা কে পড়ে?"</p>
+<p>মিতু পর্দার দিকে আঙুল তুলল। "ওই যে চলমান তালিকা, ওটা আসে <strong>SIEM</strong> থেকে। পুরো নাম <em>Security Information and Event Management</em>। সব যন্ত্রের লগ এক জায়গায় টেনে আনে, এক ভাষায় সাজায়, তারপর নিয়ম মিলিয়ে দেখে কোথাও গোলমাল আছে কিনা।"</p>
+<blockquote>
+<p>ধরো তোমার দোকানের পাঁচটা শাখা, প্রত্যেকের আলাদা খাতা, কেউ বাংলায় লেখে কেউ ইংরেজিতে, কেউ তারিখ আগে লেখে কেউ পরে। মাসের শেষে একজন হিসাবরক্ষক সব খাতা এক টেবিলে এনে এক ছকে তোলে, তারপর মিলিয়ে দেখে কোথাও টাকার গরমিল আছে কিনা। SIEM সেই হিসাবরক্ষক, শুধু সেকেন্ডে লাখো লাইন সামলায়।</p>
+</blockquote>
+<figure>
+<svg viewBox="0 0 600 250" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
+<defs><marker id="a12" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5b6b67"/></marker></defs>
+<g fill="#e8eef7" stroke="#1d4e89"><rect x="10" y="20" width="120" height="34" rx="6"/><rect x="10" y="64" width="120" height="34" rx="6"/><rect x="10" y="108" width="120" height="34" rx="6"/><rect x="10" y="152" width="120" height="34" rx="6"/><rect x="10" y="196" width="120" height="34" rx="6"/></g>
+<g fill="#1f2d2b" text-anchor="middle"><text x="70" y="42">কম্পিউটার</text><text x="70" y="86">সার্ভার</text><text x="70" y="130">ফায়ারওয়াল</text><text x="70" y="174">ক্লাউড অ্যাপ</text><text x="70" y="218">নিরাপত্তা টুল</text></g>
+<g stroke="#5b6b67" stroke-width="1.5" marker-end="url(#a12)"><line x1="130" y1="37" x2="188" y2="110"/><line x1="130" y1="81" x2="188" y2="115"/><line x1="130" y1="125" x2="188" y2="125"/><line x1="130" y1="169" x2="188" y2="135"/><line x1="130" y1="213" x2="188" y2="140"/></g>
+<rect x="192" y="70" width="180" height="110" rx="10" fill="#fff6e8" stroke="#c0561f" stroke-width="2"/>
+<text x="282" y="96" text-anchor="middle" fill="#c0561f" font-weight="700">SIEM</text>
+<g fill="#1f2d2b" text-anchor="middle" font-size="12"><text x="282" y="118">জমা করা, এক ছকে সাজানো</text><text x="282" y="138">নিয়ম মিলিয়ে দেখা</text><text x="282" y="158">অনেক দিন সংরক্ষণ</text></g>
+<line x1="372" y1="125" x2="418" y2="125" stroke="#5b6b67" stroke-width="1.5" marker-end="url(#a12)"/>
+<rect x="422" y="100" width="70" height="50" rx="8" fill="#f3effa" stroke="#7b5cc4"/>
+<text x="457" y="130" text-anchor="middle" fill="#7b5cc4" font-weight="700">অ্যালার্ট</text>
+<line x1="492" y1="125" x2="512" y2="125" stroke="#5b6b67" stroke-width="1.5" marker-end="url(#a12)"/>
+<circle cx="552" cy="108" r="14" fill="#2e8b57"/><rect x="532" y="124" width="40" height="30" rx="8" fill="#2e8b57"/>
+<text x="552" y="178" text-anchor="middle" fill="#2e8b57" font-weight="700">বিশ্লেষক</text>
+</svg>
+<figcaption>নানা যন্ত্রের লগ SIEM-এ জমা হয়। SIEM নিয়ম মিলিয়ে অ্যালার্ট বানায়, আর একজন মানুষ সেই অ্যালার্ট যাচাই করে।</figcaption>
+</figure>
+
+<p>SIEM-এর কাজ মোটা দাগে চারটা:</p>
+<ol>
+<li><strong>সংগ্রহ</strong> <em>(Collection)</em>: সব যন্ত্র থেকে লগ টেনে আনা।</li>
+<li><strong>এক ছকে সাজানো</strong> <em>(Normalization)</em>: Windows যেটাকে "Source Network Address" বলে আর ফায়ারওয়াল যেটাকে "src", দুটোকেই একই ঘরে বসানো।</li>
+<li><strong>মিলিয়ে দেখা</strong> <em>(Correlation)</em>: আলাদা যন্ত্রের ঘটনা জুড়ে একটা গল্প বানানো। যেমন, ফায়ারওয়ালে একটা সংযোগ, তার দুই মিনিট পর সার্ভারে সফল লগইন, তারপর নতুন অ্যাকাউন্ট তৈরি।</li>
+<li><strong>সংরক্ষণ</strong> <em>(Retention)</em>: মাসের পর মাস লগ রেখে দেওয়া, যাতে পরে তদন্ত করা যায়। আক্রমণ অনেক সময় অনেক দিন পরে ধরা পড়ে, তখন পুরোনো লগই ভরসা।</li>
+</ol>
+<h2 id="_3">অ্যালার্ট আর ফলস পজিটিভ: মিতুর রাত</h2>
+<p>মিতু নিজের ডেস্কে গিয়ে বসতেই স্ক্রিনে একটা লাল লাইন জ্বলে উঠল। খালা আর শিউলি কাচের এপাশ থেকে দেখছেন, মিতু হেডসেটে কথা বলতে বলতে ফিরে এসে ঘটনাটা খুলে বলল।</p>
+<p>"অ্যালার্টের নাম <strong>অসম্ভব যাত্রা</strong> <em>(Impossible Travel)</em>। এক কর্মকর্তার অ্যাকাউন্টে রাত দশটায় ঢাকা থেকে লগইন, আর পঁচিশ মিনিট পর লগইন এমন এক দেশ থেকে যেখানে প্লেনে যেতেও ঘণ্টার পর ঘণ্টা লাগে। মানুষ তো পঁচিশ মিনিটে উড়ে যেতে পারে না।"</p>
+<p>"চোর!" শিউলি প্রায় চেঁচিয়ে উঠল।</p>
+<p>"আমিও প্রথমে তাই ভেবেছিলাম। তারপর দেখলাম, দ্বিতীয় লগইনটা এসেছে ব্যাংকের অনুমোদিত VPN সেবার একটা সার্ভার থেকে, ওই কর্মকর্তার নিজের ল্যাপটপ থেকেই, আর তার আগে-পরে কোনো অস্বাভাবিক কাজ নেই। মানে মানুষটা ঢাকাতেই, শুধু VPN-এর কারণে তাকে বিদেশি মনে হয়েছে। অ্যালার্ট বেজেছে, কিন্তু বিপদ নেই। একে বলে <strong>ফলস পজিটিভ</strong> <em>(False Positive)</em>।"</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>আসলে বিপদ আছে</th>
+<th>আসলে বিপদ নেই</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>অ্যালার্ট বাজল</strong></td>
+<td><strong>ট্রু পজিটিভ</strong>: ঠিক ধরা পড়েছে</td>
+<td><strong>ফলস পজিটিভ</strong>: মিথ্যা ভয়</td>
+</tr>
+<tr>
+<td><strong>অ্যালার্ট বাজল না</strong></td>
+<td><strong>ফলস নেগেটিভ</strong>: বিপদ ফসকে গেল, সবচেয়ে খারাপ</td>
+<td><strong>ট্রু নেগেটিভ</strong>: সব শান্ত, ঠিকই আছে</td>
+</tr>
+</tbody>
+</table>
+<p>খালা মাথা নাড়লেন। "আমাদের পাড়ার বাড়ির গাড়ির অ্যালার্মের মতো। বিড়াল লাফালেও বাজে। প্রথম কদিন সবাই দৌড়ে যেত, এখন কেউ ফিরেও তাকায় না।"</p>
+<p>"এই যে কেউ ফিরে তাকায় না, এটাই SOC-এর সবচেয়ে বড় শত্রুগুলোর একটা। নাম <strong>অ্যালার্ট ফ্যাটিগ</strong> <em>(Alert Fatigue)</em>। দিনে হাজারটা মিথ্যা অ্যালার্ট এলে আসলটাও ভিড়ে হারিয়ে যায়। তাই আমরা প্রতিটা ফলস পজিটিভ থেকে শিখে নিয়মটা ঘষেমেজে নিই। যেমন আজকেরটার পর আমি নোট লিখলাম: অনুমোদিত VPN সার্ভারের ঠিকানাগুলো এই নিয়মে আলাদা করে বিবেচনা করা হোক। একে বলে <strong>টিউনিং</strong> <em>(Tuning)</em>।"</p>
+<div class="box think">
+<p><span class="t">নিজে ভাবো</span></p>
+<p>একটা নিয়ম এত কড়া করা হলো যে কোনো ফলস পজিটিভ আর আসে না। এটা কি ভালো খবর?</p>
+<details>
+<summary>উত্তর দেখো</summary>
+<p>পুরোপুরি না। নিয়ম বেশি ঢিলা করলে ফলস পজিটিভ কমে, কিন্তু ফলস নেগেটিভ বাড়ে, মানে আসল আক্রমণও ফসকে যেতে পারে। দুটোর মধ্যে ভারসাম্য খুঁজতে হয়। যে নিয়ম কখনো বাজে না, সে হয়তো কখনো কিছু ধরেও না। তাই মাঝে মাঝে নিরাপদ পরীক্ষা চালিয়ে দেখা হয় নিয়মটা আসলেই কাজ করে কিনা।</p>
+</details>
+</div>
+<h2 id="_4">ডিটেকশন রুল: সন্দেহের নিয়ম লেখা</h2>
+<p>ঘণ্টাখানেক পর আরেকটা অ্যালার্ট এলো, এবার আসল। মিতু বলল, "এটা দেখো। এই নিয়মটা আমার সবচেয়ে প্রিয়।" সে একটা কাগজে বাংলায় নিয়মটা লিখল:</p>
+<blockquote>
+<p><strong>যদি</strong> একই অ্যাকাউন্টে <strong>১০ মিনিটের মধ্যে ২০ বারের বেশি</strong> লগইন ব্যর্থ হয়, <strong>এবং</strong> তারপর <strong>সফল</strong> লগইন হয়, <strong>এবং</strong> সফল লগইনটা আসে এমন দেশ বা নেটওয়ার্ক থেকে যেখান থেকে এই অ্যাকাউন্টে আগে কখনো লগইন হয়নি, <strong>তাহলে</strong> উচ্চ অগ্রাধিকারের অ্যালার্ট বাজাও।</p>
+</blockquote>
+<p>(এখানে ২০ বার আর ১০ মিনিট উদাহরণের সংখ্যা। প্রতিটা প্রতিষ্ঠান নিজের স্বাভাবিক অবস্থা দেখে ঠিক করে।)</p>
+<p>SIEM-এর ভেতরে নিয়মটা দেখতে মোটামুটি এরকম, এটা আসল কোনো পণ্যের ভাষা না, বোঝার জন্য সরল করে লেখা:</p>
+<pre><code class="language-text">rule &quot;brute force then success from new location&quot;
+  count(event_id = 4625, same user)  &gt; 20   within 10 minutes
+  followed by  event_id = 4624, same user
+  where  source_country not in user.usual_countries
+  then  alert(severity = high)
+</code></pre>
+<figure>
+<svg viewBox="0 0 600 190" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
+<line x1="30" y1="110" x2="570" y2="110" stroke="#1f2d2b" stroke-width="1.5"/>
+<g fill="#c0561f"><rect x="50" y="92" width="6" height="18"/><rect x="62" y="92" width="6" height="18"/><rect x="74" y="92" width="6" height="18"/><rect x="86" y="92" width="6" height="18"/><rect x="98" y="92" width="6" height="18"/><rect x="110" y="92" width="6" height="18"/><rect x="122" y="92" width="6" height="18"/><rect x="134" y="92" width="6" height="18"/><rect x="146" y="92" width="6" height="18"/><rect x="158" y="92" width="6" height="18"/><rect x="170" y="92" width="6" height="18"/><rect x="182" y="92" width="6" height="18"/><rect x="194" y="92" width="6" height="18"/><rect x="206" y="92" width="6" height="18"/><rect x="218" y="92" width="6" height="18"/><rect x="230" y="92" width="6" height="18"/><rect x="242" y="92" width="6" height="18"/><rect x="254" y="92" width="6" height="18"/><rect x="266" y="92" width="6" height="18"/><rect x="278" y="92" width="6" height="18"/><rect x="290" y="92" width="6" height="18"/><rect x="302" y="92" width="6" height="18"/></g>
+<text x="176" y="80" text-anchor="middle" fill="#c0561f">অনেকগুলো ব্যর্থ লগইন (4625)</text>
+<path d="M50 125 L50 135 L308 135 L308 125" fill="none" stroke="#5b6b67"/>
+<text x="179" y="154" text-anchor="middle" fill="#5b6b67" font-size="12">১০ মিনিটের মধ্যে ২০ বারের বেশি</text>
+<rect x="350" y="86" width="10" height="24" fill="#2e8b57"/>
+<text x="355" y="70" text-anchor="middle" fill="#2e8b57">সফল লগইন (4624)</text>
+<text x="355" y="135" text-anchor="middle" fill="#5b6b67" font-size="12">নতুন দেশ থেকে</text>
+<path d="M370 98 L440 98" stroke="#7b5cc4" stroke-width="2" fill="none"/>
+<polygon points="440,92 452,98 440,104" fill="#7b5cc4"/>
+<rect x="458" y="78" width="110" height="40" rx="8" fill="#f3effa" stroke="#7b5cc4" stroke-width="2"/>
+<text x="513" y="103" text-anchor="middle" fill="#7b5cc4" font-weight="700">উচ্চ অ্যালার্ট</text>
+<text x="300" y="182" text-anchor="middle" fill="#1f2d2b" font-size="12">সময় →</text>
+</svg>
+<figcaption>একা একটা ব্যর্থ লগইন নিরীহ। কিন্তু ব্যর্থতার ঝড়ের পরে নতুন জায়গা থেকে সফল লগইন মানে চাবি মিলে গেছে।</figcaption>
+</figure>
+
+<p>মিতু অ্যাকাউন্টটা খুলে দেখল। সফল লগইনের পর ওই অ্যাকাউন্ট দিয়ে ইমেইলে একটা নতুন ফরওয়ার্ডিং নিয়ম বানানোর চেষ্টা হয়েছে। সে নির্দিষ্ট লিখিত নিয়ম <em>(Playbook)</em> মেনে অ্যাকাউন্টটা সাময়িক বন্ধ করল, ঘটনার সব তথ্য টিকিটে লিখল, তারপর পরের ধাপের দলকে জানাল। পরদিন সকালে কর্মকর্তা অফিসে এলে পাসওয়ার্ড বদল আর MFA আবার সেট করা হবে।</p>
+<p>"দেখলে খালা? এটা ট্রু পজিটিভ। আর ধরা পড়ল চোর ভেতরে ঢোকার মাত্র চার মিনিটের মাথায়।"</p>
+<p>খালা আস্তে বললেন, "আমার পেজ যেদিন গেল, আমি টের পেয়েছিলাম পরদিন দুপুরে, খদ্দেরের ফোন পেয়ে।"</p>
+<h2 id="ioc">থ্রেট ইন্টেলিজেন্স আর IOC: চোরের চেহারার তালিকা</h2>
+<p>পাশের ডেস্কের এক সহকর্মী একটা তালিকা আপলোড করছিলেন। মিতু বুঝিয়ে বলল, "অন্য ব্যাংক, সরকারি CIRT, নিরাপত্তা কোম্পানিগুলো নিজেদের দেখা আক্রমণের খবর ভাগাভাগি করে। এই খবরকে বলে <strong>থ্রেট ইন্টেলিজেন্স</strong> <em>(Threat Intelligence)</em>। আর তার মধ্যে যে নির্দিষ্ট চিহ্নগুলো দিয়ে আক্রমণ চেনা যায়, তাদের বলে <strong>IOC</strong> <em>(Indicator of Compromise)</em>, মানে আপস হওয়ার চিহ্ন।"</p>
+<blockquote>
+<p>থানার দেয়ালে যেমন "এই চেহারার লোক দেখলে খবর দিন" ছবি টাঙানো থাকে, IOC তেমন। শুধু চেহারার বদলে থাকে IP ঠিকানা, ডোমেইন, ফাইলের হ্যাশ।</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>IOC-এর ধরন</th>
+<th>উদাহরণ (বানানো)</th>
+<th>কতদিন কাজে দেয়</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IP ঠিকানা</td>
+<td><code>198.51.100.23</code></td>
+<td>অল্প দিন, আক্রমণকারী সহজে বদলায়</td>
+</tr>
+<tr>
+<td>ডোমেইন</td>
+<td><code>meta-support-check.example</code></td>
+<td>কিছু দিন, নতুন ডোমেইন কেনা সস্তা</td>
+</tr>
+<tr>
+<td>ফাইলের হ্যাশ</td>
+<td>একটা ম্যালওয়্যারের <code>SHA-256</code></td>
+<td>ওই নির্দিষ্ট ফাইলের জন্য নিখুঁত, কিন্তু এক বাইট বদলালেই নতুন হ্যাশ</td>
+</tr>
+<tr>
+<td>আচরণ বা কৌশল</td>
+<td>"Office ফাইল খোলার পর PowerShell চালু হওয়া"</td>
+<td>অনেক দিন, কৌশল বদলানো কঠিন</td>
+</tr>
+</tbody>
+</table>
+<p>হ্যাশ কেন এক বাইটেই বদলে যায়, সেটা <a href="06-crypto.html">অধ্যায় ৬</a> আর <a href="t-3-hash.html">শাখা: হ্যাশ</a>-এ দেখেছ। শেষ সারিটাই আসল শিক্ষা: আক্রমণকারী IP আর ফাইল বদলায় জামা বদলানোর মতো সহজে, কিন্তু তার <strong>কাজের ধরন</strong> বদলানো অনেক কঠিন। তাই ভালো SOC শুধু ঠিকানার তালিকা মেলায় না, আচরণ দেখে।</p>
+<h2 id="mitre-attck">MITRE ATT&amp;CK এক নজরে</h2>
+<p>আচরণের কথা বলতে বলতে মিতু দেয়ালের একটা বড় পোস্টার দেখাল, ছোট ছোট ঘরে ভরা একটা ছক। "এর নাম <strong>MITRE ATT&amp;CK</strong>। পৃথিবীজুড়ে দেখা আসল আক্রমণ থেকে বানানো আক্রমণকারীদের কৌশলের একটা বিশাল তালিকা, সবার জন্য খোলা। কলামগুলো হলো <strong>ট্যাকটিক</strong> <em>(Tactic)</em>, মানে আক্রমণকারী কী চায়। প্রতিটা কলামের নিচে <strong>টেকনিক</strong> <em>(Technique)</em>, মানে সে সেটা কীভাবে করে।"</p>
+<p>Enterprise ATT&amp;CK-এ এখন ১৫টা ট্যাকটিক। ২০২৬ সালের এপ্রিলের সংস্করণে (v19) আগের "Defense Evasion" ট্যাকটিক ভেঙে দুটো করা হয়েছে, তাই পুরোনো বই বা কোর্সে ১৪টা দেখতে পাবে। তালিকা সময়ের সঙ্গে বদলায়, সর্বশেষটা দেখো <a href="https://attack.mitre.org/">attack.mitre.org</a>-এ।</p>
+<table>
+<thead>
+<tr>
+<th>ট্যাকটিক</th>
+<th>আক্রমণকারী কী চায়</th>
+<th>খালার দোকানের ভাষায় উদাহরণ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reconnaissance</td>
+<td>খোঁজখবর নেওয়া</td>
+<td>পেজ ঘেঁটে দেখা কে অ্যাডমিন, কোন ইমেইল</td>
+</tr>
+<tr>
+<td>Resource Development</td>
+<td>অস্ত্র জোগাড়</td>
+<td>নকল "Meta Support" ডোমেইন কেনা</td>
+</tr>
+<tr>
+<td>Initial Access</td>
+<td>প্রথম ঢোকা</td>
+<td>ফিশিং মেসেজ, দুর্বল পাসওয়ার্ডের রিমোট লগইন</td>
+</tr>
+<tr>
+<td>Execution</td>
+<td>নিজের প্রোগ্রাম চালানো</td>
+<td>ক্র্যাক করা সফটওয়্যারের ভেতরের ম্যালওয়্যার চালু হওয়া</td>
+</tr>
+<tr>
+<td>Persistence</td>
+<td>টিকে থাকা</td>
+<td>রিস্টার্টের পরেও চালু হয় এমন ব্যবস্থা</td>
+</tr>
+<tr>
+<td>Privilege Escalation</td>
+<td>বেশি ক্ষমতা পাওয়া</td>
+<td>সাধারণ ব্যবহারকারী থেকে অ্যাডমিন</td>
+</tr>
+<tr>
+<td>Stealth</td>
+<td>লুকিয়ে থাকা</td>
+<td>নিরীহ প্রোগ্রামের নামের আড়ালে থাকা</td>
+</tr>
+<tr>
+<td>Defense Impairment</td>
+<td>পাহারা অকেজো করা</td>
+<td>অ্যান্টিভাইরাস বন্ধ, লগ মুছে ফেলা</td>
+</tr>
+<tr>
+<td>Credential Access</td>
+<td>পাসওয়ার্ড চুরি</td>
+<td>ব্রাউজারে সেভ করা পাসওয়ার্ড তুলে নেওয়া</td>
+</tr>
+<tr>
+<td>Discovery</td>
+<td>ভেতরটা চেনা</td>
+<td>কোন ফোল্ডারে কী আছে দেখা</td>
+</tr>
+<tr>
+<td>Lateral Movement</td>
+<td>পাশের যন্ত্রে যাওয়া</td>
+<td>ল্যাপটপ থেকে অন্য কম্পিউটারে</td>
+</tr>
+<tr>
+<td>Collection</td>
+<td>তথ্য জড়ো করা</td>
+<td>খদ্দেরের তালিকা এক জায়গায় আনা</td>
+</tr>
+<tr>
+<td>Command and Control</td>
+<td>বাইরে থেকে হুকুম পাঠানো</td>
+<td>চোরের সার্ভারের সঙ্গে গোপন যোগাযোগ</td>
+</tr>
+<tr>
+<td>Exfiltration</td>
+<td>তথ্য বের করে নেওয়া</td>
+<td>তালিকা নিজের সার্ভারে পাঠানো</td>
+</tr>
+<tr>
+<td>Impact</td>
+<td>ক্ষতি করা</td>
+<td>ফাইল এনক্রিপ্ট করে মুক্তিপণ চাওয়া</td>
+</tr>
+</tbody>
+</table>
+<p>"এই ছক দিয়ে আমরা নিজেদের প্রশ্ন করি," মিতু বলল, "কোন কলামের কোন কৌশল আমরা ধরতে পারি, আর কোনটায় আমরা অন্ধ? অন্ধ জায়গাগুলোতে নতুন নিয়ম লিখি।"</p>
+<p>শিউলি বলল, "আজকের দ্বিতীয় অ্যালার্টটা তাহলে Credential Access, তারপর Initial Access, আর ইমেইল ফরওয়ার্ডিং নিয়মটা... Collection?"</p>
+<p>মিতু অবাক হয়ে তাকাল। "বাহ! মোটামুটি ঠিক। ইমেইলের ফরওয়ার্ডিং নিয়ম দিয়ে তথ্য সরানোটা ATT&amp;CK-এ Collection-এর নিচে একটা টেকনিক হিসেবেই আছে।"</p>
+<h2 id="_5">নীল দল, লাল দল, আর তিন স্তরের বিশ্লেষক</h2>
+<p>রাত দুটো। চা আসার পর মিতু SOC-এর ভেতরের সাজানোটা বোঝাল।</p>
+<table>
+<thead>
+<tr>
+<th>দল</th>
+<th>কাজ</th>
+<th>তুলনা</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ব্লু টিম</strong> <em>(Blue Team)</em></td>
+<td>পাহারা দেওয়া, ধরা, ঠেকানো</td>
+<td>দারোয়ান আর CCTV রুম</td>
+</tr>
+<tr>
+<td><strong>রেড টিম</strong> <em>(Red Team)</em></td>
+<td>অনুমতি নিয়ে আক্রমণকারীর মতো আক্রমণ করে দুর্বলতা খোঁজা</td>
+<td>মালিকের ঠিক করা "নকল চোর", যে দেখায় কোন জানালা খোলা</td>
+</tr>
+<tr>
+<td><strong>পার্পল টিম</strong> <em>(Purple Team)</em></td>
+<td>লাল আর নীল একসঙ্গে বসে শেখা: এই আক্রমণটা ধরা পড়ল না কেন, কীভাবে ধরা যায়</td>
+<td>নকল চোর আর দারোয়ান একসঙ্গে বসে পরিকল্পনা</td>
+</tr>
+</tbody>
+</table>
+<p>রেড টিমের কাজ সব সময় <strong>লিখিত অনুমতি আর নির্দিষ্ট সীমার ভেতরে</strong>। সে গল্প <a href="15-ethical-hacking.html">অধ্যায় ১৫</a>-এ।</p>
+<p>SOC-এর ভেতরেও স্তর আছে, হাসপাতালের জরুরি বিভাগের মতো:</p>
+<table>
+<thead>
+<tr>
+<th>স্তর</th>
+<th>কাজ</th>
+<th>হাসপাতালের তুলনা</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>টিয়ার ১</strong> <em>(Tier 1)</em></td>
+<td>অ্যালার্ট প্রথম দেখা, আসল না মিথ্যা ঠিক করা, সহজগুলো বন্ধ করা, কঠিনগুলো ওপরে পাঠানো</td>
+<td>জরুরি বিভাগের প্রথম ডাক্তার</td>
+</tr>
+<tr>
+<td><strong>টিয়ার ২</strong> <em>(Tier 2)</em></td>
+<td>গভীর তদন্ত, কতটা ছড়াল, ঠেকানোর ব্যবস্থা</td>
+<td>বিশেষজ্ঞ ডাক্তার</td>
+</tr>
+<tr>
+<td><strong>টিয়ার ৩</strong> <em>(Tier 3)</em></td>
+<td>জটিল আক্রমণ, আগে থেকে লুকানো বিপদ খোঁজা <em>(Threat Hunting)</em>, নতুন নিয়ম বানানো</td>
+<td>সার্জন আর গবেষক</td>
+</tr>
+</tbody>
+</table>
+<p>"আমি টিয়ার ১ থেকে শুরু করেছিলাম, এখন টিয়ার ২-এ," মিতু বলল। শিউলি খাতায় কী যেন লিখে নিল, কাউকে দেখাল না।</p>
+<div class="box think">
+<p><span class="t">নিজে ভাবো</span></p>
+<p>খালার দোকানে কোনো SIEM নেই, কোনো টিয়ার নেই। তাহলে কি দোকানে "মনিটরিং" বলে কিছু করা সম্ভব?</p>
+<details>
+<summary>উত্তর দেখো</summary>
+<p>সম্ভব, ছোট আকারে। যে সেবাগুলো দোকান ব্যবহার করে (Gmail, Facebook, WordPress, bKash), তারা নিজেরাই লগ রাখে আর অস্বাভাবিক লগইনে সতর্কবার্তা পাঠাতে পারে। কাজ হলো সেই সতর্কবার্তা চালু করা, সেগুলো এমন জায়গায় পাঠানো যেখানে কেউ সত্যিই দেখবে, আর কে কখন দেখবে তা ঠিক করে রাখা। মানুষ, প্রক্রিয়া আর প্রযুক্তি, ছোট মাপে সেই একই তিন জিনিস।</p>
+</details>
+</div>
+<h2 id="soc_1">খালার দোকানের ছোট্ট SOC</h2>
+<p>ভোর চারটায় বাড়ি ফেরার পথে সিএনজিতে বসে মিতু খালার জন্য একটা তালিকা বানাল। খালা পড়ে বললেন, "এ তো আমার দোকানের নিজের পাহারাদার।"</p>
+<table>
+<thead>
+<tr>
+<th>কী নজরে রাখবে</th>
+<th>কীভাবে</th>
+<th>কে দেখবে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gmail</td>
+<td>নিরাপত্তা সতর্কবার্তা চালু রাখো। মাঝে মাঝে অ্যাকাউন্টের নিরাপত্তা পাতায় "সাম্প্রতিক নিরাপত্তা কার্যকলাপ" আর "আপনার ডিভাইস" দেখো, অচেনা ডিভাইস সরাও</td>
+<td>খালা, প্রতি সপ্তাহে</td>
+</tr>
+<tr>
+<td>Facebook পেজ</td>
+<td>অচেনা লগইনের সতর্কবার্তা চালু করো, "কোথায় লগইন আছেন" তালিকা দেখো, পেজে কার কী অ্যাক্সেস আছে মাসে একবার মিলিয়ে নাও</td>
+<td>শিউলি, প্রতি সপ্তাহে</td>
+</tr>
+<tr>
+<td>WordPress সাইট</td>
+<td>একটা নির্ভরযোগ্য নিরাপত্তা প্লাগইন বসাও যেটা বারবার ব্যর্থ লগইন আটকায়, অ্যাডমিন লগইনে ইমেইল পাঠায়, আর ফাইল বদলালে জানায়</td>
+<td>মিতু সেট করবে, সতর্কবার্তা যাবে খালার ইমেইলে</td>
+</tr>
+<tr>
+<td>সাইট চালু আছে কিনা</td>
+<td>একটা আপটাইম মনিটরিং সেবা, যেটা কয়েক মিনিট পরপর সাইট খুলে দেখে আর বন্ধ পেলে ইমেইল বা মেসেজ পাঠায়</td>
+<td>খালা আর শিউলি দুজনেই পাবে</td>
+</tr>
+<tr>
+<td>bKash মার্চেন্ট</td>
+<td>প্রতিটা লেনদেনের নোটিফিকেশন চালু, দিনের শেষে খাতার সঙ্গে মিলানো</td>
+<td>খালা, প্রতিদিন</td>
+</tr>
+<tr>
+<td>দোকানের ল্যাপটপ</td>
+<td>Windows Security-র সতর্কবার্তা উপেক্ষা না করা, Event Viewer-এ মাসে একবার ব্যর্থ লগইন দেখা</td>
+<td>মিতু, মাসে একবার</td>
+</tr>
+</tbody>
+</table>
+<p>"আর একটা নিয়ম," মিতু বলল। "কোনো সতর্কবার্তা এলে, সেটা মিথ্যা মনে হলেও, একটা খাতায় লিখে রাখবে: তারিখ, কী এসেছিল, কী করলে। এটাই তোমার দোকানের লগ।"</p>
+<div class="box warn">
+<p><span class="t">সাবধান: সতর্কবার্তার ভান করা ফিশিং</span></p>
+<p>"আপনার অ্যাকাউন্টে অস্বাভাবিক লগইন, এখনই এই লিংকে ক্লিক করে যাচাই করুন" ঠিক এই ভাষাতেই ফিশিং মেসেজ আসে (<a href="03-phishing.html">অধ্যায় ৩</a>)। তাই সতর্কবার্তা পেলে তার ভেতরের লিংকে চাপবে না। নিজে অ্যাপ বা ব্রাউজারে সরাসরি সাইট খুলে নিরাপত্তা পাতায় গিয়ে দেখো। আসল সতর্কবার্তা হলে সেখানেও দেখা যাবে।</p>
+</div>
+<section class="quiz"><h2 id="quiz">ছোট্ট কুইজ: নিজেকে যাচাই করো</h2><p class="quiz-note">উত্তরে চাপ দাও। সঙ্গে সঙ্গে দেখবে ঠিক হলো কিনা, আর কেন।</p><div class="q"><p class="qt"><b>১.</b> ওয়েব সার্ভারের লগ লাইনে <code>404</code> স্ট্যাটাস কোড মানে কী?</p><div class="opts"><button type="button" data-ok="0">অনুরোধ সফল হয়েছে</button><button type="button" data-ok="0">সার্ভারের ভেতরে গোলমাল হয়েছে</button><button type="button" data-ok="1">চাওয়া পাতাটা সার্ভারে নেই</button><button type="button" data-ok="0">ব্যবহারকারীকে অন্য পাতায় পাঠানো হয়েছে</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> 404 মানে Not Found, পাতা পাওয়া যায়নি। 200 সফল, 302 অন্য পাতায় পাঠানো, 500 সার্ভারের ভেতরের গোলমাল।</p></div><div class="q"><p class="qt"><b>২.</b> Windows-এ <code>4625</code> ইভেন্টের Sub Status <code>0xC0000064</code> হলে কী বোঝায়?</p><div class="opts"><button type="button" data-ok="0">অ্যাকাউন্ট আছে, পাসওয়ার্ড ভুল</button><button type="button" data-ok="1">যে নামে লগইনের চেষ্টা, সেই অ্যাকাউন্টটাই নেই</button><button type="button" data-ok="0">অ্যাকাউন্ট সফলভাবে লগইন করেছে</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> 0xC0000064 মানে ব্যবহারকারীর নাম ভুল বা অস্তিত্বহীন। 0xC000006A মানে অ্যাকাউন্ট আছে কিন্তু পাসওয়ার্ড ভুল। অনেকগুলো 0xC0000064 একসঙ্গে দেখা গেলে কেউ হয়তো নাম আন্দাজ করে দেখছে।</p></div><div class="q"><p class="qt"><b>৩.</b> VPN ব্যবহারের কারণে একজন কর্মীকে বিদেশ থেকে লগইন করা মনে হলো, অ্যালার্ট বাজল, কিন্তু আসলে কোনো বিপদ নেই। এটা কোন ধরনের?</p><div class="opts"><button type="button" data-ok="0">ট্রু পজিটিভ</button><button type="button" data-ok="0">ফলস নেগেটিভ</button><button type="button" data-ok="0">ট্রু নেগেটিভ</button><button type="button" data-ok="1">ফলস পজিটিভ</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> অ্যালার্ট বেজেছে কিন্তু বিপদ নেই, তাই ফলস পজিটিভ। ফলস নেগেটিভ হলো উল্টোটা: বিপদ আছে কিন্তু অ্যালার্ট বাজেনি।</p></div><div class="q"><p class="qt"><b>৪.</b> কোন IOC আক্রমণকারীর পক্ষে বদলানো সবচেয়ে কঠিন?</p><div class="opts"><button type="button" data-ok="0">IP ঠিকানা</button><button type="button" data-ok="0">ম্যালওয়্যার ফাইলের হ্যাশ</button><button type="button" data-ok="1">আক্রমণের আচরণ বা কৌশল</button><button type="button" data-ok="0">নকল ডোমেইনের নাম</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> IP, ডোমেইন আর ফাইল সহজে আর সস্তায় বদলানো যায়। কাজের ধরন বা কৌশল বদলাতে আক্রমণকারীকে অনেক বেশি পরিশ্রম করতে হয়, তাই আচরণভিত্তিক নিয়ম বেশি দিন কাজে দেয়।</p></div><div class="q"><p class="qt"><b>৫.</b> SOC-এ অ্যালার্ট প্রথম দেখে আসল না মিথ্যা ঠিক করা, আর কঠিনগুলো ওপরে পাঠানো সাধারণত কার কাজ?</p><div class="opts"><button type="button" data-ok="1">টিয়ার ১ বিশ্লেষক</button><button type="button" data-ok="0">রেড টিম</button><button type="button" data-ok="0">টিয়ার ৩ বিশ্লেষক</button><button type="button" data-ok="0">পার্পল টিম</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> টিয়ার ১ প্রথম সারির বিশ্লেষক, অ্যালার্ট বাছাই করে। টিয়ার ২ গভীর তদন্ত করে, টিয়ার ৩ জটিল আক্রমণ আর থ্রেট হান্টিং সামলায়। রেড টিম অনুমতি নিয়ে আক্রমণ করে দুর্বলতা খোঁজে।</p></div><p class="score" hidden></p></section>
+<div class="box sum">
+<p><span class="t">এই অধ্যায়ের সারকথা</span></p>
+<ul>
+<li><strong>SOC</strong> হলো মানুষ, প্রক্রিয়া আর প্রযুক্তি মিলে দিনরাত পাহারার ব্যবস্থা।</li>
+<li><strong>লগ</strong> যন্ত্রের রোজনামচা: কখন, কে, কোথায়, কী, ফল কী। ওয়েব সার্ভারের লগে IP, সময়, অনুরোধ, স্ট্যাটাস কোড, ইউজার এজেন্ট থাকে। ইউজার এজেন্ট আর রেফারার বানানো যায়।</li>
+<li>Windows <strong>ইভেন্ট লগে</strong> <code>4624</code> সফল লগইন, <code>4625</code> ব্যর্থ লগইন। Logon Type, Sub Status আর Source Network Address তদন্তে সবচেয়ে কাজের।</li>
+<li><strong>SIEM</strong> সব লগ এক জায়গায় এনে সাজায়, মিলিয়ে দেখে, অ্যালার্ট বানায়, সংরক্ষণ করে।</li>
+<li><strong>ফলস পজিটিভ</strong> বেশি হলে অ্যালার্ট ফ্যাটিগ, <strong>ফলস নেগেটিভ</strong> মানে বিপদ ফসকানো। নিয়ম নিয়মিত টিউন করতে হয়।</li>
+<li><strong>IOC</strong> চোরের চিহ্ন, কিন্তু আচরণ আর কৌশল দেখা বেশি টেকসই। <strong>MITRE ATT&amp;CK</strong> আক্রমণকারীর কৌশলের খোলা মানচিত্র।</li>
+<li>ব্লু, রেড, পার্পল টিম; টিয়ার ১, ২, ৩।</li>
+<li>ছোট দোকানেও মনিটরিং হয়: লগইন সতর্কবার্তা, নিরাপত্তা প্লাগইন, আপটাইম চেক, আর কে কখন দেখবে তার নিয়ম।</li>
+</ul>
+</div>
+<p class="cliff">দুই সপ্তাহ পরে ঈদের আগের রাত, চাঁদরাত। দোকানে শেষ অর্ডারগুলো প্যাক হচ্ছে, কামাল কুরিয়ারের বস্তা গুনছে, খালা মেহেদি হাতে ল্যাপটপে শেষ ইনভয়েসটা খুলতে গেলেন। পর্দাটা হঠাৎ লাল হয়ে গেল। মাঝখানে বড় বড় ইংরেজি অক্ষর, নিচে বাংলা অনুবাদও: "আপনার সব ফাইল এনক্রিপ্ট করা হয়েছে।"</p><section class="deep-box"><h2 id="deeper">আরও গভীরে যাও</h2><p>এই অধ্যায়ের ধারণাগুলো নিয়ে বিস্তারিত শাখা:</p><div class="deep-grid"><a class="deep-card" data-page="t-2-linux" href="t-2-linux.html"><b>Linux কমান্ড লাইন</b><small>ফাইল, অনুমতি, ইউজার, লগ আর SSH: টার্মিনালে প্রথম পা</small></a><a class="deep-card" data-page="t-5-wireshark" href="t-5-wireshark.html"><b>প্যাকেট ধরে দেখা</b><small>নিজের কম্পিউটারের প্যাকেট খুলে DNS, হ্যান্ডশেক আর HTTPS নিজের চোখে দেখা</small></a></div></section><div class="done-row"><button id="done-btn" data-slug="12-soc" type="button">এই পাতা পড়া শেষ ✓</button></div><div class="pager"><a class="" href="11-cloud.html"><small>← আগে</small>ক্লাউড আর ব্যাকআপ</a><a class="next" href="13-incident.html"><small>পরে →</small>ইনসিডেন্ট রেসপন্স</a></div></main></div>
+<script>
+(function(){
+  var KEY='lcs-done';
+  var BN=function(s){return String(s).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})};
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+  function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  function paint(){
+    var done=load();
+    document.querySelectorAll('[data-page]').forEach(function(a){
+      a.classList.toggle('done',done.indexOf(a.dataset.page)>=0)});
+    var b=document.getElementById('done-btn');
+    if(b){var on=done.indexOf(b.dataset.slug)>=0;
+      b.textContent=on?'✓ পড়া শেষ (আবার না-পড়া করতে চাপো)':'এই পাতা পড়া শেষ ✓';
+      b.classList.toggle('on',on)}
+    var bar=document.getElementById('prog-bar');
+    if(bar){var total=+bar.dataset.total,n=done.filter(function(s){return /^\d\d-/.test(s)}).length;
+      bar.style.width=Math.round(100*n/total)+'%';
+      document.getElementById('prog-text').textContent=BN(n+' / '+total)+' অধ্যায় শেষ';
+      var next=document.querySelector('[data-chapter]:not(.done)');
+      var go=document.getElementById('continue');
+      if(go&&next){go.href=next.getAttribute('href');go.querySelector('span').textContent=next.dataset.title;}
+      if(go&&!next){go.querySelector('span').textContent='সব অধ্যায় শেষ! এবার শাখাগুলো ঘুরে দেখো';go.href='#deep';}
+    }
+  }
+  var b=document.getElementById('done-btn');
+  if(b)b.onclick=function(){var d=load(),i=d.indexOf(b.dataset.slug);
+    if(i>=0)d.splice(i,1);else d.push(b.dataset.slug);save(d);paint();};
+  paint();
+  // quizzes
+  document.querySelectorAll('.quiz').forEach(function(sec){
+    var qs=sec.querySelectorAll('.q'),score=sec.querySelector('.score');
+    qs.forEach(function(q){
+      q.querySelectorAll('button').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          if(q.classList.contains('answered'))return;
+          q.classList.add('answered');
+          var right=btn.dataset.ok==='1';
+          q.classList.add(right?'right':'wrong');
+          btn.classList.add(right?'yes':'no');
+          q.querySelectorAll('button').forEach(function(o){o.disabled=true;if(o.dataset.ok==='1')o.classList.add('yes')});
+          var w=q.querySelector('.why');if(w)w.hidden=false;
+          var answered=sec.querySelectorAll('.q.answered').length;
+          if(score&&answered===qs.length){
+            var r=sec.querySelectorAll('.q.right').length;
+            score.hidden=false;
+            score.textContent=BN(qs.length)+'টির মধ্যে '+BN(r)+'টি ঠিক। '+(r===qs.length?'দারুণ! পুরো নম্বর।':(r>=qs.length/2?'ভালো হয়েছে। ভুলগুলোর ব্যাখ্যা আরেকবার পড়ে নাও।':'চিন্তা নেই, অধ্যায়টা আরেকবার চোখ বুলিয়ে আবার চেষ্টা করো।'));
+          }
+        });
+      });
+    });
+  });
+  // glossary search
+  var gs=document.getElementById('gsearch');
+  if(gs)gs.addEventListener('input',function(){
+    var v=gs.value.trim().toLowerCase(),shown=0;
+    document.querySelectorAll('.term').forEach(function(t){
+      var on=!v||t.textContent.toLowerCase().indexOf(v)>=0;t.hidden=!on;if(on)shown++});
+    document.getElementById('gcount').textContent=BN(shown)+'টি শব্দ';
+  });
+  var side=document.querySelector('nav.side');
+  document.querySelectorAll('nav.side a').forEach(function(a){a.addEventListener('click',function(){side&&side.classList.remove('open')})});
+})();
+</script>
+</body></html>
