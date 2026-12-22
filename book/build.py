@@ -328,7 +328,7 @@ def build(lang):
         alts = ''.join(f'<link rel="alternate" hreflang="{k}" href="{v}">' for k, v in alt.items())
         sw = f'<a class="lang" data-lang="{other}" hreflang="{other}" href="{alt[other]}" aria-label="{t["switch_aria"]}">🌐 {t["switch"]}</a>'
         return f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(title)} · {t["site"]}</title><meta name="description" content="{html.escape(t["desc"])}">
+<title>{html.escape(title) if title == t["site"] else html.escape(title) + " · " + t["site"]}</title><meta name="description" content="{html.escape(t["desc"])}">
 {alts}{HEAD_JS}
 <link rel="stylesheet" href="{css}style.css"></head>
 <body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="{t["menu_aria"]}">{t["menu"]}</button><a href="{home}"><b>{t["site"]}</b></a>{sw}</div>
