@@ -1,526 +1,562 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ঝুঁকি, নীতি আর আইন · নাজমা খালার সাইবার পাঠশালা</title><meta name="description" content="বাংলায় গল্পে গল্পে সাইবার নিরাপত্তা শেখো, একদম শুরু থেকে">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Risk, Rules and the Law · Maya's Cyber School</title><meta name="description" content="Learn cybersecurity from zero through a story: passwords, phishing, networks, cryptography, web, cloud, incident response and ethical hacking.">
+<link rel="alternate" hreflang="en" href="14-risk-law.html"><link rel="alternate" hreflang="bn" href="../bn/book/14-risk-law.html"><script>(function(){try{var p=localStorage.getItem('lcs-lang');var l=document.documentElement.lang;
+if(p&&p!==l){var a=document.querySelector('link[rel=alternate][hreflang="'+p+'"]');if(a)location.replace(a.getAttribute('href')+location.hash);}}catch(e){}})();</script>
 <link rel="stylesheet" href="style.css"></head>
-<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><a href="../index.html"><b>নাজমা খালার সাইবার পাঠশালা</b></a></div>
-<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="../index.html">নাজমা খালার <span>সাইবার</span> পাঠশালা</a><small>গল্পে গল্পে সাইবার নিরাপত্তা</small><ol><li><a data-page="index" href="index.html"><b></b><span>ভূমিকা</span></a></li>
-<li class="part">প্রথম ভাগ · ভিত্তি</li>
-<li><a data-page="01-security-ki" href="01-security-ki.html"><b>১</b><span>সাইবার নিরাপত্তা কী</span></a></li>
-<li><a data-page="02-password" href="02-password.html"><b>২</b><span>পাসওয়ার্ড আর MFA</span></a></li>
-<li><a data-page="03-phishing" href="03-phishing.html"><b>৩</b><span>ফিশিং আর প্রতারণা</span></a></li>
-<li class="part">দ্বিতীয় ভাগ · নেটওয়ার্ক</li>
-<li><a data-page="04-internet" href="04-internet.html"><b>৪</b><span>ইন্টারনেট কীভাবে চলে</span></a></li>
-<li><a data-page="05-network" href="05-network.html"><b>৫</b><span>নেটওয়ার্কের নিরাপত্তা</span></a></li>
-<li class="part">তৃতীয় ভাগ · ক্রিপ্টোগ্রাফি</li>
-<li><a data-page="06-crypto" href="06-crypto.html"><b>৬</b><span>ক্রিপ্টোগ্রাফি</span></a></li>
-<li><a data-page="07-https" href="07-https.html"><b>৭</b><span>HTTPS আর সার্টিফিকেট</span></a></li>
-<li class="part">চতুর্থ ভাগ · যন্ত্র আর অ্যাপ</li>
-<li><a data-page="08-device" href="08-device.html"><b>৮</b><span>যন্ত্রের নিরাপত্তা</span></a></li>
-<li><a data-page="09-malware" href="09-malware.html"><b>৯</b><span>ম্যালওয়্যার</span></a></li>
-<li><a data-page="10-web" href="10-web.html"><b>১০</b><span>ওয়েব অ্যাপের নিরাপত্তা</span></a></li>
-<li><a data-page="11-cloud" href="11-cloud.html"><b>১১</b><span>ক্লাউড আর ব্যাকআপ</span></a></li>
-<li class="part">পঞ্চম ভাগ · প্রতিরক্ষা</li>
-<li><a data-page="12-soc" href="12-soc.html"><b>১২</b><span>লগ, মনিটরিং আর SOC</span></a></li>
-<li><a data-page="13-incident" href="13-incident.html"><b>১৩</b><span>ইনসিডেন্ট রেসপন্স</span></a></li>
-<li><a data-page="14-risk-law" href="14-risk-law.html" aria-current="page"><b>১৪</b><span>ঝুঁকি, নীতি আর আইন</span></a></li>
-<li class="part">ষষ্ঠ ভাগ · আক্রমণকারীর চোখে আর সামনের পথ</li>
-<li><a data-page="15-ethical-hacking" href="15-ethical-hacking.html"><b>১৫</b><span>এথিক্যাল হ্যাকিং</span></a></li>
-<li><a data-page="16-career" href="16-career.html"><b>১৬</b><span>ক্যারিয়ার</span></a></li>
-<li class="part deep">গভীরে যাও · বিস্তারিত শাখা</li>
-<li><a data-page="t-1-encoding" href="t-1-encoding.html"><b>◆</b><span>সংখ্যা আর এনকোডিং</span></a></li>
-<li><a data-page="t-2-linux" href="t-2-linux.html"><b>◆</b><span>Linux কমান্ড লাইন</span></a></li>
-<li><a data-page="t-3-hash" href="t-3-hash.html"><b>◆</b><span>হ্যাশ আর পাসওয়ার্ড</span></a></li>
-<li><a data-page="t-4-rsa" href="t-4-rsa.html"><b>◆</b><span>পাবলিক কী-র অঙ্ক</span></a></li>
-<li><a data-page="t-5-wireshark" href="t-5-wireshark.html"><b>◆</b><span>প্যাকেট ধরে দেখা</span></a></li>
-<li><a data-page="t-6-sqli" href="t-6-sqli.html"><b>◆</b><span>SQL ইনজেকশন</span></a></li>
-<li><a data-page="t-7-xss" href="t-7-xss.html"><b>◆</b><span>XSS আর ব্রাউজার</span></a></li>
-<li><a data-page="t-8-mobile" href="t-8-mobile.html"><b>◆</b><span>মোবাইল নিরাপত্তা</span></a></li>
-<li><a data-page="t-9-wireless-iot" href="t-9-wireless-iot.html"><b>◆</b><span>ওয়্যারলেস আর IoT</span></a></li>
-<li><a data-page="t-10-forensics" href="t-10-forensics.html"><b>◆</b><span>ডিজিটাল ফরেনসিক</span></a></li>
-<li><a data-page="t-11-threat-model" href="t-11-threat-model.html"><b>◆</b><span>থ্রেট মডেলিং</span></a></li>
-<li><a data-page="t-12-privacy" href="t-12-privacy.html"><b>◆</b><span>গোপনীয়তা ও পদচিহ্ন</span></a></li>
-<li><a data-page="t-13-ai-security" href="t-13-ai-security.html"><b>◆</b><span>AI আর নিরাপত্তা</span></a></li>
-<li><a data-page="t-14-secure-code" href="t-14-secure-code.html"><b>◆</b><span>নিরাপদ কোড</span></a></li></ol>
-<p class="side-links"><a href="../index.html">⌂ মূল পাতা</a><a href="glossary.html">📚 শব্দের মানে</a><a href="quiz.html">✏️ সব কুইজ এক জায়গায়</a><a href="https://github.com/anjananoup/LearningCyberSecurity">GitHub</a></p></nav>
-<main><div class="kicker">অধ্যায় ১৪</div><h1>ঝুঁকি, নীতি আর আইন</h1><p class="subtitle">দোকানের নিয়মের খাতা, ঝুঁকির হিসাব আর দেশের আইন</p><p>র‍্যানসমওয়্যারের রাতের তিন দিন পর। ল্যাপটপ পরিষ্কার করে নতুন করে সাজানো হয়েছে, ব্যাকআপ থেকে ইনভয়েস আর ফাইলগুলো ফেরত এসেছে, খদ্দেরদের কাছে দুঃখপ্রকাশের বার্তাও গেছে। দোকান আবার চলছে।</p>
-<p>শুক্রবার বিকেলে নাজমা খালা একটা মোটা লাল মলাটের খাতা টেবিলে রাখলেন। "এই যে। আমার বাবার আমলের খাতা। দোকানের সব নিয়ম এখানে লেখা ছিল। কে কখন ক্যাশ গুনবে, চাবি কার কাছে থাকবে, বাকি কাকে দেওয়া যাবে না। এই খাতার জোরেই ত্রিশ বছর দোকান চলেছে।" তিনি মিতুর দিকে তাকালেন। "কম্পিউটারের জন্যও এমন একটা খাতা চাই। লম্বা লম্বা ইংরেজি কাগজ না, আমার চারজন মানুষ যেন পড়ে বোঝে।"</p>
-<p>মিতু খাতাটা উল্টে দেখল। "খালা, তুমি যেটা চাইছ তার নাম <strong>সিকিউরিটি পলিসি</strong> <em>(Security Policy)</em>। কিন্তু নিয়ম লেখার আগে একটা প্রশ্নের উত্তর দিতে হবে: কোন বিপদ কত বড়? সব বিপদের পেছনে সমান টাকা আর সময় খরচ করা যায় না। আগে ঝুঁকির হিসাব, তারপর নিয়ম। আর সবশেষে দেখব দেশের আইন কী বলে।"</p>
-<h2 id="_1">ঝুঁকি আবার কী, একটু ঝালিয়ে নিই</h2>
-<p><a href="01-security-ki.html">অধ্যায় ১</a>-এ আমরা চারটা শব্দ শিখেছিলাম: <strong>সম্পদ</strong> (যা রক্ষা করতে চাই), <strong>হুমকি</strong> (যে ক্ষতি করতে পারে), <strong>দুর্বলতা</strong> (যে ফাঁক দিয়ে ক্ষতি ঢোকে), আর <strong>ঝুঁকি</strong> <em>(Risk)</em>।</p>
+<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="List of chapters">☰ Chapters</button><a href="../index.html"><b>Maya's Cyber School</b></a><a class="lang" data-lang="bn" hreflang="bn" href="../bn/book/14-risk-law.html" aria-label="Read this page in Bangla">🌐 বাংলা</a></div>
+<div class="layout"><nav class="side" aria-label="Chapters"><a class="brand" href="../index.html">Maya's <span>Cyber</span> School</a><small>Cybersecurity through a story</small><div class="lang-row"><a class="lang" data-lang="bn" hreflang="bn" href="../bn/book/14-risk-law.html" aria-label="Read this page in Bangla">🌐 বাংলা</a></div><ol><li><a data-page="index" href="index.html"><b></b><span>Introduction</span></a></li>
+<li class="part">Part 1 · Foundations</li>
+<li><a data-page="01-what-is-security" href="01-what-is-security.html"><b>1</b><span>What is security</span></a></li>
+<li><a data-page="02-password" href="02-password.html"><b>2</b><span>Passwords and MFA</span></a></li>
+<li><a data-page="03-phishing" href="03-phishing.html"><b>3</b><span>Phishing and scams</span></a></li>
+<li class="part">Part 2 · Networks</li>
+<li><a data-page="04-internet" href="04-internet.html"><b>4</b><span>How the Internet Works</span></a></li>
+<li><a data-page="05-network" href="05-network.html"><b>5</b><span>Network Security</span></a></li>
+<li class="part">Part 3 · Cryptography</li>
+<li><a data-page="06-crypto" href="06-crypto.html"><b>6</b><span>Cryptography</span></a></li>
+<li><a data-page="07-https" href="07-https.html"><b>7</b><span>HTTPS and certificates</span></a></li>
+<li class="part">Part 4 · Devices and apps</li>
+<li><a data-page="08-device" href="08-device.html"><b>8</b><span>Device security</span></a></li>
+<li><a data-page="09-malware" href="09-malware.html"><b>9</b><span>Malware</span></a></li>
+<li><a data-page="10-web" href="10-web.html"><b>10</b><span>Web app security</span></a></li>
+<li><a data-page="11-cloud" href="11-cloud.html"><b>11</b><span>Cloud and backups</span></a></li>
+<li class="part">Part 5 · Defense</li>
+<li><a data-page="12-soc" href="12-soc.html"><b>12</b><span>Logs, monitoring, SOC</span></a></li>
+<li><a data-page="13-incident" href="13-incident.html"><b>13</b><span>Incident response</span></a></li>
+<li><a data-page="14-risk-law" href="14-risk-law.html" aria-current="page"><b>14</b><span>Risk, rules and law</span></a></li>
+<li class="part">Part 6 · Through the attacker's eyes, and what's next</li>
+<li><a data-page="15-ethical-hacking" href="15-ethical-hacking.html"><b>15</b><span>Ethical hacking</span></a></li>
+<li><a data-page="16-career" href="16-career.html"><b>16</b><span>Careers</span></a></li>
+<li class="part deep">Go deeper · deep dives</li>
+<li><a data-page="t-1-encoding" href="t-1-encoding.html"><b>◆</b><span>Numbers and Encoding</span></a></li>
+<li><a data-page="t-2-linux" href="t-2-linux.html"><b>◆</b><span>Linux command line</span></a></li>
+<li><a data-page="t-3-hash" href="t-3-hash.html"><b>◆</b><span>Hashing and passwords</span></a></li>
+<li><a data-page="t-4-rsa" href="t-4-rsa.html"><b>◆</b><span>Public-key math</span></a></li>
+<li><a data-page="t-5-wireshark" href="t-5-wireshark.html"><b>◆</b><span>Looking inside packets</span></a></li>
+<li><a data-page="t-6-sqli" href="t-6-sqli.html"><b>◆</b><span>SQL injection</span></a></li>
+<li><a data-page="t-7-xss" href="t-7-xss.html"><b>◆</b><span>XSS and the browser</span></a></li>
+<li><a data-page="t-8-mobile" href="t-8-mobile.html"><b>◆</b><span>Mobile security</span></a></li>
+<li><a data-page="t-9-wireless-iot" href="t-9-wireless-iot.html"><b>◆</b><span>Wireless and IoT</span></a></li>
+<li><a data-page="t-10-forensics" href="t-10-forensics.html"><b>◆</b><span>Digital forensics</span></a></li>
+<li><a data-page="t-11-threat-model" href="t-11-threat-model.html"><b>◆</b><span>Threat modeling</span></a></li>
+<li><a data-page="t-12-privacy" href="t-12-privacy.html"><b>◆</b><span>Privacy and footprints</span></a></li>
+<li><a data-page="t-13-ai-security" href="t-13-ai-security.html"><b>◆</b><span>AI and security</span></a></li>
+<li><a data-page="t-14-secure-code" href="t-14-secure-code.html"><b>◆</b><span>Secure code</span></a></li></ol>
+<p class="side-links"><a href="../index.html">⌂ Home</a><a href="glossary.html">📚 Glossary</a><a href="quiz.html">✏️ All quizzes</a><a href="https://github.com/anjananoup/LearningCyberSecurity">GitHub</a></p></nav>
+<main><div class="kicker">Chapter 14</div><h1>Risk, Rules and the Law</h1><p class="subtitle">A risk register, a one-binder security plan, and what US law expects</p><p>Two weeks after New Year's Eve, the Rahman kitchen table finally looked normal again. The laptop had been rebuilt, the client files were back from the backup, the IC3 report was filed, and Mom had spent a long afternoon with Sami on one hard question: did anyone's personal information leave the laptop, and who had to be told?</p>
+<p>On Saturday morning Mom put a fat green binder on the table. "My household budget binder. Twenty years of rules: who pays what, where the receipts go, what we never buy on credit." She tapped it. "I want the same thing for my business. Written rules. Not fifty pages of legal English. Rules I can actually follow."</p>
+<p>Maya's phone buzzed. A text from Ms. Carter: <em>Can your cousin help the team too? I want written rules for the website and the Instagram before the spring fundraiser.</em></p>
+<p>Sami laughed. "Two binders, then. What you both want is a <strong>security policy</strong>. But before we write a single rule, we answer one question: which dangers are biggest? You can't spend the same money and time on every risk. First we measure the risks, then we write the rules, and at the end we look at what the law says."</p>
+<h2 id="risk-one-more-time">Risk, one more time</h2>
+<p>In <a href="01-what-is-security.html">Chapter 1</a> you learned four words: an <strong>asset</strong> (what you protect), a <strong>threat</strong> (who or what could cause harm), a <strong>vulnerability</strong> (the gap harm gets through) and <strong>risk</strong>.</p>
 <blockquote>
-<p>ঝুঁকি হলো একটা প্রশ্নের উত্তর: "খারাপ কিছু ঘটার সম্ভাবনা কতটা, আর ঘটলে ক্ষতি কতটা?" বর্ষাকালে ছাদ চুইয়ে পানি পড়ার সম্ভাবনা বেশি, কিন্তু তার নিচে যদি শুধু খালি বালতি থাকে, ক্ষতি কম। আর যদি নিচে শাড়ির আলমারি থাকে, ক্ষতি অনেক।</p>
+<p>Risk answers one question: "How likely is something bad, and how bad would it be?" A leaky roof is likely to drip in a storm. If there's an empty bucket under it, the damage is small. If there's a box of tax records under it, the damage is big.</p>
 </blockquote>
 <div class="box math">
-<p><span class="t">মূল ধারণা</span></p>
-<p><strong>ঝুঁকি ≈ সম্ভাবনা × প্রভাব</strong></p>
-<p><strong>সম্ভাবনা</strong> <em>(Likelihood)</em>: ঘটনাটা ঘটার আশঙ্কা কতটা। <strong>প্রভাব</strong> <em>(Impact)</em>: ঘটলে কতটা ক্ষতি, টাকায়, সুনামে, সময়ে বা আইনি ঝামেলায়।</p>
-<p>ছোট প্রতিষ্ঠানে নিখুঁত অঙ্কের দরকার নেই। প্রতিটাকে ১ থেকে ৩ নম্বর দিলেই চলে (১ = কম, ২ = মাঝারি, ৩ = বেশি)। গুণ করলে ঝুঁকির নম্বর ১ থেকে ৯-এর মধ্যে আসে।</p>
+<p><span class="t">Key idea</span></p>
+<p><strong>Risk ≈ likelihood × impact</strong></p>
+<p><strong>Likelihood</strong>: how probable the event is. <strong>Impact</strong>: how much harm it would do, in money, reputation, time or legal trouble.</p>
+<p>A small business doesn't need precise math. Score each from 1 to 3 (1 = low, 2 = medium, 3 = high) and multiply. Every risk gets a score between 1 and 9.</p>
 </div>
-<h2 id="_2">ঝুঁকি ব্যবস্থাপনার চার ধাপ</h2>
-<p><strong>ঝুঁকি ব্যবস্থাপনা</strong> <em>(Risk Management)</em> শুনতে ভারী, কিন্তু আসলে চারটা সহজ কাজ, যা ঘুরে ঘুরে চলতে থাকে:</p>
+<h2 id="four-steps-of-risk-management">Four steps of risk management</h2>
+<p><strong>Risk management</strong> sounds heavy, but it's four simple jobs that repeat in a loop:</p>
 <ol>
-<li><strong>চিহ্নিত করো</strong> <em>(Identify)</em>: কী কী খারাপ ঘটতে পারে? সম্পদ ধরে ধরে তালিকা করো।</li>
-<li><strong>মাপো</strong> <em>(Assess)</em>: প্রতিটার সম্ভাবনা আর প্রভাব কত?</li>
-<li><strong>ব্যবস্থা নাও</strong> <em>(Treat)</em>: কোনটার জন্য কী করবে, ঠিক করো।</li>
-<li><strong>নজর রাখো</strong> <em>(Monitor)</em>: সময় বদলায়, ব্যবসা বদলায়। বছরে অন্তত একবার, আর বড় ঘটনার পর আবার দেখো।</li>
+<li><strong>Identify</strong>: what could go wrong? Go asset by asset and list it.</li>
+<li><strong>Assess</strong>: how likely is each one, and how bad?</li>
+<li><strong>Treat</strong>: decide what to do about each one.</li>
+<li><strong>Monitor</strong>: businesses change and threats change. Look again at least once a year, and after any incident.</li>
 </ol>
-<p>তৃতীয় ধাপে মাত্র চারটা পথ খোলা থাকে। খালা শুনে বললেন, "এ তো আমার দোকানেরই হিসাব!"</p>
+<p>At step 3 there are only four choices. Mom listened and said, "That's just household budgeting!"</p>
 <table>
 <thead>
 <tr>
-<th>পথ</th>
-<th>মানে</th>
-<th>দোকানের উদাহরণ</th>
+<th>Choice</th>
+<th>What it means</th>
+<th>Mom's example</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>এড়ানো</strong> <em>(Avoid)</em></td>
-<td>ঝুঁকি তৈরি করে এমন কাজটাই বন্ধ করা</td>
-<td>ল্যাপটপের পুরোনো রিমোট অ্যাক্সেস সফটওয়্যার পুরো মুছে ফেলা, দরকার নেই তো রাখবই না</td>
+<td><strong>Avoid</strong></td>
+<td>Stop doing the thing that creates the risk</td>
+<td>Uninstall the old remote-access tool completely. Not needed, not kept</td>
 </tr>
 <tr>
-<td><strong>কমানো</strong> <em>(Reduce / Mitigate)</em></td>
-<td>নিয়ন্ত্রণ বসিয়ে সম্ভাবনা বা প্রভাব কমানো</td>
-<td>সব অ্যাকাউন্টে MFA, নিয়মিত ব্যাকআপ, আপডেট</td>
+<td><strong>Reduce</strong> (mitigate)</td>
+<td>Add controls that lower likelihood or impact</td>
+<td>MFA on every account, backups, updates</td>
 </tr>
 <tr>
-<td><strong>হস্তান্তর</strong> <em>(Transfer)</em></td>
-<td>ক্ষতির ভার অন্য কারও কাঁধে দেওয়া</td>
-<td>ওয়েবসাইট দেখাশোনার দায়িত্ব চুক্তি করে একটা ভালো হোস্টিং কোম্পানিকে দেওয়া, বড় প্রতিষ্ঠান হলে সাইবার বিমা</td>
+<td><strong>Transfer</strong></td>
+<td>Shift some of the cost to someone else</td>
+<td>Cyber insurance; letting the payment processor handle card numbers</td>
 </tr>
 <tr>
-<td><strong>মেনে নেওয়া</strong> <em>(Accept)</em></td>
-<td>খরচ বেশি, ক্ষতি সামান্য, তাই জেনেশুনে রেখে দেওয়া</td>
-<td>লোডশেডিংয়ে কয়েক মিনিট ওয়েবসাইট না খোলা</td>
+<td><strong>Accept</strong></td>
+<td>The fix costs more than the harm, so live with it, on purpose</td>
+<td>An hour without internet on a quiet day</td>
 </tr>
 </tbody>
 </table>
 <div class="box warn">
-<p><span class="t">সাবধান</span></p>
-<p>"মেনে নেওয়া" আর "ভুলে থাকা" এক জিনিস না। মেনে নেওয়া মানে কেউ বসে হিসাব করে লিখিতভাবে সিদ্ধান্ত নিয়েছে। চোখ বন্ধ করে থাকলে সেটা ঝুঁকি মেনে নেওয়া না, সেটা অবহেলা। আর হস্তান্তর করলেও দায় পুরো চলে যায় না: হোস্টিং কোম্পানির সার্ভার যতই ভালো হোক, দুর্বল অ্যাডমিন পাসওয়ার্ডের দায় খালারই।</p>
+<p><span class="t">Careful</span></p>
+<p>"Accepting" a risk is not the same as ignoring it. Accepting means someone did the math and wrote the decision down. Closing your eyes is not acceptance, it's neglect. And transfer never moves all of the responsibility: insurance can pay for a cleanup, but if the policy required MFA and you didn't have it, the insurer may push back on the claim, and your clients' trust is still yours to lose.</p>
 </div>
 <figure>
-<svg viewBox="0 0 600 330" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
-<text x="300" y="22" text-anchor="middle" fill="#1f2d2b" font-weight="700">ঝুঁকির ছক: সম্ভাবনা × প্রভাব</text>
-<rect x="150" y="40" width="130" height="80" fill="#fff6e8" stroke="#5b6b67"/>
-<rect x="280" y="40" width="130" height="80" fill="#f6d2bd" stroke="#5b6b67"/>
-<rect x="410" y="40" width="130" height="80" fill="#e9a07a" stroke="#5b6b67"/>
-<rect x="150" y="120" width="130" height="80" fill="#e8f3ec" stroke="#5b6b67"/>
-<rect x="280" y="120" width="130" height="80" fill="#fff6e8" stroke="#5b6b67"/>
-<rect x="410" y="120" width="130" height="80" fill="#f6d2bd" stroke="#5b6b67"/>
-<rect x="150" y="200" width="130" height="80" fill="#e8f3ec" stroke="#5b6b67"/>
-<rect x="280" y="200" width="130" height="80" fill="#e8f3ec" stroke="#5b6b67"/>
-<rect x="410" y="200" width="130" height="80" fill="#fff6e8" stroke="#5b6b67"/>
+<svg viewBox="0 0 600 330" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, system-ui, sans-serif" font-size="13">
+<text x="300" y="22" text-anchor="middle" fill="#1f2d2b" font-weight="700">Risk heat map: likelihood × impact</text>
+<rect x="150" y="40" width="130" height="80" fill="#c0561f" fill-opacity="0.15" stroke="#5b6b67"/>
+<rect x="280" y="40" width="130" height="80" fill="#c0561f" fill-opacity="0.35" stroke="#5b6b67"/>
+<rect x="410" y="40" width="130" height="80" fill="#c0561f" fill-opacity="0.6" stroke="#5b6b67"/>
+<rect x="150" y="120" width="130" height="80" fill="#2e8b57" fill-opacity="0.15" stroke="#5b6b67"/>
+<rect x="280" y="120" width="130" height="80" fill="#c0561f" fill-opacity="0.15" stroke="#5b6b67"/>
+<rect x="410" y="120" width="130" height="80" fill="#c0561f" fill-opacity="0.35" stroke="#5b6b67"/>
+<rect x="150" y="200" width="130" height="80" fill="#2e8b57" fill-opacity="0.15" stroke="#5b6b67"/>
+<rect x="280" y="200" width="130" height="80" fill="#2e8b57" fill-opacity="0.15" stroke="#5b6b67"/>
+<rect x="410" y="200" width="130" height="80" fill="#c0561f" fill-opacity="0.15" stroke="#5b6b67"/>
 <g text-anchor="middle" fill="#1f2d2b" font-weight="700">
-<text x="215" y="85">৩</text><text x="345" y="85">৬</text><text x="475" y="78">৯</text>
-<text x="215" y="165">২</text><text x="345" y="165">৪</text><text x="475" y="165">৬</text>
-<text x="215" y="245">১</text><text x="345" y="245">২</text><text x="475" y="245">৩</text>
+<text x="215" y="85">3</text><text x="345" y="85">6</text><text x="475" y="78">9</text>
+<text x="215" y="165">2</text><text x="345" y="165">4</text><text x="475" y="165">6</text>
+<text x="215" y="245">1</text><text x="345" y="245">2</text><text x="475" y="245">3</text>
 </g>
-<text x="475" y="100" text-anchor="middle" fill="#1f2d2b" font-size="11">আগে সামলাও</text>
-<text x="215" y="265" text-anchor="middle" fill="#2e8b57" font-size="11">মেনে নেওয়া চলে</text>
+<text x="475" y="100" text-anchor="middle" fill="#1f2d2b" font-size="11">Handle first</text>
+<text x="215" y="265" text-anchor="middle" fill="#2e8b57" font-size="11">Often acceptable</text>
 <g text-anchor="end" fill="#5b6b67">
-<text x="140" y="85">বেশি (৩)</text><text x="140" y="165">মাঝারি (২)</text><text x="140" y="245">কম (১)</text>
+<text x="140" y="85">High (3)</text><text x="140" y="165">Medium (2)</text><text x="140" y="245">Low (1)</text>
 </g>
 <g text-anchor="middle" fill="#5b6b67">
-<text x="215" y="300">কম (১)</text><text x="345" y="300">মাঝারি (২)</text><text x="475" y="300">বেশি (৩)</text>
-<text x="345" y="322">প্রভাব</text>
+<text x="215" y="300">Low (1)</text><text x="345" y="300">Medium (2)</text><text x="475" y="300">High (3)</text>
+<text x="345" y="322">Impact</text>
 </g>
-<text x="28" y="160" fill="#5b6b67" text-anchor="middle" transform="rotate(-90 28 160)">সম্ভাবনা</text>
+<text x="28" y="160" fill="#5b6b67" text-anchor="middle" transform="rotate(-90 28 160)">Likelihood</text>
 </svg>
-<figcaption>সম্ভাবনা আর প্রভাব গুণ করলে ঝুঁকির নম্বর। ডান-উপরের কোণের ঘরগুলো আগে সামলাতে হয়, বাঁ-নিচের ঘর অনেক সময় মেনে নেওয়া যায়।</figcaption>
+<figcaption>Multiply likelihood by impact to get a risk score. Handle the top-right squares first; the bottom-left ones can often be accepted.</figcaption>
 </figure>
 
-<h2 id="_3">নাজমার শাড়িঘরের ঝুঁকির খাতা</h2>
-<p>মিতু খালার লাল খাতার একটা ফাঁকা পাতায় ছক কাটল। বড় প্রতিষ্ঠানে একে বলে <strong>রিস্ক রেজিস্টার</strong> <em>(Risk Register)</em>: সব ঝুঁকির একটা তালিকা, নম্বরসহ, আর কে কী করবে তা লেখা। শিউলি, কামাল আর রাফিও এসে বসল। সবাই মিলে গত কয়েক মাসের ঘটনা মনে করে তালিকা বানাল। (নম্বরগুলো গল্পের, খালার দোকানের জন্য খালার নিজের বিচার।)</p>
+<h2 id="moms-risk-register">Mom's risk register</h2>
+<p>Sami drew a grid on an empty page of the green binder. Big organizations call this a <strong>risk register</strong>: a list of every risk, with scores, a decision and an owner. Mom thought back over the last few months, from the fake fraud-department call to the ransomware night, and they filled it in together. (The scores are the story's: Mom's own judgment for her own business.)</p>
 <table>
 <thead>
 <tr>
-<th>ঝুঁকি</th>
-<th>সম্ভাবনা</th>
-<th>প্রভাব</th>
-<th>নম্বর</th>
-<th>ব্যবস্থা</th>
-<th>দায়িত্ব</th>
+<th>Risk</th>
+<th>Likelihood</th>
+<th>Impact</th>
+<th>Score</th>
+<th>Treatment</th>
+<th>Owner</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>ফিশিং লিংকে ঢুকে Facebook পেজ হাতছাড়া</td>
-<td>৩</td>
-<td>৩</td>
-<td>৯</td>
-<td>কমানো: পাসকি বা অথেনটিকেটর অ্যাপ, পেজে দুজন অ্যাডমিন, প্রতি মাসে ফিশিং নিয়ে আলাপ</td>
-<td>খালা, শিউলি</td>
+<td>A fake "we changed our bank details" email makes Mom pay the wrong account (BEC)</td>
+<td>3</td>
+<td>3</td>
+<td>9</td>
+<td>Reduce: call-back rule for every payment change, using a number already on file</td>
+<td>Mom</td>
 </tr>
 <tr>
-<td>ল্যাপটপে আবার র‍্যানসমওয়্যার</td>
-<td>২</td>
-<td>৩</td>
-<td>৬</td>
-<td>এড়ানো ও কমানো: রিমোট অ্যাক্সেস টুল বাদ, ৩-২-১ ব্যাকআপ, আপডেট, সাধারণ ইউজার অ্যাকাউন্ট</td>
-<td>মিতু, খালা</td>
+<td>Phishing takes over Mom's Gmail</td>
+<td>2</td>
+<td>3</td>
+<td>6</td>
+<td>Reduce: passkey or security key, password manager</td>
+<td>Mom</td>
 </tr>
 <tr>
-<td>কামালের ফোনে ক্র্যাক সফটওয়্যার থেকে ম্যালওয়্যার</td>
-<td>৩</td>
-<td>২</td>
-<td>৬</td>
-<td>কমানো: শুধু Play Store, দোকানের অ্যাকাউন্ট আলাদা ফোন প্রোফাইলে</td>
-<td>কামাল</td>
+<td>Ransomware again</td>
+<td>2</td>
+<td>3</td>
+<td>6</td>
+<td>Avoid and reduce: no remote-access tools left installed, 3-2-1 backups with an offline copy, updates, a standard (non-admin) daily account</td>
+<td>Mom, Sami</td>
 </tr>
 <tr>
-<td>bKash নিয়ে ভুয়া ফোন, OTP ফাঁস</td>
-<td>২</td>
-<td>৩</td>
-<td>৬</td>
-<td>কমানো: "OTP কাউকে না" নিয়ম, টাকার লেনদেন শুধু খালা করবেন</td>
-<td>খালা</td>
+<td>Laptop stolen from the car or a coffee shop</td>
+<td>2</td>
+<td>3</td>
+<td>6</td>
+<td>Reduce: full-disk encryption (BitLocker), automatic screen lock</td>
+<td>Mom</td>
 </tr>
 <tr>
-<td>ওয়েবসাইটে পুরোনো প্লাগইন দিয়ে হ্যাক</td>
-<td>২</td>
-<td>২</td>
-<td>৪</td>
-<td>কমানো: স্বয়ংক্রিয় আপডেট, অব্যবহৃত প্লাগইন মুছে ফেলা</td>
-<td>শিউলি</td>
+<td>Clients email tax forms with Social Security numbers as plain attachments</td>
+<td>3</td>
+<td>2</td>
+<td>6</td>
+<td>Reduce: a secure upload portal; delete attachments from email after saving</td>
+<td>Mom</td>
 </tr>
 <tr>
-<td>খদ্দেরের তালিকা ভুল জায়গায় শেয়ার</td>
-<td>২</td>
-<td>২</td>
-<td>৪</td>
-<td>কমানো: Google Sheet শুধু নামধারী মানুষের সঙ্গে শেয়ার, লিংক-শেয়ার বন্ধ</td>
-<td>শিউলি</td>
+<td>Ayaan "borrows" the work laptop for games</td>
+<td>2</td>
+<td>2</td>
+<td>4</td>
+<td>Avoid: the work laptop is work-only</td>
+<td>Mom, Ayaan</td>
 </tr>
 <tr>
-<td>লোডশেডিংয়ে ঘণ্টাখানেক কাজ বন্ধ</td>
-<td>৩</td>
-<td>১</td>
-<td>৩</td>
-<td>মেনে নেওয়া, ল্যাপটপের ব্যাটারি ভালো রাখা</td>
-<td>সবাই</td>
+<td>Internet outage on a deadline day</td>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+<td>Accept: phone hotspot as backup</td>
+<td>Mom</td>
 </tr>
 </tbody>
 </table>
-<p>খালা অনেকক্ষণ তালিকার দিকে তাকিয়ে থাকলেন। "সবচেয়ে বড় বিপদটা দেখি ঈদের আগের সেই ফিশিং। আমি তো ভাবতাম হ্যাকার মানে কালো চশমা পরা কেউ বিদেশ থেকে জাদু করে।"</p>
-<p>"বেশির ভাগ সময় জাদু লাগে না, খালা। একটা বিশ্বাসযোগ্য মেসেজ আর একটু তাড়াহুড়োই যথেষ্ট। তাই এই তালিকার ওপরের সারিতেই আগে টাকা আর সময় দেব।"</p>
+<p>Mom stared at the top row for a while. "The biggest danger isn't some genius hacker. It's an email that looks like it's from Mrs. Alvarez's bakery."</p>
+<p>"Most of the time, attackers don't need genius," Sami said. "A believable message and a little time pressure are enough. That's why the top rows get your money and attention first."</p>
+<p>Ms. Carter's list for the team looked familiar: an Instagram takeover (score 9), an outdated plugin, the parent list sent to the printer, and one risk nobody had thought of: <strong>graduating seniors who keep admin access</strong>.</p>
 <div class="box think">
-<p><span class="t">নিজে ভাবো</span></p>
-<p>রাফি বলল, "আম্মু, একটা দামি ফায়ারওয়াল যন্ত্র কিনে ফেলো, সব ঝামেলা শেষ।" ঝুঁকির খাতা দেখে তুমি খালাকে কী পরামর্শ দেবে?</p>
+<p><span class="t">Think it through</span></p>
+<p>Ayaan says, "Mom, just buy one of those expensive firewall boxes and you're done." Looking at the risk register, what would you tell her?</p>
 <details>
-<summary>উত্তর দেখো</summary>
-<p>খাতার সবচেয়ে বড় তিনটা ঝুঁকি (ফিশিং, র‍্যানসমওয়্যার, ফোনে ম্যালওয়্যার) মূলত মানুষের অভ্যাস, অ্যাকাউন্টের সুরক্ষা আর ব্যাকআপের ব্যাপার। দামি ফায়ারওয়াল এগুলোর বেশির ভাগ ঠেকাবে না: ফিশিং পেজে নিজে পাসওয়ার্ড টাইপ করলে ফায়ারওয়ালের কিছু করার নেই। একই টাকায় সিকিউরিটি কী, ব্যাকআপের বাড়তি ড্রাইভ আর সবার প্রশিক্ষণ অনেক বেশি ঝুঁকি কমাবে। ঝুঁকির খাতার কাজই এটা: টাকা কোথায় খরচ করলে সবচেয়ে বেশি লাভ, তা দেখানো।</p>
+<summary>Show answer</summary>
+<p>The top risks on the register (payment-redirect email, Gmail phishing, ransomware through a forgotten tool, a stolen laptop) are mostly about habits, account security, encryption and backups. An expensive firewall stops few of them: if Mom types her password into a fake page herself, or pays a fake invoice, the firewall has nothing to block. The same money buys two security keys, an external backup drive, and an evening of practice spotting fakes, which lowers far more risk. That's the whole point of a register: it shows where each dollar does the most good.</p>
 </details>
 </div>
-<h2 id="_4">নিয়মের খাতা: চার মানুষের দোকানের পলিসি</h2>
-<p>এবার আসল কাজ। মিতু বলল, "পলিসি মানে এমন নিয়ম যা সবাই জানে, মানে, আর না মানলে কী হবে তাও জানে। বড় ব্যাংকে পলিসি শত পাতার। তোমার দোকানে প্রতিটা নিয়ম এক পাতায় ধরবে, আর প্রতিটা বাক্য এমন হবে যে কামালও পড়ে মানতে পারে।"</p>
-<p>কামাল আপত্তি করল, "আমিও মানে?"</p>
-<p>সবাই হেসে উঠল।</p>
-<p>একটা ভালো পলিসিতে সাধারণত থাকে: কেন এই নিয়ম, কার জন্য, কী করতে হবে আর কী করা যাবে না, আর কাকে জানাতে হবে। খালার খাতায় মিতু চারটা পাতা লিখল।</p>
-<h3 id="_5">পাতা ১: যন্ত্র আর ইন্টারনেট ব্যবহারের নিয়ম</h3>
-<p>একে বলে <strong>অ্যাকসেপ্টেবল ইউজ পলিসি</strong> <em>(Acceptable Use Policy)</em>, মানে দোকানের যন্ত্র কীভাবে ব্যবহার করা চলে।</p>
+<h2 id="the-binder-rules-a-one-person-business-can-live-with">The binder: rules a one-person business can live with</h2>
+<p>"A policy," Sami said, "is a rule everybody knows, follows, and knows the consequences of. A bank's policies run hundreds of pages. Yours should fit each rule on one page, in sentences Ayaan could follow."</p>
+<p>Ayaan looked up from his console. "Why me?"</p>
+<p>Everyone laughed.</p>
+<p>A good policy usually says: why the rule exists, who it applies to, what to do and not do, and whom to tell. Sami helped Mom write five pages.</p>
+<h3 id="page-1-using-the-work-laptop-acceptable-use">Page 1: Using the work laptop (acceptable use)</h3>
+<p>This is called an <strong>acceptable use policy</strong>: how the business's devices and accounts may be used.</p>
 <blockquote>
-<p><strong>দোকানের ল্যাপটপ আর অ্যাকাউন্ট দোকানের কাজের জন্য।</strong>
-- ল্যাপটপে কোনো সফটওয়্যার বসাতে হলে আগে খালাকে জিজ্ঞেস করো। ক্র্যাক বা "ফ্রি ভার্সন" সফটওয়্যার একদম না।
-- অচেনা পেনড্রাইভ ল্যাপটপে লাগাবে না।
-- কাজ শেষে উঠে গেলে স্ক্রিন লক করো (<code>Windows + L</code>)।
-- দোকানের Wi-Fi-এর মূল নেটওয়ার্কে শুধু দোকানের যন্ত্র। অতিথি আর খদ্দেরের জন্য আলাদা গেস্ট নেটওয়ার্ক।
-- সন্দেহজনক কিছু দেখলে লুকাবে না, সঙ্গে সঙ্গে খালাকে বলবে। ভুল করে লিংকে চাপ দিলেও বলবে, কাউকে বকা দেওয়া হবে না।</p>
+<p><strong>The work laptop and work accounts are for the business only.</strong>
+- Nobody else uses the work laptop. Not for homework, not for games.
+- No new software without a reason, and never "free" cracked versions. Lock the screen when you step away (<code>Windows + L</code>).
+- Remote tech support only in a session Mom starts herself, with a known company. The tool gets uninstalled the same day.
+- If something looks wrong, say so right away. Even if you clicked the link. Nobody gets yelled at.</p>
 </blockquote>
-<p>শেষ লাইনটা পড়ে খালা ভুরু কোঁচকালেন। "বকা দেব না কেন? ভুল করলে বকা খাবে না?"</p>
-<p>মিতু মাথা নাড়ল। "আমাদের SOC-এ সবচেয়ে বড় শিক্ষা এটা, খালা। যেখানে ভুল স্বীকার করলে শাস্তি হয়, সেখানে মানুষ ভুল লুকায়। আর লুকানো ভুল ছোট থেকে বড় হয়। কামাল যদি ক্র্যাক Photoshop-এর কথা প্রথম দিনেই বলত, Gmail হাতছাড়া হওয়ার আগেই আমরা পাসওয়ার্ড বদলাতে পারতাম।"</p>
-<p>কামাল মাথা নিচু করল। খালা তার কাঁধে হাত রাখলেন। "ঠিক আছে। আগে বলবে, তারপর বকা খাবে না।"</p>
-<h3 id="_6">পাতা ২: পাসওয়ার্ড আর লগইনের নিয়ম</h3>
+<p>Mom frowned at the last line. "Why no yelling? If you make a mistake, you should hear about it."</p>
+<p>Sami shook her head. "That's the biggest lesson from my SOC. Where admitting a mistake gets you punished, people hide mistakes, and hidden mistakes grow. If Leo had told us the day he installed that cracked video editor, we could have reset the team's passwords before anyone logged in from abroad."</p>
+<h3 id="page-2-passwords-and-logins">Page 2: Passwords and logins</h3>
 <blockquote>
 <ul>
-<li>প্রতিটা অ্যাকাউন্টের পাসওয়ার্ড আলাদা, লম্বা পাসফ্রেজ। সব পাসওয়ার্ড থাকবে পাসওয়ার্ড ম্যানেজারে।</li>
-<li>Gmail, Facebook, bKash মার্চেন্ট, ওয়েবসাইটের অ্যাডমিন, কুরিয়ার পোর্টাল: সবগুলোতে MFA চালু। যেখানে সম্ভব, পাসকি বা সিকিউরিটি কী।</li>
-<li>কারও সঙ্গে পাসওয়ার্ড শেয়ার না। যার কাজ যতটুকু, তার অ্যাক্সেস ততটুকু: শিউলি পেজে মেসেজ দেখবে, কিন্তু পেজের পূর্ণ মালিকানা শুধু খালার।</li>
-<li>OTP, PIN কাউকে বলা যাবে না, যে-ই ফোন করুক।</li>
-<li>কেউ কাজ ছেড়ে দিলে সেদিনই তার সব অ্যাক্সেস বন্ধ, শেয়ার করা পাসওয়ার্ড বদল।</li>
+<li>A unique, long passphrase for every account, kept in the password manager.</li>
+<li>MFA on Gmail, the accounting software, the bank and the client portal. Passkeys or a security key where possible.</li>
+<li>Never read a code to anyone who calls, whoever they say they are.</li>
+<li>When someone stops working with you, remove their access that day and change any shared passwords.</li>
 </ul>
 </blockquote>
-<p>শেষ নিয়মটাকে বলে <strong>অফবোর্ডিং</strong> <em>(Offboarding)</em>। ছোট দোকানে এটা সবচেয়ে বেশি ভুলে যাওয়া হয়। আগের যে ছেলেটা ডেলিভারি করত, তার ফোনে এখনো কুরিয়ার পোর্টালের লগইন আছে কি না, কেউ জানে না। মিতু সেদিনই সেটা বদলাল।</p>
-<h3 id="_7">পাতা ৩: ব্যাকআপের নিয়ম</h3>
+<p>That last rule is called <strong>offboarding</strong>, and small organizations forget it most. Ms. Carter put it at the top of the team's binder: every June, graduating seniors lose admin access to the team's accounts, and every account keeps at least two adult admins.</p>
+<h3 id="page-3-the-money-rule">Page 3: The money rule</h3>
 <blockquote>
 <ul>
-<li>প্রতিদিন রাতে অর্ডারের খাতা আর ওয়েবসাইটের ব্যাকআপ স্বয়ংক্রিয়ভাবে ক্লাউডে যাবে।</li>
-<li>প্রতি শুক্রবার একটা এক্সটার্নাল ড্রাইভে পুরো ব্যাকআপ, তারপর ড্রাইভ খুলে খালার আলমারিতে।</li>
-<li>মাসের প্রথম শুক্রবার ব্যাকআপ থেকে একটা ফাইল ফেরত এনে দেখা হবে যে সত্যিই খোলে।</li>
+<li>Any change to where money goes (new bank details, new payee, "urgent" wire) is verified by phone, using a number already on file. Never the number in the email.</li>
+<li>No payment change is made the same day it's requested.</li>
 </ul>
 </blockquote>
-<p><a href="11-cloud.html">অধ্যায় ১১</a>-এর ৩-২-১ নিয়মই, শুধু দোকানের ভাষায় লেখা। আর শেষ লাইনটাই সবচেয়ে জরুরি: যে ব্যাকআপ কখনো ফেরত আনা হয়নি, সেটা আসলে একটা আশা, ব্যাকআপ না।</p>
-<h3 id="_8">পাতা ৪: নিজের ফোনে দোকানের কাজ</h3>
-<p>কামাল আর শিউলি নিজের ফোনেই অর্ডার দেখে, পেজের মেসেজের উত্তর দেয়। একে বলে <strong>BYOD</strong> <em>(Bring Your Own Device)</em>, নিজের যন্ত্রে অফিসের কাজ।</p>
+<p>This single page answers the score-9 risk at the top of the register.</p>
+<h3 id="pages-4-and-5-backups-and-when-something-goes-wrong">Pages 4 and 5: Backups, and when something goes wrong</h3>
 <blockquote>
 <ul>
-<li>ফোনে স্ক্রিন লক আর আপডেট বাধ্যতামূলক।</li>
-<li>দোকানের অ্যাপ শুধু অফিসিয়াল স্টোর থেকে।</li>
-<li>খদ্দেরের ঠিকানা বা ফোন নম্বরের স্ক্রিনশট ব্যক্তিগত গ্যালারিতে জমিয়ে রাখা যাবে না। কাজ শেষ হলে মুছে ফেলো।</li>
-<li>ফোন হারালে এক ঘণ্টার মধ্যে খালাকে জানাও, যাতে দোকানের অ্যাকাউন্ট থেকে ওই ফোন লগআউট করা যায়।</li>
+<li>Client files back up to the cloud every night; every Friday a full backup goes to an external drive that is then unplugged.</li>
+<li>Once a month, restore one file and check that it opens. A backup you've never restored is a hope, not a backup.</li>
+<li>If something goes wrong: unplug from the network, wipe nothing, call Sami, the bank (number on the card) and the insurer, and start a timeline.</li>
 </ul>
 </blockquote>
+<p>That's <a href="11-cloud.html">Chapter 11</a> and <a href="13-incident.html">Chapter 13</a> on two short pages. Later in this chapter you'll see why, for Mom's kind of business, these pages are more than a good idea.</p>
 <div class="box math">
-<p><span class="t">মূল ধারণা</span></p>
-<p><strong>পলিসি, স্ট্যান্ডার্ড আর প্রসিডিউর</strong> তিনটা আলাদা স্তর:</p>
+<p><span class="t">Key idea</span></p>
+<p><strong>Policy, standard and procedure</strong> are three layers:</p>
 <ul>
-<li><strong>পলিসি</strong> <em>(Policy)</em>: কী করতে হবে, কেন। "সব অ্যাকাউন্টে MFA থাকবে।"</li>
-<li><strong>স্ট্যান্ডার্ড</strong> <em>(Standard)</em>: ঠিক কোন মান মানতে হবে। "MFA মানে অথেনটিকেটর অ্যাপ বা পাসকি, SMS শুধু বিকল্প হিসেবে।"</li>
-<li><strong>প্রসিডিউর</strong> <em>(Procedure)</em>: ধাপে ধাপে কীভাবে। "Gmail-এ MFA চালু করতে ১, ২, ৩..."</li>
+<li><strong>Policy</strong>: what must happen, and why. "Every account has MFA."</li>
+<li><strong>Standard</strong>: the exact level required. "MFA means a passkey, security key or authenticator app. Text-message codes only as a fallback."</li>
+<li><strong>Procedure</strong>: step by step, how. "To turn on a passkey in Gmail: 1, 2, 3..."</li>
 </ul>
-<p>ছোট দোকানে তিনটা এক পাতায় মিশিয়ে লিখলেও চলে। বড় প্রতিষ্ঠানে এগুলো আলাদা আলাদা দলিল।</p>
+<p>In a tiny business, all three can share one page. In a big organization they are separate documents.</p>
 </div>
-<h2 id="_9">নিয়ম লিখলেই হয় না: সচেতনতা</h2>
-<p>খাতা লেখা শেষ হলে খালা বললেন, "এবার সবাই সই করো।"</p>
-<p>মিতু হাসল। "সই ভালো, খালা। কিন্তু খাতা আলমারিতে উঠে গেলে তিন মাস পর কেউ মনে রাখবে না। নিয়মকে অভ্যাস বানাতে হয়।"</p>
-<p>একে বলে <strong>সিকিউরিটি অ্যাওয়ারনেস</strong> <em>(Security Awareness)</em>। মিতুর পরামর্শে দোকানে তিনটা অভ্যাস চালু হলো:</p>
+<h2 id="rules-arent-enough-awareness">Rules aren't enough: awareness</h2>
+<p>When the binder was done, Mom said, "Now everybody signs it."</p>
+<p>Sami smiled. "Signing is good. But once a binder goes on a shelf, nobody remembers it after three months. Rules have to become habits."</p>
+<p>That's called <strong>security awareness</strong>. The team picked three habits: ten minutes at the first meeting of each month on whatever scam is going around; a shared "creep sheet" (Jess named it) where anyone logs a weird text, call or DM; and praise out loud, with pizza from Ms. Carter for the month's best "phish catcher." Big organizations also send their own fake phishing emails to test staff, called <strong>phishing simulations</strong>, always with the organization's permission and to teach, never to shame.</p>
+<h2 id="personal-data-treat-it-like-something-borrowed">Personal data: treat it like something borrowed</h2>
+<p>The fundraiser site now held a few hundred buyers' names, emails and addresses (the number is the story's). Jess asked, "Is that list an asset?"</p>
+<p>"An asset, and a liability," Sami said. "People gave you their address so you could ship a T-shirt. It's borrowed, not yours. Use it only for what they gave it for. And the more you collect, the more it hurts when it leaks."</p>
+<p>This is <strong>privacy</strong> and <strong>data protection</strong>. For a small team or business, the core ideas are simple:</p>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Meaning</th>
+<th>What they did</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Collect less</strong> (data minimization)</td>
+<td>Take only what the task needs</td>
+<td>The order form dropped "birthday". Mom stopped asking for ID copies she didn't need</td>
+</tr>
+<tr>
+<td><strong>Keep less</strong></td>
+<td>Don't hold it longer than needed</td>
+<td>Shipping addresses deleted a few months after delivery</td>
+</tr>
+<tr>
+<td><strong>Use it only for its purpose</strong></td>
+<td>Use data for the reason it was given</td>
+<td>Parent emails are never shared with sponsors</td>
+</tr>
+<tr>
+<td><strong>Ask first</strong></td>
+<td>Get permission for marketing</td>
+<td>A newsletter checkbox on the order form, not pre-checked</td>
+</tr>
+<tr>
+<td><strong>Protect it</strong></td>
+<td>Only people who need it can see it</td>
+<td>The order sheet is shared with named people, "anyone with the link" turned off</td>
+</tr>
+<tr>
+<td><strong>Speak up if it leaks</strong></td>
+<td>Don't hide incidents</td>
+<td>The binder says who gets notified and when</td>
+</tr>
+</tbody>
+</table>
+<p>Mom said, "So data I don't have can't be stolen."</p>
+<p>"Exactly. It's the cheapest security there is." For more, see <a href="t-12-privacy.html">Deep dive: privacy</a>.</p>
+<h2 id="frameworks-at-a-glance">Frameworks at a glance</h2>
+<p>Big organizations don't invent all their rules. They follow well-known <strong>frameworks</strong> that work like complete checklists. Sami's bank uses several. Mom doesn't need them yet, but the names show up in job ads constantly.</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>What it is</th>
+<th>Who uses it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NIST Cybersecurity Framework (CSF) 2.0</strong></td>
+<td>Free US framework from NIST, released February 2024. Six functions: Govern, Identify, Protect, Detect, Respond, Recover. Has quick-start guides for small businesses</td>
+<td>Any size, any sector</td>
+</tr>
+<tr>
+<td><strong>ISO/IEC 27001:2022</strong></td>
+<td>International standard for an information security management system. An organization can be audited and certified</td>
+<td>Banks, IT firms, companies with international clients</td>
+</tr>
+<tr>
+<td><strong>CIS Controls v8.1</strong></td>
+<td>18 prioritized controls from the Center for Internet Security. "Implementation Group 1" (56 safeguards) is the essential-hygiene starting set</td>
+<td>Small and mid-size organizations, and up</td>
+</tr>
+<tr>
+<td><strong>PCI DSS v4.0.1</strong></td>
+<td>Security standard for anyone who stores, processes or transmits payment card data</td>
+<td>Merchants, payment processors, banks</td>
+</tr>
+<tr>
+<td><strong>SOC 2</strong></td>
+<td>An independent auditor's report on a service company's security controls, based on the AICPA's Trust Services Criteria</td>
+<td>Cloud and software vendors show it to customers</td>
+</tr>
+</tbody>
+</table>
+<p>Jess asked, "Our site takes credit cards for T-shirts. Does PCI DSS apply to us?"</p>
+<p>"It applies to anyone who accepts cards," Sami said. "But the smartest move is never letting card numbers touch your own server. Your site sends buyers to the payment processor's own checkout form, so the card number goes straight to them. Your share of the work shrinks a lot. That's risk transfer again." How much stays with the team depends on the processor's agreement; Ms. Carter asked the processor which yearly self-assessment form applied to them.</p>
+<h3 id="third-parties-your-risk-includes-their-risk">Third parties: your risk includes their risk</h3>
+<p>"Every company you hand data or access to becomes part of your risk," Sami said. This is <strong>third-party</strong> or <strong>vendor risk</strong>. In 2013, attackers reached Target's network using credentials stolen from an HVAC vendor. Mom's own ransomware came in through a tool a tech-support person had left behind.</p>
+<p>Mom's vendors include the accounting software, the email provider and the client portal; the team's include the web host, the plugins, the payment processor and the T-shirt printer who gets the parent list. For each, ask: what data or access do they get? Do they use MFA and encryption, and can they show a SOC 2 report or similar? Will they tell us fast if they're breached? How do we cut their access and get our data deleted when we part ways?</p>
+<p>For a deeper way to find where risk hides, see <a href="t-11-threat-model.html">Deep dive: threat modeling</a>.</p>
+<h2 id="what-us-law-says">What US law says</h2>
+<p>That evening Ayaan asked the question everyone had been thinking. "The people who locked Mom's laptop and stole the team's Instagram: can they go to jail? What does the law say?"</p>
+<p>Sami answered carefully. "First: I'm not a lawyer, and laws change. What I'll give you is the big picture. Before any real decision, check the official text and talk to a lawyer."</p>
+<div class="box warn">
+<p><span class="t">Law and ethics</span></p>
+<p>This section describes US federal law and Ohio law as checked in December 2026. It is a simplified overview for learning, <strong>not legal advice</strong>. Laws, rules and their interpretation change, and details depend on the facts. Read the official text (for example, the US Code at uscode.house.gov, the Ohio Revised Code at codes.ohio.gov, and guidance at ftc.gov) and ask a licensed attorney about your own situation.</p>
+</div>
+<h3 id="breaking-in-is-a-crime-the-cfaa-and-state-laws">Breaking in is a crime: the CFAA and state laws</h3>
+<p>The main federal hacking law is the <strong>Computer Fraud and Abuse Act (CFAA)</strong>, at 18 U.S.C. § 1030. Among other things, it makes it a crime to intentionally access a computer "without authorization," or to "exceed authorized access," and obtain information. "Protected computer" covers essentially any computer used in or affecting interstate commerce, which in practice means almost any computer on the internet. The CFAA also lets victims who suffer certain kinds of damage or loss sue in civil court.</p>
+<p>In 2021, in <em>Van Buren v. United States</em>, the Supreme Court read "exceeds authorized access" narrowly: it is about entering parts of a system that are off-limits to you, not about misusing information you were allowed to see. In 2022 the Department of Justice also told federal prosecutors not to charge good-faith security research. Neither of these is a free pass. Guessing someone's password, using stolen credentials, or poking at a site's admin page "just to look" can still be a crime.</p>
+<p>States have their own laws too. Ohio's criminal code, for example, makes it a crime to knowingly access a computer, system or network, including by "hacking," without the owner's consent or beyond what the owner allowed (Ohio Revised Code 2913.04).</p>
+<p>So the people behind Mom's ransomware and the Instagram takeover committed crimes. And someone who breaks into a system with "good intentions" may be committing one too. Being under 18 does not make it legal. This will matter a lot in the next chapter.</p>
+<h3 id="when-data-leaks-breach-notification-laws">When data leaks: breach notification laws</h3>
+<p>All 50 states, plus DC, Guam, Puerto Rico and the US Virgin Islands, have laws requiring businesses to notify people when certain personal information is exposed in a breach. The details differ by state, and what matters is usually <strong>where the affected people live</strong>, not where the business is. Mom's clients are mostly in Ohio, but one moved to Indiana, so Indiana's law could matter for that client.</p>
+<p><strong>Ohio's law</strong> (Ohio Revised Code 1349.19) applies to businesses that operate in Ohio and own or license computerized personal information of Ohio residents. In simplified form:</p>
 <ul>
-<li><strong>মাসে পনেরো মিনিট।</strong> প্রতি মাসের প্রথম শুক্রবার চায়ের সঙ্গে একটা ছোট আলাপ: এ মাসে কোন প্রতারণা চলছে, কে কী অদ্ভুত মেসেজ পেয়েছে।</li>
-<li><strong>সন্দেহের খাতা।</strong> লাল খাতার শেষ পাতায় যে কেউ লিখবে কোন সন্দেহজনক ফোন বা মেসেজ এসেছিল। শিউলি এর নাম দিল "ভূতের খাতা"।</li>
-<li><strong>প্রশংসা।</strong> কেউ একটা ফিশিং ধরলে সবার সামনে ধন্যবাদ। খালা ঘোষণা করলেন, মাসের সেরা "ফিশিং ধরা" লোক পাবে এক প্লেট কাচ্চি।</li>
+<li>"Personal information" means a name together with a Social Security number, a driver's license or state ID number, or a financial account or card number with the code or password that unlocks it.</li>
+<li>A "breach" means someone unauthorized accessed <strong>and acquired</strong> that data, in a way that causes, or is reasonably believed to cause, a material risk of identity theft or other fraud.</li>
+<li>Data that is <strong>encrypted</strong> or redacted so it's unreadable is not "personal information" under this law. That's one more reason for BitLocker.</li>
+<li>Notice must go out as quickly as possible, and no later than <strong>45 days</strong> after discovery (law enforcement can ask for a delay).</li>
+<li>If more than 1,000 Ohio residents are notified, the business must also tell the nationwide consumer reporting agencies.</li>
+<li>The Ohio Attorney General enforces it.</li>
 </ul>
-<p>বড় প্রতিষ্ঠান কর্মীদের পরীক্ষা করতে নিজেরাই নকল ফিশিং ইমেইল পাঠায়, যাকে বলে <strong>ফিশিং সিমুলেশন</strong> <em>(Phishing Simulation)</em>। এটা করা হয় প্রতিষ্ঠানের অনুমতি নিয়ে, শেখানোর জন্য, কাউকে লজ্জা দেওয়ার জন্য না।</p>
-<h2 id="_10">খদ্দেরের তথ্য: আমানতের মতো রাখো</h2>
-<p>নাজমার শাড়িঘরের Google Sheet-এ এখন প্রায় তিন হাজার খদ্দেরের নাম, ফোন নম্বর আর বাসার ঠিকানা (সংখ্যাটা গল্পের)। শিউলি জিজ্ঞেস করল, "এগুলো কি আমাদের সম্পদ?"</p>
-<p>"সম্পদ, আবার দায়ও," মিতু বলল। "খদ্দের তোমাকে ঠিকানা দিয়েছে শাড়ি পৌঁছানোর জন্য। এটা তোমার কাছে আমানত। যে কাজের জন্য দিয়েছে, শুধু সেই কাজেই ব্যবহার করবে। আর যত বেশি তথ্য জমাবে, ফাঁস হলে ক্ষতিও তত বেশি।"</p>
-<p>একে বলে <strong>গোপনীয়তা</strong> <em>(Privacy)</em> আর <strong>তথ্য সুরক্ষা</strong> <em>(Data Protection)</em>। ছোট দোকানের জন্য মূল নীতিগুলো খুব সহজ:</p>
-<table>
-<thead>
-<tr>
-<th>নীতি</th>
-<th>মানে</th>
-<th>দোকানে কী করা হলো</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>কম সংগ্রহ</td>
-<td>কাজের জন্য যতটুকু দরকার, ততটুকুই নাও</td>
-<td>অর্ডার ফর্ম থেকে "জন্মতারিখ" আর "পেশা" ঘর বাদ, কোনো কাজে লাগত না</td>
-</tr>
-<tr>
-<td>কম রাখা</td>
-<td>কাজ শেষ হলে বেশি দিন রেখো না</td>
-<td>দুই বছরের পুরোনো ডেলিভারি হয়ে যাওয়া অর্ডারের ঠিকানা মুছে শুধু হিসাব রাখা</td>
-</tr>
-<tr>
-<td>উদ্দেশ্যের বাইরে না</td>
-<td>যে কাজে নিয়েছ, সেই কাজে</td>
-<td>খদ্দেরের নম্বর অন্য দোকানকে বিক্রি বা দেওয়া একদম না</td>
-</tr>
-<tr>
-<td>সম্মতি নাও</td>
-<td>বিজ্ঞাপনের SMS পাঠাতে চাইলে আগে জিজ্ঞেস করো</td>
-<td>ফর্মে "নতুন কালেকশনের খবর পেতে চাই" টিক বক্স, আগে থেকে টিক দেওয়া না</td>
-</tr>
-<tr>
-<td>সুরক্ষিত রাখো</td>
-<td>যার দরকার শুধু সে দেখবে</td>
-<td>Sheet-এর "লিংক থাকলেই দেখা যাবে" বন্ধ, শুধু চারজনের নামে শেয়ার</td>
-</tr>
-<tr>
-<td>ফাঁস হলে জানাও</td>
-<td>কিছু ঘটলে লুকিয়ো না</td>
-<td>ঘটনা ঘটলে কাকে, কখন জানানো হবে, তা পলিসিতে লেখা</td>
-</tr>
-</tbody>
-</table>
-<p>খালা বললেন, "তার মানে যে জিনিস আমার কাছে নেই, সেটা চুরিও হবে না।"</p>
-<p>"একদম। নিরাপত্তার সবচেয়ে সস্তা কৌশল এটাই।" গভীরে জানতে চাইলে দেখো <a href="t-12-privacy.html">শাখা: ব্যক্তিগত গোপনীয়তা</a>।</p>
-<h2 id="_11">বড়দের কাঠামো: এক নজরে</h2>
-<p>বড় প্রতিষ্ঠান সব নিয়ম নিজে বানায় না। বিশ্বজুড়ে স্বীকৃত কিছু <strong>ফ্রেমওয়ার্ক</strong> <em>(Framework)</em> আছে, যেগুলো একটা পূর্ণ চেকলিস্টের মতো কাজ করে। মিতুর ব্যাংক এগুলো মেনে চলে। খালার এখনই এগুলো লাগবে না, কিন্তু নামগুলো চেনা থাকা ভালো, চাকরির বিজ্ঞাপনে বারবার দেখবে।</p>
-<table>
-<thead>
-<tr>
-<th>নাম</th>
-<th>কী</th>
-<th>কারা ব্যবহার করে</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>ISO/IEC 27001</strong></td>
-<td>তথ্য নিরাপত্তা ব্যবস্থাপনার আন্তর্জাতিক মান। প্রতিষ্ঠান অডিট পাস করলে সার্টিফিকেট পায়</td>
-<td>ব্যাংক, টেলিকম, IT কোম্পানি, বিদেশি ক্লায়েন্টের সঙ্গে কাজ করা প্রতিষ্ঠান</td>
-</tr>
-<tr>
-<td><strong>NIST CSF</strong></td>
-<td>যুক্তরাষ্ট্রের NIST-এর সাইবার নিরাপত্তা কাঠামো। কাজগুলোকে কয়েকটা বড় ভাগে সাজায়: নিয়ন্ত্রণ ও তত্ত্বাবধান, চিহ্নিত করা, সুরক্ষা, শনাক্ত, সাড়া দেওয়া, পুনরুদ্ধার</td>
-<td>যেকোনো আকারের প্রতিষ্ঠান, বিনামূল্যে পড়া যায়</td>
-</tr>
-<tr>
-<td><strong>PCI DSS</strong></td>
-<td>কার্ডের তথ্য (ক্রেডিট/ডেবিট কার্ড নম্বর) যারা রাখে বা প্রসেস করে, তাদের জন্য নিরাপত্তা মান</td>
-<td>ব্যাংক, পেমেন্ট গেটওয়ে, কার্ড নেওয়া বড় দোকান</td>
-</tr>
-</tbody>
-</table>
-<p>শিউলি জিজ্ঞেস করল, "আমরা তো ওয়েবসাইটে কার্ডে টাকা নেওয়ার কথা ভাবছি। তাহলে আমাদেরও PCI DSS লাগবে?"</p>
-<p>"সবচেয়ে বুদ্ধিমানের কাজ হলো কার্ডের নম্বর নিজের সার্ভারে কখনো না আসতে দেওয়া," মিতু বলল। "ভালো পেমেন্ট গেটওয়ে খদ্দেরকে তাদের নিজেদের পাতায় নিয়ে কার্ড নেয়। তখন কার্ড নম্বর তোমার ওয়েবসাইট ছোঁয়ই না, ঝুঁকি আর দায়িত্বের বড় অংশ গেটওয়ের। এটাও কিন্তু ঝুঁকি হস্তান্তর।" তবে কতটুকু দায় তোমার থেকে যায়, তা গেটওয়ের সঙ্গে চুক্তি আর তাদের নির্দেশনা দেখে নিশ্চিত হতে হয়।</p>
-<p>ঝুঁকি কোথায় কোথায় লুকিয়ে আছে, সেটা গুছিয়ে খোঁজার একটা পদ্ধতি আছে, যার নাম থ্রেট মডেলিং। দেখো <a href="t-11-threat-model.html">শাখা: থ্রেট মডেলিং</a>।</p>
-<h2 id="_12">দেশের আইন কী বলে</h2>
-<p>সন্ধ্যায় রাফি একটা প্রশ্ন করল যেটা সবার মাথায় ঘুরছিল। "আম্মু, যারা আমাদের ল্যাপটপ আটকে টাকা চাইল, যারা পেজ চুরি করল, ওদের কি শাস্তি হয়? আইন কী বলে?"</p>
-<p>মিতু একটু সাবধানে উত্তর দিল। "শুরুতেই একটা কথা বলে রাখি: আমি আইনজীবী না, আর বাংলাদেশে গত কয়েক বছরে সাইবার আইন বেশ কয়েকবার বদলেছে। তাই আমি যা বলব তা মোটা দাগের ছবি। কোনো মামলা বা ব্যবসার সিদ্ধান্তের আগে সর্বশেষ সরকারি পাঠ দেখবে, আর দরকার হলে আইনজীবীর পরামর্শ নেবে।"</p>
-<h3 id="_13">আইনের পালাবদল</h3>
 <figure>
-<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
-<line x1="40" y1="110" x2="570" y2="110" stroke="#5b6b67" stroke-width="2"/>
-<g fill="#1d4e89"><circle cx="80" cy="110" r="8"/><circle cx="220" cy="110" r="8"/><circle cx="360" cy="110" r="8"/></g>
-<circle cx="500" cy="110" r="10" fill="#2e8b57"/>
-<g text-anchor="middle" fill="#1f2d2b" font-weight="700">
-<text x="80" y="90">২০১৮</text><text x="220" y="90">২০২৩</text><text x="360" y="90">২০২৫</text><text x="500" y="88">২০২৬</text>
+<svg viewBox="0 0 600 425" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, system-ui, sans-serif" font-size="13">
+<defs><marker id="ah14" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1f2d2b"/></marker></defs>
+<text x="300" y="24" text-anchor="middle" fill="#1f2d2b" font-weight="700">Do we have to notify? (Ohio, simplified)</text>
+<rect x="20" y="40" width="330" height="60" rx="6" fill="#e8eef7" stroke="#1d4e89" stroke-width="2"/>
+<text x="185" y="64" text-anchor="middle" fill="#1f2d2b">Did someone unauthorized access AND</text>
+<text x="185" y="82" text-anchor="middle" fill="#1f2d2b">take computerized personal data?</text>
+<rect x="20" y="140" width="330" height="60" rx="6" fill="#e8eef7" stroke="#1d4e89" stroke-width="2"/>
+<text x="185" y="160" text-anchor="middle" fill="#1f2d2b">Name plus SSN, license number, or</text>
+<text x="185" y="176" text-anchor="middle" fill="#1f2d2b">account number with its code?</text>
+<text x="185" y="192" text-anchor="middle" fill="#1f2d2b">And unencrypted?</text>
+<rect x="20" y="240" width="330" height="60" rx="6" fill="#e8eef7" stroke="#1d4e89" stroke-width="2"/>
+<text x="185" y="264" text-anchor="middle" fill="#1f2d2b">Does it create a material risk of</text>
+<text x="185" y="282" text-anchor="middle" fill="#1f2d2b">identity theft or other fraud?</text>
+<rect x="395" y="40" width="190" height="60" rx="6" fill="#f3effa" stroke="#7b5cc4"/>
+<text x="490" y="60" text-anchor="middle" fill="#1f2d2b" font-size="12">Not a breach under</text>
+<text x="490" y="75" text-anchor="middle" fill="#1f2d2b" font-size="12">this law. Still write</text>
+<text x="490" y="90" text-anchor="middle" fill="#1f2d2b" font-size="12">down what happened.</text>
+<rect x="395" y="140" width="190" height="60" rx="6" fill="#f3effa" stroke="#7b5cc4"/>
+<text x="490" y="160" text-anchor="middle" fill="#1f2d2b" font-size="12">Not covered by this</text>
+<text x="490" y="175" text-anchor="middle" fill="#1f2d2b" font-size="12">law. Check other laws</text>
+<text x="490" y="190" text-anchor="middle" fill="#1f2d2b" font-size="12">and your contracts.</text>
+<rect x="395" y="240" width="190" height="60" rx="6" fill="#f3effa" stroke="#7b5cc4"/>
+<text x="490" y="260" text-anchor="middle" fill="#1f2d2b" font-size="12">No notice under this</text>
+<text x="490" y="275" text-anchor="middle" fill="#1f2d2b" font-size="12">law. Record why you</text>
+<text x="490" y="290" text-anchor="middle" fill="#1f2d2b" font-size="12">decided that.</text>
+<rect x="20" y="340" width="565" height="56" rx="6" fill="#fff6e8" stroke="#c0561f" stroke-width="2"/>
+<text x="302" y="363" text-anchor="middle" fill="#1f2d2b">Notify affected Ohio residents within 45 days of discovery.</text>
+<text x="302" y="382" text-anchor="middle" fill="#1f2d2b">Over 1,000 people: also tell the nationwide credit bureaus.</text>
+<g stroke="#1f2d2b" stroke-width="1.6" fill="none">
+<line x1="350" y1="70" x2="393" y2="70" marker-end="url(#ah14)"/>
+<line x1="350" y1="170" x2="393" y2="170" marker-end="url(#ah14)"/>
+<line x1="350" y1="270" x2="393" y2="270" marker-end="url(#ah14)"/>
+<line x1="185" y1="100" x2="185" y2="138" marker-end="url(#ah14)"/>
+<line x1="185" y1="200" x2="185" y2="238" marker-end="url(#ah14)"/>
+<line x1="185" y1="300" x2="185" y2="338" marker-end="url(#ah14)"/>
 </g>
-<g text-anchor="middle" fill="#1f2d2b">
-<text x="80" y="140">ডিজিটাল</text><text x="80" y="158">নিরাপত্তা আইন</text>
-<text x="220" y="140">সাইবার</text><text x="220" y="158">নিরাপত্তা আইন</text>
-<text x="360" y="140">সাইবার সুরক্ষা</text><text x="360" y="158">অধ্যাদেশ</text>
-<text x="500" y="140">সাইবার সুরক্ষা</text><text x="500" y="158">আইন</text>
+<g font-size="12" font-weight="700">
+<text x="358" y="62" fill="#7b5cc4">No</text><text x="358" y="162" fill="#7b5cc4">No</text><text x="358" y="262" fill="#7b5cc4">No</text>
+<text x="193" y="124" fill="#c0561f">Yes</text><text x="193" y="224" fill="#c0561f">Yes</text><text x="193" y="324" fill="#c0561f">Yes</text>
 </g>
-<g text-anchor="middle" fill="#5b6b67" font-size="11">
-<text x="220" y="180">আগেরটা বাতিল করে</text>
-<text x="360" y="180">অন্তর্বর্তী সরকার জারি করে</text>
-<text x="500" y="180">সংসদে পাস</text>
-</g>
-<text x="300" y="30" text-anchor="middle" fill="#1f2d2b" font-weight="700">বাংলাদেশের সাইবার আইনের পালাবদল</text>
-<text x="300" y="210" text-anchor="middle" fill="#5b6b67" font-size="11">প্রতিটা নতুন আইন আগেরটার জায়গা নিয়েছে। সর্বশেষ পাঠ সরকারি ওয়েবসাইটে দেখে নিও।</text>
+<text x="300" y="417" text-anchor="middle" fill="#5b6b67" font-size="11">Simplified from Ohio Revised Code 1349.19. Other states differ. Not legal advice.</text>
 </svg>
-<figcaption>২০১৮ থেকে ২০২৬: প্রতিবার নতুন আইন আগেরটাকে বাতিল করে জায়গা নিয়েছে।</figcaption>
+<figcaption>A simplified walk through Ohio's breach-notification law. Real cases need a lawyer, and people in other states are covered by their own state's law.</figcaption>
 </figure>
 
-<p>মোটা দাগে ঘটনাক্রম এরকম:</p>
-<ul>
-<li><strong>২০১৮:</strong> <strong>ডিজিটাল নিরাপত্তা আইন</strong> চালু হয়। মত প্রকাশের স্বাধীনতা খর্ব করা নিয়ে এর অনেক সমালোচনা ছিল।</li>
-<li><strong>২০২৩:</strong> সেটা বাতিল করে <strong>সাইবার নিরাপত্তা আইন, ২০২৩</strong> আসে।</li>
-<li><strong>২০২৫ (মে):</strong> অন্তর্বর্তীকালীন সরকার সাইবার নিরাপত্তা আইন, ২০২৩ বাতিল করে <strong>সাইবার সুরক্ষা অধ্যাদেশ, ২০২৫</strong> জারি করে। তখনকার খবর অনুযায়ী, আগের আইনের মানহানি আর আপত্তিকর কনটেন্ট-সংক্রান্ত কয়েকটা বিতর্কিত ধারা এতে বাদ পড়ে।</li>
-<li><strong>২০২৬ (এপ্রিল):</strong> নির্বাচিত সংসদ অধ্যাদেশটি বাতিল করে <strong>সাইবার সুরক্ষা আইন, ২০২৬</strong> পাস করে। ২০২৬ সালেই এর একটা সংশোধনী পাস হয়েছে, আর আরও পরিবর্তনের খসড়া নিয়ে আলোচনাও চলছে।</li>
-</ul>
-<p>তথ্য সুরক্ষার দিকেও বড় পরিবর্তন এসেছে। ২০২৫ সালের নভেম্বরে <strong>ব্যক্তিগত উপাত্ত সুরক্ষা অধ্যাদেশ, ২০২৫</strong> জারি হয়েছিল। ২০২৬ সালে সংসদ সেটা বাতিল করে <strong>ব্যক্তিগত উপাত্ত সুরক্ষা আইন, ২০২৬</strong> পাস করেছে। এ ধরনের আইনে মানুষের ব্যক্তিগত তথ্য নেওয়ার আগে সম্মতি, তথ্যের নিরাপত্তা, আর তথ্য ফাঁস হলে জানানোর মতো দায়িত্বের কথা থাকে। এই আইনের কিছু অংশ ধাপে ধাপে চালু হওয়ার কথা, তাই কোন ধারা এখন কার্যকর, সেটা সরকারি পাঠে দেখে নিতে হবে।</p>
-<div class="box warn">
-<p><span class="t">আইন ও নৈতিকতা</span></p>
-<p>এই বই লেখার সময় (২০২৬ সালের শেষে) যা যাচাই করা গেছে, ওপরে শুধু সেটুকুই লেখা হলো। আইন আবার বদলাতে পারে। বাংলাদেশের সব আইনের সরকারি পাঠ পাওয়া যায় আইন মন্ত্রণালয়ের ওয়েবসাইটে: <a href="http://bdlaws.minlaw.gov.bd">bdlaws.minlaw.gov.bd</a>। সেখানে আইনের নাম লিখে খুঁজলে পাশে লেখা থাকে সেটা পরে সংশোধন বা বাতিল হয়েছে কি না। এটা আইনি পরামর্শ না।</p>
-</div>
-<h3 id="_14">খালার দোকানের জন্য আইনের তিনটা মূল কথা</h3>
-<p>খুঁটিনাটি ধারা মুখস্থ রাখার দরকার নেই। তিনটা কথা মনে রাখলেই চলে:</p>
-<ol>
-<li><strong>অনুমতি ছাড়া অন্যের কম্পিউটার বা অ্যাকাউন্টে ঢোকা অপরাধ।</strong> সাইবার সুরক্ষা আইন, ২০২৬-এ কম্পিউটার, ডিজিটাল যন্ত্র বা কম্পিউটার সিস্টেমে বেআইনি প্রবেশ আর হ্যাকিংয়ের জন্য আলাদা অপরাধ ও দণ্ডের ধারা আছে। খালার ল্যাপটপে যারা ঢুকেছিল, তারা অপরাধী। আবার "শুধু দেখার জন্য" বা "শেখার জন্য" কেউ অন্যের সিস্টেমে ঢুকলে সেও অপরাধ করছে, যত ভালো উদ্দেশ্যই থাকুক। পরের অধ্যায়ে এই কথাটা খুব জরুরি হবে।</li>
-<li><strong>খদ্দেরের তথ্য রক্ষা করা এখন শুধু ভদ্রতা না, আইনি দায়িত্বও।</strong> ওপরের "আমানত" টেবিলের নীতিগুলো মেনে চললে খালা অনেকটাই নিরাপদ।</li>
-<li><strong>অপরাধের শিকার হলে অভিযোগ করার অধিকার আছে।</strong> আর অভিযোগ যত তাড়াতাড়ি আর যত ভালো প্রমাণসহ হয়, তত ভালো।</li>
-</ol>
-<h2 id="_15">বিপদে পড়লে কোথায় জানাবে</h2>
-<p>র‍্যানসমওয়্যারের রাতে খালা পুলিশে জানানোর কথা ভেবেছিলেন, কিন্তু কোথায় যাবেন বুঝতে পারেননি। মিতু এবার খাতার একটা পাতায় তালিকা লিখল। যেসব যোগাযোগ সরকারি বা নির্ভরযোগ্য সূত্রে যাচাই করা গেছে, শুধু সেগুলোই:</p>
+<h3 id="ohios-data-protection-act-a-reward-for-doing-it-right">Ohio's Data Protection Act: a reward for doing it right</h3>
+<p>Ohio went a step further. Its <strong>Data Protection Act</strong> (Ohio Revised Code Chapter 1354, in effect since November 2018) offers a business an <strong>affirmative defense</strong>: if it is sued in an Ohio tort case claiming its weak security caused a data breach, it can argue it had a <strong>written cybersecurity program</strong> that <strong>reasonably conforms to a recognized framework</strong>. The law lists frameworks such as the NIST Cybersecurity Framework, CIS Controls and the ISO/IEC 27000 family; PCI DSS counts only together with one of those; businesses already regulated under laws like GLBA or HIPAA can point to those rules. The program is judged by the business's size and resources, so a one-person office isn't expected to look like a bank.</p>
+<p>It's a defense in court, not immunity. It doesn't excuse breach notices or anything else the law requires. But it shows why Mom's green binder, written to match a framework, is worth the effort.</p>
+<h3 id="moms-business-and-the-ftc-safeguards-rule">Mom's business and the FTC Safeguards Rule</h3>
+<p>Here's a surprise for many small offices. A federal law called the Gramm-Leach-Bliley Act (GLBA) covers "financial institutions," and the FTC's <strong>Safeguards Rule</strong> that carries it out defines them by what they do, not by what they call themselves. The rule's own examples include "an accountant or other tax preparation service that is in the business of completing income tax returns."</p>
+<p>Mom keeps books all year, and every spring she also prepares income tax returns for some of her clients. That tax work is exactly what the example describes. Whether bookkeeping alone would be covered depends on the services, which is a question for a lawyer or accountant, so Mom planned as if the rule applies. The IRS says the same thing to tax and accounting professionals: they need a written information security plan, and it publishes a free sample (Publication 5708).</p>
+<p>The rule asks for a <strong>written information security program</strong>: a "Qualified Individual" in charge (for Mom, herself), a written risk assessment (the register above), access controls, encryption and MFA for customer information, training, oversight of service providers, and a written incident response plan. Since May 2024, a business must also notify the FTC within 30 days of discovering a security event involving the unencrypted information of at least 500 consumers. Businesses with customer information on fewer than 5,000 consumers are exempt from some requirements, but not from having a program.</p>
+<p>Mom closed the binder slowly. "So this isn't just a good habit. For my tax clients, it's expected."</p>
+<h3 id="coppa-can-spam-and-the-missing-federal-privacy-law">COPPA, CAN-SPAM, and the missing federal privacy law</h3>
+<p><strong>COPPA</strong>, the Children's Online Privacy Protection Act, protects children <strong>under 13</strong>. Websites, apps and online services directed at kids under 13, or that know they're collecting a young child's personal information, must get verifiable parental consent first and protect what they collect. The FTC updated the COPPA Rule in 2025, with most changes required by April 2026. That's why Ayaan, who is 12, keeps hitting age checks, and why lying about his age to get past them is a bad idea. For the team: if they ever build a sign-up page for a robotics day camp for younger kids, the information should come from parents.</p>
+<p><strong>CAN-SPAM</strong> sets rules for commercial email, including business-to-business email. When the team emails donors about the spring T-shirt sale, the message needs honest "From" and subject lines, has to identify itself as an ad, include a valid postal address, and offer a working opt-out that is honored within 10 business days. The FTC lists penalties of up to $53,088 per violating email.</p>
+<p>Finally, the US has <strong>no single comprehensive federal privacy law</strong> like Europe's GDPR. Instead it has laws for specific sectors (GLBA for financial data, HIPAA for health care, COPPA for young children, FERPA for school records) plus state laws. As of late 2026, about two dozen states, starting with California, have comprehensive consumer privacy laws; counts differ slightly depending on what is included. Most of them apply only to businesses above certain size or data thresholds. Ohio has seen privacy bills proposed, but none had become law when this was written.</p>
+<h2 id="where-to-report-in-the-us">Where to report in the US</h2>
+<p>On the ransomware night, Mom hadn't known where to start. Sami wrote a list for the binder:</p>
 <table>
 <thead>
 <tr>
-<th>কোথায়</th>
-<th>কখন</th>
+<th>Where</th>
+<th>When</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>নিকটস্থ থানা</strong></td>
-<td>যেকোনো সাইবার অপরাধে সাধারণ ডায়েরি (জিডি) বা মামলা। ২০২৬ সালের অক্টোবরে পুলিশের আলাদা সাইবার পুলিশ ইউনিট চালু হয়েছে, আর খবর অনুযায়ী থানাগুলোতে ধাপে ধাপে সাইবার ডেস্ক বসানো হচ্ছে</td>
+<td><strong>911 or local police</strong></td>
+<td>Immediate danger, threats or extortion; a police report also helps with banks and insurers</td>
 </tr>
 <tr>
-<td><strong>জাতীয় জরুরি সেবা ৯৯৯</strong></td>
-<td>তাৎক্ষণিক বিপদ, ভয়ভীতি বা হুমকি থাকলে</td>
+<td><strong>FBI's IC3</strong> (<a href="https://www.ic3.gov">ic3.gov</a>)</td>
+<td>Cyber-enabled crime and fraud: ransomware, BEC, scams. File even if you're unsure it qualifies</td>
 </tr>
 <tr>
-<td><strong>পুলিশ সাইবার সাপোর্ট ফর উইমেন (PCSW)</strong></td>
-<td>নারীরা অনলাইন হয়রানি, ব্ল্যাকমেইল, ছবি নিয়ে হুমকির শিকার হলে। বাংলাদেশ পুলিশের ওয়েবসাইটে দেওয়া হটলাইন <code>01320000888</code>, Facebook পেজ <code>facebook.com/PCSW.PHQ</code>। এখানে নারী পুলিশ কর্মকর্তারা সাহায্য করেন</td>
+<td><strong>FTC: ReportFraud.ftc.gov</strong></td>
+<td>Scams and fraud, so patterns can be tracked</td>
 </tr>
 <tr>
-<td><strong>CID-র সাইবার পুলিশ সেন্টার</strong></td>
-<td>সাইবার অপরাধের তদন্তে বিশেষায়িত পুলিশ ইউনিট</td>
+<td><strong>FTC: IdentityTheft.gov</strong></td>
+<td>If someone uses your identity; it builds a recovery plan</td>
 </tr>
 <tr>
-<td><strong>BGD e-GOV CIRT</strong> (cirt.gov.bd)</td>
-<td>দেশের জাতীয় কম্পিউটার ইমার্জেন্সি রেসপন্স টিম। প্রতিষ্ঠানের সাইবার ঘটনা (ইনসিডেন্ট) জানানোর ফর্ম তাদের ওয়েবসাইটে আছে</td>
+<td><strong>CISA</strong> (cisa.gov/report, 24/7 at 888-282-0870)</td>
+<td>Cyber incidents, phishing and vulnerabilities, especially for organizations</td>
 </tr>
 <tr>
-<td><strong>যে প্ল্যাটফর্মে ঘটনা</strong></td>
-<td>Facebook, Gmail, bKash: প্রত্যেকের নিজস্ব রিপোর্ট আর রিকভারি ব্যবস্থা। bKash বা ব্যাংকের ক্ষেত্রে অ্যাপে বা অফিসিয়াল ওয়েবসাইটে লেখা হেল্পলাইনে ফোন করো, কোনো মেসেজে পাঠানো নম্বরে না</td>
+<td><strong>The platform involved</strong></td>
+<td>Instagram, Gmail, Venmo, the bank: use the official app or the number on your card, never one from a message</td>
+</tr>
+<tr>
+<td><strong>Ohio Attorney General</strong></td>
+<td>Consumer complaints and identity-theft help for Ohio residents</td>
 </tr>
 </tbody>
 </table>
-<div class="box warn">
-<p><span class="t">সাবধান</span></p>
-<p>নম্বর আর ঠিকানা বদলায়। জানানোর আগে বাংলাদেশ পুলিশের অফিসিয়াল ওয়েবসাইট বা সংশ্লিষ্ট সরকারি পাতায় সর্বশেষ তথ্য দেখে নাও। আর মনে রেখো, প্রতারকেরা "সাইবার পুলিশ" সেজেও ফোন করে। কেউ নিজে থেকে ফোন করে "আপনার মামলা মিটিয়ে দেব, টাকা পাঠান" বললে সেটা প্রতারণা।</p>
+<div class="box local">
+<p><span class="t">Outside the US</span></p>
+<p>Most countries have their own cybercrime reporting portal, police cyber unit and data-protection law; look them up on your government's official website. (Readers in Bangladesh: switch to the Bangla version for local help lines and laws.)</p>
 </div>
-<h3 id="_16">অভিযোগের আগে প্রমাণ গোছাও</h3>
-<p><a href="13-incident.html">অধ্যায় ১৩</a>-এ শিখেছি, প্রমাণ নষ্ট করা চলবে না। অভিযোগ করতে গেলে এগুলো সঙ্গে রাখো:</p>
-<ul>
-<li><strong>স্ক্রিনশট</strong>, যেখানে ব্রাউজারের ঠিকানার ঘর (URL) আর তারিখ-সময় দেখা যায়।</li>
-<li>প্রতারকের প্রোফাইলের লিংক, ফোন নম্বর, ইমেইল ঠিকানা।</li>
-<li>টাকা গেলে <strong>ট্রানজেকশন আইডি</strong>, তারিখ, সময়, অঙ্ক।</li>
-<li>ঘটনার <strong>সময়রেখা</strong>: কখন কী ঘটল, কে কী করল। খালার লাল খাতায় র‍্যানসমওয়্যারের রাতের যে সময়রেখা শিউলি লিখেছিল, সেটা এখানেই কাজে লাগল।</li>
-<li>মূল যন্ত্র বা ফাইল মুছে ফেলো না। দরকার হলে তদন্তকারীরা সেগুলো দেখতে চাইতে পারেন।</li>
-</ul>
-<p>খালা খাতায় লিখলেন: "আগে প্রমাণ, তারপর অভিযোগ। আর রাগের মাথায় প্রতারককে গালি দিয়ে মেসেজ না, তাতে সে শুধু সতর্ক হয়ে প্রমাণ মুছে ফেলবে।"</p>
+<h3 id="gather-evidence-before-you-report">Gather evidence before you report</h3>
+<p>Bring <strong>screenshots</strong> that show the URL and the date and time; the scammer's profile link, phone number or email; any <strong>transaction IDs</strong>, dates and amounts; and a <strong>timeline</strong> of what happened. The timeline from the ransomware night went straight into Mom's IC3 report. Don't wipe the original device or files, and don't send angry messages to the scammer: that only warns them to delete things.</p>
+<div class="box warn">
+<p><span class="t">Careful</span></p>
+<p>Contact details change: check the official website before you report. And watch for <strong>recovery scams</strong>: after people report a loss, fraudsters sometimes call pretending to be the FBI, a lawyer or a "fund recovery" service, offering to get the money back for a fee. Real agencies don't charge you to investigate. If someone calls you first and asks for money or codes, hang up.</p>
+</div>
 <div class="box lab">
-<p><span class="t">হাতে-কলমে</span></p>
-<p>তোমার পরিবার বা ছোট ব্যবসার জন্য এক পাতার "নিয়মের খাতা" বানাও।</p>
+<p><span class="t">Hands-on</span></p>
+<p>Make a one-page rule book for your family or a small club.</p>
 <ol>
-<li>পাঁচটা সম্পদের তালিকা করো (যেমন: মায়ের মোবাইল ব্যাংকিং, পরিবারের ছবি, তোমার Gmail)।</li>
-<li>প্রতিটার জন্য একটা ঝুঁকি লেখো, সম্ভাবনা আর প্রভাবকে ১ থেকে ৩ নম্বর দাও, গুণ করো।</li>
-<li>সবচেয়ে বড় নম্বরের দুটো ঝুঁকির জন্য একটা করে নিয়ম লেখো, এমন ভাষায় যেন বাসার সবচেয়ে ছোট সদস্যও বোঝে।</li>
-<li>পাতার নিচে লেখো: বিপদে কাকে ফোন করবে, আর কোথায় অভিযোগ করবে। নম্বরগুলো সরকারি ওয়েবসাইট থেকে মিলিয়ে নাও।</li>
+<li>List five assets (a parent's banking app, family photos, your Gmail, the club's Instagram).</li>
+<li>Write one risk for each, score likelihood and impact from 1 to 3, and multiply.</li>
+<li>For the two highest scores, write one rule each that the youngest person at home can follow.</li>
+<li>At the bottom, write whom to call and where to report, checked on official websites. Review it in six months.</li>
 </ol>
-<p>ছয় মাস পর আবার খুলে দেখো, কিছু বদলাতে হবে কি না।</p>
 </div>
 <div class="box think">
-<p><span class="t">নিজে ভাবো</span></p>
-<p>শিউলি বলল, "সামনের ঈদে খদ্দেরদের জন্মদিনে শুভেচ্ছা পাঠালে কেমন হয়? অর্ডার ফর্মে আবার জন্মতারিখের ঘর ফিরিয়ে আনি?" খালার নতুন নিয়মের খাতা অনুযায়ী কী করা উচিত?</p>
+<p><span class="t">Think it through</span></p>
+<p>Jess suggests, "Let's send birthday shout-outs to everyone who bought a T-shirt. Can we put the birthday field back on the order form?" What should the team's new rules say?</p>
 <details>
-<summary>উত্তর দেখো</summary>
-<p>জন্মতারিখ শাড়ি পৌঁছানোর জন্য দরকার না, তাই "কম সংগ্রহ" নীতিতে এটা বাদ গিয়েছিল। ফেরত আনতে চাইলে অন্তত তিনটা কাজ করতে হবে: ঘরটা ঐচ্ছিক রাখা, পাশে স্পষ্ট লেখা কেন নেওয়া হচ্ছে (শুভেচ্ছা পাঠানোর জন্য), আর খদ্দের নিজে রাজি হলে তবেই নেওয়া। আরও ভালো বিকল্প: পুরো জন্মতারিখ না নিয়ে শুধু দিন আর মাস। কম তথ্যেও কাজ হয়, ফাঁস হলে ক্ষতিও কম।</p>
+<summary>Show answer</summary>
+<p>A birthday isn't needed to ship a T-shirt, so "collect less" removed it. If the team wants it back, at least three things should happen: make the field optional, say clearly why it's being asked (birthday messages), and only use it for that. Some buyers may be kids, and if any are under 13 COPPA questions come up, so ask parents. Even better: ask only for month and day, never the year. Less data still does the job, and a leak would hurt less.</p>
 </details>
 </div>
-<h2 id="_17">কুইজ</h2>
-<section class="quiz"><h2 id="quiz">ছোট্ট কুইজ: নিজেকে যাচাই করো</h2><p class="quiz-note">উত্তরে চাপ দাও। সঙ্গে সঙ্গে দেখবে ঠিক হলো কিনা, আর কেন।</p><div class="q"><p class="qt"><b>১.</b> খালার দোকানে একটা ঝুঁকির সম্ভাবনা ২ আর প্রভাব ৩। ঝুঁকির নম্বর কত?</p><div class="opts"><button type="button" data-ok="0">৫</button><button type="button" data-ok="1">৬</button><button type="button" data-ok="0">১</button><button type="button" data-ok="0">৯</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> ঝুঁকি ≈ সম্ভাবনা × প্রভাব, তাই ২ × ৩ = ৬। নম্বর যত বড়, সেই ঝুঁকি তত আগে সামলাতে হয়।</p></div><div class="q"><p class="qt"><b>২.</b> ল্যাপটপের অব্যবহৃত রিমোট অ্যাক্সেস সফটওয়্যার পুরোপুরি মুছে ফেলা কোন ধরনের ঝুঁকি-ব্যবস্থা?</p><div class="opts"><button type="button" data-ok="1">এড়ানো (Avoid)</button><button type="button" data-ok="0">হস্তান্তর (Transfer)</button><button type="button" data-ok="0">মেনে নেওয়া (Accept)</button><button type="button" data-ok="0">কিছুই না</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> যে জিনিস থেকে ঝুঁকি তৈরি হচ্ছিল, সেটাই সরিয়ে দেওয়া হয়েছে, তাই ঝুঁকিটা আর থাকছে না। এটাই এড়ানো।</p></div><div class="q"><p class="qt"><b>৩.</b> অ্যাকসেপ্টেবল ইউজ পলিসিতে &quot;ভুল করে লিংকে চাপ দিলেও জানাও, বকা দেওয়া হবে না&quot; লেখার মূল কারণ কী?</p><div class="opts"><button type="button" data-ok="0">কর্মীদের খুশি রাখা</button><button type="button" data-ok="0">আইনে এটা বাধ্যতামূলক</button><button type="button" data-ok="1">শাস্তির ভয় থাকলে মানুষ ভুল লুকায়, আর লুকানো ভুল বড় বিপদ হয়ে ওঠে</button><button type="button" data-ok="0">যাতে কেউ কখনো ভুল না করে</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> তাড়াতাড়ি জানলে পাসওয়ার্ড বদলানো বা যন্ত্র আলাদা করার মতো কাজ সময়মতো করা যায়। দোষ খোঁজার চেয়ে দ্রুত জানা বেশি জরুরি।</p></div><div class="q"><p class="qt"><b>৪.</b> খদ্দেরের তথ্য নিয়ে &quot;কম সংগ্রহ&quot; নীতির সবচেয়ে বড় লাভ কোনটা?</p><div class="opts"><button type="button" data-ok="0">ওয়েবসাইট দ্রুত চলে</button><button type="button" data-ok="0">বেশি বিজ্ঞাপন পাঠানো যায়</button><button type="button" data-ok="0">পাসওয়ার্ড মনে রাখা সহজ হয়</button><button type="button" data-ok="1">যে তথ্য নেই, সেটা ফাঁস বা চুরিও হতে পারে না</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> যত কম তথ্য জমানো হয়, ঘটনা ঘটলে ক্ষতি তত কম। নিরাপত্তার সবচেয়ে সস্তা কৌশল এটাই।</p></div><div class="q"><p class="qt"><b>৫.</b> সাইবার অপরাধের অভিযোগ করার আগে কোনটা করা উচিত নয়?</p><div class="opts"><button type="button" data-ok="0">URL আর সময়সহ স্ক্রিনশট রাখা</button><button type="button" data-ok="1">রাগ করে প্রতারকের সব মেসেজ আর আক্রান্ত ফাইল মুছে ফেলা</button><button type="button" data-ok="0">ট্রানজেকশন আইডি লিখে রাখা</button><button type="button" data-ok="0">ঘটনার সময়রেখা লেখা</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> মেসেজ আর ফাইলই প্রমাণ। মুছে ফেললে তদন্ত কঠিন হয়ে যায়। আগে প্রমাণ গুছিয়ে তারপর অভিযোগ করতে হয়।</p></div><p class="score" hidden></p></section>
+<section class="quiz"><h2 id="quiz">Quick quiz: check yourself</h2><p class="quiz-note">Tap an answer. You'll see right away whether it's right, and why.</p><div class="q"><p class="qt"><b>1.</b> One of Mom&#x27;s risks has likelihood 2 and impact 3. What is its risk score?</p><div class="opts"><button type="button" data-ok="0">5</button><button type="button" data-ok="1">6</button><button type="button" data-ok="0">1</button><button type="button" data-ok="0">9</button></div><p class="why" hidden><b>Why:</b> Risk ≈ likelihood × impact, so 2 × 3 = 6. Higher scores get handled first.</p></div><div class="q"><p class="qt"><b>2.</b> Mom uninstalls the old remote-access tool completely. Which risk treatment is that?</p><div class="opts"><button type="button" data-ok="1">Avoid</button><button type="button" data-ok="0">Transfer</button><button type="button" data-ok="0">Accept</button><button type="button" data-ok="0">None of these</button></div><p class="why" hidden><b>Why:</b> The thing that created the risk is gone, so the risk no longer exists. That&#x27;s avoidance.</p></div><div class="q"><p class="qt"><b>3.</b> Under Ohio&#x27;s breach-notification law, which of these is most likely to require notifying people?</p><div class="opts"><button type="button" data-ok="0">An intruder saw a list of T-shirt sizes</button><button type="button" data-ok="0">A fully encrypted laptop was stolen, but the key was not</button><button type="button" data-ok="1">An intruder copied unencrypted client names with Social Security numbers</button><button type="button" data-ok="0">Someone downloaded the team&#x27;s public photo</button></div><p class="why" hidden><b>Why:</b> Ohio&#x27;s law covers a name plus items like an SSN, unencrypted, acquired by someone unauthorized, when it creates a material risk of identity theft or fraud. Encrypted data and public information don&#x27;t trigger it.</p></div><div class="q"><p class="qt"><b>4.</b> What does Ohio&#x27;s Data Protection Act offer a business?</p><div class="opts"><button type="button" data-ok="0">Immunity from all lawsuits and from breach notices</button><button type="button" data-ok="0">A free government security audit</button><button type="button" data-ok="0">Permission to skip notifying customers</button><button type="button" data-ok="1">A possible defense in certain data-breach lawsuits, if it follows a written program that reasonably conforms to a recognized framework</button></div><p class="why" hidden><b>Why:</b> It&#x27;s an affirmative defense in Ohio tort cases, not immunity, and it doesn&#x27;t change notification duties.</p></div><div class="q"><p class="qt"><b>5.</b> Leo says, &quot;I only logged into the rival team&#x27;s website admin page to look around. I didn&#x27;t change anything, and I&#x27;m 16.&quot; What&#x27;s true?</p><div class="opts"><button type="button" data-ok="0">It&#x27;s legal because nothing was damaged</button><button type="button" data-ok="1">It can still be a crime: accessing a system without authorization is illegal even &quot;just to look,&quot; and minors aren&#x27;t exempt</button><button type="button" data-ok="0">It&#x27;s legal because he&#x27;s under 18</button><button type="button" data-ok="0">It&#x27;s legal as long as he reports it afterward</button></div><p class="why" hidden><b>Why:</b> The CFAA and state laws like Ohio&#x27;s make unauthorized access itself a crime. Intent to &quot;just look,&quot; or being a teenager, doesn&#x27;t make it authorized.</p></div><p class="score" hidden></p></section>
 <div class="box sum">
-<p><span class="t">এই অধ্যায়ের সারকথা</span></p>
+<p><span class="t">Chapter summary</span></p>
 <ul>
-<li><strong>ঝুঁকি ≈ সম্ভাবনা × প্রভাব।</strong> ছোট প্রতিষ্ঠানে ১ থেকে ৩ নম্বর দিয়ে হিসাব করলেই চলে।</li>
-<li>ঝুঁকি ব্যবস্থাপনা: চিহ্নিত করো, মাপো, ব্যবস্থা নাও, নজর রাখো। ব্যবস্থা চার রকম: <strong>এড়ানো, কমানো, হস্তান্তর, মেনে নেওয়া</strong>।</li>
-<li><strong>রিস্ক রেজিস্টার</strong> দেখায় টাকা আর সময় কোথায় আগে খরচ করতে হবে।</li>
-<li><strong>পলিসি</strong> হলো সবার জানা নিয়ম: যন্ত্র ব্যবহার, পাসওয়ার্ড, ব্যাকআপ, নিজের ফোনে কাজ। ছোট, সহজ, বাস্তব হলে তবেই মানা হয়।</li>
-<li>নিয়মকে অভ্যাস বানায় <strong>সচেতনতা</strong>: নিয়মিত আলাপ, ভুল স্বীকারে শাস্তি নয়, ফিশিং ধরলে প্রশংসা।</li>
-<li>খদ্দেরের তথ্য আমানত: <strong>কম নাও, কম রাখো, সুরক্ষিত রাখো</strong>।</li>
-<li>ISO 27001, NIST CSF, PCI DSS: বড় প্রতিষ্ঠানের স্বীকৃত কাঠামো।</li>
-<li>বাংলাদেশে এখন <strong>সাইবার সুরক্ষা আইন, ২০২৬</strong> আর <strong>ব্যক্তিগত উপাত্ত সুরক্ষা আইন, ২০২৬</strong>। অনুমতি ছাড়া অন্যের সিস্টেমে ঢোকা অপরাধ। আইন বদলায়, তাই সরকারি পাঠ দেখো।</li>
-<li>বিপদে থানা, ৯৯৯, PCSW, সংশ্লিষ্ট প্ল্যাটফর্ম। অভিযোগের আগে প্রমাণ গোছাও।</li>
+<li><strong>Risk ≈ likelihood × impact.</strong> For a small business, scoring 1 to 3 is enough.</li>
+<li>Risk management: identify, assess, treat, monitor. Four treatments: <strong>avoid, reduce, transfer, accept</strong> (accepting means deciding on purpose, in writing).</li>
+<li>A <strong>risk register</strong> shows where money and time do the most good.</li>
+<li>A <strong>policy</strong> is a rule everyone knows: acceptable use, passwords, money changes, backups, incidents. Short and practical gets followed. <strong>Offboarding</strong> is the rule most often forgotten.</li>
+<li><strong>Awareness</strong> turns rules into habits: regular short talks, no blame for reporting mistakes, praise for spotting phish.</li>
+<li>Personal data is borrowed: <strong>collect less, keep less, protect it</strong>.</li>
+<li>Frameworks: <strong>NIST CSF 2.0, ISO/IEC 27001:2022, CIS Controls v8.1, PCI DSS v4.0.1, SOC 2</strong>. Your vendors' risk is your risk.</li>
+<li>US law: the <strong>CFAA</strong> and state laws make unauthorized access a crime; all states have <strong>breach-notification</strong> laws (Ohio: 45 days); Ohio's <strong>Data Protection Act</strong> rewards framework-based programs; the <strong>FTC Safeguards Rule</strong> covers tax preparers; <strong>COPPA</strong> protects kids under 13; <strong>CAN-SPAM</strong> governs marketing email; no single federal privacy law, about two dozen state laws.</li>
+<li>Report to <strong>IC3</strong>, the <strong>FTC</strong>, <strong>CISA</strong>, police and the platform. Gather evidence first. Not legal advice: check official sources.</li>
 </ul>
 </div>
-<p class="cliff">রাত হয়ে গেছে। খালা লাল খাতা বন্ধ করে বললেন, "নিয়ম তো লিখলাম। কিন্তু আমার দরজায় তালা ঠিকমতো লেগেছে কি না, সেটা কে পরীক্ষা করবে? চোর তো আর বলে কয়ে আসবে না।" মিতু ফোন বের করল। "আমার এক বন্ধু আছে, জুবায়ের ভাই। চোরের মতো ভাবাই তার পেশা। এবার দেখি আক্রমণকারী কীভাবে ভাবে, তবে অনুমতি নিয়ে।"</p><section class="deep-box"><h2 id="deeper">আরও গভীরে যাও</h2><p>এই অধ্যায়ের ধারণাগুলো নিয়ে বিস্তারিত শাখা:</p><div class="deep-grid"><a class="deep-card" data-page="t-11-threat-model" href="t-11-threat-model.html"><b>থ্রেট মডেলিং</b><small>চারটা প্রশ্ন, একটা ছবি আর STRIDE দিয়ে দোকানের দুর্বল জায়গা খোঁজা</small></a><a class="deep-card" data-page="t-12-privacy" href="t-12-privacy.html"><b>গোপনীয়তা ও পদচিহ্ন</b><small>অনলাইনে কী কী রেখে যাও, কে তা জোড়া দিতে পারে, আর বিপদে কোথায় সাহায্য পাবে</small></a></div></section><div class="done-row"><button id="done-btn" data-slug="14-risk-law" type="button">এই পাতা পড়া শেষ ✓</button></div><div class="pager"><a class="" href="13-incident.html"><small>← আগে</small>ইনসিডেন্ট রেসপন্স</a><a class="next" href="15-ethical-hacking.html"><small>পরে →</small>এথিক্যাল হ্যাকিং</a></div></main></div>
+<p class="cliff">It was late. Mom closed the green binder, and Ms. Carter's binder sat next to it. "The rules are written," Mom said. "But how do I know the locks actually work? A burglar won't send me a warning first." Maya looked at Sami. Sami was already scrolling through her contacts. "I have a friend, Marcus. Thinking like a burglar is his job. Now let's see how an attacker thinks. With permission."</p><section class="deep-box"><h2 id="deeper">Go deeper</h2><p>Deep dives on this chapter's ideas:</p><div class="deep-grid"><a class="deep-card" data-page="t-11-threat-model" href="t-11-threat-model.html"><b>Threat modeling</b><small>Four questions, one drawing and STRIDE to find the weak spots in a system</small></a><a class="deep-card" data-page="t-12-privacy" href="t-12-privacy.html"><b>Privacy and footprints</b><small>What you leave behind online, who can piece it together, and where to get help</small></a></div></section><div class="done-row"><button id="done-btn" data-slug="14-risk-law" type="button">I've finished this page ✓</button></div><div class="pager"><a class="" href="13-incident.html"><small>← Previous</small>Incident response</a><a class="next" href="15-ethical-hacking.html"><small>Next →</small>Ethical hacking</a></div></main></div>
 <script>
 (function(){
-  var KEY='lcs-done';
-  var BN=function(s){return String(s).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})};
+  var KEY='lcs-done',LANG='lcs-lang',DIG='0123456789',T={on:'✓ Finished (press again to unmark)',off:"I've finished this page ✓",prog:'chapters done',all:'All chapters done! Now explore the deep dives',score:['out of', 'correct.', 'Excellent! Full marks.', 'Nice work. Read the explanations for the ones you missed.', 'No worries. Skim the chapter again and have another go.'],count:'{n} terms',bn:false};
+  var N=function(s){return String(s).replace(/\d/g,function(d){return DIG[d]})};
   function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
   function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  document.querySelectorAll('a.lang').forEach(function(a){a.addEventListener('click',function(){
+    try{localStorage.setItem(LANG,a.dataset.lang)}catch(e){}})});
   function paint(){
     var done=load();
     document.querySelectorAll('[data-page]').forEach(function(a){
       a.classList.toggle('done',done.indexOf(a.dataset.page)>=0)});
     var b=document.getElementById('done-btn');
-    if(b){var on=done.indexOf(b.dataset.slug)>=0;
-      b.textContent=on?'✓ পড়া শেষ (আবার না-পড়া করতে চাপো)':'এই পাতা পড়া শেষ ✓';
-      b.classList.toggle('on',on)}
+    if(b){var on=done.indexOf(b.dataset.slug)>=0;b.textContent=on?T.on:T.off;b.classList.toggle('on',on)}
     var bar=document.getElementById('prog-bar');
     if(bar){var total=+bar.dataset.total,n=done.filter(function(s){return /^\d\d-/.test(s)}).length;
       bar.style.width=Math.round(100*n/total)+'%';
-      document.getElementById('prog-text').textContent=BN(n+' / '+total)+' অধ্যায় শেষ';
+      document.getElementById('prog-text').textContent=N(n+' / '+total)+' '+T.prog;
       var next=document.querySelector('[data-chapter]:not(.done)');
       var go=document.getElementById('continue');
       if(go&&next){go.href=next.getAttribute('href');go.querySelector('span').textContent=next.dataset.title;}
-      if(go&&!next){go.querySelector('span').textContent='সব অধ্যায় শেষ! এবার শাখাগুলো ঘুরে দেখো';go.href='#deep';}
+      if(go&&!next){go.querySelector('span').textContent=T.all;go.href='#deep';}
     }
   }
   var b=document.getElementById('done-btn');
   if(b)b.onclick=function(){var d=load(),i=d.indexOf(b.dataset.slug);
     if(i>=0)d.splice(i,1);else d.push(b.dataset.slug);save(d);paint();};
   paint();
-  // quizzes
   document.querySelectorAll('.quiz').forEach(function(sec){
     var qs=sec.querySelectorAll('.q'),score=sec.querySelector('.score');
     qs.forEach(function(q){
@@ -533,23 +569,21 @@
           btn.classList.add(right?'yes':'no');
           q.querySelectorAll('button').forEach(function(o){o.disabled=true;if(o.dataset.ok==='1')o.classList.add('yes')});
           var w=q.querySelector('.why');if(w)w.hidden=false;
-          var answered=sec.querySelectorAll('.q.answered').length;
-          if(score&&answered===qs.length){
-            var r=sec.querySelectorAll('.q.right').length;
+          if(score&&sec.querySelectorAll('.q.answered').length===qs.length){
+            var r=sec.querySelectorAll('.q.right').length,s=T.score;
             score.hidden=false;
-            score.textContent=BN(qs.length)+'টির মধ্যে '+BN(r)+'টি ঠিক। '+(r===qs.length?'দারুণ! পুরো নম্বর।':(r>=qs.length/2?'ভালো হয়েছে। ভুলগুলোর ব্যাখ্যা আরেকবার পড়ে নাও।':'চিন্তা নেই, অধ্যায়টা আরেকবার চোখ বুলিয়ে আবার চেষ্টা করো।'));
+            score.textContent=(T.bn?N(qs.length)+s[0]+' '+N(r)+s[1]:N(r)+' '+s[0]+' '+N(qs.length)+' '+s[1])+' '+(r===qs.length?s[2]:(r>=qs.length/2?s[3]:s[4]));
           }
         });
       });
     });
   });
-  // glossary search
   var gs=document.getElementById('gsearch');
   if(gs)gs.addEventListener('input',function(){
     var v=gs.value.trim().toLowerCase(),shown=0;
     document.querySelectorAll('.term').forEach(function(t){
       var on=!v||t.textContent.toLowerCase().indexOf(v)>=0;t.hidden=!on;if(on)shown++});
-    document.getElementById('gcount').textContent=BN(shown)+'টি শব্দ';
+    document.getElementById('gcount').textContent=T.count.replace('{n}',N(shown));
   });
   var side=document.querySelector('nav.side');
   document.querySelectorAll('nav.side a').forEach(function(a){a.addEventListener('click',function(){side&&side.classList.remove('open')})});

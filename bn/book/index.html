@@ -1,0 +1,176 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>মায়ার সাইবার পাঠশালা · মায়ার সাইবার পাঠশালা</title><meta name="description" content="গল্পে গল্পে একদম শুরু থেকে সাইবার নিরাপত্তা শেখো: পাসওয়ার্ড, ফিশিং, নেটওয়ার্ক, ক্রিপ্টোগ্রাফি, ওয়েব, ক্লাউড, ইনসিডেন্ট রেসপন্স আর এথিক্যাল হ্যাকিং।">
+<link rel="alternate" hreflang="bn" href="index.html"><link rel="alternate" hreflang="en" href="../../book/index.html"><script>(function(){try{var p=localStorage.getItem('lcs-lang');var l=document.documentElement.lang;
+if(p&&p!==l){var a=document.querySelector('link[rel=alternate][hreflang="'+p+'"]');if(a)location.replace(a.getAttribute('href')+location.hash);}}catch(e){}})();</script>
+<link rel="stylesheet" href="../../book/style.css"></head>
+<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><a href="../index.html"><b>মায়ার সাইবার পাঠশালা</b></a><a class="lang" data-lang="en" hreflang="en" href="../../book/index.html" aria-label="Read this page in English">🌐 English</a></div>
+<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="../index.html">মায়ার <span>সাইবার</span> পাঠশালা</a><small>গল্পে গল্পে সাইবার নিরাপত্তা</small><div class="lang-row"><a class="lang" data-lang="en" hreflang="en" href="../../book/index.html" aria-label="Read this page in English">🌐 English</a></div><ol><li><a data-page="index" href="index.html" aria-current="page"><b></b><span>ভূমিকা</span></a></li>
+<li class="part">প্রথম ভাগ · ভিত্তি</li>
+<li><a data-page="01-what-is-security" href="01-what-is-security.html"><b>১</b><span>সাইবার নিরাপত্তা কী</span></a></li>
+<li><a data-page="02-password" href="02-password.html"><b>২</b><span>পাসওয়ার্ড আর MFA</span></a></li>
+<li><a data-page="03-phishing" href="03-phishing.html"><b>৩</b><span>ফিশিং আর প্রতারণা</span></a></li>
+<li class="part">দ্বিতীয় ভাগ · নেটওয়ার্ক</li>
+<li><a data-page="04-internet" href="04-internet.html"><b>৪</b><span>ইন্টারনেট কীভাবে চলে</span></a></li>
+<li><a data-page="05-network" href="05-network.html"><b>৫</b><span>নেটওয়ার্কের নিরাপত্তা</span></a></li>
+<li class="part">তৃতীয় ভাগ · ক্রিপ্টোগ্রাফি</li>
+<li><a data-page="06-crypto" href="06-crypto.html"><b>৬</b><span>ক্রিপ্টোগ্রাফি</span></a></li>
+<li><a data-page="07-https" href="07-https.html"><b>৭</b><span>HTTPS আর সার্টিফিকেট</span></a></li>
+<li class="part">চতুর্থ ভাগ · যন্ত্র আর অ্যাপ</li>
+<li><a data-page="08-device" href="08-device.html"><b>৮</b><span>যন্ত্রের নিরাপত্তা</span></a></li>
+<li><a data-page="09-malware" href="09-malware.html"><b>৯</b><span>ম্যালওয়্যার</span></a></li>
+<li><a data-page="10-web" href="10-web.html"><b>১০</b><span>ওয়েব অ্যাপের নিরাপত্তা</span></a></li>
+<li><a data-page="11-cloud" href="11-cloud.html"><b>১১</b><span>ক্লাউড আর ব্যাকআপ</span></a></li>
+<li class="part">পঞ্চম ভাগ · প্রতিরক্ষা</li>
+<li><a data-page="12-soc" href="12-soc.html"><b>১২</b><span>লগ, মনিটরিং আর SOC</span></a></li>
+<li><a data-page="13-incident" href="13-incident.html"><b>১৩</b><span>ইনসিডেন্ট রেসপন্স</span></a></li>
+<li><a data-page="14-risk-law" href="14-risk-law.html"><b>১৪</b><span>ঝুঁকি, নিয়ম আর আইন</span></a></li>
+<li class="part">ষষ্ঠ ভাগ · আক্রমণকারীর চোখে আর সামনের পথ</li>
+<li><a data-page="15-ethical-hacking" href="15-ethical-hacking.html"><b>১৫</b><span>এথিক্যাল হ্যাকিং</span></a></li>
+<li><a data-page="16-career" href="16-career.html"><b>১৬</b><span>ক্যারিয়ার</span></a></li>
+<li class="part deep">গভীরে যাও · বিস্তারিত শাখা</li>
+<li><a data-page="t-1-encoding" href="t-1-encoding.html"><b>◆</b><span>সংখ্যা আর এনকোডিং</span></a></li>
+<li><a data-page="t-2-linux" href="t-2-linux.html"><b>◆</b><span>Linux কমান্ড লাইন</span></a></li>
+<li><a data-page="t-3-hash" href="t-3-hash.html"><b>◆</b><span>হ্যাশ আর পাসওয়ার্ড</span></a></li>
+<li><a data-page="t-4-rsa" href="t-4-rsa.html"><b>◆</b><span>পাবলিক কী-র অঙ্ক</span></a></li>
+<li><a data-page="t-5-wireshark" href="t-5-wireshark.html"><b>◆</b><span>প্যাকেট খুলে দেখা</span></a></li>
+<li><a data-page="t-6-sqli" href="t-6-sqli.html"><b>◆</b><span>SQL ইনজেকশন</span></a></li>
+<li><a data-page="t-7-xss" href="t-7-xss.html"><b>◆</b><span>XSS আর ব্রাউজার</span></a></li>
+<li><a data-page="t-8-mobile" href="t-8-mobile.html"><b>◆</b><span>মোবাইল নিরাপত্তা</span></a></li>
+<li><a data-page="t-9-wireless-iot" href="t-9-wireless-iot.html"><b>◆</b><span>ওয়্যারলেস আর IoT</span></a></li>
+<li><a data-page="t-10-forensics" href="t-10-forensics.html"><b>◆</b><span>ডিজিটাল ফরেনসিক</span></a></li>
+<li><a data-page="t-11-threat-model" href="t-11-threat-model.html"><b>◆</b><span>থ্রেট মডেলিং</span></a></li>
+<li><a data-page="t-12-privacy" href="t-12-privacy.html"><b>◆</b><span>গোপনীয়তা ও পদচিহ্ন</span></a></li>
+<li><a data-page="t-13-ai-security" href="t-13-ai-security.html"><b>◆</b><span>AI আর নিরাপত্তা</span></a></li>
+<li><a data-page="t-14-secure-code" href="t-14-secure-code.html"><b>◆</b><span>নিরাপদ কোড</span></a></li></ol>
+<p class="side-links"><a href="../index.html">⌂ মূল পাতা</a><a href="glossary.html">📚 শব্দের মানে</a><a href="quiz.html">✏️ সব কুইজ এক জায়গায়</a><a href="https://github.com/anjananoup/LearningCyberSecurity">GitHub</a></p></nav>
+<main><div class="cover">
+<p class="kicker">সাইবার নিরাপত্তা, একদম শুরু থেকে</p>
+<p class="big">মায়ার <span style="color:#c0561f">সাইবার</span> পাঠশালা</p>
+<p class="subtitle">হ্যাক হওয়া টিম অ্যাকাউন্ট থেকে এথিক্যাল হ্যাকিং</p>
+<p><a class="btn" href="01-what-is-security.html">পড়া শুরু করো →</a>
+<a class="btn ghost" href="glossary.html">শব্দের মানে</a></p>
+</div>
+<h2 id="_1">ভূমিকা</h2>
+<p><strong>মায়া রহমানের</strong> বয়স ১৬। যুক্তরাষ্ট্রের ওহাইওর কলম্বাস শহরের পাশের এক শহরতলি মেপল রিজে থাকে, মেপল রিজ হাই স্কুলে পড়ে। স্কুলের রোবোটিকস টিমের Instagram আর ছোট্ট ওয়েবসাইটটা সে-ই চালায়, যেখান থেকে বাবা-মা আর দাদা-দাদিরা টিমের টি-শার্ট কেনেন। মায়া গোছানো, চটপটে, একটু অধৈর্য, আর সে নিশ্চিত ছিল যে কোনো প্রতারণার ফাঁদে সে অন্তত পা দেবে না।</p>
+<p>ফান্ডরেইজার সপ্তাহের এক বৃহস্পতিবার রাতে "Meta Support" নামে একটা মেসেজ এলো: কপিরাইট ভঙ্গের কারণে টিমের অ্যাকাউন্ট মুছে ফেলা হবে। মায়া লিংকে চাপল, পাসওয়ার্ড দিল, তারপর ফোনে আসা কোডটাও দিল। সকালে দেখা গেল অ্যাকাউন্টের নাম বদলে গেছে, আর এক অচেনা লোক টিমের অভিভাবকদের কাছ থেকে "হুডির প্রি-অর্ডারের" টাকা তুলছে।</p>
+<p>সেটাই ছিল প্রথম পাঠ। শিক্ষক মায়ার কাজিন <strong>সামি আপু</strong>, যে কলম্বাসের একটা ব্যাংকের সিকিউরিটি অপারেশনস সেন্টারে (SOC) সারাদিন সাইবার হামলা পাহারা দেয়। ছাত্রছাত্রী মায়া নিজে, তার প্রিয় বান্ধবী <strong>জেস</strong>, সবকিছুতে ক্লিক করা টিমমেট <strong>লিও</strong>, সব গেমে একই পাসওয়ার্ড ব্যবহার করা ছোট ভাই <strong>আয়ান</strong>, আর মায়ার <strong>আম্মু</strong>, যিনি বাসা থেকে ফ্রিল্যান্স বুককিপিং করেন, আর যাঁর কাজের ল্যাপটপে ক্লায়েন্টদের আর্থিক হিসাব থাকে। প্রতিটা অধ্যায়ে নতুন কোনো বিপদ আসে, আর সেটা সামলাতে গিয়ে শেখা হয় নতুন একটা ধারণা।</p>
+<h2 id="_2">এই বইয়ে কী শিখবে</h2>
+<table>
+<thead>
+<tr>
+<th>ভাগ</th>
+<th>কী আছে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ভিত্তি</td>
+<td>সাইবার নিরাপত্তা কী, পাসওয়ার্ড আর MFA, ফিশিং আর প্রতারণার মনস্তত্ত্ব</td>
+</tr>
+<tr>
+<td>নেটওয়ার্ক</td>
+<td>ইন্টারনেট কীভাবে চলে, রাউটার, Wi-Fi, ফায়ারওয়াল, VPN, জিরো ট্রাস্ট</td>
+</tr>
+<tr>
+<td>ক্রিপ্টোগ্রাফি</td>
+<td>এনক্রিপশন, হ্যাশ, ডিজিটাল সই, HTTPS আর সার্টিফিকেট</td>
+</tr>
+<tr>
+<td>যন্ত্র আর অ্যাপ</td>
+<td>কম্পিউটার ও মোবাইলের নিরাপত্তা, ম্যালওয়্যার, ওয়েব অ্যাপের দুর্বলতা, ক্লাউড আর ব্যাকআপ</td>
+</tr>
+<tr>
+<td>প্রতিরক্ষা</td>
+<td>লগ আর SOC, ইনসিডেন্ট রেসপন্স, ঝুঁকি, নীতি আর আইন</td>
+</tr>
+<tr>
+<td>আক্রমণকারীর চোখে</td>
+<td>এথিক্যাল হ্যাকিং আর পেনটেস্টিং, সাইবার নিরাপত্তায় ক্যারিয়ার</td>
+</tr>
+</tbody>
+</table>
+<p>মূল ১৬টি অধ্যায়ের পাশাপাশি আছে ১৪টি <strong>বিস্তারিত শাখা</strong>: এনকোডিং, Linux, হ্যাশ, RSA-র অঙ্ক, Wireshark, SQL ইনজেকশন, XSS, মোবাইল নিরাপত্তা, ওয়্যারলেস আর IoT, ফরেনসিক, থ্রেট মডেলিং, গোপনীয়তা, AI আর নিরাপত্তা, নিরাপদ কোড।</p>
+<h2 id="_3">কীভাবে পড়বে</h2>
+<ul>
+<li><strong>ক্রম মেনে পড়ো।</strong> গল্প এক অধ্যায় থেকে আরেক অধ্যায়ে গড়ায়, ধারণাগুলোও।</li>
+<li><strong>বেগুনি বাক্সে থামো।</strong> "নিজে ভাবো" প্রশ্নের উত্তর আগে খাতায় লেখো, তারপর "উত্তর দেখো" খোলো।</li>
+<li><strong>সবুজ বাক্সের কাজ নিজে করো।</strong> "হাতে-কলমে" কাজগুলো শুধু নিজের কম্পিউটার, ফোন বা নেটওয়ার্কে।</li>
+<li><strong>কুইজ দাও।</strong> প্রতিটা অধ্যায়ের শেষে ছোট্ট কুইজ আছে। উত্তরে চাপ দিলে সঙ্গে সঙ্গে দেখবে ঠিক হলো কিনা, আর কেন।</li>
+<li><strong>অচেনা শব্দে আটকালে</strong> <a href="glossary.html">শব্দের মানে</a> পাতায় খোঁজো।</li>
+<li><strong>পড়া শেষে</strong> নিচের "এই পাতা পড়া শেষ" বোতাম চাপো। মূল পাতায় তোমার অগ্রগতি দেখাবে। এটা শুধু তোমার ব্রাউজারে জমা থাকে।</li>
+<li><strong>গল্পটা যুক্তরাষ্ট্রের।</strong> তাই আইন, হেল্পলাইন আর অভিযোগ জানানোর জায়গাগুলোও সেখানকার। যেখানে দরকার, সেখানে <strong>"বাংলাদেশে থাকলে"</strong> নামে আলাদা বাক্সে বাংলাদেশের তথ্য দেওয়া আছে। ইংরেজিতে পড়তে চাইলে যেকোনো পাতার ওপরের ভাষার বোতাম চাপো।</li>
+</ul>
+<div class="box warn">
+<p><span class="t">আইন ও নৈতিকতা: শুরুতেই একটা কথা</span></p>
+<p>আক্রমণ কীভাবে হয় না জানলে ঠেকানো যায় না, তাই এই বইয়ে আক্রমণের কৌশলও আছে। কিন্তু সব কৌশল শেখানো হয়েছে ধারণা বোঝার আর নিজেকে ও অন্যকে রক্ষা করার জন্য। <strong>অনুমতি ছাড়া অন্যের অ্যাকাউন্ট, কম্পিউটার, ফোন বা নেটওয়ার্কে ঢোকা বা ঢোকার চেষ্টা করা যুক্তরাষ্ট্র, বাংলাদেশসহ প্রায় সব দেশে অপরাধ, আর কিশোর বয়সী হলেও সেটা বৈধ হয়ে যায় না।</strong> অনুশীলন করবে নিজের যন্ত্রে, নিজের বানানো ল্যাবে, অথবা অনুশীলনের জন্যই বানানো প্ল্যাটফর্মে। পঞ্চদশ অধ্যায়ে এর বিস্তারিত আছে।</p>
+</div>
+<div class="box sum">
+<p><span class="t">কাদের জন্য এই বই</span></p>
+<ul>
+<li>যারা কম্পিউটার বা প্রোগ্রামিং আগে শেখেনি, কিন্তু নিজেকে, পরিবারকে আর নিজের কাজকে অনলাইনে নিরাপদ রাখতে চায়।</li>
+<li>শিক্ষার্থী, অভিভাবক, ছোট ব্যবসার মালিক, অফিসের কর্মী।</li>
+<li>যারা সাইবার নিরাপত্তায় পেশা গড়তে চায় আর শক্ত একটা ভিত দিয়ে শুরু করতে চায়।</li>
+</ul>
+</div>
+<p class="cliff">চলো, ফান্ডরেইজার সপ্তাহের সেই বৃহস্পতিবার রাতে ফিরে যাই। রাত এগারোটা, টিমের ইনবক্সে টুং করে একটা মেসেজ এলো...</p><div class="pager"><span></span><a class="next" href="01-what-is-security.html"><small>পরে →</small>সাইবার নিরাপত্তা কী</a></div></main></div>
+<script>
+(function(){
+  var KEY='lcs-done',LANG='lcs-lang',DIG='০১২৩৪৫৬৭৮৯',T={on:'✓ পড়া শেষ (আবার না-পড়া করতে চাপো)',off:'এই পাতা পড়া শেষ ✓',prog:'অধ্যায় শেষ',all:'সব অধ্যায় শেষ! এবার শাখাগুলো ঘুরে দেখো',score:['টির মধ্যে', 'টি ঠিক।', 'দারুণ! পুরো নম্বর।', 'ভালো হয়েছে। ভুলগুলোর ব্যাখ্যা আরেকবার পড়ে নাও।', 'চিন্তা নেই, অধ্যায়টা আরেকবার চোখ বুলিয়ে আবার চেষ্টা করো।'],count:'{n}টি শব্দ',bn:true};
+  var N=function(s){return String(s).replace(/\d/g,function(d){return DIG[d]})};
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+  function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  document.querySelectorAll('a.lang').forEach(function(a){a.addEventListener('click',function(){
+    try{localStorage.setItem(LANG,a.dataset.lang)}catch(e){}})});
+  function paint(){
+    var done=load();
+    document.querySelectorAll('[data-page]').forEach(function(a){
+      a.classList.toggle('done',done.indexOf(a.dataset.page)>=0)});
+    var b=document.getElementById('done-btn');
+    if(b){var on=done.indexOf(b.dataset.slug)>=0;b.textContent=on?T.on:T.off;b.classList.toggle('on',on)}
+    var bar=document.getElementById('prog-bar');
+    if(bar){var total=+bar.dataset.total,n=done.filter(function(s){return /^\d\d-/.test(s)}).length;
+      bar.style.width=Math.round(100*n/total)+'%';
+      document.getElementById('prog-text').textContent=N(n+' / '+total)+' '+T.prog;
+      var next=document.querySelector('[data-chapter]:not(.done)');
+      var go=document.getElementById('continue');
+      if(go&&next){go.href=next.getAttribute('href');go.querySelector('span').textContent=next.dataset.title;}
+      if(go&&!next){go.querySelector('span').textContent=T.all;go.href='#deep';}
+    }
+  }
+  var b=document.getElementById('done-btn');
+  if(b)b.onclick=function(){var d=load(),i=d.indexOf(b.dataset.slug);
+    if(i>=0)d.splice(i,1);else d.push(b.dataset.slug);save(d);paint();};
+  paint();
+  document.querySelectorAll('.quiz').forEach(function(sec){
+    var qs=sec.querySelectorAll('.q'),score=sec.querySelector('.score');
+    qs.forEach(function(q){
+      q.querySelectorAll('button').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          if(q.classList.contains('answered'))return;
+          q.classList.add('answered');
+          var right=btn.dataset.ok==='1';
+          q.classList.add(right?'right':'wrong');
+          btn.classList.add(right?'yes':'no');
+          q.querySelectorAll('button').forEach(function(o){o.disabled=true;if(o.dataset.ok==='1')o.classList.add('yes')});
+          var w=q.querySelector('.why');if(w)w.hidden=false;
+          if(score&&sec.querySelectorAll('.q.answered').length===qs.length){
+            var r=sec.querySelectorAll('.q.right').length,s=T.score;
+            score.hidden=false;
+            score.textContent=(T.bn?N(qs.length)+s[0]+' '+N(r)+s[1]:N(r)+' '+s[0]+' '+N(qs.length)+' '+s[1])+' '+(r===qs.length?s[2]:(r>=qs.length/2?s[3]:s[4]));
+          }
+        });
+      });
+    });
+  });
+  var gs=document.getElementById('gsearch');
+  if(gs)gs.addEventListener('input',function(){
+    var v=gs.value.trim().toLowerCase(),shown=0;
+    document.querySelectorAll('.term').forEach(function(t){
+      var on=!v||t.textContent.toLowerCase().indexOf(v)>=0;t.hidden=!on;if(on)shown++});
+    document.getElementById('gcount').textContent=T.count.replace('{n}',N(shown));
+  });
+  var side=document.querySelector('nav.side');
+  document.querySelectorAll('nav.side a').forEach(function(a){a.addEventListener('click',function(){side&&side.classList.remove('open')})});
+})();
+</script>
+</body></html>

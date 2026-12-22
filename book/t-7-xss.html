@@ -1,231 +1,234 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>XSS আর ব্রাউজারের নিরাপত্তা · নাজমা খালার সাইবার পাঠশালা</title><meta name="description" content="বাংলায় গল্পে গল্পে সাইবার নিরাপত্তা শেখো, একদম শুরু থেকে">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XSS and Browser Security · Maya's Cyber School</title><meta name="description" content="Learn cybersecurity from zero through a story: passwords, phishing, networks, cryptography, web, cloud, incident response and ethical hacking.">
+<link rel="alternate" hreflang="en" href="t-7-xss.html"><link rel="alternate" hreflang="bn" href="../bn/book/t-7-xss.html"><script>(function(){try{var p=localStorage.getItem('lcs-lang');var l=document.documentElement.lang;
+if(p&&p!==l){var a=document.querySelector('link[rel=alternate][hreflang="'+p+'"]');if(a)location.replace(a.getAttribute('href')+location.hash);}}catch(e){}})();</script>
 <link rel="stylesheet" href="style.css"></head>
-<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><a href="../index.html"><b>নাজমা খালার সাইবার পাঠশালা</b></a></div>
-<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="../index.html">নাজমা খালার <span>সাইবার</span> পাঠশালা</a><small>গল্পে গল্পে সাইবার নিরাপত্তা</small><ol><li><a data-page="index" href="index.html"><b></b><span>ভূমিকা</span></a></li>
-<li class="part">প্রথম ভাগ · ভিত্তি</li>
-<li><a data-page="01-security-ki" href="01-security-ki.html"><b>১</b><span>সাইবার নিরাপত্তা কী</span></a></li>
-<li><a data-page="02-password" href="02-password.html"><b>২</b><span>পাসওয়ার্ড আর MFA</span></a></li>
-<li><a data-page="03-phishing" href="03-phishing.html"><b>৩</b><span>ফিশিং আর প্রতারণা</span></a></li>
-<li class="part">দ্বিতীয় ভাগ · নেটওয়ার্ক</li>
-<li><a data-page="04-internet" href="04-internet.html"><b>৪</b><span>ইন্টারনেট কীভাবে চলে</span></a></li>
-<li><a data-page="05-network" href="05-network.html"><b>৫</b><span>নেটওয়ার্কের নিরাপত্তা</span></a></li>
-<li class="part">তৃতীয় ভাগ · ক্রিপ্টোগ্রাফি</li>
-<li><a data-page="06-crypto" href="06-crypto.html"><b>৬</b><span>ক্রিপ্টোগ্রাফি</span></a></li>
-<li><a data-page="07-https" href="07-https.html"><b>৭</b><span>HTTPS আর সার্টিফিকেট</span></a></li>
-<li class="part">চতুর্থ ভাগ · যন্ত্র আর অ্যাপ</li>
-<li><a data-page="08-device" href="08-device.html"><b>৮</b><span>যন্ত্রের নিরাপত্তা</span></a></li>
-<li><a data-page="09-malware" href="09-malware.html"><b>৯</b><span>ম্যালওয়্যার</span></a></li>
-<li><a data-page="10-web" href="10-web.html"><b>১০</b><span>ওয়েব অ্যাপের নিরাপত্তা</span></a></li>
-<li><a data-page="11-cloud" href="11-cloud.html"><b>১১</b><span>ক্লাউড আর ব্যাকআপ</span></a></li>
-<li class="part">পঞ্চম ভাগ · প্রতিরক্ষা</li>
-<li><a data-page="12-soc" href="12-soc.html"><b>১২</b><span>লগ, মনিটরিং আর SOC</span></a></li>
-<li><a data-page="13-incident" href="13-incident.html"><b>১৩</b><span>ইনসিডেন্ট রেসপন্স</span></a></li>
-<li><a data-page="14-risk-law" href="14-risk-law.html"><b>১৪</b><span>ঝুঁকি, নীতি আর আইন</span></a></li>
-<li class="part">ষষ্ঠ ভাগ · আক্রমণকারীর চোখে আর সামনের পথ</li>
-<li><a data-page="15-ethical-hacking" href="15-ethical-hacking.html"><b>১৫</b><span>এথিক্যাল হ্যাকিং</span></a></li>
-<li><a data-page="16-career" href="16-career.html"><b>১৬</b><span>ক্যারিয়ার</span></a></li>
-<li class="part deep">গভীরে যাও · বিস্তারিত শাখা</li>
-<li><a data-page="t-1-encoding" href="t-1-encoding.html"><b>◆</b><span>সংখ্যা আর এনকোডিং</span></a></li>
-<li><a data-page="t-2-linux" href="t-2-linux.html"><b>◆</b><span>Linux কমান্ড লাইন</span></a></li>
-<li><a data-page="t-3-hash" href="t-3-hash.html"><b>◆</b><span>হ্যাশ আর পাসওয়ার্ড</span></a></li>
-<li><a data-page="t-4-rsa" href="t-4-rsa.html"><b>◆</b><span>পাবলিক কী-র অঙ্ক</span></a></li>
-<li><a data-page="t-5-wireshark" href="t-5-wireshark.html"><b>◆</b><span>প্যাকেট ধরে দেখা</span></a></li>
-<li><a data-page="t-6-sqli" href="t-6-sqli.html"><b>◆</b><span>SQL ইনজেকশন</span></a></li>
-<li><a data-page="t-7-xss" href="t-7-xss.html" aria-current="page"><b>◆</b><span>XSS আর ব্রাউজার</span></a></li>
-<li><a data-page="t-8-mobile" href="t-8-mobile.html"><b>◆</b><span>মোবাইল নিরাপত্তা</span></a></li>
-<li><a data-page="t-9-wireless-iot" href="t-9-wireless-iot.html"><b>◆</b><span>ওয়্যারলেস আর IoT</span></a></li>
-<li><a data-page="t-10-forensics" href="t-10-forensics.html"><b>◆</b><span>ডিজিটাল ফরেনসিক</span></a></li>
-<li><a data-page="t-11-threat-model" href="t-11-threat-model.html"><b>◆</b><span>থ্রেট মডেলিং</span></a></li>
-<li><a data-page="t-12-privacy" href="t-12-privacy.html"><b>◆</b><span>গোপনীয়তা ও পদচিহ্ন</span></a></li>
-<li><a data-page="t-13-ai-security" href="t-13-ai-security.html"><b>◆</b><span>AI আর নিরাপত্তা</span></a></li>
-<li><a data-page="t-14-secure-code" href="t-14-secure-code.html"><b>◆</b><span>নিরাপদ কোড</span></a></li></ol>
-<p class="side-links"><a href="../index.html">⌂ মূল পাতা</a><a href="glossary.html">📚 শব্দের মানে</a><a href="quiz.html">✏️ সব কুইজ এক জায়গায়</a><a href="https://github.com/anjananoup/LearningCyberSecurity">GitHub</a></p></nav>
-<main><div class="kicker">গভীরে যাও · শাখা ৭</div><h1>XSS আর ব্রাউজারের নিরাপত্তা</h1><p class="subtitle">একই-উৎস নীতি, কুকির তালা, তিন রকম XSS, আউটপুট এনকোডিং, CSP আর CSRF টোকেন</p><p class="backlinks">যুক্ত অধ্যায়: <a href="07-https.html">অধ্যায় ৭: HTTPS আর সার্টিফিকেট</a> · <a href="10-web.html">অধ্যায় ১০: ওয়েব অ্যাপের নিরাপত্তা</a></p><div class="box sum">
-<p><span class="t">এই পাতা কাদের জন্য</span></p>
-<p><a href="07-https.html">সপ্তম</a> আর <a href="10-web.html">দশম অধ্যায়</a> পড়া থাকলে ভালো। HTML-এর ট্যাগ (<code>&lt;p&gt;</code>, <code>&lt;img&gt;</code>) কী, মোটামুটি জানলে সুবিধা, না জানলেও চলবে। শিখবে: ব্রাউজার কীভাবে এক সাইটকে আরেক সাইট থেকে আলাদা রাখে, কুকির <code>Secure</code>, <code>HttpOnly</code>, <code>SameSite</code>, তিন রকম XSS (নিরীহ <code>alert()</code> দিয়ে), কোন জায়গায় কীভাবে এনকোড করতে হয়, CSP কী, আর CSRF টোকেন কীভাবে কাজ করে। পড়তে লাগবে ২৫ মিনিট।</p>
+<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="List of chapters">☰ Chapters</button><a href="../index.html"><b>Maya's Cyber School</b></a><a class="lang" data-lang="bn" hreflang="bn" href="../bn/book/t-7-xss.html" aria-label="Read this page in Bangla">🌐 বাংলা</a></div>
+<div class="layout"><nav class="side" aria-label="Chapters"><a class="brand" href="../index.html">Maya's <span>Cyber</span> School</a><small>Cybersecurity through a story</small><div class="lang-row"><a class="lang" data-lang="bn" hreflang="bn" href="../bn/book/t-7-xss.html" aria-label="Read this page in Bangla">🌐 বাংলা</a></div><ol><li><a data-page="index" href="index.html"><b></b><span>Introduction</span></a></li>
+<li class="part">Part 1 · Foundations</li>
+<li><a data-page="01-what-is-security" href="01-what-is-security.html"><b>1</b><span>What is security</span></a></li>
+<li><a data-page="02-password" href="02-password.html"><b>2</b><span>Passwords and MFA</span></a></li>
+<li><a data-page="03-phishing" href="03-phishing.html"><b>3</b><span>Phishing and scams</span></a></li>
+<li class="part">Part 2 · Networks</li>
+<li><a data-page="04-internet" href="04-internet.html"><b>4</b><span>How the Internet Works</span></a></li>
+<li><a data-page="05-network" href="05-network.html"><b>5</b><span>Network Security</span></a></li>
+<li class="part">Part 3 · Cryptography</li>
+<li><a data-page="06-crypto" href="06-crypto.html"><b>6</b><span>Cryptography</span></a></li>
+<li><a data-page="07-https" href="07-https.html"><b>7</b><span>HTTPS and certificates</span></a></li>
+<li class="part">Part 4 · Devices and apps</li>
+<li><a data-page="08-device" href="08-device.html"><b>8</b><span>Device security</span></a></li>
+<li><a data-page="09-malware" href="09-malware.html"><b>9</b><span>Malware</span></a></li>
+<li><a data-page="10-web" href="10-web.html"><b>10</b><span>Web app security</span></a></li>
+<li><a data-page="11-cloud" href="11-cloud.html"><b>11</b><span>Cloud and backups</span></a></li>
+<li class="part">Part 5 · Defense</li>
+<li><a data-page="12-soc" href="12-soc.html"><b>12</b><span>Logs, monitoring, SOC</span></a></li>
+<li><a data-page="13-incident" href="13-incident.html"><b>13</b><span>Incident response</span></a></li>
+<li><a data-page="14-risk-law" href="14-risk-law.html"><b>14</b><span>Risk, rules and law</span></a></li>
+<li class="part">Part 6 · Through the attacker's eyes, and what's next</li>
+<li><a data-page="15-ethical-hacking" href="15-ethical-hacking.html"><b>15</b><span>Ethical hacking</span></a></li>
+<li><a data-page="16-career" href="16-career.html"><b>16</b><span>Careers</span></a></li>
+<li class="part deep">Go deeper · deep dives</li>
+<li><a data-page="t-1-encoding" href="t-1-encoding.html"><b>◆</b><span>Numbers and Encoding</span></a></li>
+<li><a data-page="t-2-linux" href="t-2-linux.html"><b>◆</b><span>Linux command line</span></a></li>
+<li><a data-page="t-3-hash" href="t-3-hash.html"><b>◆</b><span>Hashing and passwords</span></a></li>
+<li><a data-page="t-4-rsa" href="t-4-rsa.html"><b>◆</b><span>Public-key math</span></a></li>
+<li><a data-page="t-5-wireshark" href="t-5-wireshark.html"><b>◆</b><span>Looking inside packets</span></a></li>
+<li><a data-page="t-6-sqli" href="t-6-sqli.html"><b>◆</b><span>SQL injection</span></a></li>
+<li><a data-page="t-7-xss" href="t-7-xss.html" aria-current="page"><b>◆</b><span>XSS and the browser</span></a></li>
+<li><a data-page="t-8-mobile" href="t-8-mobile.html"><b>◆</b><span>Mobile security</span></a></li>
+<li><a data-page="t-9-wireless-iot" href="t-9-wireless-iot.html"><b>◆</b><span>Wireless and IoT</span></a></li>
+<li><a data-page="t-10-forensics" href="t-10-forensics.html"><b>◆</b><span>Digital forensics</span></a></li>
+<li><a data-page="t-11-threat-model" href="t-11-threat-model.html"><b>◆</b><span>Threat modeling</span></a></li>
+<li><a data-page="t-12-privacy" href="t-12-privacy.html"><b>◆</b><span>Privacy and footprints</span></a></li>
+<li><a data-page="t-13-ai-security" href="t-13-ai-security.html"><b>◆</b><span>AI and security</span></a></li>
+<li><a data-page="t-14-secure-code" href="t-14-secure-code.html"><b>◆</b><span>Secure code</span></a></li></ol>
+<p class="side-links"><a href="../index.html">⌂ Home</a><a href="glossary.html">📚 Glossary</a><a href="quiz.html">✏️ All quizzes</a><a href="https://github.com/anjananoup/LearningCyberSecurity">GitHub</a></p></nav>
+<main><div class="kicker">Go deeper · deep dive 7</div><h1>XSS and Browser Security</h1><p class="subtitle">Same-origin policy, cookie locks, three kinds of XSS, output encoding, CSP and CSRF tokens</p><p class="backlinks">Related chapters: <a href="07-https.html">Chapter 7: HTTPS and certificates</a> · <a href="10-web.html">Chapter 10: Web app security</a></p><div class="box sum">
+<p><span class="t">Who this page is for</span></p>
+<p>It helps to have read <a href="07-https.html">Chapter 7</a> and <a href="10-web.html">Chapter 10</a>. Knowing roughly what an HTML tag is (<code>&lt;p&gt;</code>, <code>&lt;img&gt;</code>) helps, but you'll be fine without it. You'll learn: how the browser keeps one site apart from another, the cookie flags <code>Secure</code>, <code>HttpOnly</code> and <code>SameSite</code>, the three kinds of XSS (shown with a harmless <code>alert()</code>), how to encode output for each spot on a page, what CSP is, and how CSRF tokens work. Reading time: about 25 minutes.</p>
 </div>
-<p>রিভিউ বক্সের কথাটা শিউলির মাথা থেকে যাচ্ছিল না। এক বিকেলে সে মিতুকে বলল, "আপা, একটা জিনিস বুঝি না। আমার ব্রাউজারে একসঙ্গে খোলা থাকে শাড়িঘরের অ্যাডমিন প্যানেল, Gmail, ফেসবুক, আর কামাল ভাইয়ের পাঠানো আজেবাজে লিংক। ওই আজেবাজে সাইট আমার Gmail পড়ে ফেলে না কেন?"</p>
-<p>মিতু খুশি হলো। "দারুণ প্রশ্ন। কারণ ব্রাউজারের একটা মৌলিক নিয়ম আছে। আর XSS হলো সেই নিয়মকে ফাঁকি দেওয়ার কৌশল। আগে নিয়মটা, তারপর ফাঁকি, তারপর ফাঁকি বন্ধের উপায়।"</p>
-<h2 id="-">১. একই-উৎস নীতি: বাজারের দোকানগুলোর দেয়াল</h2>
-<p>ব্রাউজারকে ভাবো একটা বড় মার্কেট, প্রতিটা ওয়েবসাইট একেকটা দোকান। প্রতিটা দোকানের নিজের ক্যাশবাক্স, নিজের খাতা। এক দোকানের কর্মচারী পাশের দোকানের ক্যাশবাক্সে হাত দিতে পারে না। ব্রাউজারের এই নিয়মের নাম <strong>একই-উৎস নীতি</strong> <em>(Same-Origin Policy)</em>: এক সাইটের জাভাস্ক্রিপ্ট অন্য সাইটের পাতা, তথ্য বা উত্তর সাধারণত পড়তে পারে না।</p>
-<p>"উৎস" <em>(Origin)</em> মানে তিনটা জিনিস একসঙ্গে: <strong>স্কিম</strong> (<code>https</code>), <strong>হোস্ট</strong> (<code>sharighor.example</code>), আর <strong>পোর্ট</strong> (না লেখা থাকলে HTTPS-এ <code>443</code>)। তিনটা মিললে তবেই একই উৎস। <code>https://sharighor.example</code>-এর সঙ্গে তুলনা করো:</p>
+<p>The supporter-wall idea from Chapter 10 kept bugging Maya. One afternoon she asked Sami, "Here's what I don't get. My browser has the WordPress admin, my Gmail, Instagram and some sketchy link Leo sent me, all open at once. Why can't the sketchy site just read my Gmail?"</p>
+<p>Sami looked pleased. "Great question. Because the browser has one basic rule. XSS is a way to cheat that rule. First the rule, then the cheat, then how to stop the cheat."</p>
+<h2 id="1-the-same-origin-policy-walls-between-the-lockers">1. The same-origin policy: walls between the lockers</h2>
+<p>Think of the browser as a school hallway and each website as a locker. Every locker has its own lock and its own stuff. The student at one locker can't reach into the next one. The browser's version of this rule is the <strong>same-origin policy</strong>: JavaScript from one site generally can't read another site's pages, data or responses.</p>
+<p>An <strong>origin</strong> is three things together: the <strong>scheme</strong> (<code>https</code>), the <strong>host</strong> (<code>mapleridgebots.example</code>) and the <strong>port</strong> (<code>443</code> for HTTPS when none is written). Only when all three match is it the same origin. Compare with <code>https://mapleridgebots.example</code>:</p>
 <table>
 <thead>
 <tr>
-<th>ঠিকানা</th>
-<th>একই উৎস?</th>
-<th>কেন</th>
+<th>Address</th>
+<th>Same origin?</th>
+<th>Why</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>https://sharighor.example/order</code></td>
-<td>হ্যাঁ</td>
-<td>শুধু পথ আলাদা, পথ উৎসের অংশ না</td>
+<td><code>https://mapleridgebots.example/order</code></td>
+<td>Yes</td>
+<td>Only the path differs, and the path isn't part of the origin</td>
 </tr>
 <tr>
-<td><code>http://sharighor.example</code></td>
-<td>না</td>
-<td>স্কিম আলাদা (<code>http</code>)</td>
+<td><code>http://mapleridgebots.example</code></td>
+<td>No</td>
+<td>Different scheme (<code>http</code>)</td>
 </tr>
 <tr>
-<td><code>https://admin.sharighor.example</code></td>
-<td>না</td>
-<td>হোস্ট আলাদা (সাবডোমেইন)</td>
+<td><code>https://admin.mapleridgebots.example</code></td>
+<td>No</td>
+<td>Different host (a subdomain)</td>
 </tr>
 <tr>
-<td><code>https://sharighor.example:8443</code></td>
-<td>না</td>
-<td>পোর্ট আলাদা</td>
+<td><code>https://mapleridgebots.example:8443</code></td>
+<td>No</td>
+<td>Different port</td>
 </tr>
 <tr>
-<td><code>https://sharighor-offer.example</code></td>
-<td>না</td>
-<td>পুরো আলাদা সাইট</td>
+<td><code>https://mapleridgebots-shop.example</code></td>
+<td>No</td>
+<td>A completely different site</td>
 </tr>
 </tbody>
 </table>
-<p>তাই কামাল ভাইয়ের লিংকের সাইট শিউলির Gmail পড়তে পারে না। দেয়ালটা শক্ত।</p>
+<p>So the site behind Leo's link can't read Maya's Gmail. The wall is solid.</p>
+<p>Sometimes a site <em>wants</em> to share data with another origin, for example an API that a separate front-end calls. <strong>CORS</strong> (Cross-Origin Resource Sharing) is how a server says, through response headers, which other origins may read its responses. It's a controlled door in the wall. The classic mistake is a server that echoes back whatever origin asks and also allows credentials (cookies), which lets any website read a logged-in user's data. Browsers refuse the wildcard <code>*</code> together with credentials for exactly this reason. Allow only the specific origins you trust.</p>
 <div class="box math">
-<p><span class="t">মূল ধারণা</span></p>
-<p><strong>XSS</strong> <em>(Cross-Site Scripting)</em>: আক্রমণকারী কোনোভাবে নিজের স্ক্রিপ্ট <strong>ভুক্তভোগী সাইটের পাতার ভেতরেই</strong> চালিয়ে দেয়। তখন ব্রাউজারের চোখে স্ক্রিপ্টটা সেই সাইটেরই, তাই একই-উৎস নীতি তাকে আটকায় না। সে পাতার সব দেখতে পারে, ব্যবহারকারীর হয়ে বোতাম চাপতে পারে, ভুয়া লগইন ফর্ম দেখাতে পারে।</p>
-<p>দোকানের ভাষায়: পাশের দোকানের চোর দেয়াল ভাঙতে পারে না, তাই সে তোমার দোকানের কর্মচারীর পোশাক পরে কাউন্টারের ভেতরে ঢুকে গেছে।</p>
+<p><span class="t">Key idea</span></p>
+<p><strong>XSS</strong> (Cross-Site Scripting): an attacker gets their own script running <strong>inside the victim site's page</strong>. To the browser the script now belongs to that site, so the same-origin policy doesn't stop it. It can see everything on the page, click buttons as the user and show fake login forms.</p>
+<p>In hallway terms: the thief can't break into your locker from next door, so they put on a staff lanyard and walk up to it like they belong.</p>
 </div>
-<h2 id="_1">২. কুকির তিন তালা</h2>
-<p>সেশন কুকি হলো লগইনের স্লিপ (<a href="10-web.html">দশম অধ্যায়</a>)। সার্ভার যখন কুকি দেয়, সঙ্গে কয়েকটা নির্দেশ দিতে পারে, অনেকটা স্লিপের গায়ে "শুধু কাউন্টারে দেখাবেন" লেখার মতো:</p>
+<h2 id="2-the-cookies-three-locks">2. The cookie's three locks</h2>
+<p>A session cookie is your login's coat-check ticket (<a href="10-web.html">Chapter 10</a>). When the server hands out a cookie, it can attach instructions, a bit like printing "show only at the counter" on the ticket:</p>
 <pre><code class="language-http">Set-Cookie: session=k3J9...Qz; Secure; HttpOnly; SameSite=Lax; Path=/
 </code></pre>
 <table>
 <thead>
 <tr>
-<th>চিহ্ন</th>
-<th>কাজ</th>
-<th>কিসের বিরুদ্ধে</th>
+<th>Flag</th>
+<th>What it does</th>
+<th>Protects against</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>Secure</code></td>
-<td>কুকি শুধু HTTPS সংযোগে যাবে</td>
-<td>পাবলিক Wi-Fi-তে মাঝপথে চুরি (<a href="07-https.html">অধ্যায় ৭</a>)</td>
+<td>The cookie is sent only over HTTPS</td>
+<td>Theft on the way, e.g. on public Wi-Fi (<a href="07-https.html">Chapter 7</a>)</td>
 </tr>
 <tr>
 <td><code>HttpOnly</code></td>
-<td>পাতার জাভাস্ক্রিপ্ট কুকিটা পড়তে পারবে না</td>
-<td>XSS হলেও সরাসরি সেশন কুকি চুরি কঠিন</td>
+<td>The page's JavaScript can't read the cookie</td>
+<td>Makes stealing the session cookie through XSS much harder</td>
 </tr>
 <tr>
 <td><code>SameSite</code></td>
-<td>অন্য সাইট থেকে শুরু হওয়া অনুরোধে কুকি যাবে কি না</td>
-<td>CSRF (নিচে দেখব)</td>
+<td>Whether the cookie goes along on requests started by other sites</td>
+<td>CSRF (below)</td>
 </tr>
 </tbody>
 </table>
-<p><code>SameSite</code>-এর তিনটা মান:</p>
+<p><code>SameSite</code> has three values:</p>
 <ul>
-<li><strong><code>Strict</code>:</strong> অন্য সাইট থেকে আসা কোনো অনুরোধেই কুকি যাবে না, এমনকি অন্য সাইটের লিংকে ক্লিক করে এলেও। সবচেয়ে কড়া, তবে লিংকে ক্লিক করে এলে লগইন করা অবস্থা দেখাবে না।</li>
-<li><strong><code>Lax</code>:</strong> অন্য সাইটের লিংকে ক্লিক করে সাধারণভাবে পাতায় এলে কুকি যাবে, কিন্তু অন্য সাইট থেকে লুকিয়ে পাঠানো ফর্ম জমা (POST) বা পটভূমির অনুরোধে যাবে না। বেশির ভাগ সাইটের জন্য ভালো ভারসাম্য।</li>
-<li><strong><code>None</code>:</strong> সব অনুরোধে যাবে। এটা দিলে সঙ্গে <code>Secure</code> বাধ্যতামূলক। শুধু সত্যিই দরকার হলে।</li>
+<li><strong><code>Strict</code>:</strong> the cookie never goes on requests that come from another site, not even when you click a link from another site. The strictest, but arriving by a link means you won't look logged in at first.</li>
+<li><strong><code>Lax</code>:</strong> the cookie goes along when you click a normal link from another site, but not on hidden form posts (POST) or background requests from other sites. A good balance for most sites.</li>
+<li><strong><code>None</code>:</strong> sent on every request. It requires <code>Secure</code> as well. Use it only when you really need it.</li>
 </ul>
-<p>কিছু ব্রাউজার (যেমন Chrome) <code>SameSite</code> লেখা না থাকলে নিজে থেকে <code>Lax</code> ধরে নেয়, কিন্তু সব ব্রাউজারের আচরণ এক না। তাই নিজে লিখে দেওয়াই নিরাপদ।</p>
-<p>একটা জরুরি সতর্কতা: <code>HttpOnly</code> XSS ঠেকায় না, শুধু ক্ষতির একটা পথ বন্ধ করে। পাতার ভেতরে স্ক্রিপ্ট চললে সে কুকি না পড়েও ব্যবহারকারীর হয়ে সব কাজ করতে পারে, কারণ ব্রাউজার প্রতিটা অনুরোধের সঙ্গে কুকি নিজেই পাঠায়।</p>
-<h2 id="xss">৩. তিন রকম XSS</h2>
-<p>স্ক্রিপ্ট পাতায় কোন পথে ঢোকে, তা দিয়ে XSS-কে তিন ভাগে ভাগ করা হয়। সব উদাহরণে আমরা নিরীহ <code>alert(1)</code> ব্যবহার করব, যা শুধু একটা বার্তার বাক্স দেখায়।</p>
+<p>Some browsers, such as Chrome, treat a cookie with no <code>SameSite</code> as <code>Lax</code>, but not every browser behaves the same way. So set it yourself.</p>
+<p>An important warning: <code>HttpOnly</code> doesn't prevent XSS, it only closes one route to damage. A script running inside the page can do anything the user can do without ever reading the cookie, because the browser attaches the cookie to every request by itself.</p>
+<h2 id="3-three-kinds-of-xss">3. Three kinds of XSS</h2>
+<p>XSS is sorted into three kinds by how the script gets into the page. Every example here uses the harmless <code>alert(1)</code>, which only shows a message box.</p>
 <table>
 <thead>
 <tr>
-<th>ধরন</th>
-<th>স্ক্রিপ্ট কোথা থেকে আসে</th>
-<th>শাড়িঘরে উদাহরণ</th>
+<th>Kind</th>
+<th>Where the script comes from</th>
+<th>Example on the fundraiser site</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>স্টোরড</strong> <em>(Stored)</em></td>
-<td>সার্ভারে জমা থাকে, যে-ই পাতা খোলে তার ব্রাউজারে চলে</td>
-<td>পণ্যের রিভিউতে লেখা স্ক্রিপ্ট, যে খদ্দের পণ্যটা দেখে তার ব্রাউজারে চলে</td>
+<td><strong>Stored</strong></td>
+<td>Saved on the server; runs in the browser of everyone who opens the page</td>
+<td>A script posted on the supporter wall runs for every visitor to the donation page</td>
 </tr>
 <tr>
-<td><strong>রিফ্লেক্টেড</strong> <em>(Reflected)</em></td>
-<td>লিংকের ভেতরে থাকে, সার্ভার সেটা উত্তরে ফিরিয়ে পাতায় বসায়</td>
-<td>সার্চ পাতা লেখে "'...' খুঁজে পাওয়া যায়নি", আর খোঁজার লেখাটা এনকোড ছাড়া বসায়</td>
+<td><strong>Reflected</strong></td>
+<td>Carried in a link; the server echoes it back into the page</td>
+<td>The search page says "No results for ..." and inserts the search text without encoding</td>
 </tr>
 <tr>
-<td><strong>DOM-ভিত্তিক</strong> <em>(DOM-based)</em></td>
-<td>সার্ভার জড়িত না, পাতার নিজের জাভাস্ক্রিপ্ট ঠিকানা বা অন্য উৎস থেকে লেখা নিয়ে অনিরাপদভাবে পাতায় বসায়</td>
-<td>ঠিকানার <code>#</code> অংশ থেকে খদ্দেরের নাম নিয়ে "স্বাগতম ..." দেখানো</td>
+<td><strong>DOM-based</strong></td>
+<td>The server isn't involved; the page's own JavaScript takes text from the address or another source and inserts it unsafely</td>
+<td>Showing "Welcome, ..." using a name taken from the <code>#</code> part of the address</td>
 </tr>
 </tbody>
 </table>
-<p>স্টোরড সাধারণত সবচেয়ে বিপজ্জনক, কারণ একবার বসালে অনেক মানুষের ওপর চলে, কাউকে আলাদা করে লিংকে ক্লিক করাতে হয় না। রিফ্লেক্টেড আর DOM-ভিত্তিক XSS-এ আক্রমণকারীকে সাধারণত ভুক্তভোগীকে একটা বানানো লিংক খোলাতে হয়, যা আবার ফিশিংয়ের সঙ্গে জোড়া লাগে (<a href="03-phishing.html">অধ্যায় ৩</a>)।</p>
+<p>Stored XSS is usually the most dangerous, because once planted it hits many people and nobody has to be tricked into clicking anything. Reflected and DOM-based XSS usually need the attacker to get the victim to open a crafted link, which ties straight back to phishing (<a href="03-phishing.html">Chapter 3</a>).</p>
 <figure>
-<svg viewBox="0 0 600 250" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
+<svg viewBox="0 0 600 250" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, system-ui, sans-serif" font-size="13">
 <defs><marker id="x7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b6b67"/></marker></defs>
 <rect x="20" y="30" width="150" height="70" rx="10" fill="#fff6e8" stroke="#c0561f"/>
-<text x="95" y="60" text-anchor="middle" fill="#c0561f" font-weight="700">আক্রমণকারী</text>
-<text x="95" y="82" text-anchor="middle" fill="#1f2d2b" font-size="12">রিভিউতে স্ক্রিপ্ট লিখল</text>
+<text x="95" y="60" text-anchor="middle" fill="#c0561f" font-weight="700">Attacker</text>
+<text x="95" y="82" text-anchor="middle" fill="#1f2d2b" font-size="12">posts a script</text>
 <rect x="225" y="30" width="150" height="70" rx="10" fill="#f3effa" stroke="#7b5cc4"/>
-<text x="300" y="60" text-anchor="middle" fill="#7b5cc4" font-weight="700">সার্ভার + ডেটাবেস</text>
-<text x="300" y="82" text-anchor="middle" fill="#1f2d2b" font-size="12">যেমন আছে জমা রাখল</text>
+<text x="300" y="60" text-anchor="middle" fill="#7b5cc4" font-weight="700">Server + database</text>
+<text x="300" y="82" text-anchor="middle" fill="#1f2d2b" font-size="12">stores it as-is</text>
 <rect x="430" y="30" width="150" height="70" rx="10" fill="#e8eef7" stroke="#1d4e89"/>
-<text x="505" y="60" text-anchor="middle" fill="#1d4e89" font-weight="700">সাধারণ খদ্দের</text>
-<text x="505" y="82" text-anchor="middle" fill="#1f2d2b" font-size="12">পণ্যের পাতা খুলল</text>
+<text x="505" y="60" text-anchor="middle" fill="#1d4e89" font-weight="700">Regular visitor</text>
+<text x="505" y="82" text-anchor="middle" fill="#1f2d2b" font-size="12">opens donation page</text>
 <line x1="170" y1="65" x2="223" y2="65" stroke="#5b6b67" stroke-width="2" marker-end="url(#x7)"/>
 <line x1="375" y1="65" x2="428" y2="65" stroke="#5b6b67" stroke-width="2" marker-end="url(#x7)"/>
-<text x="400" y="52" text-anchor="middle" fill="#5b6b67" font-size="12">পাতা</text>
+<text x="400" y="52" text-anchor="middle" fill="#5b6b67" font-size="12">page</text>
 <rect x="430" y="140" width="150" height="70" rx="10" fill="#ffffff" stroke="#c0561f" stroke-width="2"/>
-<text x="505" y="170" text-anchor="middle" fill="#c0561f" font-weight="700">স্ক্রিপ্ট চলল</text>
-<text x="505" y="192" text-anchor="middle" fill="#1f2d2b" font-size="12">শাড়িঘরের নামেই</text>
+<text x="505" y="170" text-anchor="middle" fill="#c0561f" font-weight="700">Script runs</text>
+<text x="505" y="192" text-anchor="middle" fill="#1f2d2b" font-size="12">as the team's site</text>
 <line x1="505" y1="100" x2="505" y2="138" stroke="#c0561f" stroke-width="2" marker-end="url(#x7)"/>
 <rect x="20" y="140" width="355" height="70" rx="10" fill="#e8eef7" stroke="#2e8b57"/>
-<text x="197" y="168" text-anchor="middle" fill="#2e8b57" font-weight="700">সমাধান: পাতায় বসানোর মুহূর্তে এনকোড</text>
-<text x="197" y="192" text-anchor="middle" fill="#1f2d2b" font-size="12">&lt; হয়ে যায় &amp;lt; , ব্রাউজার দেখায় কিন্তু চালায় না</text>
+<text x="197" y="168" text-anchor="middle" fill="#2e8b57" font-weight="700">Fix: encode at the moment of display</text>
+<text x="197" y="192" text-anchor="middle" fill="#1f2d2b" font-size="12">&lt; becomes &amp;lt; , shown but never run</text>
 </svg>
-<figcaption>স্টোরড XSS: একজনের লেখা স্ক্রিপ্ট সার্ভারে জমা থাকে আর প্রত্যেক দর্শকের ব্রাউজারে সেই সাইটের নামেই চলে।</figcaption>
+<figcaption>Stored XSS: one person's script is saved on the server and runs in every visitor's browser under the site's own name.</figcaption>
 </figure>
 
 <div class="box warn">
-<p><span class="t">আইন ও নৈতিকতা</span></p>
-<p><code>&lt;script&gt;alert(1)&lt;/script&gt;</code> দেখতে নিরীহ, কিন্তু কোনো আসল সাইটের রিভিউ, মন্তব্য বা সার্চ বক্সে এটা লিখে পরীক্ষা করাও অনুমতিহীন পরীক্ষা। স্টোরড XSS-এ তোমার "পরীক্ষা" অন্য মানুষের ব্রাউজারে গিয়ে চলে, যারা কিছুই জানে না। বাংলাদেশসহ প্রায় সব দেশে অনুমতি ছাড়া কারও সিস্টেমে এভাবে হস্তক্ষেপ অপরাধ।</p>
-<p>অনুশীলন করো শুধু নিজের বানানো পাতায় (নিচের উদাহরণ), <strong>OWASP Juice Shop</strong>, <strong>DVWA</strong>, আর <strong>PortSwigger Web Security Academy</strong>-র XSS ল্যাবে।</p>
+<p><span class="t">Law and ethics</span></p>
+<p><code>&lt;script&gt;alert(1)&lt;/script&gt;</code> looks harmless, but typing it into a real site's reviews, comments or search box is still unauthorized testing. With stored XSS your "test" runs in other people's browsers, people who know nothing about it. Interfering with someone's system this way without permission is a crime under the US Computer Fraud and Abuse Act and state laws, and in almost every other country.</p>
+<p>Practice only on a page you made yourself (the example below), <strong>OWASP Juice Shop</strong>, <strong>DVWA</strong>, and the XSS labs of the <strong>PortSwigger Web Security Academy</strong>. Legal labs only.</p>
 </div>
-<h2 id="innerhtml-textcontent">৪. নিজের কম্পিউটারে দেখো: <code>innerHTML</code> বনাম <code>textContent</code></h2>
-<p>DOM-ভিত্তিক XSS সবচেয়ে সহজে নিজের কম্পিউটারেই বোঝা যায়, কোনো সার্ভার ছাড়া। একটা ফাঁকা টেক্সট ফাইলে নিচের লেখাটা রেখে <code>xss-demo.html</code> নামে সেভ করো, তারপর ব্রাউজারে খোলো:</p>
+<h2 id="4-try-it-yourself-innerhtml-versus-textcontent">4. Try it yourself: <code>innerHTML</code> versus <code>textContent</code></h2>
+<p>DOM-based XSS is the easiest kind to see on your own computer, with no server at all. Paste the text below into an empty text file, save it as <code>xss-demo.html</code>, and open it in your browser:</p>
 <pre><code class="language-html">&lt;!doctype html&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
-&lt;p&gt;রিভিউ লেখো:&lt;/p&gt;
+&lt;p&gt;Write a supporter message:&lt;/p&gt;
 &lt;input id=&quot;box&quot; size=&quot;50&quot;&gt;
-&lt;button onclick=&quot;showUnsafe()&quot;&gt;অনিরাপদভাবে দেখাও&lt;/button&gt;
-&lt;button onclick=&quot;showSafe()&quot;&gt;নিরাপদভাবে দেখাও&lt;/button&gt;
+&lt;button onclick=&quot;showUnsafe()&quot;&gt;Show unsafely&lt;/button&gt;
+&lt;button onclick=&quot;showSafe()&quot;&gt;Show safely&lt;/button&gt;
 &lt;div id=&quot;out&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
-  function showUnsafe() {            // দুর্বল: লেখাকে HTML হিসেবে বসায়
+  function showUnsafe() {            // WEAK: inserts the text as HTML
     document.getElementById('out').innerHTML = document.getElementById('box').value;
   }
-  function showSafe() {              // নিরাপদ: লেখাকে শুধু লেখা হিসেবে বসায়
+  function showSafe() {              // SAFE: inserts the text as plain text
     document.getElementById('out').textContent = document.getElementById('box').value;
   }
 &lt;/script&gt;
 </code></pre>
-<p>এবার বক্সে লেখো <code>&lt;b&gt;দারুণ শাড়ি&lt;/b&gt;</code> আর দুটো বোতাম চাপো। প্রথমটায় লেখা মোটা হয়ে যাবে (ব্রাউজার HTML হিসেবে পড়েছে), দ্বিতীয়টায় ট্যাগসহ হুবহু লেখা দেখাবে।</p>
-<p>তারপর বক্সে লেখো <code>&lt;img src=x onerror=alert(1)&gt;</code>। "অনিরাপদভাবে দেখাও" চাপলেই বার্তার বাক্স ভেসে উঠবে: ছবি <code>x</code> পাওয়া যায়নি, তাই <code>onerror</code>-এর কোড চলেছে। "নিরাপদভাবে দেখাও" চাপলে শুধু লেখাটা দেখাবে, কিছু চলবে না।</p>
-<p>খেয়াল করো, এখানে <code>&lt;script&gt;</code> ট্যাগ দিয়ে চেষ্টা করলে কাজ করবে না, কারণ <code>innerHTML</code> দিয়ে বসানো <code>&lt;script&gt;</code> ট্যাগ ব্রাউজার চালায় না। কিন্তু তাতে নিশ্চিন্ত হওয়ার কিছু নেই: <code>onerror</code>-এর মতো ইভেন্ট দিয়ে একই কাজ হয়ে যায়। এজন্যই "<code>&lt;script&gt;</code> শব্দটা আটকে দিলেই হলো" ধরনের সমাধান কাজ করে না।</p>
+<p>Now type <code>&lt;b&gt;Go Maple Ridge!&lt;/b&gt;</code> into the box and press both buttons. The first makes the text bold (the browser read it as HTML); the second shows it exactly as typed, tags and all.</p>
+<p>Then type <code>&lt;img src=x onerror=alert(1)&gt;</code>. Press "Show unsafely" and a message box pops up: the image <code>x</code> couldn't load, so the <code>onerror</code> code ran. Press "Show safely" and you see only the text. Nothing runs.</p>
+<p>Notice that a <code>&lt;script&gt;</code> tag won't work here, because browsers don't run <code>&lt;script&gt;</code> tags inserted through <code>innerHTML</code>. That's no comfort: an event like <code>onerror</code> does the same job. That's why "just block the <code>&lt;script&gt;</code> tag" never works.</p>
 <div class="box think">
-<p><span class="t">নিজে ভাবো</span></p>
-<p>কামাল বলল, "সোজা হিসাব: রিভিউ থেকে <code>script</code> শব্দটা মুছে দিলেই তো XSS শেষ।" ওপরের পরীক্ষা থেকে দুটো কারণ দেখাও কেন এটা ভুল।</p>
+<p><span class="t">Think it through</span></p>
+<p>Leo says: "Simple. Delete the word <code>script</code> from every message and XSS is over." Using the experiment above, give two reasons that's wrong.</p>
 <details>
-<summary>উত্তর দেখো</summary>
-<p>এক, <code>&lt;img src=x onerror=alert(1)&gt;</code>-এ <code>script</code> শব্দটাই নেই, তবু স্ক্রিপ্ট চলল। HTML-এ কোড চালানোর পথ অনেক (<code>onerror</code>, <code>onload</code>, <code>javascript:</code> লিংক ইত্যাদি)। দুই, খারাপ শব্দের তালিকা বানালে কিছু না কিছু বাদ পড়বেই, আর বড়-ছোট হাতের অক্ষর মিশিয়ে বা ভাঙা বানানে ফাঁকি দেওয়ার চেষ্টাও চলে। আসল সমাধান হলো লেখাকে লেখা হিসেবে বসানো (এনকোডিং বা <code>textContent</code>), যাতে কোনো ট্যাগই HTML হিসেবে পড়া না হয়।</p>
+<summary>Show answer</summary>
+<p>One: <code>&lt;img src=x onerror=alert(1)&gt;</code> doesn't contain the word <code>script</code>, yet the code ran. HTML has many ways to run code (<code>onerror</code>, <code>onload</code>, <code>javascript:</code> links and more). Two: blocklists always miss something, and attackers mix upper and lower case or break up words to slip past. The real fix is to insert text as text (encoding or <code>textContent</code>), so no tag is ever read as HTML.</p>
 </details>
 </div>
-<h2 id="_2">৫. আউটপুট এনকোডিং: জায়গা বুঝে মোড়ক</h2>
-<p>XSS-এর প্রধান প্রতিরক্ষা <strong>আউটপুট এনকোডিং</strong> <em>(Output Encoding)</em>: ব্যবহারকারীর লেখা পাতায় বসানোর মুহূর্তে বিশেষ চিহ্নগুলোকে নিরীহ রূপে বদলে দেওয়া। HTML-এর জন্য মূল পাঁচটা:</p>
+<h2 id="5-output-encoding-the-right-wrapper-for-each-spot">5. Output encoding: the right wrapper for each spot</h2>
+<p>The main defense against XSS is <strong>output encoding</strong>: at the moment you put user text into the page, turn special characters into harmless forms. The five key ones for HTML:</p>
 <table>
 <thead>
 <tr>
-<th>চিহ্ন</th>
-<th>এনকোড করা রূপ</th>
+<th>Character</th>
+<th>Encoded form</th>
 </tr>
 </thead>
 <tbody>
@@ -251,151 +254,142 @@
 </tr>
 </tbody>
 </table>
-<p>ব্রাউজার <code>&amp;lt;b&amp;gt;</code> দেখলে পর্দায় <code>&lt;b&gt;</code> দেখায়, কিন্তু সেটাকে ট্যাগ হিসেবে পড়ে না।</p>
-<p>সবচেয়ে জরুরি কথা: <strong>লেখাটা পাতার কোন জায়গায় বসছে, এনকোডিং তার ওপর নির্ভর করে।</strong> HTML-এর লেখার ঘরে যা নিরাপদ, জাভাস্ক্রিপ্টের ভেতরে বা লিংকের ঠিকানায় তা নিরাপদ না-ও হতে পারে।</p>
+<p>When the browser sees <code>&amp;lt;b&amp;gt;</code>, it displays <code>&lt;b&gt;</code> on screen but doesn't treat it as a tag.</p>
+<p>The most important point: <strong>the right encoding depends on where in the page the text lands.</strong> What's safe in normal HTML text may not be safe inside JavaScript or inside a link address.</p>
 <table>
 <thead>
 <tr>
-<th>কোথায় বসছে</th>
-<th>কী করতে হবে</th>
-<th>WordPress-এ</th>
+<th>Where it goes</th>
+<th>What to do</th>
+<th>In WordPress</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>HTML-এর সাধারণ লেখা</td>
-<td>HTML এনকোড</td>
+<td>Normal HTML text</td>
+<td>HTML-encode</td>
 <td><code>esc_html()</code></td>
 </tr>
 <tr>
-<td>HTML অ্যাট্রিবিউটের ভেতর (<code>value="..."</code>)</td>
-<td>অ্যাট্রিবিউট এনকোড, আর মান সব সময় উদ্ধৃতিচিহ্নে</td>
+<td>Inside an HTML attribute (<code>value="..."</code>)</td>
+<td>Attribute-encode, and always quote the value</td>
 <td><code>esc_attr()</code></td>
 </tr>
 <tr>
-<td>লিংকের ঠিকানা (<code>href="..."</code>)</td>
-<td>শুধু নিরাপদ স্কিম (<code>https:</code> ইত্যাদি) রাখো, <code>javascript:</code> বাদ</td>
+<td>A link address (<code>href="..."</code>)</td>
+<td>Allow only safe schemes (<code>https:</code> and similar), never <code>javascript:</code></td>
 <td><code>esc_url()</code></td>
 </tr>
 <tr>
-<td>জাভাস্ক্রিপ্টের ভেতর</td>
-<td>JSON হিসেবে এনকোড করে বসাও</td>
+<td>Inside JavaScript</td>
+<td>Encode as JSON</td>
 <td><code>wp_json_encode()</code></td>
 </tr>
 <tr>
-<td>খদ্দেরকে কিছু HTML (মোটা, তালিকা) দিতে চাইলে</td>
-<td>অনুমোদিত ট্যাগ রেখে বাকি ছেঁটে ফেলো (স্যানিটাইজ)</td>
+<td>You want to allow some HTML (bold, lists)</td>
+<td>Keep allowed tags, strip the rest (sanitize)</td>
 <td><code>wp_kses_post()</code></td>
 </tr>
 </tbody>
 </table>
-<p>শাড়িঘরের রিভিউ দেখানোর কোড তাই এরকম হওয়া উচিত:</p>
-<pre><code class="language-php">&lt;!-- নিরাপদ: নাম আর রিভিউ এনকোড করে বসানো --&gt;
-&lt;p class=&quot;review&quot;&gt;
-  &lt;strong&gt;&lt;?php echo esc_html( $review-&gt;name ); ?&gt;&lt;/strong&gt;:
-  &lt;?php echo esc_html( $review-&gt;text ); ?&gt;
+<p>So the supporter wall's display code should look like this:</p>
+<pre><code class="language-php">&lt;!-- SAFE: name and message encoded before display --&gt;
+&lt;p class=&quot;supporter&quot;&gt;
+  &lt;strong&gt;&lt;?php echo esc_html( $msg-&gt;name ); ?&gt;&lt;/strong&gt;:
+  &lt;?php echo esc_html( $msg-&gt;text ); ?&gt;
 &lt;/p&gt;
 </code></pre>
-<p>আধুনিক ফ্রেমওয়ার্ক অনেক কাজ নিজেই করে দেয়: React, Vue, Django বা Jinja2-এর টেমপ্লেট সাধারণ ক্ষেত্রে নিজে থেকেই এনকোড করে। বিপদ আসে যখন প্রোগ্রামার সেই সুরক্ষা ইচ্ছা করে বন্ধ করে, যেমন React-এর <code>dangerouslySetInnerHTML</code>, Vue-র <code>v-html</code>, বা Django টেমপ্লেটে <code>|safe</code>। নামেই সতর্কবার্তা লেখা থাকে, তবু মানুষ ব্যবহার করে। খদ্দেরের লেখা সেখানে যেতে হলে আগে <strong>DOMPurify</strong>-র মতো পরীক্ষিত স্যানিটাইজার দিয়ে ছেঁকে নাও।</p>
-<p>ইনপুট যাচাইও সাহায্য করে (নামের ঘরে ৬০ অক্ষরের বেশি না, ফোনের ঘরে শুধু অঙ্ক), কিন্তু রিভিউর মতো খোলা লেখায় যেকোনো চিহ্ন বৈধ হতে পারে। তাই মূল প্রতিরক্ষা আউটপুটের সময় এনকোডিং।</p>
-<h2 id="csp">৬. CSP: ব্রাউজারকে বলে দেওয়া কার স্ক্রিপ্ট চলবে</h2>
-<p>এনকোডিংয়ে কোথাও একটা ভুল থেকে গেলে? দ্বিতীয় স্তর হিসেবে সার্ভার উত্তরের সঙ্গে একটা হেডার পাঠাতে পারে, <strong>কনটেন্ট সিকিউরিটি পলিসি</strong> <em>(Content Security Policy, CSP)</em>। এতে ব্রাউজারকে বলা থাকে কোন কোন উৎসের স্ক্রিপ্ট, ছবি, স্টাইল চালানো যাবে:</p>
-<pre><code class="language-http">Content-Security-Policy: default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'
+<p>Modern frameworks do a lot of this for you: React, Vue, Django and Jinja2 templates encode automatically in normal use. Danger arrives when a programmer deliberately switches that protection off, as with React's <code>dangerouslySetInnerHTML</code>, Vue's <code>v-html</code> or Django's <code>|safe</code>. The warning is right in the name, and people still use them. If user text has to go there, clean it first with a well-tested sanitizer such as <strong>DOMPurify</strong>.</p>
+<p>Input validation helps too (a name no longer than 60 characters, a ZIP code of digits), but in free text like a supporter message almost any character can be legitimate. So the main defense is encoding at output time.</p>
+<h2 id="6-csp-telling-the-browser-whose-scripts-may-run">6. CSP: telling the browser whose scripts may run</h2>
+<p>What if an encoding mistake slips through somewhere? As a second layer, the server can send a header with each response, a <strong>Content Security Policy (CSP)</strong>. It tells the browser which sources of scripts, images and styles are allowed:</p>
+<pre><code class="language-http">Content-Security-Policy: default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'
 </code></pre>
-<p>মোটা দাগে মানে: শুধু নিজের সাইট থেকে আসা স্ক্রিপ্ট চলবে, পুরোনো প্লাগইন জাতীয় <code>object</code> কিছুই না। এমন কড়া নীতিতে পাতার ভেতরে সরাসরি লেখা স্ক্রিপ্ট (<code>&lt;script&gt;...&lt;/script&gt;</code>) আর <code>onerror=</code> জাতীয় ইভেন্ট কোডও আটকে যায়, যদি না প্রতিটা অনুমোদিত স্ক্রিপ্টকে আলাদা করে চিহ্নিত করা হয় (CSP-র ভাষায় <strong>নন্স</strong> বা <strong>হ্যাশ</strong> দিয়ে)। তাই XSS-এর ফাঁক থাকলেও আক্রমণকারীর স্ক্রিপ্ট চলতে বাধা পায়।</p>
+<p>Roughly: only scripts from our own site may run, no old plugin-style <code>object</code> content at all, and only our own site may show our pages inside a frame. A strict policy like this also blocks scripts written directly in the page (<code>&lt;script&gt;...&lt;/script&gt;</code>) and event code like <code>onerror=</code>, unless each approved script is marked individually (with a <strong>nonce</strong> or a <strong>hash</strong>, in CSP terms). So even if an XSS hole exists, the attacker's script struggles to run. The <code>frame-ancestors</code> part also stops <strong>clickjacking</strong>, where another site loads your page invisibly in a frame and tricks people into clicking on it.</p>
 <blockquote>
-<p>CSP হলো দোকানের দারোয়ানের হাতে দেওয়া একটা তালিকা: "শুধু এই কয়জন সরবরাহকারীর মাল ভেতরে ঢুকবে।" কেউ কর্মচারীর পোশাক পরে এলেও তালিকায় নাম না থাকলে আটকে যাবে।</p>
+<p>CSP is a delivery list handed to the school's front desk: "Only packages from these suppliers come inside." Someone wearing a staff lanyard still gets stopped if their name isn't on the list.</p>
 </blockquote>
-<p>বাস্তবে পুরোনো WordPress সাইটে অনেক থিম আর প্লাগইন পাতার ভেতরে স্ক্রিপ্ট লেখে, তাই কড়া CSP হঠাৎ চালু করলে সাইটের কিছু অংশ ভেঙে যেতে পারে। শুরু করা যায় <code>Content-Security-Policy-Report-Only</code> হেডার দিয়ে: এতে ব্রাউজার কিছু আটকায় না, শুধু জানায় কী কী আটকাত। তারপর ধীরে ধীরে কড়া করো। মনে রেখো, CSP বাড়তি স্তর, এনকোডিংয়ের বদলি না।</p>
-<h2 id="csrf">৭. CSRF: তোমার কুকি দিয়ে অন্যের পাঠানো চিঠি</h2>
-<p><a href="10-web.html">দশম অধ্যায়ে</a> CSRF-এর ধারণা দেখেছ। একটু খুঁটিয়ে দেখি। খালা অ্যাডমিন প্যানেলে লগইন করা। অন্য ট্যাবে খুললেন একটা "ঈদ অফার" পাতা। সেই পাতায় লুকানো একটা ফর্ম আছে, যা পাতা খোলামাত্র নিজে থেকে জমা হয়:</p>
-<pre><code class="language-html">&lt;!-- আক্রমণকারীর পাতায় লুকানো ফর্ম (ধারণা বোঝানোর জন্য) --&gt;
-&lt;form action=&quot;https://sharighor.example/admin/change-email&quot; method=&quot;POST&quot;&gt;
+<p>In practice, many older WordPress themes and plugins write scripts directly into pages, so switching on a strict CSP overnight can break parts of the site. You can start with the <code>Content-Security-Policy-Report-Only</code> header: the browser blocks nothing and just reports what it would have blocked. Then tighten step by step. Remember, CSP is an extra layer, not a replacement for encoding.</p>
+<h2 id="7-csrf-a-letter-sent-with-your-cookie">7. CSRF: a letter sent with your cookie</h2>
+<p>You met the CSRF idea in <a href="10-web.html">Chapter 10</a>. Here's a closer look. Maya is logged in to the site's admin. In another tab she opens a "free robotics stickers" page. Hidden on that page is a form that submits itself the moment the page loads:</p>
+<pre><code class="language-html">&lt;!-- Hidden form on the attacker's page (to illustrate the idea) --&gt;
+&lt;form action=&quot;https://mapleridgebots.example/account/change-email&quot; method=&quot;POST&quot;&gt;
   &lt;input type=&quot;hidden&quot; name=&quot;email&quot; value=&quot;attacker@evil.example&quot;&gt;
 &lt;/form&gt;
 &lt;script&gt;document.forms[0].submit()&lt;/script&gt;
 </code></pre>
-<p>ব্রাউজার অনুরোধটা শাড়িঘরের সাইটে পাঠায়। কুকিতে <code>SameSite</code> না থাকলে, বা যে ব্রাউজার কুকি পাঠিয়ে দেয় তাতে, সঙ্গে খালার সেশন কুকিও যায়। সার্ভার দেখে লগইন ঠিক আছে, অ্যাডমিনের ইমেইল বদলে দেয়। এরপর "পাসওয়ার্ড ভুলে গেছি" দিয়ে পুরো সাইট আক্রমণকারীর।</p>
-<p>খেয়াল করো, একই-উৎস নীতি এখানে আক্রমণকারীকে উত্তরটা <strong>পড়তে</strong> দেয় না, কিন্তু অনুরোধ <strong>পাঠাতে</strong> বাধা দেয় না। CSRF-এর জন্য উত্তর পড়ার দরকারও নেই, কাজটা হয়ে গেলেই চলে।</p>
-<p>প্রতিরক্ষা কয়েক স্তরে:</p>
+<p>The browser sends the request to the team's site. If the cookie has no <code>SameSite</code> protection, or the browser sends it anyway, Maya's session cookie goes along. The server sees a valid login and changes the admin email. After that, "forgot password" hands the whole site to the attacker.</p>
+<p>Notice: the same-origin policy stops the attacker from <strong>reading</strong> the response, but not from <strong>sending</strong> the request. CSRF doesn't need to read anything; the action just has to happen.</p>
+<p>The defenses come in layers:</p>
 <ol>
-<li>
-<p><strong>CSRF টোকেন:</strong> সার্ভার প্রতিটা ফর্মে একটা গোপন, অনুমান-অযোগ্য টোকেন বসায়, যা ওই ব্যবহারকারীর সেশনের সঙ্গে বাঁধা। ফর্ম জমা হলে সার্ভার মিলিয়ে দেখে। আক্রমণকারীর পাতা টোকেনটা জানে না (একই-উৎস নীতির জন্য পড়তেও পারে না), তাই তার জাল ফর্ম বাতিল হয়।</p>
-</li>
-<li>
-<p><strong><code>SameSite</code> কুকি:</strong> <code>Lax</code> বা <code>Strict</code> হলে অন্য সাইট থেকে শুরু হওয়া ফর্ম জমায় কুকি যায় না।</p>
-</li>
-<li>
-<p><strong>অবস্থা বদলের কাজ কখনো GET দিয়ে না:</strong> "মুছে ফেলো", "ইমেইল বদলাও" জাতীয় কাজ সাধারণ লিংক (GET) দিয়ে হলে একটা ছবির ট্যাগ দিয়েই অনুরোধ পাঠানো যায়, আর <code>Lax</code> কুকিও সাধারণ লিংক-ভ্রমণে যায়। এসব কাজ POST দিয়ে, টোকেনসহ।</p>
-</li>
-<li>
-<p><strong>গুরুত্বপূর্ণ কাজে আবার যাচাই:</strong> ইমেইল বা পাসওয়ার্ড বদলের আগে বর্তমান পাসওয়ার্ড চাওয়া।</p>
-</li>
+<li><strong>CSRF token:</strong> the server puts a secret, unguessable token in each form, tied to that user's session. When the form comes back, the server checks it. The attacker's page doesn't know the token (and, thanks to the same-origin policy, can't read it), so the forged form is rejected.</li>
+<li><strong><code>SameSite</code> cookies:</strong> with <code>Lax</code> or <code>Strict</code>, form posts started from another site don't carry the cookie.</li>
+<li><strong>Never change state with GET:</strong> if "delete" or "change email" works through a plain link (GET), a single image tag can fire the request, and <code>Lax</code> cookies do travel on normal link navigation. Use POST, with a token.</li>
+<li><strong>Re-check for important actions:</strong> ask for the current password before changing an email address or password.</li>
 </ol>
-<p>WordPress-এ CSRF টোকেনের নাম <strong>নন্স</strong> <em>(Nonce)</em>। ভালো প্লাগইনের কোডে দেখবে:</p>
-<pre><code class="language-php">// ফর্মে টোকেন বসানো
-wp_nonce_field( 'shg_update_settings' );
+<p>In WordPress, CSRF tokens are called <strong>nonces</strong>. In a well-written plugin you'll see:</p>
+<pre><code class="language-php">// put the token in the form
+wp_nonce_field( 'mrb_update_settings' );
 
-// জমা হওয়ার পর যাচাই, না মিললে থামিয়ে দেয়
-check_admin_referer( 'shg_update_settings' );
+// check it after submission; stops the request if it doesn't match
+check_admin_referer( 'mrb_update_settings' );
 </code></pre>
-<p>একটা গুরুত্বপূর্ণ যোগসূত্র: <strong>XSS থাকলে CSRF টোকেন বাঁচাতে পারে না।</strong> পাতার ভেতরে চলা স্ক্রিপ্ট একই উৎসের, তাই সে টোকেন পড়ে নিয়ে বৈধ অনুরোধ পাঠাতে পারে। এজন্যই XSS বন্ধ করা এত জরুরি: এটা অন্য অনেক প্রতিরক্ষার ভিত।</p>
+<p>One key connection: <strong>if there's XSS, CSRF tokens can't save you.</strong> A script running inside the page is from the same origin, so it can read the token and send a valid request. That's why closing XSS matters so much: many other defenses stand on it.</p>
 <div class="box lab">
-<p><span class="t">হাতে-কলমে</span></p>
+<p><span class="t">Hands-on</span></p>
 <ol>
 <li>
-<p>ওপরের <code>xss-demo.html</code> নিজের কম্পিউটারে চালাও। তারপর ব্রাউজারের ডেভেলপার টুলস খোলো (সাধারণত <code>F12</code>), Application বা Storage অংশে যেকোনো সাইটে নিজের লগইন করা অ্যাকাউন্টের কুকিগুলো দেখো: কোনটায় <code>Secure</code>, <code>HttpOnly</code>, <code>SameSite</code> আছে? (শুধু দেখবে, কুকির মান কাউকে দেবে না বা কোথাও বসাবে না।)</p>
+<p>Run <code>xss-demo.html</code> from above on your own computer. Then open your browser's developer tools (usually <code>F12</code>) and, in the Application or Storage section, look at the cookies for a site where you're logged in to your own account: which have <code>Secure</code>, <code>HttpOnly</code>, <code>SameSite</code>? (Just look. Never give a cookie value to anyone or paste it anywhere.)</p>
 </li>
 <li>
-<p><strong>PortSwigger Web Security Academy</strong>-র XSS অংশে (<a href="https://portswigger.net/web-security/cross-site-scripting">portswigger.net/web-security/cross-site-scripting</a>) শুরুর স্তরের রিফ্লেক্টেড আর স্টোরড XSS ল্যাব করো, তারপর CSRF অংশের প্রথম ল্যাব।</p>
+<p>In the XSS section of the <strong>PortSwigger Web Security Academy</strong> (<a href="https://portswigger.net/web-security/cross-site-scripting">portswigger.net/web-security/cross-site-scripting</a>), do the beginner reflected and stored XSS labs, then the first lab in the CSRF section.</p>
 </li>
 <li>
-<p><strong>OWASP Juice Shop</strong>-এ (নিজের কম্পিউটারে, <a href="10-web.html">দশম অধ্যায়ের</a> নিয়মে চালানো) XSS-এর চ্যালেঞ্জগুলো খুঁজে বের করো। প্রতিটা সমাধানের পর নিজেকে জিজ্ঞেস করো: কোন জায়গায় এনকোডিং থাকলে এটা হতো না?</p>
+<p>In <strong>OWASP Juice Shop</strong> (on your own computer, run the way <a href="10-web.html">Chapter 10</a> shows), find the XSS challenges. After each one, ask yourself: where would encoding have prevented this?</p>
 </li>
 </ol>
 </div>
-<section class="quiz"><h2 id="quiz">ছোট্ট কুইজ: নিজেকে যাচাই করো</h2><p class="quiz-note">উত্তরে চাপ দাও। সঙ্গে সঙ্গে দেখবে ঠিক হলো কিনা, আর কেন।</p><div class="q"><p class="qt"><b>১.</b> নিচের কোন দুটো ঠিকানা একই উৎসের (Same Origin)?</p><div class="opts"><button type="button" data-ok="0"><code>https://sharighor.example</code> আর <code>http://sharighor.example</code></button><button type="button" data-ok="0"><code>https://sharighor.example</code> আর <code>https://admin.sharighor.example</code></button><button type="button" data-ok="1"><code>https://sharighor.example/cart</code> আর <code>https://sharighor.example/order/1045</code></button><button type="button" data-ok="0"><code>https://sharighor.example</code> আর <code>https://sharighor.example:8443</code></button></div><p class="why" hidden><b>ব্যাখ্যা:</b> উৎস মানে স্কিম, হোস্ট আর পোর্ট। পথ (<code>/cart</code>, <code>/order/1045</code>) উৎসের অংশ না, তাই শুধু পথ আলাদা হলে উৎস একই।</p></div><div class="q"><p class="qt"><b>২.</b> সেশন কুকিতে <code>HttpOnly</code> দেওয়া আছে। তাহলে XSS নিয়ে আর চিন্তা নেই, ঠিক?</p><div class="opts"><button type="button" data-ok="0">ঠিক, HttpOnly থাকলে XSS-এ কিছুই করা যায় না</button><button type="button" data-ok="1">না, স্ক্রিপ্ট কুকি পড়তে না পারলেও ব্যবহারকারীর হয়ে পাতায় কাজ করতে আর ভুয়া ফর্ম দেখাতে পারে</button><button type="button" data-ok="0">না, কারণ HttpOnly শুধু HTTP সাইটে কাজ করে</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> HttpOnly শুধু জাভাস্ক্রিপ্টকে কুকি পড়তে বাধা দেয়। পাতার ভেতরে চলা স্ক্রিপ্টের অনুরোধের সঙ্গে ব্রাউজার কুকি নিজেই পাঠায়, তাই ক্ষতি তখনো সম্ভব।</p></div><div class="q"><p class="qt"><b>৩.</b> ফর্মে CSRF টোকেন আছে, কিন্তু সাইটে একটা স্টোরড XSS ফাঁক থেকে গেছে। কী হবে?</p><div class="opts"><button type="button" data-ok="0">টোকেন থাকায় কোনো সমস্যা নেই</button><button type="button" data-ok="0">CSP থাকুক বা না থাকুক, ব্রাউজার নিজেই আক্রমণ আটকাবে</button><button type="button" data-ok="0">XSS শুধু চেহারা বদলায়, তাই CSRF-এর সঙ্গে সম্পর্ক নেই</button><button type="button" data-ok="1">XSS-এর স্ক্রিপ্ট একই উৎসের, তাই টোকেন পড়ে নিয়ে বৈধ অনুরোধ পাঠাতে পারে</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> CSRF টোকেন বাইরের সাইটের বিরুদ্ধে কাজ করে। একই উৎসে চলা XSS স্ক্রিপ্ট টোকেন পড়তে পারে, তাই XSS বন্ধ করা অন্য প্রতিরক্ষাগুলোর ভিত।</p></div><p class="score" hidden></p></section>
+<section class="quiz"><h2 id="quiz">Quick quiz: check yourself</h2><p class="quiz-note">Tap an answer. You'll see right away whether it's right, and why.</p><div class="q"><p class="qt"><b>1.</b> Which two addresses have the same origin?</p><div class="opts"><button type="button" data-ok="0"><code>https://mapleridgebots.example</code> and <code>http://mapleridgebots.example</code></button><button type="button" data-ok="0"><code>https://mapleridgebots.example</code> and <code>https://admin.mapleridgebots.example</code></button><button type="button" data-ok="1"><code>https://mapleridgebots.example/cart</code> and <code>https://mapleridgebots.example/order/1045</code></button><button type="button" data-ok="0"><code>https://mapleridgebots.example</code> and <code>https://mapleridgebots.example:8443</code></button></div><p class="why" hidden><b>Why:</b> An origin is the scheme, host and port. The path (<code>/cart</code>, <code>/order/1045</code>) isn&#x27;t part of it, so if only the path differs, the origin is the same.</p></div><div class="q"><p class="qt"><b>2.</b> The session cookie has <code>HttpOnly</code>. So XSS is nothing to worry about, right?</p><div class="opts"><button type="button" data-ok="0">Right, with HttpOnly an XSS script can&#x27;t do anything</button><button type="button" data-ok="1">No, the script can&#x27;t read the cookie but can still act as the user on the page and show fake forms</button><button type="button" data-ok="0">No, because HttpOnly only works on HTTP sites</button></div><p class="why" hidden><b>Why:</b> HttpOnly only stops JavaScript from reading the cookie. The browser still attaches the cookie to requests the script makes, so damage is still possible.</p></div><div class="q"><p class="qt"><b>3.</b> Forms have CSRF tokens, but a stored XSS hole remains on the site. What happens?</p><div class="opts"><button type="button" data-ok="0">The tokens mean there&#x27;s no problem</button><button type="button" data-ok="0">With or without CSP, the browser will block the attack by itself</button><button type="button" data-ok="0">XSS only changes how pages look, so it has nothing to do with CSRF</button><button type="button" data-ok="1">The XSS script is from the same origin, so it can read the token and send valid requests</button></div><p class="why" hidden><b>Why:</b> CSRF tokens protect against outside sites. An XSS script running in the same origin can read the token, which is why closing XSS is the foundation for other defenses.</p></div><p class="score" hidden></p></section>
 <div class="box sum">
-<p><span class="t">এই শাখার সারকথা</span></p>
+<p><span class="t">Topic summary</span></p>
 <ul>
-<li><strong>একই-উৎস নীতি:</strong> স্কিম, হোস্ট, পোর্ট মিললে তবেই এক উৎস; এক সাইটের স্ক্রিপ্ট অন্য সাইটের তথ্য পড়তে পারে না। <strong>XSS</strong> এই দেয়াল ফাঁকি দেয়, স্ক্রিপ্টকে ভুক্তভোগী সাইটের ভেতরেই চালিয়ে।</li>
-<li>কুকির তালা: <code>Secure</code> (শুধু HTTPS), <code>HttpOnly</code> (জাভাস্ক্রিপ্ট পড়বে না), <code>SameSite</code> (<code>Strict</code>/<code>Lax</code>/<code>None</code>, অন্য সাইটের অনুরোধে কুকি যাবে কি না)। নিজে লিখে দাও।</li>
-<li>তিন রকম XSS: <strong>স্টোরড</strong> (সার্ভারে জমা), <strong>রিফ্লেক্টেড</strong> (লিংক থেকে ফেরত), <strong>DOM-ভিত্তিক</strong> (পাতার নিজের জাভাস্ক্রিপ্ট)। <code>innerHTML</code> বিপজ্জনক, <code>textContent</code> নিরাপদ।</li>
-<li>মূল প্রতিরক্ষা <strong>আউটপুট এনকোডিং</strong>, জায়গা বুঝে: <code>esc_html</code>, <code>esc_attr</code>, <code>esc_url</code>, JSON। খারাপ শব্দের তালিকা কাজ করে না। ফ্রেমওয়ার্কের স্বয়ংক্রিয় এনকোডিং বন্ধ কোরো না।</li>
-<li><strong>CSP</strong> বাড়তি স্তর: কোন উৎসের স্ক্রিপ্ট চলবে, ব্রাউজারকে বলে দেয়। Report-Only দিয়ে শুরু।</li>
-<li><strong>CSRF</strong> ঠেকায় টোকেন (WordPress-এ নন্স), <code>SameSite</code> কুকি, অবস্থা বদলে POST, আর জরুরি কাজে আবার যাচাই। XSS থাকলে টোকেনও অসহায়।</li>
-<li>অনুশীলন শুধু নিজের পাতায় আর Juice Shop, DVWA, PortSwigger-এর মতো বৈধ ল্যাবে।</li>
+<li><strong>Same-origin policy:</strong> scheme, host and port must all match; one site's script can't read another site's data. <strong>CORS</strong> is a controlled door through that wall: allow only origins you trust. <strong>XSS</strong> cheats the wall by running a script inside the victim site itself.</li>
+<li>Cookie locks: <code>Secure</code> (HTTPS only), <code>HttpOnly</code> (JavaScript can't read it), <code>SameSite</code> (<code>Strict</code>/<code>Lax</code>/<code>None</code>, whether it goes on other sites' requests). Set them yourself.</li>
+<li>Three kinds of XSS: <strong>stored</strong> (saved on the server), <strong>reflected</strong> (echoed from a link), <strong>DOM-based</strong> (the page's own JavaScript). <code>innerHTML</code> is dangerous, <code>textContent</code> is safe.</li>
+<li>The main defense is <strong>output encoding</strong>, matched to the spot: <code>esc_html</code>, <code>esc_attr</code>, <code>esc_url</code>, JSON. Blocklists don't work. Don't switch off a framework's automatic encoding.</li>
+<li><strong>CSP</strong> is an extra layer that tells the browser whose scripts may run; <code>frame-ancestors</code> also stops clickjacking. Start with Report-Only.</li>
+<li><strong>CSRF</strong> is stopped by tokens (nonces in WordPress), <code>SameSite</code> cookies, POST for changes and re-checks for important actions. XSS defeats tokens.</li>
+<li>Practice only on your own page and in legal labs like Juice Shop, DVWA and PortSwigger.</li>
 </ul>
-</div><div class="done-row"><button id="done-btn" data-slug="t-7-xss" type="button">এই পাতা পড়া শেষ ✓</button></div><div class="pager"><a class="" href="t-6-sqli.html"><small>← আগে</small>SQL ইনজেকশন</a><a class="next" href="t-8-mobile.html"><small>পরে →</small>মোবাইল নিরাপত্তা</a></div></main></div>
+</div><div class="done-row"><button id="done-btn" data-slug="t-7-xss" type="button">I've finished this page ✓</button></div><div class="pager"><a class="" href="t-6-sqli.html"><small>← Previous</small>SQL injection</a><a class="next" href="t-8-mobile.html"><small>Next →</small>Mobile security</a></div></main></div>
 <script>
 (function(){
-  var KEY='lcs-done';
-  var BN=function(s){return String(s).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})};
+  var KEY='lcs-done',LANG='lcs-lang',DIG='0123456789',T={on:'✓ Finished (press again to unmark)',off:"I've finished this page ✓",prog:'chapters done',all:'All chapters done! Now explore the deep dives',score:['out of', 'correct.', 'Excellent! Full marks.', 'Nice work. Read the explanations for the ones you missed.', 'No worries. Skim the chapter again and have another go.'],count:'{n} terms',bn:false};
+  var N=function(s){return String(s).replace(/\d/g,function(d){return DIG[d]})};
   function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
   function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  document.querySelectorAll('a.lang').forEach(function(a){a.addEventListener('click',function(){
+    try{localStorage.setItem(LANG,a.dataset.lang)}catch(e){}})});
   function paint(){
     var done=load();
     document.querySelectorAll('[data-page]').forEach(function(a){
       a.classList.toggle('done',done.indexOf(a.dataset.page)>=0)});
     var b=document.getElementById('done-btn');
-    if(b){var on=done.indexOf(b.dataset.slug)>=0;
-      b.textContent=on?'✓ পড়া শেষ (আবার না-পড়া করতে চাপো)':'এই পাতা পড়া শেষ ✓';
-      b.classList.toggle('on',on)}
+    if(b){var on=done.indexOf(b.dataset.slug)>=0;b.textContent=on?T.on:T.off;b.classList.toggle('on',on)}
     var bar=document.getElementById('prog-bar');
     if(bar){var total=+bar.dataset.total,n=done.filter(function(s){return /^\d\d-/.test(s)}).length;
       bar.style.width=Math.round(100*n/total)+'%';
-      document.getElementById('prog-text').textContent=BN(n+' / '+total)+' অধ্যায় শেষ';
+      document.getElementById('prog-text').textContent=N(n+' / '+total)+' '+T.prog;
       var next=document.querySelector('[data-chapter]:not(.done)');
       var go=document.getElementById('continue');
       if(go&&next){go.href=next.getAttribute('href');go.querySelector('span').textContent=next.dataset.title;}
-      if(go&&!next){go.querySelector('span').textContent='সব অধ্যায় শেষ! এবার শাখাগুলো ঘুরে দেখো';go.href='#deep';}
+      if(go&&!next){go.querySelector('span').textContent=T.all;go.href='#deep';}
     }
   }
   var b=document.getElementById('done-btn');
   if(b)b.onclick=function(){var d=load(),i=d.indexOf(b.dataset.slug);
     if(i>=0)d.splice(i,1);else d.push(b.dataset.slug);save(d);paint();};
   paint();
-  // quizzes
   document.querySelectorAll('.quiz').forEach(function(sec){
     var qs=sec.querySelectorAll('.q'),score=sec.querySelector('.score');
     qs.forEach(function(q){
@@ -408,23 +402,21 @@ check_admin_referer( 'shg_update_settings' );
           btn.classList.add(right?'yes':'no');
           q.querySelectorAll('button').forEach(function(o){o.disabled=true;if(o.dataset.ok==='1')o.classList.add('yes')});
           var w=q.querySelector('.why');if(w)w.hidden=false;
-          var answered=sec.querySelectorAll('.q.answered').length;
-          if(score&&answered===qs.length){
-            var r=sec.querySelectorAll('.q.right').length;
+          if(score&&sec.querySelectorAll('.q.answered').length===qs.length){
+            var r=sec.querySelectorAll('.q.right').length,s=T.score;
             score.hidden=false;
-            score.textContent=BN(qs.length)+'টির মধ্যে '+BN(r)+'টি ঠিক। '+(r===qs.length?'দারুণ! পুরো নম্বর।':(r>=qs.length/2?'ভালো হয়েছে। ভুলগুলোর ব্যাখ্যা আরেকবার পড়ে নাও।':'চিন্তা নেই, অধ্যায়টা আরেকবার চোখ বুলিয়ে আবার চেষ্টা করো।'));
+            score.textContent=(T.bn?N(qs.length)+s[0]+' '+N(r)+s[1]:N(r)+' '+s[0]+' '+N(qs.length)+' '+s[1])+' '+(r===qs.length?s[2]:(r>=qs.length/2?s[3]:s[4]));
           }
         });
       });
     });
   });
-  // glossary search
   var gs=document.getElementById('gsearch');
   if(gs)gs.addEventListener('input',function(){
     var v=gs.value.trim().toLowerCase(),shown=0;
     document.querySelectorAll('.term').forEach(function(t){
       var on=!v||t.textContent.toLowerCase().indexOf(v)>=0;t.hidden=!on;if(on)shown++});
-    document.getElementById('gcount').textContent=BN(shown)+'টি শব্দ';
+    document.getElementById('gcount').textContent=T.count.replace('{n}',N(shown));
   });
   var side=document.querySelector('nav.side');
   document.querySelectorAll('nav.side a').forEach(function(a){a.addEventListener('click',function(){side&&side.classList.remove('open')})});

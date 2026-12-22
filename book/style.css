@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Serif+Bengali:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Serif+Bengali:wght@700&family=Noto+Sans:wght@400;600;700&family=Noto+Serif:wght@700&display=swap');
 :root{--ink:#1f2d2b;--soft:#5b6b67;--bg:#f8f9fb;--card:#fff;--brand:#1d4e89;--warm:#c0561f;--line:#dde2ea;--code:#1e2524}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -149,3 +149,15 @@ main.home{max-width:1060px}
 .term .refs{font-size:14.5px;color:var(--soft)}
 .home-warn{margin-top:40px}
 @media(max-width:900px){.gsearch{top:52px}}
+
+/* English pages */
+html[lang=en] body{font-family:"Noto Sans",system-ui,sans-serif;font-size:18px;line-height:1.7}
+html[lang=en] h1,html[lang=en] nav.side .brand,html[lang=en] .cover .big,html[lang=en] .stats b{font-family:"Noto Serif",Georgia,serif}
+/* language switch */
+.lang{display:inline-block;font-size:15px;font-weight:600;text-decoration:none;color:var(--brand);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 14px;white-space:nowrap}
+.lang:hover{border-color:var(--brand)}
+.lang-row{margin:-8px 0 16px}
+.menu .lang{margin-left:auto}
+/* "if you live in Bangladesh" / "outside the US" boxes */
+.box.local{border-left:6px solid #2e7d4f}
+.box.local .t{color:#2e7d4f}

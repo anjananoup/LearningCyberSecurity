@@ -4,7 +4,7 @@
 """
 import pathlib, re, sys, html.parser
 root = pathlib.Path(sys.argv[1])
-files = [root/'index.html'] + sorted((root/'book').glob('*.html'))
+files = [root/'index.html'] + sorted((root/'book').glob('*.html')) + [root/'bn'/'index.html'] + sorted((root/'bn'/'book').glob('*.html'))
 problems = []
 class P(html.parser.HTMLParser):
     def __init__(s):
@@ -25,8 +25,9 @@ for f in files:
     p = P(); p.f=f.name; p.feed(t)
     if p.stack: problems.append(f'{f.name}: unclosed {p.stack}')
     parsed[f]=p; ids[f.resolve()]=p.ids
+    p.f=str(f.relative_to(root))
     body = re.sub(r'<pre>.*?</pre>|<code>.*?</code>|<svg.*?</svg>', '', t, flags=re.S)
-    for pat in [r'\*\*', r'\|---', '<quiz>', 'QUIZHOLDER', 'markdown="1"', r'^\s*প্রশ্ন:', r'^#{1,4} ']:
+    for pat in [r'\*\*', r'\|---', '<quiz>', 'QUIZHOLDER', 'markdown="1"', r'^\s*প্রশ্ন:', r'^\s*Q:', r'^#{1,4} ']:
         for m in re.finditer(pat, body, flags=re.M):
             problems.append(f'{f.name}: leftover {pat!r} near {body[max(0,m.start()-60):m.start()+40]!r}')
 for f,p in parsed.items():

@@ -1,536 +1,516 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ইনসিডেন্ট রেসপন্স: বিপদের রাতে কী করবে · নাজমা খালার সাইবার পাঠশালা</title><meta name="description" content="বাংলায় গল্পে গল্পে সাইবার নিরাপত্তা শেখো, একদম শুরু থেকে">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Incident Response: What to Do When Things Go Wrong · Maya's Cyber School</title><meta name="description" content="Learn cybersecurity from zero through a story: passwords, phishing, networks, cryptography, web, cloud, incident response and ethical hacking.">
+<link rel="alternate" hreflang="en" href="13-incident.html"><link rel="alternate" hreflang="bn" href="../bn/book/13-incident.html"><script>(function(){try{var p=localStorage.getItem('lcs-lang');var l=document.documentElement.lang;
+if(p&&p!==l){var a=document.querySelector('link[rel=alternate][hreflang="'+p+'"]');if(a)location.replace(a.getAttribute('href')+location.hash);}}catch(e){}})();</script>
 <link rel="stylesheet" href="style.css"></head>
-<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><a href="../index.html"><b>নাজমা খালার সাইবার পাঠশালা</b></a></div>
-<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="../index.html">নাজমা খালার <span>সাইবার</span> পাঠশালা</a><small>গল্পে গল্পে সাইবার নিরাপত্তা</small><ol><li><a data-page="index" href="index.html"><b></b><span>ভূমিকা</span></a></li>
-<li class="part">প্রথম ভাগ · ভিত্তি</li>
-<li><a data-page="01-security-ki" href="01-security-ki.html"><b>১</b><span>সাইবার নিরাপত্তা কী</span></a></li>
-<li><a data-page="02-password" href="02-password.html"><b>২</b><span>পাসওয়ার্ড আর MFA</span></a></li>
-<li><a data-page="03-phishing" href="03-phishing.html"><b>৩</b><span>ফিশিং আর প্রতারণা</span></a></li>
-<li class="part">দ্বিতীয় ভাগ · নেটওয়ার্ক</li>
-<li><a data-page="04-internet" href="04-internet.html"><b>৪</b><span>ইন্টারনেট কীভাবে চলে</span></a></li>
-<li><a data-page="05-network" href="05-network.html"><b>৫</b><span>নেটওয়ার্কের নিরাপত্তা</span></a></li>
-<li class="part">তৃতীয় ভাগ · ক্রিপ্টোগ্রাফি</li>
-<li><a data-page="06-crypto" href="06-crypto.html"><b>৬</b><span>ক্রিপ্টোগ্রাফি</span></a></li>
-<li><a data-page="07-https" href="07-https.html"><b>৭</b><span>HTTPS আর সার্টিফিকেট</span></a></li>
-<li class="part">চতুর্থ ভাগ · যন্ত্র আর অ্যাপ</li>
-<li><a data-page="08-device" href="08-device.html"><b>৮</b><span>যন্ত্রের নিরাপত্তা</span></a></li>
-<li><a data-page="09-malware" href="09-malware.html"><b>৯</b><span>ম্যালওয়্যার</span></a></li>
-<li><a data-page="10-web" href="10-web.html"><b>১০</b><span>ওয়েব অ্যাপের নিরাপত্তা</span></a></li>
-<li><a data-page="11-cloud" href="11-cloud.html"><b>১১</b><span>ক্লাউড আর ব্যাকআপ</span></a></li>
-<li class="part">পঞ্চম ভাগ · প্রতিরক্ষা</li>
-<li><a data-page="12-soc" href="12-soc.html"><b>১২</b><span>লগ, মনিটরিং আর SOC</span></a></li>
-<li><a data-page="13-incident" href="13-incident.html" aria-current="page"><b>১৩</b><span>ইনসিডেন্ট রেসপন্স</span></a></li>
-<li><a data-page="14-risk-law" href="14-risk-law.html"><b>১৪</b><span>ঝুঁকি, নীতি আর আইন</span></a></li>
-<li class="part">ষষ্ঠ ভাগ · আক্রমণকারীর চোখে আর সামনের পথ</li>
-<li><a data-page="15-ethical-hacking" href="15-ethical-hacking.html"><b>১৫</b><span>এথিক্যাল হ্যাকিং</span></a></li>
-<li><a data-page="16-career" href="16-career.html"><b>১৬</b><span>ক্যারিয়ার</span></a></li>
-<li class="part deep">গভীরে যাও · বিস্তারিত শাখা</li>
-<li><a data-page="t-1-encoding" href="t-1-encoding.html"><b>◆</b><span>সংখ্যা আর এনকোডিং</span></a></li>
-<li><a data-page="t-2-linux" href="t-2-linux.html"><b>◆</b><span>Linux কমান্ড লাইন</span></a></li>
-<li><a data-page="t-3-hash" href="t-3-hash.html"><b>◆</b><span>হ্যাশ আর পাসওয়ার্ড</span></a></li>
-<li><a data-page="t-4-rsa" href="t-4-rsa.html"><b>◆</b><span>পাবলিক কী-র অঙ্ক</span></a></li>
-<li><a data-page="t-5-wireshark" href="t-5-wireshark.html"><b>◆</b><span>প্যাকেট ধরে দেখা</span></a></li>
-<li><a data-page="t-6-sqli" href="t-6-sqli.html"><b>◆</b><span>SQL ইনজেকশন</span></a></li>
-<li><a data-page="t-7-xss" href="t-7-xss.html"><b>◆</b><span>XSS আর ব্রাউজার</span></a></li>
-<li><a data-page="t-8-mobile" href="t-8-mobile.html"><b>◆</b><span>মোবাইল নিরাপত্তা</span></a></li>
-<li><a data-page="t-9-wireless-iot" href="t-9-wireless-iot.html"><b>◆</b><span>ওয়্যারলেস আর IoT</span></a></li>
-<li><a data-page="t-10-forensics" href="t-10-forensics.html"><b>◆</b><span>ডিজিটাল ফরেনসিক</span></a></li>
-<li><a data-page="t-11-threat-model" href="t-11-threat-model.html"><b>◆</b><span>থ্রেট মডেলিং</span></a></li>
-<li><a data-page="t-12-privacy" href="t-12-privacy.html"><b>◆</b><span>গোপনীয়তা ও পদচিহ্ন</span></a></li>
-<li><a data-page="t-13-ai-security" href="t-13-ai-security.html"><b>◆</b><span>AI আর নিরাপত্তা</span></a></li>
-<li><a data-page="t-14-secure-code" href="t-14-secure-code.html"><b>◆</b><span>নিরাপদ কোড</span></a></li></ol>
-<p class="side-links"><a href="../index.html">⌂ মূল পাতা</a><a href="glossary.html">📚 শব্দের মানে</a><a href="quiz.html">✏️ সব কুইজ এক জায়গায়</a><a href="https://github.com/anjananoup/LearningCyberSecurity">GitHub</a></p></nav>
-<main><div class="kicker">অধ্যায় ১৩</div><h1>ইনসিডেন্ট রেসপন্স: বিপদের রাতে কী করবে</h1><p class="subtitle">আতঙ্ক নয়, পরিকল্পনা: র‍্যানসমওয়্যারের রাত থেকে ঈদের সকাল</p><p>চাঁদরাত, রাত সাড়ে নয়টা। নাজমার শাড়িঘরের ল্যাপটপের পর্দা লাল। মাঝখানে লেখা, সব ফাইল এনক্রিপ্ট করা হয়েছে, ৭২ ঘণ্টার মধ্যে দুই হাজার ডলারের সমান বিটকয়েন না দিলে চাবি মুছে ফেলা হবে, আর "আপনার খদ্দেরদের তথ্য" ইন্টারনেটে ছেড়ে দেওয়া হবে। নিচে একটা ঘড়ি উল্টো দিকে গুনছে। (টাকার অঙ্ক আর সময় গল্পের।)</p>
-<p>কামাল প্রথমে দৌড়ে এলো। "খালা, পাওয়ার বাটন চেপে ধরি! বন্ধ করে আবার চালু করলে ঠিক হয়ে যাবে।" তারপর মাথা চুলকে বলল, "নাকি ব্যাকআপের হার্ডডিস্কটা বাসা থেকে এনে লাগিয়ে দেখব ফাইল আছে কিনা?"</p>
-<p>"কিচ্ছু ছোঁবি না!" শিউলি কামালের হাত টেনে ধরল, তারপর মিতুকে ভিডিও কল দিল। ফোনের ওপাশে মিতুর গলা আশ্চর্য রকম শান্ত।</p>
-<p>"শিউলি, শোনো। তিনটা কাজ, ঠিক এই ক্রমে। এক, ল্যাপটপের নেটওয়ার্কের তার থাকলে খুলে ফেলো, আর নিচের ডান কোণে Wi-Fi বন্ধ করো, না পারলে রাউটারটাই বন্ধ করে দাও। ল্যাপটপ বন্ধ করবে না। দুই, তোমার ফোন দিয়ে পর্দার কয়েকটা ছবি তোলো, নোটের পুরো লেখা যেন পড়া যায়। তিন, একটা কাগজে লেখো কটা বাজে আর কে প্রথম কী দেখেছিল। কামাল, ব্যাকআপের ডিস্ক ভুলেও এই ল্যাপটপে লাগাবে না। আমি আধা ঘণ্টায় আসছি।"</p>
-<p>খালা চেয়ারে ধপ করে বসে পড়লেন। "কাল ঈদ। আড়াইশো অর্ডারের ইনভয়েস ওই ল্যাপটপে।"</p>
-<h2 id="_1">ইনসিডেন্ট কী, আর কেন আগে থেকে পরিকল্পনা লাগে</h2>
-<p>মিতু এসে প্রথমে সবাইকে এক কাপ চা খেতে বলল। "খালা, আজ রাতে আমরা যা করব, তার একটা নাম আছে: <strong>ইনসিডেন্ট রেসপন্স</strong> <em>(Incident Response)</em>। আর প্রথম কথা হলো, তাড়াহুড়ো করে ভুল কাজ করা কিছু না করার চেয়েও খারাপ।"</p>
+<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="List of chapters">☰ Chapters</button><a href="../index.html"><b>Maya's Cyber School</b></a><a class="lang" data-lang="bn" hreflang="bn" href="../bn/book/13-incident.html" aria-label="Read this page in Bangla">🌐 বাংলা</a></div>
+<div class="layout"><nav class="side" aria-label="Chapters"><a class="brand" href="../index.html">Maya's <span>Cyber</span> School</a><small>Cybersecurity through a story</small><div class="lang-row"><a class="lang" data-lang="bn" hreflang="bn" href="../bn/book/13-incident.html" aria-label="Read this page in Bangla">🌐 বাংলা</a></div><ol><li><a data-page="index" href="index.html"><b></b><span>Introduction</span></a></li>
+<li class="part">Part 1 · Foundations</li>
+<li><a data-page="01-what-is-security" href="01-what-is-security.html"><b>1</b><span>What is security</span></a></li>
+<li><a data-page="02-password" href="02-password.html"><b>2</b><span>Passwords and MFA</span></a></li>
+<li><a data-page="03-phishing" href="03-phishing.html"><b>3</b><span>Phishing and scams</span></a></li>
+<li class="part">Part 2 · Networks</li>
+<li><a data-page="04-internet" href="04-internet.html"><b>4</b><span>How the Internet Works</span></a></li>
+<li><a data-page="05-network" href="05-network.html"><b>5</b><span>Network Security</span></a></li>
+<li class="part">Part 3 · Cryptography</li>
+<li><a data-page="06-crypto" href="06-crypto.html"><b>6</b><span>Cryptography</span></a></li>
+<li><a data-page="07-https" href="07-https.html"><b>7</b><span>HTTPS and certificates</span></a></li>
+<li class="part">Part 4 · Devices and apps</li>
+<li><a data-page="08-device" href="08-device.html"><b>8</b><span>Device security</span></a></li>
+<li><a data-page="09-malware" href="09-malware.html"><b>9</b><span>Malware</span></a></li>
+<li><a data-page="10-web" href="10-web.html"><b>10</b><span>Web app security</span></a></li>
+<li><a data-page="11-cloud" href="11-cloud.html"><b>11</b><span>Cloud and backups</span></a></li>
+<li class="part">Part 5 · Defense</li>
+<li><a data-page="12-soc" href="12-soc.html"><b>12</b><span>Logs, monitoring, SOC</span></a></li>
+<li><a data-page="13-incident" href="13-incident.html" aria-current="page"><b>13</b><span>Incident response</span></a></li>
+<li><a data-page="14-risk-law" href="14-risk-law.html"><b>14</b><span>Risk, rules and law</span></a></li>
+<li class="part">Part 6 · Through the attacker's eyes, and what's next</li>
+<li><a data-page="15-ethical-hacking" href="15-ethical-hacking.html"><b>15</b><span>Ethical hacking</span></a></li>
+<li><a data-page="16-career" href="16-career.html"><b>16</b><span>Careers</span></a></li>
+<li class="part deep">Go deeper · deep dives</li>
+<li><a data-page="t-1-encoding" href="t-1-encoding.html"><b>◆</b><span>Numbers and Encoding</span></a></li>
+<li><a data-page="t-2-linux" href="t-2-linux.html"><b>◆</b><span>Linux command line</span></a></li>
+<li><a data-page="t-3-hash" href="t-3-hash.html"><b>◆</b><span>Hashing and passwords</span></a></li>
+<li><a data-page="t-4-rsa" href="t-4-rsa.html"><b>◆</b><span>Public-key math</span></a></li>
+<li><a data-page="t-5-wireshark" href="t-5-wireshark.html"><b>◆</b><span>Looking inside packets</span></a></li>
+<li><a data-page="t-6-sqli" href="t-6-sqli.html"><b>◆</b><span>SQL injection</span></a></li>
+<li><a data-page="t-7-xss" href="t-7-xss.html"><b>◆</b><span>XSS and the browser</span></a></li>
+<li><a data-page="t-8-mobile" href="t-8-mobile.html"><b>◆</b><span>Mobile security</span></a></li>
+<li><a data-page="t-9-wireless-iot" href="t-9-wireless-iot.html"><b>◆</b><span>Wireless and IoT</span></a></li>
+<li><a data-page="t-10-forensics" href="t-10-forensics.html"><b>◆</b><span>Digital forensics</span></a></li>
+<li><a data-page="t-11-threat-model" href="t-11-threat-model.html"><b>◆</b><span>Threat modeling</span></a></li>
+<li><a data-page="t-12-privacy" href="t-12-privacy.html"><b>◆</b><span>Privacy and footprints</span></a></li>
+<li><a data-page="t-13-ai-security" href="t-13-ai-security.html"><b>◆</b><span>AI and security</span></a></li>
+<li><a data-page="t-14-secure-code" href="t-14-secure-code.html"><b>◆</b><span>Secure code</span></a></li></ol>
+<p class="side-links"><a href="../index.html">⌂ Home</a><a href="glossary.html">📚 Glossary</a><a href="quiz.html">✏️ All quizzes</a><a href="https://github.com/anjananoup/LearningCyberSecurity">GitHub</a></p></nav>
+<main><div class="kicker">Chapter 13</div><h1>Incident Response: What to Do When Things Go Wrong</h1><p class="subtitle">Not panic, a plan: from New Year's Eve ransomware to a working laptop</p><p>New Year's Eve, 9:30 at night. Mom's work laptop glowed red in the corner of the living room. The note in the middle said that every file had been encrypted, that the "decryption key" would be deleted unless $8,000 in bitcoin arrived within 72 hours, and that "your clients' financial records" would be published online. Below it, a clock was counting down. (The amount and the deadline are the story's.)</p>
+<p>Ayaan got there first. "Just hold the power button! Restart it and it'll be fine." Then he scratched his head. "Or Mom, plug in your backup drive and check if the files are still there."</p>
+<p>Mom was already pulling the external drive out of her desk drawer.</p>
+<p>"Don't touch anything!" Maya grabbed the drive out of her hand, then video-called Sami, who was at a friend's party across town. Through the music, Sami's voice was surprisingly calm.</p>
+<p>"Maya, listen. Three things, in this order. One: unplug the laptop's network cable if it has one, and turn off Wi-Fi in the bottom-right corner. If you can't, switch off the router. Don't shut the laptop down. Two: take a few photos of the screen with your phone, so the whole note is readable. Three: write on paper what time it is and who saw what first. And that backup drive goes back in the drawer, unplugged. It does not go near that laptop. I'm on my way."</p>
+<p>Mom sat down hard. "I have payroll for three clients on January 2nd. Every file I need is on that laptop."</p>
+<h2 id="what-an-incident-is-and-why-you-plan-ahead">What an incident is, and why you plan ahead</h2>
+<p>Sami arrived at 10:15, still in her party clothes, and made everyone a cup of tea first. "Aunty, what we're doing tonight has a name: <strong>incident response</strong>. And rule number one is that doing the wrong thing in a hurry is worse than doing nothing."</p>
 <div class="box math">
-<p><span class="t">মূল ধারণা</span></p>
-<p><strong>ইভেন্ট</strong> <em>(Event)</em>: যন্ত্রে ঘটা যেকোনো ঘটনা, যা লগে লেখা থাকে। একটা ব্যর্থ লগইন একটা ইভেন্ট।</p>
-<p><strong>ইনসিডেন্ট</strong> <em>(Incident)</em>: এমন ঘটনা যা তথ্যের গোপনীয়তা, অখণ্ডতা বা প্রাপ্যতার ক্ষতি করে বা করার হুমকি দেয়, অথবা নিরাপত্তা নীতি ভাঙে। র‍্যানসমওয়্যার একসঙ্গে প্রাপ্যতা (ফাইল খোলা যায় না) আর সম্ভবত গোপনীয়তা (তথ্য চুরির হুমকি), দুটোতেই আঘাত।</p>
-<p><strong>ইনসিডেন্ট রেসপন্স</strong>: ইনসিডেন্ট ধরা, ঠেকানো, সারানো আর তা থেকে শেখার পরিকল্পিত প্রক্রিয়া।</p>
+<p><span class="t">Key idea</span></p>
+<p><strong>Event</strong>: anything that happens on a system and gets logged. One failed login is an event.</p>
+<p><strong>Incident</strong>: an event, or a chain of events, that harms or threatens the confidentiality, integrity or availability of information, or breaks a security policy. Ransomware usually hits two at once: availability (you can't open your files) and probably confidentiality (the threat to leak stolen data).</p>
+<p><strong>Incident response</strong>: the planned process of detecting an incident, stopping it, fixing it and learning from it.</p>
 </div>
 <blockquote>
-<p>রান্নাঘরে আগুন লাগলে কী করবে, সেটা আগুন লাগার পরে ভাবতে বসলে দেরি হয়ে যায়। কোথায় অগ্নিনির্বাপক, গ্যাসের চাবি কোথায়, কাকে ফোন করতে হবে, এগুলো আগে থেকে জানা থাকলে হাত কাঁপলেও কাজ ঠিক হয়।</p>
+<p>If a pan catches fire on the stove, the moment of the fire is the worst time to start thinking about what to do. If you already know where the fire extinguisher is, where the gas shutoff is and whom to call, you'll do the right thing even with shaking hands.</p>
 </blockquote>
-<h2 id="nist-">NIST-এর চক্র: চার ধাপে বিপদ সামলানো</h2>
-<p>মিতু খালার অর্ডারের খাতার পেছনের পাতায় একটা গোল ছবি আঁকল। "আমেরিকার জাতীয় মান সংস্থা <strong>NIST</strong> ইনসিডেন্ট সামলানোর একটা নির্দেশিকা লিখেছে, নাম <strong>SP 800-61</strong>। পৃথিবীজুড়ে বহু প্রতিষ্ঠান এর চক্রটা মেনে চলে। আজকের রাতটা আমরা এই চক্র ধরে সাজাব।"</p>
+<h2 id="nists-model-preparing-and-responding">NIST's model: preparing and responding</h2>
+<p>Sami grabbed a pad of Mom's ledger paper and drew a diagram. "<strong>NIST</strong>, the US National Institute of Standards and Technology, writes the incident response guide that organizations everywhere use. It's called <strong>SP 800-61</strong>. The current version, <strong>Revision 3</strong>, came out in April 2025. It ties incident response to the six functions of the <strong>NIST Cybersecurity Framework 2.0</strong> you met in <a href="01-what-is-security.html">Chapter 1</a>."</p>
 <figure>
-<svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
+<svg viewBox="0 0 600 292" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, system-ui, sans-serif" font-size="13">
 <defs><marker id="a13" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5b6b67"/></marker></defs>
-<rect x="20" y="110" width="120" height="70" rx="10" fill="#e8eef7" stroke="#1d4e89" stroke-width="2"/>
-<text x="80" y="140" text-anchor="middle" fill="#1d4e89" font-weight="700">১. প্রস্তুতি</text>
-<text x="80" y="160" text-anchor="middle" fill="#1f2d2b" font-size="12">আগে থেকে তৈরি</text>
-<rect x="180" y="30" width="150" height="70" rx="10" fill="#fff6e8" stroke="#c0561f" stroke-width="2"/>
-<text x="255" y="58" text-anchor="middle" fill="#c0561f" font-weight="700">২. শনাক্তকরণ</text>
-<text x="255" y="78" text-anchor="middle" fill="#c0561f" font-weight="700">ও বিশ্লেষণ</text>
-<rect x="400" y="30" width="180" height="70" rx="10" fill="#f3effa" stroke="#7b5cc4" stroke-width="2"/>
-<text x="490" y="52" text-anchor="middle" fill="#7b5cc4" font-weight="700">৩. নিয়ন্ত্রণ, নির্মূল</text>
-<text x="490" y="72" text-anchor="middle" fill="#7b5cc4" font-weight="700">ও পুনরুদ্ধার</text>
-<text x="490" y="90" text-anchor="middle" fill="#1f2d2b" font-size="12">ঠেকাও, সরাও, ফেরাও</text>
-<rect x="290" y="200" width="190" height="70" rx="10" fill="#ffffff" stroke="#2e8b57" stroke-width="2"/>
-<text x="385" y="228" text-anchor="middle" fill="#2e8b57" font-weight="700">৪. পরবর্তী কাজ</text>
-<text x="385" y="250" text-anchor="middle" fill="#1f2d2b" font-size="12">শিক্ষা নেওয়া, রিপোর্ট</text>
-<g stroke="#5b6b67" stroke-width="1.6" fill="none" marker-end="url(#a13)">
-<path d="M110 110 Q130 70 176 66"/>
-<path d="M330 55 L396 55"/>
-<path d="M396 78 L334 78"/>
-<path d="M490 100 Q495 200 483 232"/>
-<path d="M290 240 Q90 250 80 184"/>
-</g>
-<text x="363" y="118" text-anchor="middle" fill="#5b6b67" font-size="11">দরকারে ফিরে যাও</text>
-<text x="150" y="268" text-anchor="middle" fill="#5b6b67" font-size="12">শিক্ষা দিয়ে প্রস্তুতি আরও শক্ত</text>
+<text x="40" y="24" fill="#1d4e89" font-weight="700">Preparation (before an incident)</text>
+<g fill="#e8eef7" stroke="#1d4e89" stroke-width="1.5"><rect x="40" y="34" width="160" height="52" rx="8"/><rect x="220" y="34" width="160" height="52" rx="8"/><rect x="400" y="34" width="160" height="52" rx="8"/></g>
+<g text-anchor="middle"><text x="120" y="56" fill="#1d4e89" font-weight="700">Govern</text><text x="300" y="56" fill="#1d4e89" font-weight="700">Identify</text><text x="480" y="56" fill="#1d4e89" font-weight="700">Protect</text></g>
+<g text-anchor="middle" fill="#1f2d2b" font-size="12"><text x="120" y="76">rules, roles, plan</text><text x="300" y="76">assets, risks</text><text x="480" y="76">backups, MFA, updates</text></g>
+<g stroke="#2e8b57" stroke-width="1.5" stroke-dasharray="5 4" fill="none"><line x1="250" y1="120" x2="120" y2="86"/><line x1="300" y1="120" x2="300" y2="86"/><line x1="350" y1="120" x2="480" y2="86"/><line x1="250" y1="170" x2="120" y2="212"/><line x1="300" y1="170" x2="300" y2="212"/><line x1="350" y1="170" x2="480" y2="212"/></g>
+<rect x="190" y="120" width="220" height="50" rx="10" fill="#fff6e8" stroke="#c0561f" stroke-width="2"/>
+<text x="300" y="141" text-anchor="middle" fill="#c0561f" font-weight="700">Improvement</text>
+<text x="300" y="160" text-anchor="middle" fill="#1f2d2b" font-size="12">lessons feed every step</text>
+<text x="40" y="284" fill="#7b5cc4" font-weight="700">Incident response (during and after)</text>
+<g fill="#f3effa" stroke="#7b5cc4" stroke-width="1.5"><rect x="40" y="212" width="160" height="52" rx="8"/><rect x="220" y="212" width="160" height="52" rx="8"/><rect x="400" y="212" width="160" height="52" rx="8"/></g>
+<g text-anchor="middle"><text x="120" y="234" fill="#7b5cc4" font-weight="700">Detect</text><text x="300" y="234" fill="#7b5cc4" font-weight="700">Respond</text><text x="480" y="234" fill="#7b5cc4" font-weight="700">Recover</text></g>
+<g text-anchor="middle" fill="#1f2d2b" font-size="12"><text x="120" y="254">notice and analyze</text><text x="300" y="254">contain, eradicate</text><text x="480" y="254">restore, get back</text></g>
+<g stroke="#5b6b67" stroke-width="1.5" marker-end="url(#a13)"><line x1="200" y1="238" x2="216" y2="238"/><line x1="380" y1="238" x2="396" y2="238"/></g>
 </svg>
-<figcaption>NIST SP 800-61-এর পরিচিত চার ধাপের চক্র। ২ আর ৩ নম্বর ধাপের মধ্যে বারবার আসা-যাওয়া হয়, আর শেষ ধাপের শিক্ষা আবার প্রস্তুতিতে ফিরে যায়।</figcaption>
+<figcaption>The model in NIST SP 800-61 Rev. 3, simplified. Govern, Identify and Protect prepare you. Detect, Respond and Recover are the response itself. Lessons learned from every step flow into Improvement and make every function stronger.</figcaption>
 </figure>
 
+<p>Many books, courses and exams still teach the older four-phase cycle from Revision 2 (2012). It's worth knowing both, because they describe the same work. Tonight's story follows the four familiar phases:</p>
 <table>
 <thead>
 <tr>
-<th>ধাপ</th>
-<th>প্রশ্ন</th>
-<th>আজ রাতে খালার দোকানে</th>
+<th>Older phase (Rev. 2)</th>
+<th>CSF 2.0 functions (Rev. 3)</th>
+<th>In the Rahman house tonight</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>১. প্রস্তুতি</strong> <em>(Preparation)</em></td>
-<td>বিপদ আসার আগে কী তৈরি রেখেছি?</td>
-<td>১১ অধ্যায়ের ৩-২-১ ব্যাকআপ, মিতুর ফোন নম্বর, লগইন সতর্কবার্তা</td>
+<td><strong>1. Preparation</strong></td>
+<td>Govern, Identify, Protect</td>
+<td>The 3-2-1 backup from Chapter 11, Sami's phone number, account alerts</td>
 </tr>
 <tr>
-<td><strong>২. শনাক্তকরণ ও বিশ্লেষণ</strong> <em>(Detection &amp; Analysis)</em></td>
-<td>কী হয়েছে, কখন, কীভাবে, কতটা ছড়িয়েছে?</td>
-<td>লাল পর্দা, লগ ঘেঁটে চোরের ঢোকার পথ খোঁজা</td>
+<td><strong>2. Detection &amp; Analysis</strong></td>
+<td>Detect</td>
+<td>The red screen, digging through logs to find how the attacker got in</td>
 </tr>
 <tr>
-<td><strong>৩. নিয়ন্ত্রণ, নির্মূল ও পুনরুদ্ধার</strong> <em>(Containment, Eradication &amp; Recovery)</em></td>
-<td>ছড়ানো থামাও, চোরকে বের করো, কাজ আবার চালু করো</td>
-<td>নেটওয়ার্ক থেকে আলাদা, ল্যাপটপ মুছে নতুন করে, ব্যাকআপ থেকে ফাইল</td>
+<td><strong>3. Containment, Eradication &amp; Recovery</strong></td>
+<td>Respond, Recover</td>
+<td>Cut off the network, wipe and rebuild the laptop, restore files from backup</td>
 </tr>
 <tr>
-<td><strong>৪. পরবর্তী কাজ</strong> <em>(Post-Incident Activity)</em></td>
-<td>কী শিখলাম, কী বদলাব?</td>
-<td>ঈদের পরে বসে রিপোর্ট লেখা</td>
+<td><strong>4. Post-Incident Activity</strong></td>
+<td>Improvement (part of Identify)</td>
+<td>A meeting after the holidays and a written report</td>
 </tr>
 </tbody>
 </table>
 <div class="box math">
-<p><span class="t">নতুন সংস্করণের খবর</span></p>
-<p>ওপরের চার ধাপ এসেছে SP 800-61-এর দ্বিতীয় সংশোধনী (Revision 2, ২০১২ সাল) থেকে, আর বেশির ভাগ বই ও কোর্সে এখনো এটাই শেখানো হয়। ২০২৫ সালের এপ্রিলে NIST তৃতীয় সংশোধনী (<strong>SP 800-61 Rev. 3</strong>) প্রকাশ করেছে, যেটা দ্বিতীয়টার জায়গা নিয়েছে। নতুনটায় ইনসিডেন্ট রেসপন্সকে NIST-এর বড় কাঠামো <strong>CSF 2.0</strong>-এর ছয়টা কাজের <em>(Function)</em> সঙ্গে মিলিয়ে দেখানো হয়েছে:</p>
-<table>
-<thead>
-<tr>
-<th>আগের ধাপ</th>
-<th>CSF 2.0-এর কোন কাজ</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>প্রস্তুতি</td>
-<td>Govern (পরিচালনা), Identify (চেনা), Protect (সুরক্ষা)</td>
-</tr>
-<tr>
-<td>শনাক্তকরণ ও বিশ্লেষণ</td>
-<td>Detect (ধরা)</td>
-</tr>
-<tr>
-<td>নিয়ন্ত্রণ, নির্মূল ও পুনরুদ্ধার</td>
-<td>Respond (সাড়া দেওয়া), Recover (ফিরিয়ে আনা)</td>
-</tr>
-<tr>
-<td>পরবর্তী কাজ</td>
-<td>Identify-এর ভেতরের Improvement (উন্নতি) অংশ</td>
-</tr>
-</tbody>
-</table>
-<p>মূল বার্তা: ইনসিডেন্ট রেসপন্স আলাদা কোনো জরুরি কাজ না, পুরো নিরাপত্তা ব্যবস্থাপনার অংশ। NIST নিজেও বলেছে, প্রতিষ্ঠান নিজের জন্য যে মডেল সবচেয়ে মানানসই সেটা ব্যবহার করতে পারে। মূল নথি পাবে <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">csrc.nist.gov</a>-এ।</p>
+<p><span class="t">Key idea: what changed in Revision 3</span></p>
+<p>Revision 3 replaced Revision 2. Its main message: incident response isn't a separate emergency activity, it's part of managing cybersecurity risk every day. Preparation (Govern, Identify, Protect) isn't "part of the response" but makes the response possible, and lessons learned don't wait until the end: they feed improvements at every step. NIST also says organizations should use whatever incident response model suits them best. The full document is at <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">csrc.nist.gov</a>.</p>
 </div>
-<h2 id="_2">প্রথম এক ঘণ্টা: যা করবে, যা করবে না</h2>
-<p>"কামাল তো পাওয়ার বাটন চাপতে চাইছিল," খালা বললেন। "তাতে কী ক্ষতি হতো?"</p>
-<p>"দুটো ক্ষতি," মিতু বলল। "এক, কম্পিউটার চালু থাকা অবস্থায় তার মেমোরিতে অনেক সূত্র থাকে: কোন প্রোগ্রাম চলছে, কার সঙ্গে সংযোগ, কখনো কখনো এনক্রিপশনের চাবির টুকরোও। বন্ধ করলে সব মুছে যায়। দুই, কিছু র‍্যানসমওয়্যার আধা-কাজ অবস্থায় বন্ধ হলে ফাইল আরও নষ্ট হতে পারে। তবে মনে রেখো, যদি নেটওয়ার্ক থেকে আলাদা করার কোনো উপায়ই না থাকে আর ম্যালওয়্যার অন্য যন্ত্রে ছড়াচ্ছে বলে মনে হয়, তখন বন্ধ করে দেওয়াই ভালো। ছড়ানো থামানো আগে।"</p>
+<h2 id="the-first-hour-what-to-do-what-not-to-do">The first hour: what to do, what not to do</h2>
+<p>"Ayaan wanted to hold the power button," Mom said. "What harm would that have done?"</p>
+<p>"Two kinds," Sami said. "First, while the computer is on, its memory holds a lot of clues: which programs are running, what they're connected to, sometimes even pieces of encryption keys. Turn it off and all of that is gone. Second, some ransomware damages files even more if it's cut off halfway through. But remember: if there's no way at all to disconnect it from the network and it looks like it's spreading to other devices, shutting it down is the better choice. Stopping the spread comes first."</p>
 <table>
 <thead>
 <tr>
-<th>করবে</th>
-<th>করবে না</th>
+<th>Do</th>
+<th>Don't</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>নেটওয়ার্ক থেকে আলাদা করো: তার খোলো, Wi-Fi বন্ধ</td>
-<td>পাওয়ার কেটে দিও না (আলাদা করা অসম্ভব হলে ভিন্ন কথা)</td>
+<td>Disconnect it from the network: unplug the cable, turn off Wi-Fi</td>
+<td>Don't pull the power (unless you can't disconnect it any other way)</td>
 </tr>
 <tr>
-<td>পর্দার ছবি তোলো, নোটের লেখা সংরক্ষণ করো</td>
-<td>নোট, অদ্ভুত ফাইল বা প্রোগ্রাম মুছে ফেলো না, ওগুলো প্রমাণ</td>
+<td>Photograph the screen, keep the ransom note</td>
+<td>Don't delete the note, strange files or programs: they're evidence</td>
 </tr>
 <tr>
-<td>সময় ধরে সব লিখে রাখো: কে কখন কী দেখল, কী করল</td>
-<td>মনে রাখব ভেবে লেখা বাদ দিও না</td>
+<td>Write down everything with times: who saw what, who did what</td>
+<td>Don't skip notes because you think you'll remember</td>
 </tr>
 <tr>
-<td>অন্য একটা পরিষ্কার যন্ত্র থেকে জরুরি পাসওয়ার্ড বদলাও</td>
-<td>আক্রান্ত ল্যাপটপে কোনো পাসওয়ার্ড টাইপ করো না</td>
+<td>Change important passwords from a different, clean device</td>
+<td>Don't type any password on the infected laptop</td>
 </tr>
 <tr>
-<td>ব্যাকআপ ড্রাইভ আলাদা আর নিরাপদে রাখো</td>
-<td>ব্যাকআপ ড্রাইভ আক্রান্ত যন্ত্রে লাগিও না, ওটাও এনক্রিপ্ট হয়ে যেতে পারে</td>
+<td>Keep the backup drive separate and safe</td>
+<td>Don't plug the backup drive into the infected machine, it can get encrypted too</td>
 </tr>
 <tr>
-<td>জানে এমন মানুষকে ডাকো</td>
-<td>আতঙ্কে মুক্তিপণ দিয়ে ফেলো না, বা চোরের সঙ্গে নিজে দর-কষাকষি শুরু করো না</td>
+<td>Call someone who knows what to do</td>
+<td>Don't pay in a panic, and don't start negotiating with the criminals yourself</td>
 </tr>
 </tbody>
 </table>
-<p>কামাল লজ্জা পেয়ে বলল, "আমি তো ব্যাকআপের ডিস্কটাই লাগাতে চাইছিলাম।"</p>
-<p>"তাহলে আমাদের শেষ ভরসাটাও যেত," মিতু হেসে কামালের পিঠ চাপড়াল। "ব্যাকআপ ড্রাইভ যে বাসায় খোলা অবস্থায় রাখা, এটাই আজ আমাদের বাঁচাবে।"</p>
-<h2 id="_3">শনাক্তকরণ ও বিশ্লেষণ: চোর ঢুকল কোন দরজা দিয়ে</h2>
-<p>মিতু ল্যাপটপের ভেতরের তথ্য ঘাঁটার আগে একটা কাজ করল, যেটা খালার কাছে প্রথমে অদ্ভুত লাগল। সে নিজের ব্যাগ থেকে একটা বাহ্যিক ডিস্ক বের করল। ল্যাপটপ চালু অবস্থাতেই প্রথমে মেমোরির একটা কপি নিল, তারপর Windows-এর ইভেন্ট লগের ফাইলগুলো নিজের ডিস্কে কপি করল, আর প্রতিটা কপির হ্যাশ হিসাব করে কাগজে লিখে রাখল। "আগে প্রমাণ বাঁচাই, তারপর তদন্ত। কপির ওপর কাজ করব, আসলটা যতটা সম্ভব অক্ষত থাকবে। পুরো ডিস্কের হুবহু কপি নেব কাল, ল্যাপটপ বন্ধ করে।" এই কাজগুলো কীভাবে আর কেন করা হয়, সেটা বিস্তারিত আছে <a href="t-10-forensics.html">শাখা: ডিজিটাল ফরেনসিক</a>-এ।</p>
-<p>তারপর প্রশ্নগুলো। বিশ্লেষণ মানে আসলে পাঁচটা প্রশ্নের উত্তর খোঁজা:</p>
+<p>Ayaan looked at his socks. "So restarting was a bad idea."</p>
+<p>"And plugging in the backup would have lost us our last lifeline," Sami said, and ruffled his hair. "That drive sitting unplugged in a drawer is what's going to save us tonight."</p>
+<h2 id="detection-and-analysis-which-door-did-they-use">Detection and analysis: which door did they use?</h2>
+<p>Before looking at anything on the laptop, Sami did something that seemed odd to Mom. She took an external drive out of her own bag. With the laptop still running, she first captured a copy of its memory, then copied the Windows event logs and the other log files she needed onto her drive, and calculated a hash of each copy and wrote it on paper. "Evidence first, investigation second. We'll work on copies and leave the original as untouched as possible. Tomorrow I'll turn it off and take an exact copy of the whole disk." How and why this is done is explained in the <a href="t-10-forensics.html">digital forensics deep dive</a>.</p>
+<p>Then came the questions. Analysis really means answering five:</p>
 <ol>
-<li><strong>কী হয়েছে?</strong> র‍্যানসমওয়্যার। ফাইলের নামের শেষে নতুন একটা এক্সটেনশন, খোলা যায় না।</li>
-<li><strong>কতটা ছড়িয়েছে?</strong> দোকানে কম্পিউটার একটাই। কিন্তু Gmail, Facebook, bKash, WordPress, কুরিয়ার পোর্টাল, এই ল্যাপটপ থেকে সবগুলোতে লগইন হতো। ওগুলোও ঝুঁকিতে।</li>
-<li><strong>কখন শুরু?</strong> এখনই বের করতে হবে।</li>
-<li><strong>ঢুকল কীভাবে?</strong> একই দরজা খোলা থাকলে আবার ঢুকবে।</li>
-<li><strong>তথ্য কি বেরিয়ে গেছে?</strong> নোট তো তাই দাবি করছে।</li>
+<li><strong>What happened?</strong> Ransomware. Every file has a new extension at the end of its name and won't open.</li>
+<li><strong>How far did it spread?</strong> The other devices at home look normal. But Mom's Gmail, her bank, her accounting software's online account and her clients' shared folders were all used from this laptop. They're at risk too.</li>
+<li><strong>When did it start?</strong> Need to find out now.</li>
+<li><strong>How did they get in?</strong> If the same door stays open, they'll come back.</li>
+<li><strong>Did data leave?</strong> The note claims it did.</li>
 </ol>
-<p>মিতু নিজের ল্যাপটপে Event Viewer খুলে লগের কপিটা চালাল (Event Viewer সংরক্ষিত লগ ফাইলও খুলতে পারে), ঠিক যেমনটা <a href="12-soc.html">অধ্যায় ১২</a>-এ দেখিয়েছিল। Security খাতায় <code>4625</code> ফিল্টার দিতেই তালিকা আর শেষ হয় না। গত দশ দিনে হাজার হাজার ব্যর্থ লগইন, প্রায় সবগুলো বিদেশি IP থেকে, অ্যাকাউন্টের নাম <code>administrator</code>, <code>admin</code>, <code>user</code>, <code>shop</code>... (সংখ্যাগুলো গল্পের।)</p>
-<p>"এ তো সেই অধ্যায়ের ছবি," শিউলি ফিসফিস করে বলল, "হাজারটা চাবি ঘোরানো।"</p>
-<p>তারপর একটা <code>4624</code>, তিন রাত আগে, রাত ১টা ১২ মিনিটে। অ্যাকাউন্ট <code>shop</code>, Logon Type <code>10</code>, মানে <strong>রিমোট ডেস্কটপ</strong> দিয়ে, বাইরের একটা IP থেকে।</p>
-<p>"রিমোট ডেস্কটপ? এটা আবার কে চালু করল?" খালা অবাক।</p>
-<p>কামাল মাথা নিচু করল। "দুই বছর আগে ল্যাপটপ স্লো হলে যে দোকানে সারাতে দিয়েছিলাম, সেই ভাই বলেছিল দূর থেকে ঠিক করে দেবে। একটা কী যেন চালু করে রাউটারে কী সব বসিয়েছিল। অ্যাকাউন্টের নাম <code>shop</code>, পাসওয়ার্ড <code>shop1234</code>।"</p>
-<p>মিতু রাউটারের পাতা খুলল। <a href="05-network.html">অধ্যায় ৫</a>-এ তারা অ্যাডমিন পাসওয়ার্ড বদলেছিল, রিমোট অ্যাডমিন বন্ধ করেছিল। কিন্তু "পোর্ট ফরওয়ার্ডিং" নামের পাতাটা কেউ খোলেনি। সেখানে একটা পুরোনো নিয়ম বসে আছে: বাইরে থেকে পোর্ট <code>3389</code> (রিমোট ডেস্কটপের পোর্ট) এ যা আসবে, সরাসরি ল্যাপটপে পাঠাও। অর্থাৎ দুই বছর ধরে দোকানের ল্যাপটপের একটা দরজা পুরো ইন্টারনেটের দিকে খোলা ছিল, আর সেই দরজার তালা ছিল <code>shop1234</code>।</p>
+<p>On her own laptop, Sami opened the copied logs. The System log and Microsoft Defender's log told part of the story. But the biggest clue was in a log file Mom didn't know existed: the log of a <strong>remote-access program</strong>.</p>
+<p>"Remote access? Who installed that?" Mom asked.</p>
+<p>Then she remembered. "Three years ago, when the laptop was new, a technician from a computer repair shop set up my printer and my accounting software. He said he'd install a little program so he could 'fix things from his shop' if I ever had a problem." She went pale. "He set an unattended password. I think it was <code>help1234</code>. I never used it again. I forgot it was even there."</p>
+<p>Sami nodded slowly. Just three weeks earlier, at the bank, she had hunted for exactly this kind of forgotten door on thousands of laptops. She had never checked her own aunt's.</p>
+<p>The program's log showed it all. For ten days, connection attempts with wrong passwords had come from IP addresses all over the world. Then, three nights ago at 1:12 in the morning, one attempt with the right password succeeded. The program was set to accept connections without anyone at the keyboard clicking "allow". Because it connected out to its vendor's relay servers, it didn't need any special router setting. That's why nothing at home looked unusual.</p>
 <div class="box think">
-<p><span class="t">নিজে ভাবো</span></p>
-<p>ব্যর্থ লগইনগুলোর বেশির ভাগে Logon Type <code>3</code> দেখা গেল, অথচ সফল লগইনটায় <code>10</code>। দুটোই কি রিমোট ডেস্কটপের চেষ্টা হতে পারে?</p>
+<p><span class="t">Think it through</span></p>
+<p>In <a href="02-password.html">Chapter 2</a> Mom changed all her passwords, and in <a href="08-device.html">Chapter 8</a> her laptop got updated and every family member got their own account. Why didn't that close this door?</p>
 <details>
-<summary>উত্তর দেখো</summary>
-<p>হতে পারে। রিমোট ডেস্কটপে <strong>NLA</strong> <em>(Network Level Authentication)</em> চালু থাকলে পুরো ডেস্কটপ খোলার আগেই নেটওয়ার্ক স্তরে পরিচয় যাচাই হয়, তাই ব্যর্থ চেষ্টাগুলো প্রায়ই টাইপ <code>3</code> হিসেবে লেখা হয়। সফল হয়ে আসল ডেস্কটপ সেশন খুললে টাইপ <code>10</code> দেখা যায়। শিক্ষা: শুধু একটা ঘর দেখে সিদ্ধান্ত নিও না, উৎসের IP, সময় আর আশপাশের ঘটনা মিলিয়ে গল্পটা দাঁড় করাও।</p>
+<summary>Show answer</summary>
+<p>Because the remote-access program had its own separate password and ran as its own service. Changing Mom's Windows, Gmail or bank passwords didn't touch it, and Windows updates don't remove other companies' programs. What would have found it is an <strong>inventory</strong>: a list of what software is installed and why, reviewed regularly. Remember the last row of the monitoring list in Chapter 12: "review installed apps, starting in January". The attacker came first.</p>
 </details>
 </div>
-<p>আরও খোঁজার পর একটা ছবি দাঁড়াল। মিতু সেটা একটা <strong>টাইমলাইন</strong> হিসেবে লিখল, ঘটনার সময় ধরে সাজানো তালিকা:</p>
+<p>Sami put the clues in order as a <strong>timeline</strong>, a list of events sorted by time:</p>
 <table>
 <thead>
 <tr>
-<th>কখন (গল্পের সময়)</th>
-<th>কী ঘটেছে</th>
-<th>কোথা থেকে জানা</th>
+<th>When (story time)</th>
+<th>What happened</th>
+<th>Where we learned it</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>১০ দিন আগে থেকে</td>
-<td>বিদেশি IP থেকে হাজার হাজার ব্যর্থ লগইন</td>
-<td>Security লগ, <code>4625</code></td>
+<td>From 10 days ago</td>
+<td>Thousands of failed connection attempts from foreign IPs</td>
+<td>Remote-access program's log</td>
 </tr>
 <tr>
-<td>৩ রাত আগে, ১:১২</td>
-<td><code>shop</code> অ্যাকাউন্টে রিমোট ডেস্কটপে সফল লগইন</td>
-<td>Security লগ, <code>4624</code>, টাইপ <code>10</code></td>
+<td>3 nights ago, 1:12 AM</td>
+<td>Successful unattended session, from <code>203.0.113.77</code></td>
+<td>Remote-access program's log</td>
 </tr>
 <tr>
-<td>৩ রাত আগে, ১:৩০</td>
-<td>Windows Security-র সুরক্ষা বন্ধ করা হয়</td>
-<td>Windows Security-র ইতিহাস</td>
+<td>3 nights ago, 1:30 AM</td>
+<td>Microsoft Defender real-time protection turned off</td>
+<td>Defender's own event log</td>
 </tr>
 <tr>
-<td>৩ রাত আগে, ১:৪০</td>
-<td>নতুন একটা সার্ভিস ইনস্টল</td>
-<td>System লগ, <code>7045</code></td>
+<td>3 nights ago, 1:40 AM</td>
+<td>A new service installed</td>
+<td>System log, Event ID <code>7045</code></td>
 </tr>
 <tr>
-<td>গত রাত</td>
-<td>কিছু ফোল্ডার একটা আর্কাইভে প্যাক করার চিহ্ন</td>
-<td>ডিস্কের অস্থায়ী ফাইল</td>
+<td>Last night</td>
+<td>Client folders packed into an archive and a large upload</td>
+<td>Leftover temporary files, router traffic graph</td>
 </tr>
 <tr>
-<td>আজ রাত ৯:২০</td>
-<td>ফাইল এনক্রিপশন শুরু, Windows-এর পুরোনো ফাইল ফেরানোর কপিগুলো মুছে ফেলা</td>
-<td>ফাইলের পরিবর্তনের সময়, লাল পর্দা</td>
+<td>Tonight, 9:20 PM</td>
+<td>Encryption starts, Windows' own file-recovery copies deleted</td>
+<td>File change times, the red screen</td>
 </tr>
 <tr>
-<td>আজ রাত ৯:৩০</td>
-<td>খালা লাল পর্দা দেখলেন</td>
-<td>শিউলির লেখা নোট</td>
+<td>Tonight, 9:30 PM</td>
+<td>Mom sees the red screen</td>
+<td>Maya's handwritten note</td>
 </tr>
 </tbody>
 </table>
 <figure>
-<svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
+<svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, system-ui, sans-serif" font-size="13">
 <line x1="30" y1="100" x2="575" y2="100" stroke="#1f2d2b" stroke-width="2"/>
 <rect x="30" y="92" width="170" height="16" fill="#fff6e8" stroke="#c0561f"/>
-<text x="115" y="80" text-anchor="middle" fill="#c0561f">ব্যর্থ লগইনের ঝড়</text>
-<text x="115" y="130" text-anchor="middle" fill="#5b6b67" font-size="12">১০ দিন</text>
+<text x="115" y="80" text-anchor="middle" fill="#c0561f">Password guessing</text>
+<text x="115" y="130" text-anchor="middle" fill="#5b6b67" font-size="12">10 days</text>
 <circle cx="230" cy="100" r="9" fill="#c0561f"/>
-<text x="230" y="60" text-anchor="middle" fill="#1f2d2b">চোর ঢুকল</text>
-<text x="230" y="130" text-anchor="middle" fill="#5b6b67" font-size="12">৩ রাত আগে</text>
+<text x="230" y="60" text-anchor="middle" fill="#1f2d2b">Attacker gets in</text>
+<text x="230" y="130" text-anchor="middle" fill="#5b6b67" font-size="12">3 nights ago</text>
 <rect x="250" y="92" width="200" height="16" fill="#f3effa" stroke="#7b5cc4"/>
-<text x="350" y="84" text-anchor="middle" fill="#7b5cc4">ভেতরে ঘোরাঘুরি, তথ্য প্যাক</text>
-<text x="350" y="130" text-anchor="middle" fill="#5b6b67" font-size="12">কেউ টের পায়নি</text>
+<text x="350" y="84" text-anchor="middle" fill="#7b5cc4">Look around, pack data</text>
+<text x="350" y="130" text-anchor="middle" fill="#5b6b67" font-size="12">nobody noticed</text>
 <circle cx="490" cy="100" r="10" fill="#c0561f"/>
-<text x="490" y="60" text-anchor="middle" fill="#c0561f" font-weight="700">এনক্রিপশন</text>
-<text x="490" y="130" text-anchor="middle" fill="#5b6b67" font-size="12">আজ রাত</text>
+<text x="490" y="60" text-anchor="middle" fill="#c0561f" font-weight="700">Encryption</text>
+<text x="490" y="130" text-anchor="middle" fill="#5b6b67" font-size="12">tonight</text>
 <path d="M230 150 L490 150" stroke="#2e8b57" stroke-width="2" fill="none"/>
 <path d="M230 144 L230 156 M490 144 L490 156" stroke="#2e8b57" stroke-width="2"/>
-<text x="360" y="175" text-anchor="middle" fill="#2e8b57">এই সময়ে লগইন সতর্কবার্তা থাকলে আগেই ধরা যেত</text>
+<text x="360" y="175" text-anchor="middle" fill="#2e8b57">With login alerts, this window was the chance to catch it</text>
 </svg>
-<figcaption>খালার দোকানের ঘটনার টাইমলাইন। লাল পর্দা আসলে শেষ ধাপ, চোর ঢুকেছিল তিন রাত আগে।</figcaption>
+<figcaption>The timeline of the attack on Mom's laptop. The red screen was the last step. The attacker had been inside for three nights.</figcaption>
 </figure>
 
-<p>"এই সবুজ দাগটা দেখো খালা," মিতু বলল। "তিন দিন চোর ভেতরে ছিল। ল্যাপটপের লগইন কেউ দেখছিল না। র‍্যানসমওয়্যারের গল্পে এটা খুব সাধারণ: আক্রমণকারী আগে ঢোকে, চুপচাপ ঘোরে, পাহারা অকেজো করে, তথ্য সরায়, আর শেষে তালা মারে। <a href="12-soc.html">অধ্যায় ১২</a>-এর ATT&amp;CK ছকে মিলিয়ে দেখো: Initial Access, Defense Impairment, Persistence, Collection, Exfiltration, Impact।"</p>
-<h3 id="_4">তথ্য কি সত্যিই চুরি হয়েছে?</h3>
-<p>ল্যাপটপে একটা ফাইল ছিল, কুরিয়ারে পাঠানোর জন্য বানানো খদ্দেরদের নাম, ফোন নম্বর আর ঠিকানার তালিকা। আর একটা চিহ্ন পাওয়া গেছে যে কিছু ফোল্ডার প্যাক করা হয়েছিল। কতটুকু বাইরে গেছে, নিশ্চিত বলার উপায় নেই। এই কৌশলের নাম <strong>ডাবল এক্সটরশন</strong> <em>(Double Extortion)</em>: ফাইলে তালা মেরে টাকা চাওয়া, সঙ্গে চুরি করা তথ্য ফাঁস করার হুমকি।</p>
-<p>"নিশ্চিত না হলে কী ধরে নেব?" খালা জিজ্ঞেস করলেন।</p>
-<p>"খারাপটাই ধরে নেব," মিতু বলল। "মানে খদ্দেরদের জানাব, আর প্রতারণার ফোন থেকে সাবধান করব। সেটা একটু পরে।"</p>
-<h2 id="_5">মুক্তিপণ দেবে?</h2>
-<p>রাত এগারোটা। খালা ঘড়ির দিকে তাকালেন। "সত্যি করে বলো মিতু, টাকাটা দিয়ে দিলে কি ঝামেলা মিটে যায় না? ঈদের বাজার, ব্যবসা বন্ধ থাকলে তো আরও বেশি লোকসান।"</p>
-<p>মিতু খালার হাত ধরল। "এটা তোমার প্রশ্ন করার অধিকার আছে, আর বড় বড় প্রতিষ্ঠানও এই প্রশ্নে আটকে যায়। কিন্তু দেখো কেন প্রায় সব নিরাপত্তা সংস্থা মুক্তিপণ না দিতে উৎসাহ দেয়:"</p>
+<p>"Look at the green line," Sami said. "For three days the attacker was inside, and nobody was watching. This is very typical of ransomware: they get in, quietly look around, switch off the defenses, take data and only then lock everything. Map it to the ATT&amp;CK grid from <a href="12-soc.html">Chapter 12</a>: Initial Access, Defense Impairment, Persistence, Collection, Exfiltration, Impact."</p>
+<h3 id="was-data-really-stolen">Was data really stolen?</h3>
+<p>The laptop held client folders: payroll spreadsheets with employees' names, addresses and Social Security numbers, bank account details for ACH payments, tax documents. There were signs that folders had been packed up and uploaded. How much left the house, nobody could say for sure. This tactic is called <strong>double extortion</strong>: lock the files and demand money, and also threaten to publish the stolen data.</p>
+<p>"If we can't be sure, what do we assume?" Mom asked.</p>
+<p>"The worst, until we can show otherwise," Sami said. "That means telling your clients and warning them about fraud. We'll get to that."</p>
+<h2 id="pay-the-ransom">Pay the ransom?</h2>
+<p>It was almost 11. Mom looked at the countdown photo on Maya's phone. "Be honest with me, Sami. If I just pay, doesn't this all go away? Payroll is in two days. If I can't work, I lose clients."</p>
+<p>Sami held her hand. "You have every right to ask that. Big companies get stuck on the same question. But here is why the FBI and most security agencies tell people not to pay:"</p>
 <ul>
-<li><strong>কোনো নিশ্চয়তা নেই।</strong> আমেরিকার সাইবার নিরাপত্তা সংস্থা CISA-র ভাষায়, কেউ কেউ ফাইল ফেরত পেতে টাকা দেয়, কিন্তু দিলেই যে ফাইল ফেরত পাবে তার কোনো নিশ্চয়তা নেই। চোরের দেওয়া চাবি কাজ না-ও করতে পারে, বা অর্ধেক ফাইল নষ্ট থাকতে পারে।</li>
-<li><strong>চুরি করা তথ্য ফেরত আসে না।</strong> টাকা দিলেও চোর কপিটা রেখে দিতে পারে, পরে আবার চাইতে পারে।</li>
-<li><strong>একবার দিলে আবার আসে।</strong> যে জানে তুমি টাকা দাও, সে বা তার মতো অন্যরা আবার আসতে পারে।</li>
-<li><strong>অপরাধকে টাকা জোগানো।</strong> প্রতিটা মুক্তিপণ পরের আক্রমণের পুঁজি।</li>
-<li><strong>আইনি জটিলতা।</strong> কোথাও কোথাও নির্দিষ্ট অপরাধী গোষ্ঠীকে টাকা দেওয়া নিজেই আইনি ঝামেলা ডেকে আনতে পারে।</li>
+<li><strong>No guarantee.</strong> The FBI says plainly that it does not support paying a ransom, and that paying may not get your data back. The criminals' "key" may not work, or half the files may stay broken.</li>
+<li><strong>Stolen data doesn't come back.</strong> Even if you pay, they can keep a copy and come back for more later.</li>
+<li><strong>Payers get targeted again.</strong> Anyone who knows you pay, they or others like them, may return.</li>
+<li><strong>It funds the next attack.</strong> Every ransom pays for more crime.</li>
+<li><strong>Legal risk.</strong> In 2021 the US Treasury's Office of Foreign Assets Control (OFAC) issued an advisory warning that paying a ransom to a person or group under US sanctions can break the law, even if the payer didn't know who was on the other end. The advisory says the US government strongly discourages paying, and that reporting the attack to law enforcement quickly and cooperating counts in a victim's favor.</li>
 </ul>
-<p>খালা অনেকক্ষণ চুপ করে থাকলেন। তারপর বললেন, "পাড়ার মাস্তানকে একবার চাঁদা দিলে পরের মাসে আবার আসে। এ তো সেই একই জিনিস।"</p>
+<p>Mom was quiet for a long time. Then she said, "It's like a bill that never stops coming. Pay it once, and next month it's back, bigger."</p>
 <div class="box warn">
-<p><span class="t">সাবধান: "আমরা ফাইল উদ্ধার করে দিই" ফাঁদ</span></p>
-<p>র‍্যানসমওয়্যারের পর অনেকে ইন্টারনেটে "ফাইল রিকভারি সার্ভিস" খোঁজে। এদের কেউ কেউ আসলে গোপনে চোরকেই মুক্তিপণ দেয় আর নিজেরা বাড়তি টাকা রাখে, কেউ সরাসরি প্রতারক। কিছু পুরোনো বা দুর্বল র‍্যানসমওয়্যারের চাবি নিরাপত্তা গবেষকেরা ভেঙে ফেলেছেন, আর ইউরোপের পুলিশ সংস্থা Europol আর বিভিন্ন নিরাপত্তা কোম্পানির যৌথ উদ্যোগ <strong>No More Ransom</strong> বিনা মূল্যে এমন চাবি-খোলার টুল দেয়। তবু সবচেয়ে নির্ভরযোগ্য উদ্ধার একটাই: <strong>পরীক্ষা করা ব্যাকআপ।</strong></p>
+<p><span class="t">Careful: the "we'll recover your files" trap</span></p>
+<p>After ransomware, many people search online for "file recovery services". Some of these secretly pay the criminals and add their own fee on top, and some are scams. Security researchers have cracked the keys of some older or weaker ransomware, and <strong>No More Ransom</strong>, a project run by Europol, police agencies and security companies, offers free decryption tools for those. But the most reliable recovery is still one thing: <strong>a tested backup.</strong></p>
 </div>
-<h2 id="_6">নিয়ন্ত্রণ: আগুন যেন না ছড়ায়</h2>
-<p>প্রথম কাজ, ক্ষতি যেন আর না বাড়ে। একে বলে <strong>নিয়ন্ত্রণ</strong> <em>(Containment)</em>।</p>
+<h2 id="containment-stop-the-fire-from-spreading">Containment: stop the fire from spreading</h2>
+<p>First job: make sure the damage doesn't grow. That's <strong>containment</strong>.</p>
 <ol>
-<li><strong>ল্যাপটপ আলাদা।</strong> আগেই করা হয়েছে।</li>
-<li><strong>খোলা দরজা বন্ধ।</strong> মিতু রাউটারের সেই পুরোনো পোর্ট ফরওয়ার্ডিং নিয়ম মুছে দিল, আর রাউটারের বাকি সব নিয়মও একবার দেখে নিল।</li>
-<li><strong>চাবি বদল, পরিষ্কার যন্ত্র থেকে।</strong> ল্যাপটপে যত অ্যাকাউন্টে লগইন ছিল, সব পাসওয়ার্ড বদলানো হলো খালার ফোন আর মিতুর ল্যাপটপ থেকে: Gmail, Facebook, WordPress অ্যাডমিন, কুরিয়ার পোর্টাল। প্রতিটায় "সব ডিভাইস থেকে লগ আউট" চাপা হলো, যাতে চুরি যাওয়া সেশন কুকি অকেজো হয় (<a href="09-malware.html">অধ্যায় ৯</a>-এর শিক্ষা)। MFA ঠিকমতো চালু আছে কিনা আবার দেখা হলো।</li>
-<li><strong>টাকার পথ পাহারা।</strong> bKash মার্চেন্ট অ্যাকাউন্টের লেনদেন দেখে নিলেন খালা, অস্বাভাবিক কিছু নেই। পিন কখনো ল্যাপটপে লেখা হয়নি, তবু সতর্ক থাকার সিদ্ধান্ত হলো।</li>
-<li><strong>Google Sheet দেখা।</strong> অর্ডারের খাতা ক্লাউডে, ল্যাপটপে না। সংস্করণের ইতিহাস <em>(Version History)</em> খুলে দেখা গেল গত তিন দিনে অচেনা কেউ কিছু বদলায়নি।</li>
+<li><strong>Isolate the laptop.</strong> Already done.</li>
+<li><strong>Close the door.</strong> The laptop stayed offline, so the remote-access program could no longer reach the attacker. Sami also checked the router's settings and the list of connected devices. Nothing else unusual.</li>
+<li><strong>Change the keys, from clean devices.</strong> Every account used on that laptop got a new password from Mom's phone and Sami's laptop: Gmail, the bank, the accounting software, the clients' shared folders. For each one they chose "sign out of all devices", so any stolen session cookies stopped working (the lesson from <a href="09-malware.html">Chapter 9</a>). They checked MFA was still on, and that Gmail had no new forwarding rules (the trick from Chapter 12).</li>
+<li><strong>Watch the money.</strong> Mom called her bank using the number on the back of her debit card, not any number from an email. They reviewed recent Zelle and ACH payments together. Nothing unusual. She added alerts for every outgoing payment.</li>
+<li><strong>Check the cloud.</strong> The online accounting software's activity log and user list showed no strange logins or new users in the last three days.</li>
 </ol>
-<h2 id="_7">নির্মূল: চোরকে পুরোপুরি বের করা</h2>
-<p>"ল্যাপটপটা অ্যান্টিভাইরাস দিয়ে পরিষ্কার করে নিলে হয় না?" শিউলি জিজ্ঞেস করল।</p>
-<p>"না," মিতু দৃঢ়ভাবে বলল। "চোর তিন দিন ভেতরে ছিল, নিজের সার্ভিস বসিয়েছে, পাহারা বন্ধ করেছে। কোথায় কী লুকিয়ে রেখে গেছে, শতভাগ নিশ্চিত হওয়ার উপায় নেই। যে ঘরে চোর তিন দিন ছিল, সেখানে শুধু ঝাড়ু দিলে হয় না, তালা-চাবি সব বদলাতে হয়।"</p>
-<p><strong>নির্মূল</strong> <em>(Eradication)</em> মানে:</p>
+<h2 id="eradication-get-the-attacker-all-the-way-out">Eradication: get the attacker all the way out</h2>
+<p>"Can't we just run antivirus on the laptop?" Maya asked.</p>
+<p>"No," Sami said firmly. "The attacker was inside for three days, installed their own service and turned off protection. We can't be one hundred percent sure where else they left something behind. If a burglar lived in your house for three days, you don't just sweep. You change every lock."</p>
+<p><strong>Eradication</strong> here meant:</p>
 <ul>
-<li>প্রমাণের কপি নেওয়া শেষ হওয়ার পর পুরো ডিস্ক মুছে Microsoft-এর অফিসিয়াল মাধ্যম থেকে Windows নতুন করে ইনস্টল।</li>
-<li>সব আপডেট দিয়ে তারপরই নেটওয়ার্কে তোলা।</li>
-<li>রিমোট ডেস্কটপ বন্ধ। দরকার হলে ভবিষ্যতে শুধু নিরাপদ, MFA-যুক্ত পদ্ধতিতে, কখনো সরাসরি ইন্টারনেটে খোলা রেখে না।</li>
-<li><code>shop</code> অ্যাকাউন্ট আর নেই। প্রত্যেকের আলাদা সাধারণ <em>(Standard)</em> অ্যাকাউন্ট, একটা আলাদা অ্যাডমিন অ্যাকাউন্ট যেটা রোজকার কাজে ব্যবহার হবে না (<a href="08-device.html">অধ্যায় ৮</a>)।</li>
-<li>বারবার ভুল পাসওয়ার্ডে অ্যাকাউন্ট কিছুক্ষণের জন্য আটকে যাওয়ার নিয়ম <em>(Account Lockout)</em> চালু।</li>
+<li>Once the evidence copies were finished, wipe the whole disk and reinstall a supported version of Windows from Microsoft's official installer.</li>
+<li>Install all updates before connecting to the network.</li>
+<li>No remote-access program left behind. If Mom ever needs remote help again, she will start a one-time session herself, approve it while watching the screen and end it afterwards. Never unattended access.</li>
+<li>Everyone keeps their own standard account, with a separate admin account that isn't used for daily work (<a href="08-device.html">Chapter 8</a>).</li>
+<li>Microsoft Defender stays on with <strong>Tamper Protection</strong>, which makes it harder for malware to switch off.</li>
+<li>An account lockout rule: too many wrong passwords and the account locks for a while.</li>
 </ul>
-<h2 id="-">পুনরুদ্ধার: ৩-২-১ ব্যাকআপের পরীক্ষা</h2>
-<p>এবার আসল পরীক্ষা। <a href="11-cloud.html">অধ্যায় ১১</a>-এ মিতু যে ৩-২-১ ব্যাকআপ সাজিয়ে দিয়েছিল, তার দুটো কপি এখন হাতে:</p>
+<h2 id="recovery-the-3-2-1-backup-gets-its-real-test">Recovery: the 3-2-1 backup gets its real test</h2>
+<p>Now came the real exam. In <a href="11-cloud.html">Chapter 11</a> Sami had set up a 3-2-1 backup for Mom's laptop. Two copies were now in their hands:</p>
 <table>
 <thead>
 <tr>
-<th>কপি</th>
-<th>কোথায়</th>
-<th>অবস্থা</th>
+<th>Copy</th>
+<th>Where</th>
+<th>State</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>ল্যাপটপের মূল ফাইল</td>
-<td>ল্যাপটপ</td>
-<td>এনক্রিপ্টেড, অকেজো</td>
+<td>Original files</td>
+<td>The laptop</td>
+<td>Encrypted, useless</td>
 </tr>
 <tr>
-<td>বাহ্যিক ড্রাইভ</td>
-<td>খালার বাসার আলমারিতে, সংযোগ খোলা অবস্থায়</td>
-<td>গত শনিবারের কপি, অক্ষত</td>
+<td>External drive</td>
+<td>Mom's desk drawer, unplugged</td>
+<td>Last Saturday's copy, untouched</td>
 </tr>
 <tr>
-<td>ক্লাউড ব্যাকআপ</td>
-<td>ক্লাউড সেবায়, সংস্করণ রাখা চালু</td>
-<td>প্রতিদিনের কপি, কিন্তু আজকের এনক্রিপ্টেড ফাইলও সেখানে সিঙ্ক হতে শুরু করেছিল</td>
+<td>Cloud backup</td>
+<td>A cloud backup service, with version history kept</td>
+<td>Daily copies, but tonight's encrypted files had started syncing up</td>
 </tr>
 </tbody>
 </table>
-<p>শেষ সারিটা দেখে খালার মুখ শুকিয়ে গেল। মিতু হাসল। "এই জন্যই <strong>সংস্করণ রাখা</strong> <em>(Versioning)</em> চালু করেছিলাম। নতুন এনক্রিপ্টেড ফাইল এলেও পুরোনো সংস্করণগুলো মুছে যায়নি। আমরা আজ রাত ৯টা ২০-এর আগের সংস্করণ বেছে নেব।"</p>
+<p>Mom's face fell when she saw the last row. Sami smiled. "That's exactly why I turned on <strong>version history</strong>. When the encrypted files arrived, the older versions weren't deleted. We'll pick the versions from before 9:20 tonight."</p>
 <blockquote>
-<p>ক্লাউডে শুধু সিঙ্ক করা ব্যাকআপ না। সিঙ্ক মানে আয়না: ল্যাপটপে যা হয়, ক্লাউডেও তাই হয়, এনক্রিপশনও। সংস্করণ রাখা থাকলে তবেই পুরোনো চেহারায় ফেরা যায়। আর সংযোগ খোলা বাহ্যিক ড্রাইভ হলো শেষ দুর্গ, যেখানে চোরের হাত পৌঁছায় না।</p>
+<p>A sync is not a backup. A sync is a mirror: whatever happens on the laptop happens in the cloud too, encryption included. Only with version history can you go back to the old copy. And an unplugged drive is your last fortress, where the attacker can't reach.</p>
 </blockquote>
-<p>পুনরুদ্ধারের কয়েকটা নিয়ম মিতু মেনে চলল:</p>
+<p>Sami followed a few rules for the restore:</p>
 <ul>
-<li><strong>আগে যন্ত্র পরিষ্কার, তারপর ফাইল।</strong> নোংরা ল্যাপটপে ব্যাকআপ ফেরালে সেটাও নষ্ট হবে।</li>
-<li><strong>সঠিক সময়ের কপি।</strong> নথি আর ছবির জন্য এনক্রিপশনের আগের শেষ সংস্করণ। কিন্তু কোনো প্রোগ্রাম বা ইনস্টলার ফেরানো হলে চোর ঢোকার আগের (তিন রাত আগের আগের) কপি, কারণ মাঝের সময়ে চোর কিছু বদলে রাখতে পারে।</li>
-<li><strong>ফেরানো ফাইল স্ক্যান আর খুলে দেখা।</strong> কয়েকটা ইনভয়েস খুলে মিলিয়ে দেখা হলো সব ঠিক আছে।</li>
-<li><strong>জরুরি কাজ আগে।</strong> ঈদের ডেলিভারির ইনভয়েস আর কুরিয়ারের তালিকা আগে, ব্যানারের ডিজাইন পরে।</li>
+<li><strong>Clean machine first, then files.</strong> Restoring onto a dirty laptop would infect the backup too. Tonight, she restored onto a spare laptop she had brought, freshly set up.</li>
+<li><strong>The right point in time.</strong> For documents and spreadsheets, the last version before the encryption. But for any program or installer, a copy from before the break-in three nights ago, because the attacker could have changed things in between.</li>
+<li><strong>Scan and spot-check.</strong> They opened several payroll spreadsheets and invoices and compared totals with the paper records.</li>
+<li><strong>Most important first.</strong> Payroll files for January 2nd first, last year's archive later.</li>
 </ul>
-<p>রাত তিনটায় মিতুর ল্যাপটপে ক্লাউড থেকে ইনভয়েসগুলো নামল। Google Sheet আর কুরিয়ার পোর্টাল তো ক্লাউডেই। ঈদের সকালে কামাল ডেলিভারিতে বেরিয়ে গেল, কোনো অর্ডার দেরি হলো না। দোকানের ল্যাপটপ নতুন করে সাজাতে আরও দুদিন লাগল।</p>
-<p>খালা ফজরের আজানের সময় বললেন, "যেদিন তুই বাসার আলমারিতে ওই ড্রাইভ রেখে গেলি, আমি ভেবেছিলাম মেয়েটা বাড়াবাড়ি করছে।"</p>
-<h2 id="_8">খদ্দেরদের জানানো</h2>
-<p>ঈদের দুপুরে খালা আর শিউলি বসলেন খদ্দেরদের কী বলবেন তা নিয়ে। মিতু তিনটা নিয়ম দিল: <strong>সত্য বলো, সংক্ষেপে বলো, আর কী করতে হবে তা বলো।</strong> যা জানো না, তা নিশ্চিত বলে দাবি কোরো না।</p>
+<p>At 2:40 in the morning on New Year's Day, the payroll files opened on the spare laptop. On January 2nd, all three clients' employees got paid on time. Rebuilding Mom's own laptop took two more days.</p>
+<p>Around dawn Mom said quietly, "When you put that drive in my drawer and told me to unplug it every Saturday, I thought you were overdoing it."</p>
+<h2 id="telling-clients-and-what-the-law-may-require">Telling clients, and what the law may require</h2>
+<p>On January 1st, after a few hours of sleep, Mom and Sami sat down to work out what to tell her clients. Sami gave three rules: <strong>tell the truth, keep it short, and say what people should do.</strong> Don't claim to know what you don't know.</p>
+<p>Mom also needed to know what the law requires. Every US state has its own data breach notification law. In Ohio, where Mom works, the law (Ohio Revised Code 1349.19) generally covers a person's name combined with a Social Security number, a driver's license or state ID number, or an account or card number together with the code or password that unlocks it. When such data is accessed and taken in a way that creates a material risk of identity theft or fraud, affected Ohio residents must be told as quickly as possible and no later than 45 days after discovery. Data that was properly encrypted is treated differently. And someone who holds data <strong>for another business</strong>, like a bookkeeper holding clients' payroll records, must tell that business promptly, which is exactly Mom's situation. Some of her clients' employees might live in other states, with their own laws.</p>
+<p>"This is not legal advice," Sami said. "Laws change and details matter. Your clients may have their own duties too. Call a lawyer who handles data breaches." The details of US privacy and breach law come in <a href="14-risk-law.html">Chapter 14</a>.</p>
 <div class="box math">
-<p><span class="t">নমুনা বার্তা</span></p>
-<p>"প্রিয় খদ্দের, নাজমার শাড়িঘরের পক্ষ থেকে ঈদ মোবারক। গত রাতে আমাদের দোকানের একটা কম্পিউটারে সাইবার আক্রমণ হয়েছে। আপনার অর্ডার আর ডেলিভারি ঠিকঠাক চলছে। তবে ওই কম্পিউটারে কিছু খদ্দেরের নাম, ফোন নম্বর আর ঠিকানা ছিল, যা আক্রমণকারী হাতে পেয়ে থাকতে পারে। আমরা কোনো টাকা-পয়সা, bKash পিন বা কার্ডের তথ্য কম্পিউটারে রাখি না।</p>
-<p>সাবধান থাকুন: আমাদের নাম করে কেউ ফোন করে 'অ্যাডভান্স পেমেন্ট', OTP বা পিন চাইলে দেবেন না। সন্দেহ হলে আমাদের Facebook পেজে সরাসরি মেসেজ দিয়ে যাচাই করুন। আমরা কম্পিউটার নতুন করে সাজিয়েছি আর নিরাপত্তা বাড়িয়েছি। অসুবিধার জন্য দুঃখিত।"</p>
+<p><span class="t">Sample message to a client</span></p>
+<p>"Hi Dana, I'm writing to let you know about a security incident. On the night of December 31, my work laptop was hit by ransomware. Your payroll for January 2 is not affected and will run on time. However, the laptop held your payroll files, which include employees' names, addresses, Social Security numbers and bank account details for direct deposit, and the attackers may have copied them.</p>
+<p>What I've done: I disconnected the laptop, restored your files from a secure backup, rebuilt the computer, changed all passwords and reported the attack to the FBI. What I recommend: please let your employees know, and suggest they watch their bank accounts and consider a credit freeze. Be careful with anyone who calls or emails in my name asking to change bank details: always call me at the number you already have. I'm sorry for the trouble, and I'm happy to answer any questions. Nasreen"</p>
 </div>
-<p>ভেতরের যোগাযোগের নিয়মও ঠিক হলো: বাইরে কে কথা বলবে (খালা নিজে), আর ঘটনার সময় দলের আলোচনা হবে ফোনে, আক্রান্ত হতে পারে এমন ইমেইলে না।</p>
-<h2 id="_9">কর্তৃপক্ষকে জানানো</h2>
-<p>"পুলিশকে জানাব? ওরা কি কিছু করবে?" খালার সন্দেহ।</p>
-<p>"জানানো দরকার," মিতু বলল। "অন্যের কম্পিউটারে অনুমতি ছাড়া ঢোকা আর চাঁদা চাওয়া অপরাধ। রিপোর্ট থাকলে পরে দরকারি কাজে লাগে, আর একই দলের অন্য আক্রমণের সঙ্গে মিলিয়ে দেখা যায়।"</p>
+<p>They also agreed on internal rules: Mom alone speaks to clients, and during the incident the family discusses things by phone or in person, not over email that might be compromised.</p>
+<h2 id="reporting-to-the-authorities">Reporting to the authorities</h2>
+<p>"Will the police even do anything?" Mom asked doubtfully.</p>
+<p>"Report it anyway," Sami said. "Breaking into someone's computer and demanding money is a crime. A report helps investigators connect attacks by the same group, sometimes leads to recovered keys, and gives you a record for your insurer, your clients and your lawyer."</p>
 <ul>
-<li><strong>জরুরি বিপদে ৯৯৯।</strong> জাতীয় জরুরি সেবা ৯৯৯ টোল-ফ্রি, পুলিশ, ফায়ার সার্ভিস আর অ্যাম্বুলেন্সের সঙ্গে যুক্ত করে। কেউ হুমকি দিচ্ছে বা তাৎক্ষণিক বিপদ, এমন অবস্থায় ব্যবহারের জন্য।</li>
-<li><strong>পুলিশে অভিযোগ।</strong> স্থানীয় থানায় যোগাযোগ করা যায়। বাংলাদেশ পুলিশের সাইবার অপরাধ নিয়ে কাজ করা ইউনিটগুলোর নাম আর যোগাযোগের উপায় সময়ের সঙ্গে বদলায়, তাই পুলিশের অফিসিয়াল ওয়েবসাইটে সর্বশেষ তথ্য দেখে নাও।</li>
-<li><strong>BGD e-GOV CIRT।</strong> বাংলাদেশ সরকারের কম্পিউটার ইনসিডেন্ট রেসপন্স টিম। তাদের অফিসিয়াল ওয়েবসাইট <code>cirt.gov.bd</code>-এ "Report Incident" নামে একটা অনলাইন ফর্ম আছে, যেখানে ব্যক্তি বা প্রতিষ্ঠান হিসেবে ঘটনার বিবরণ, তারিখ, আক্রান্ত যন্ত্র, আর প্রমাণের ফাইল জমা দেওয়ার ঘর আছে। ফর্ম আর নিয়ম বদলাতে পারে, অফিসিয়াল সাইটে দেখে নাও।</li>
+<li><strong>FBI's Internet Crime Complaint Center (IC3).</strong> File a detailed complaint at <a href="https://www.ic3.gov/">ic3.gov</a>. The FBI asks ransomware victims to include details like the ransom amount, the cryptocurrency address, any email address or website the attackers used, the new file extension and whether you paid. Sami's photos of the note had all of that.</li>
+<li><strong>Local police.</strong> A report at the local police department, using the non-emergency number, gives Mom a case number. Call 911 only for immediate danger, like threats to someone's safety.</li>
+<li><strong>CISA.</strong> Businesses and organizations can also report incidents to the federal Cybersecurity and Infrastructure Security Agency at <a href="https://www.cisa.gov/report">cisa.gov/report</a>.</li>
 </ul>
-<p>আইনের দিকটা, কোন আইনে কী অপরাধ, সেটা আসবে <a href="14-risk-law.html">অধ্যায় ১৪</a>-এ।</p>
-<h2 id="_10">প্রমাণ সামলানো: চেইন অব কাস্টডি</h2>
-<p>মিতু যে কপিগুলো নিয়েছিল, সেই ডিস্কটা একটা খামে ভরে খামের ওপর একটা কাগজ সেঁটে দিল। "এটার নাম <strong>চেইন অব কাস্টডি</strong> <em>(Chain of Custody)</em>। প্রমাণ কখন, কে, কোথা থেকে নিল, কার হাতে গেল, সব লেখা থাকে। মামলা হলে বা পুলিশ চাইলে যেন প্রমাণ করা যায় যে কেউ এর মধ্যে হাত দেয়নি।"</p>
+<div class="box local">
+<p><span class="t">Outside the US</span></p>
+<p>Most countries have their own cybercrime reporting portal, police cyber unit and data-protection law; look them up on your government's official website. (Readers in Bangladesh: switch to the Bangla version for local help lines and laws.)</p>
+</div>
+<p>Mom asked one more question. "Would insurance have paid for any of this?"</p>
+<p>"Maybe, if you'd had <strong>cyber insurance</strong>," Sami said. "It's a policy that can help pay for things like incident response experts, legal advice, notifying people and lost income. If you have it, call the insurer early, because policies often have rules about how fast you must tell them and which experts you may hire. Read what's covered before you need it." Mom added it to her list for January.</p>
+<h2 id="handling-evidence-chain-of-custody">Handling evidence: chain of custody</h2>
+<p>Sami put the drive with the evidence copies into an envelope, sealed it and taped a sheet of paper on the front. "This is called <strong>chain of custody</strong>. It records when, by whom and from where the evidence was taken, and whose hands it passed through. If there's ever a court case, or the FBI asks, we can show nobody tampered with it."</p>
 <table>
 <thead>
 <tr>
-<th>তারিখ ও সময়</th>
-<th>কী</th>
-<th>কে দিল</th>
-<th>কে নিল</th>
-<th>কেন</th>
-<th>হ্যাশ মিলেছে?</th>
+<th>Date and time</th>
+<th>What</th>
+<th>From</th>
+<th>To</th>
+<th>Why</th>
+<th>Hash matches?</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>চাঁদরাত, ১০:১৫</td>
-<td>মেমোরি আর ইভেন্ট লগের কপি</td>
-<td>(দোকানের ল্যাপটপ থেকে নেওয়া)</td>
-<td>তাসনিম মিতু</td>
-<td>তদন্তের জন্য</td>
-<td>হিসাব করে লেখা হলো</td>
+<td>Dec 31, 10:40 PM</td>
+<td>Memory and log copies</td>
+<td>(taken from Mom's laptop)</td>
+<td>Samira Haque</td>
+<td>Investigation</td>
+<td>Hashes recorded</td>
 </tr>
 <tr>
-<td>ঈদের পরের দিন</td>
-<td>ল্যাপটপের ডিস্কের পুরো কপি</td>
-<td>(ল্যাপটপ বন্ধ করে নেওয়া)</td>
-<td>তাসনিম মিতু</td>
-<td>তদন্তের জন্য</td>
-<td>হিসাব করে লেখা হলো</td>
+<td>Jan 1, 11:00 AM</td>
+<td>Full disk copy of the laptop</td>
+<td>(taken with the laptop off)</td>
+<td>Samira Haque</td>
+<td>Investigation</td>
+<td>Hashes recorded</td>
 </tr>
 <tr>
-<td>ঈদের দুদিন পর</td>
-<td>দুটো কপিসহ ডিস্ক, সিল করা খামে</td>
-<td>তাসনিম মিতু</td>
-<td>নাজমা বেগম</td>
-<td>দোকানের আলমারিতে নিরাপদে রাখা</td>
-<td>হ্যাঁ</td>
+<td>Jan 3, 6:00 PM</td>
+<td>Drive with both copies, in sealed envelope</td>
+<td>Samira Haque</td>
+<td>Nasreen Rahman</td>
+<td>Safe storage in a locked file cabinet</td>
+<td>Yes</td>
 </tr>
 </tbody>
 </table>
-<p>এটা একটা সরল নমুনা। আইনি মামলায় প্রমাণ সংগ্রহ সাধারণত পুলিশ বা প্রশিক্ষিত বিশেষজ্ঞ করেন, তাদের নিজস্ব নিয়ম আর ফর্ম থাকে। বিস্তারিত <a href="t-10-forensics.html">শাখা: ডিজিটাল ফরেনসিক</a>-এ।</p>
-<h2 id="_11">পরবর্তী কাজ: দোষ খোঁজা নয়, শেখা</h2>
-<p>ঈদের দুদিন পর সকালে সবাই দোকানে গোল হয়ে বসল। কামাল ভয়ে ভয়ে ছিল, ভাবছিল আজ বকা খাবে। মিতু প্রথমেই বলল, "আজকের বৈঠকে কেউ দোষী না। আমরা খুঁজব কোন <strong>ব্যবস্থার</strong> ফাঁক দিয়ে বিপদ ঢুকল, কোন <strong>মানুষের</strong> দোষ না। দোষ খুঁজলে পরের বার সবাই ভুল লুকাবে।" একে বলে <strong>দোষারোপহীন পর্যালোচনা</strong> <em>(Blameless Post-mortem)</em>।</p>
-<p>শিউলি খাতায় একটা <strong>পোস্ট-ইনসিডেন্ট রিপোর্ট</strong> লিখল:</p>
+<p>This is a simple example. In criminal cases, evidence is usually collected by police or trained examiners, who have their own rules and forms. More in the <a href="t-10-forensics.html">digital forensics deep dive</a>.</p>
+<h2 id="after-the-incident-learning-not-blaming">After the incident: learning, not blaming</h2>
+<p>The Saturday after New Year, the family sat around the kitchen table. Mom kept saying, "I should have remembered that program." Ayaan was nervous too, sure he'd be in trouble for the power button idea.</p>
+<p>Sami started with a rule. "Nobody is guilty in this meeting. We're looking for which <strong>system</strong> let the danger in, not which <strong>person</strong>. If we hunt for someone to blame, next time everyone hides their mistakes." This is called a <strong>blameless post-mortem</strong>.</p>
+<p>Maya typed up a <strong>post-incident report</strong>:</p>
 <div class="box math">
-<p><span class="t">পোস্ট-ইনসিডেন্ট রিপোর্টের কাঠামো</span></p>
+<p><span class="t">Post-incident report outline</span></p>
 <ol>
-<li><strong>সারসংক্ষেপ:</strong> চাঁদরাতে র‍্যানসমওয়্যার, ব্যাকআপ থেকে উদ্ধার, মুক্তিপণ দেওয়া হয়নি, কিছু খদ্দেরের যোগাযোগ-তথ্য ফাঁসের আশঙ্কা।</li>
-<li><strong>টাইমলাইন:</strong> প্রথম ব্যর্থ লগইন থেকে ল্যাপটপ আবার চালু হওয়া পর্যন্ত।</li>
-<li><strong>মূল কারণ:</strong> দুই বছরের পুরোনো রিমোট ডেস্কটপ আর রাউটারের পোর্ট ফরওয়ার্ডিং, দুর্বল পাসওয়ার্ড <code>shop1234</code>, অ্যাকাউন্ট আটকানোর নিয়ম ছিল না, ল্যাপটপের লগইন কেউ দেখত না।</li>
-<li><strong>যা ভালো কাজ করেছে:</strong> নেটওয়ার্ক থেকে দ্রুত আলাদা করা, অফলাইন ড্রাইভ, ক্লাউডের সংস্করণ, Google Sheet ক্লাউডে থাকা, শান্ত মাথা।</li>
-<li><strong>যা ভালো হয়নি:</strong> ব্যাকআপ ড্রাইভ লাগানোর চেষ্টা প্রায় হয়ে যাচ্ছিল, মিতু ছাড়া কে কী করবে কারও জানা ছিল না।</li>
-<li><strong>করণীয় তালিকা:</strong> প্রতিটা কাজ, দায়িত্ব কার, কবের মধ্যে।</li>
+<li><strong>Summary:</strong> ransomware on New Year's Eve, recovered from backup, no ransom paid, client payroll data possibly stolen, clients notified, reported to IC3 and local police.</li>
+<li><strong>Timeline:</strong> from the first failed connection attempt to the laptop being rebuilt.</li>
+<li><strong>Root cause:</strong> a remote-access program left from a tech-support visit three years ago, with unattended access and a weak password, <code>help1234</code>. No software inventory, no alerts on that laptop's logins, nobody watching.</li>
+<li><strong>What went well:</strong> quick network isolation, the unplugged drive, cloud version history, calm heads, clients notified quickly.</li>
+<li><strong>What didn't:</strong> the backup drive almost got plugged in, and nobody except Sami knew what to do.</li>
+<li><strong>Action items:</strong> each task, who owns it, and by when.</li>
 </ol>
 </div>
 <table>
 <thead>
 <tr>
-<th>করণীয়</th>
-<th>দায়িত্ব</th>
-<th>কবের মধ্যে (গল্পের)</th>
+<th>Action item</th>
+<th>Owner</th>
+<th>By when (story)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>রাউটারের সব নিয়ম মাসে একবার মিলিয়ে দেখা</td>
-<td>মিতু, পরে শিউলি</td>
-<td>প্রতি মাসের প্রথম শুক্রবার</td>
+<td>Keep a written list of installed software on the work laptop and why each is there</td>
+<td>Mom</td>
+<td>Review monthly</td>
 </tr>
 <tr>
-<td>ল্যাপটপের লগইন সতর্কবার্তা চালু</td>
-<td>মিতু</td>
-<td>এক সপ্তাহ</td>
+<td>Turn on alerts for logins and Defender warnings on the work laptop</td>
+<td>Sami</td>
+<td>One week</td>
 </tr>
 <tr>
-<td>এক পাতার "বিপদে কী করবে" কাগজ, দেয়ালে টাঙানো, ফোন নম্বরসহ</td>
-<td>শিউলি</td>
-<td>এক সপ্তাহ</td>
+<td>A one-page "what to do in an emergency" sheet on the fridge, with phone numbers</td>
+<td>Maya</td>
+<td>One week</td>
 </tr>
 <tr>
-<td>প্রতি মাসে একটা ফাইল ব্যাকআপ থেকে ফিরিয়ে পরীক্ষা</td>
-<td>খালা</td>
-<td>প্রতি মাসে</td>
+<td>Restore one file from backup each month to prove it works</td>
+<td>Mom</td>
+<td>Monthly</td>
 </tr>
 <tr>
-<td>ল্যাপটপে খদ্দেরের তালিকা জমিয়ে না রাখা, কাজ শেষে মুছে ফেলা</td>
-<td>কামাল</td>
-<td>আজ থেকে</td>
+<td>Keep client files only as long as needed, delete or archive old ones encrypted</td>
+<td>Mom</td>
+<td>End of January</td>
 </tr>
 <tr>
-<td>দোকানে কেউ রিমোট সফটওয়্যার বসাতে চাইলে আগে খালার অনুমতি</td>
-<td>সবাই</td>
-<td>আজ থেকে</td>
+<td>No remote-access software on any family device without asking Mom first</td>
+<td>Everyone</td>
+<td>Starting today</td>
+</tr>
+<tr>
+<td>Get quotes for cyber insurance</td>
+<td>Mom</td>
+<td>End of January</td>
 </tr>
 </tbody>
 </table>
-<h2 id="_12">টেবিলটপ মহড়া: আগুন লাগার আগে আগুন নেভানোর অনুশীলন</h2>
-<p>রিপোর্ট শেষে মিতু বলল, "স্কুলে অগ্নি-মহড়া হয় না? আমরাও করব, কাগজে-কলমে। একে বলে <strong>টেবিলটপ মহড়া</strong> <em>(Tabletop Exercise)</em>। আমি একটা পরিস্থিতি বলব, তোমরা বলবে কে কী করবে। কোনো কম্পিউটার ছোঁয়া লাগবে না।"</p>
-<p>সে প্রথম কার্ডটা পড়ল: "শুক্রবার সকাল। শিউলি দেখল Facebook পেজের নাম বদলে গেছে, আর ও নিজে আর লগইন করতে পারছে না। খালা তখন বিয়েবাড়িতে, ফোন ধরছেন না।"</p>
-<p>শিউলি বলল, "আমি প্রথমে খালার ব্যাকআপ অ্যাডমিন অ্যাকাউন্ট থেকে... ওহ, খালার ফোন তো খালার কাছে।" সবাই থমকে গেল। এই ফাঁকটা কাগজে ধরা পড়ল, আসল বিপদের দিনে না। সেদিনই ঠিক হলো পেজে দুজন বিশ্বস্ত অ্যাডমিন থাকবে, দুজনেরই MFA চালু।</p>
+<h2 id="tabletop-exercise-fire-drills-on-paper">Tabletop exercise: fire drills, on paper</h2>
+<p>When the report was done, Sami said, "You have fire drills at school, right? We'll do a drill too, on paper. It's called a <strong>tabletop exercise</strong>. I describe a situation, you say who does what. Nobody touches a computer."</p>
+<p>She read the first card, about the robotics team: "Friday morning of fundraiser week. Maya sees that @mapleridgebots has been renamed, and she can't log in. Ms. Carter is on a field trip with no phone signal."</p>
+<p>Maya started, "First I'd use Ms. Carter's backup admin login... oh. Her phone has the MFA app." Everyone went quiet. The gap showed up on paper, not on a real bad day. That same evening Maya texted Ms. Carter, and they agreed the account would have two trusted admins, both with MFA, plus saved backup codes in a safe place.</p>
 <div class="box think">
-<p><span class="t">নিজে ভাবো</span></p>
-<p>তোমার পরিবারের জন্য একটা টেবিলটপ কার্ড বানাও: "মায়ের ফোন হারিয়ে গেছে, ফোনে bKash আর Facebook খোলা।" প্রথম এক ঘণ্টায় কে কী করবে?</p>
+<p><span class="t">Think it through</span></p>
+<p>Make a tabletop card for your own family: "Mom's phone is lost. Her Zelle, bank app and Gmail are all signed in on it." Who does what in the first hour?</p>
 <details>
-<summary>উত্তর দেখো</summary>
-<p>একটা সম্ভাব্য উত্তর: অন্য ফোন থেকে মোবাইল অপারেটরকে ফোন করে সিম বন্ধ করানো। MFS সেবার অফিসিয়াল হেল্পলাইনে (সেবার নিজের অ্যাপ বা ওয়েবসাইট থেকে নম্বর নিয়ে) জানিয়ে অ্যাকাউন্ট সাময়িক বন্ধ করানো। আরেকটা যন্ত্র থেকে Google বা Apple অ্যাকাউন্ট দিয়ে ফোন খুঁজে বের করা বা দূর থেকে মুছে দেওয়ার ব্যবস্থা চালু করা। Facebook আর Gmail-এর পাসওয়ার্ড বদলে সব ডিভাইস থেকে লগ আউট। থানায় হারানোর জিডি। আসল শিক্ষা হলো প্রশ্নগুলো: হেল্পলাইনের নম্বর কি আগে থেকে জানা আছে? কার কাছে কোন পাসওয়ার্ড? মহড়া এই ফাঁকগুলো দেখায়।</p>
+<summary>Show answer</summary>
+<p>One possible answer: from another phone, call the mobile carrier to suspend the line and ask about protecting the number from SIM swaps. Call the bank using the number on the back of the card (not one from a text or email) to lock the account and watch for Zelle payments. From another device, use the phone maker's find-my-device service to lock or erase the phone. Change the Gmail password and sign out of all devices. Report the lost phone to the police if needed. The real lesson is in the questions the drill raises: does anyone know the bank's number without that phone? Where are the backup codes? A drill shows the gaps.</p>
 </details>
 </div>
-<section class="quiz"><h2 id="quiz">ছোট্ট কুইজ: নিজেকে যাচাই করো</h2><p class="quiz-note">উত্তরে চাপ দাও। সঙ্গে সঙ্গে দেখবে ঠিক হলো কিনা, আর কেন।</p><div class="q"><p class="qt"><b>১.</b> র‍্যানসমওয়্যারের নোট দেখার পর প্রথম কাজ কোনটা হওয়া উচিত?</p><div class="opts"><button type="button" data-ok="0">সঙ্গে সঙ্গে পাওয়ার কেটে কম্পিউটার বন্ধ করা</button><button type="button" data-ok="1">কম্পিউটারকে নেটওয়ার্ক থেকে আলাদা করা আর পর্দার ছবি তোলা</button><button type="button" data-ok="0">ব্যাকআপ ড্রাইভ লাগিয়ে দেখা ফাইল আছে কিনা</button><button type="button" data-ok="0">নোটে দেওয়া ঠিকানায় যোগাযোগ করে দর-কষাকষি করা</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> আলাদা করলে ছড়ানো থামে, আর চালু রাখলে মেমোরির সূত্র বাঁচে। ব্যাকআপ ড্রাইভ লাগালে সেটাও এনক্রিপ্ট হতে পারে।</p></div><div class="q"><p class="qt"><b>২.</b> NIST SP 800-61-এর পরিচিত চক্রে &quot;নিয়ন্ত্রণ, নির্মূল ও পুনরুদ্ধার&quot; ধাপের ঠিক আগের ধাপ কোনটা?</p><div class="opts"><button type="button" data-ok="0">প্রস্তুতি</button><button type="button" data-ok="0">পরবর্তী কাজ</button><button type="button" data-ok="1">শনাক্তকরণ ও বিশ্লেষণ</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> ক্রম হলো প্রস্তুতি, শনাক্তকরণ ও বিশ্লেষণ, নিয়ন্ত্রণ-নির্মূল-পুনরুদ্ধার, তারপর পরবর্তী কাজ। ২০২৫ সালের Rev. 3 এই ধাপগুলোকে CSF 2.0-এর কাজের সঙ্গে মিলিয়ে দেখায়।</p></div><div class="q"><p class="qt"><b>৩.</b> ক্লাউডে প্রতিদিন সিঙ্ক হওয়া ব্যাকআপ র‍্যানসমওয়্যারের পরেও কাজে লাগল কেন?</p><div class="opts"><button type="button" data-ok="0">ক্লাউডে র‍্যানসমওয়্যার ঢুকতে পারে না</button><button type="button" data-ok="0">সিঙ্ক বন্ধ ছিল</button><button type="button" data-ok="1">সংস্করণ রাখা চালু ছিল, তাই এনক্রিপশনের আগের সংস্করণ ফেরানো গেছে</button><button type="button" data-ok="0">ক্লাউড সেবা নিজে থেকে ফাইল ডিক্রিপ্ট করে দেয়</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> সিঙ্ক আয়নার মতো, এনক্রিপ্টেড ফাইলও ক্লাউডে চলে যায়। পুরোনো সংস্করণ রাখা থাকলে তবেই আগের অবস্থায় ফেরা যায়।</p></div><div class="q"><p class="qt"><b>৪.</b> আক্রান্ত ল্যাপটপ শুধু অ্যান্টিভাইরাস দিয়ে পরিষ্কার না করে মুছে নতুন করে Windows বসানো হলো কেন?</p><div class="opts"><button type="button" data-ok="1">চোর কয়েক দিন ভেতরে ছিল, কোথায় কী লুকিয়ে রেখে গেছে শতভাগ নিশ্চিত হওয়া যায় না</button><button type="button" data-ok="0">অ্যান্টিভাইরাস র‍্যানসমওয়্যার চেনে না</button><button type="button" data-ok="0">নতুন Windows বসালে এনক্রিপ্টেড ফাইল আপনাআপনি খুলে যায়</button><button type="button" data-ok="0">মুক্তিপণের নোটে তাই করতে বলা ছিল</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> দীর্ঘ সময় ভেতরে থাকা আক্রমণকারী নিজের সার্ভিস বা পেছনের দরজা রেখে যেতে পারে। পরিষ্কার নতুন ইনস্টল সবচেয়ে নিশ্চিত নির্মূল।</p></div><div class="q"><p class="qt"><b>৫.</b> চেইন অব কাস্টডির মূল উদ্দেশ্য কী?</p><div class="opts"><button type="button" data-ok="0">প্রমাণের ফাইল এনক্রিপ্ট করা</button><button type="button" data-ok="0">প্রমাণ যত দ্রুত সম্ভব মুছে ফেলা</button><button type="button" data-ok="0">আক্রমণকারীর পরিচয় বের করা</button><button type="button" data-ok="1">প্রমাণ কে, কখন, কার কাছ থেকে নিল তা লিখে দেখানো যে মাঝপথে কেউ বদলায়নি</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> প্রতিটা হাতবদল লিখে রাখলে আর হ্যাশ মিলিয়ে দেখালে প্রমাণের বিশ্বাসযোগ্যতা টিকে থাকে।</p></div><p class="score" hidden></p></section>
+<section class="quiz"><h2 id="quiz">Quick quiz: check yourself</h2><p class="quiz-note">Tap an answer. You'll see right away whether it's right, and why.</p><div class="q"><p class="qt"><b>1.</b> What should be the first action after seeing a ransomware note?</p><div class="opts"><button type="button" data-ok="0">Pull the power and shut the computer down right away</button><button type="button" data-ok="1">Disconnect the computer from the network and photograph the screen</button><button type="button" data-ok="0">Plug in the backup drive to check whether the files are safe</button><button type="button" data-ok="0">Contact the address in the note and negotiate</button></div><p class="why" hidden><b>Why:</b> Disconnecting stops the spread, and keeping it on preserves clues in memory. Plugging in the backup drive could get it encrypted too.</p></div><div class="q"><p class="qt"><b>2.</b> In NIST SP 800-61 Rev. 3, which CSF 2.0 functions form the &quot;incident response&quot; part itself?</p><div class="opts"><button type="button" data-ok="0">Govern, Identify, Protect</button><button type="button" data-ok="1">Detect, Respond, Recover</button><button type="button" data-ok="0">Identify, Protect, Detect</button></div><p class="why" hidden><b>Why:</b> Govern, Identify and Protect prepare for incidents. Detect, Respond and Recover are the response. Lessons learned feed Improvement, which is part of Identify.</p></div><div class="q"><p class="qt"><b>3.</b> Why was the daily synced cloud backup still useful after the ransomware?</p><div class="opts"><button type="button" data-ok="0">Ransomware can&#x27;t reach the cloud</button><button type="button" data-ok="0">Syncing was turned off</button><button type="button" data-ok="1">Version history was on, so older versions from before the encryption could be restored</button><button type="button" data-ok="0">The cloud service decrypts files automatically</button></div><p class="why" hidden><b>Why:</b> A sync is a mirror, so encrypted files get copied to the cloud too. Only kept older versions let you go back.</p></div><div class="q"><p class="qt"><b>4.</b> According to OFAC&#x27;s 2021 advisory, what is a risk of paying a ransom?</p><div class="opts"><button type="button" data-ok="1">Paying a sanctioned person or group can break US law even if the payer didn&#x27;t know</button><button type="button" data-ok="0">Paying is always illegal for every company in the US</button><button type="button" data-ok="0">Paying guarantees the FBI will close the case</button><button type="button" data-ok="0">There is no risk if the payment is in cryptocurrency</button></div><p class="why" hidden><b>Why:</b> OFAC warned that payments to sanctioned parties can violate US sanctions rules, with civil penalties even without knowledge. Reporting quickly to law enforcement and cooperating counts in the victim&#x27;s favor.</p></div><div class="q"><p class="qt"><b>5.</b> What is the main purpose of a chain of custody?</p><div class="opts"><button type="button" data-ok="0">To encrypt the evidence files</button><button type="button" data-ok="0">To delete evidence as fast as possible</button><button type="button" data-ok="0">To identify the attacker</button><button type="button" data-ok="1">To record who took the evidence, when and from whom, showing nobody changed it along the way</button></div><p class="why" hidden><b>Why:</b> Recording every handoff and matching hashes keeps evidence trustworthy.</p></div><p class="score" hidden></p></section>
 <div class="box sum">
-<p><span class="t">এই অধ্যায়ের সারকথা</span></p>
+<p><span class="t">Chapter summary</span></p>
 <ul>
-<li><strong>ইনসিডেন্ট রেসপন্স</strong> একটা পরিকল্পিত প্রক্রিয়া। NIST SP 800-61-এর পরিচিত চার ধাপ: প্রস্তুতি; শনাক্তকরণ ও বিশ্লেষণ; নিয়ন্ত্রণ, নির্মূল ও পুনরুদ্ধার; পরবর্তী কাজ। ২০২৫ সালের <strong>Rev. 3</strong> এগুলোকে CSF 2.0-এর Govern, Identify, Protect, Detect, Respond, Recover-এর সঙ্গে মিলিয়েছে।</li>
-<li>প্রথম ঘণ্টায়: <strong>আলাদা করো, ছবি তোলো, লিখে রাখো।</strong> মুছবে না, আতঙ্কে বন্ধ করবে না, ব্যাকআপ লাগাবে না, আক্রান্ত যন্ত্রে পাসওয়ার্ড টাইপ করবে না।</li>
-<li>লগ দিয়ে <strong>টাইমলাইন</strong> বানাও। লাল পর্দা প্রায়ই শেষ ধাপ, চোর ঢোকে অনেক আগে।</li>
-<li><strong>মুক্তিপণ</strong> দিলে নিশ্চয়তা নেই, চুরি করা তথ্য ফেরত আসে না, আবার আক্রমণের ঝুঁকি বাড়ে।</li>
-<li>নির্মূল মানে মুছে নতুন করে বসানো আর খোলা দরজা বন্ধ। পুনরুদ্ধারে <strong>অফলাইন কপি আর সংস্করণসহ ক্লাউড ব্যাকআপ</strong> জীবন বাঁচায়।</li>
-<li>খদ্দেরদের <strong>সত্য, সংক্ষিপ্ত, করণীয়সহ</strong> জানাও। কর্তৃপক্ষকে জানাও, অফিসিয়াল সাইটে সর্বশেষ পথ দেখে।</li>
-<li><strong>চেইন অব কাস্টডি</strong> প্রমাণকে বিশ্বাসযোগ্য রাখে। শেষে <strong>দোষারোপহীন</strong> পর্যালোচনা, রিপোর্ট, আর <strong>টেবিলটপ মহড়া</strong>।</li>
+<li><strong>Incident response</strong> is a planned process. NIST <strong>SP 800-61 Rev. 3</strong> (April 2025) ties it to CSF 2.0: Govern, Identify and Protect prepare; Detect, Respond and Recover are the response; lessons feed <strong>Improvement</strong>. The older four phases (preparation; detection and analysis; containment, eradication and recovery; post-incident activity) describe the same work.</li>
+<li>First hour: <strong>disconnect, photograph, write it down.</strong> Don't delete, don't panic-shutdown, don't plug in backups, don't type passwords on the infected machine.</li>
+<li>Build a <strong>timeline</strong> from logs. The red screen is often the last step: attackers get in days earlier, sometimes through a forgotten remote-access tool.</li>
+<li><strong>Paying</strong> guarantees nothing, doesn't bring stolen data back, invites repeat attacks and can carry <strong>sanctions risk</strong> (OFAC advisory, 2021). The FBI does not support paying.</li>
+<li>Eradication means wiping, rebuilding and closing the door. Recovery depends on <strong>offline copies and cloud backups with version history</strong>, restored onto a clean machine.</li>
+<li>Tell affected people the <strong>truth, briefly, with what to do</strong>. Check breach notification laws (Ohio: generally within 45 days) and get legal advice. Report to <strong>IC3</strong> and local police.</li>
+<li><strong>Chain of custody</strong> keeps evidence trustworthy. Finish with a <strong>blameless</strong> review, a written report, action items and <strong>tabletop exercises</strong>.</li>
 </ul>
 </div>
-<p class="cliff">বৈঠক শেষে সবাই চলে গেলে খালা একা বসে শিউলির লেখা করণীয় তালিকাটা অনেকক্ষণ পড়লেন। তারপর মিতুকে ফোন দিলেন। "শোন, এই যে কে কী করবে, কোনটা করা যাবে না, এগুলো ছড়ানো ছিটানো কাগজে থাকলে চলবে না। আমার দোকানের জন্য একটা নিয়মের খাতা চাই।"</p><section class="deep-box"><h2 id="deeper">আরও গভীরে যাও</h2><p>এই অধ্যায়ের ধারণাগুলো নিয়ে বিস্তারিত শাখা:</p><div class="deep-grid"><a class="deep-card" data-page="t-10-forensics" href="t-10-forensics.html"><b>ডিজিটাল ফরেনসিক</b><small>প্রমাণ না নষ্ট করে খোঁজা, আর এমনভাবে রাখা যাতে কেউ প্রশ্ন তুলতে না পারে</small></a></div></section><div class="done-row"><button id="done-btn" data-slug="13-incident" type="button">এই পাতা পড়া শেষ ✓</button></div><div class="pager"><a class="" href="12-soc.html"><small>← আগে</small>লগ, মনিটরিং আর SOC</a><a class="next" href="14-risk-law.html"><small>পরে →</small>ঝুঁকি, নীতি আর আইন</a></div></main></div>
+<p class="cliff">After the meeting, everyone drifted off, but Mom stayed at the table, reading Maya's list of action items again and again. Then she called Sami. "Listen. Who does what, what's not allowed, which software goes on my laptop. This can't live on scraps of paper anymore. I need written rules for my business." An hour later Maya's phone buzzed. It was Ms. Carter: "Heard what happened. I'm so glad your mom is okay. Could we make the same kind of rules for the team?"</p><section class="deep-box"><h2 id="deeper">Go deeper</h2><p>Deep dives on this chapter's ideas:</p><div class="deep-grid"><a class="deep-card" data-page="t-10-forensics" href="t-10-forensics.html"><b>Digital forensics</b><small>Finding evidence without destroying it, and keeping it so nobody can question it</small></a></div></section><div class="done-row"><button id="done-btn" data-slug="13-incident" type="button">I've finished this page ✓</button></div><div class="pager"><a class="" href="12-soc.html"><small>← Previous</small>Logs, monitoring, SOC</a><a class="next" href="14-risk-law.html"><small>Next →</small>Risk, rules and law</a></div></main></div>
 <script>
 (function(){
-  var KEY='lcs-done';
-  var BN=function(s){return String(s).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})};
+  var KEY='lcs-done',LANG='lcs-lang',DIG='0123456789',T={on:'✓ Finished (press again to unmark)',off:"I've finished this page ✓",prog:'chapters done',all:'All chapters done! Now explore the deep dives',score:['out of', 'correct.', 'Excellent! Full marks.', 'Nice work. Read the explanations for the ones you missed.', 'No worries. Skim the chapter again and have another go.'],count:'{n} terms',bn:false};
+  var N=function(s){return String(s).replace(/\d/g,function(d){return DIG[d]})};
   function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
   function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  document.querySelectorAll('a.lang').forEach(function(a){a.addEventListener('click',function(){
+    try{localStorage.setItem(LANG,a.dataset.lang)}catch(e){}})});
   function paint(){
     var done=load();
     document.querySelectorAll('[data-page]').forEach(function(a){
       a.classList.toggle('done',done.indexOf(a.dataset.page)>=0)});
     var b=document.getElementById('done-btn');
-    if(b){var on=done.indexOf(b.dataset.slug)>=0;
-      b.textContent=on?'✓ পড়া শেষ (আবার না-পড়া করতে চাপো)':'এই পাতা পড়া শেষ ✓';
-      b.classList.toggle('on',on)}
+    if(b){var on=done.indexOf(b.dataset.slug)>=0;b.textContent=on?T.on:T.off;b.classList.toggle('on',on)}
     var bar=document.getElementById('prog-bar');
     if(bar){var total=+bar.dataset.total,n=done.filter(function(s){return /^\d\d-/.test(s)}).length;
       bar.style.width=Math.round(100*n/total)+'%';
-      document.getElementById('prog-text').textContent=BN(n+' / '+total)+' অধ্যায় শেষ';
+      document.getElementById('prog-text').textContent=N(n+' / '+total)+' '+T.prog;
       var next=document.querySelector('[data-chapter]:not(.done)');
       var go=document.getElementById('continue');
       if(go&&next){go.href=next.getAttribute('href');go.querySelector('span').textContent=next.dataset.title;}
-      if(go&&!next){go.querySelector('span').textContent='সব অধ্যায় শেষ! এবার শাখাগুলো ঘুরে দেখো';go.href='#deep';}
+      if(go&&!next){go.querySelector('span').textContent=T.all;go.href='#deep';}
     }
   }
   var b=document.getElementById('done-btn');
   if(b)b.onclick=function(){var d=load(),i=d.indexOf(b.dataset.slug);
     if(i>=0)d.splice(i,1);else d.push(b.dataset.slug);save(d);paint();};
   paint();
-  // quizzes
   document.querySelectorAll('.quiz').forEach(function(sec){
     var qs=sec.querySelectorAll('.q'),score=sec.querySelector('.score');
     qs.forEach(function(q){
@@ -543,23 +523,21 @@
           btn.classList.add(right?'yes':'no');
           q.querySelectorAll('button').forEach(function(o){o.disabled=true;if(o.dataset.ok==='1')o.classList.add('yes')});
           var w=q.querySelector('.why');if(w)w.hidden=false;
-          var answered=sec.querySelectorAll('.q.answered').length;
-          if(score&&answered===qs.length){
-            var r=sec.querySelectorAll('.q.right').length;
+          if(score&&sec.querySelectorAll('.q.answered').length===qs.length){
+            var r=sec.querySelectorAll('.q.right').length,s=T.score;
             score.hidden=false;
-            score.textContent=BN(qs.length)+'টির মধ্যে '+BN(r)+'টি ঠিক। '+(r===qs.length?'দারুণ! পুরো নম্বর।':(r>=qs.length/2?'ভালো হয়েছে। ভুলগুলোর ব্যাখ্যা আরেকবার পড়ে নাও।':'চিন্তা নেই, অধ্যায়টা আরেকবার চোখ বুলিয়ে আবার চেষ্টা করো।'));
+            score.textContent=(T.bn?N(qs.length)+s[0]+' '+N(r)+s[1]:N(r)+' '+s[0]+' '+N(qs.length)+' '+s[1])+' '+(r===qs.length?s[2]:(r>=qs.length/2?s[3]:s[4]));
           }
         });
       });
     });
   });
-  // glossary search
   var gs=document.getElementById('gsearch');
   if(gs)gs.addEventListener('input',function(){
     var v=gs.value.trim().toLowerCase(),shown=0;
     document.querySelectorAll('.term').forEach(function(t){
       var on=!v||t.textContent.toLowerCase().indexOf(v)>=0;t.hidden=!on;if(on)shown++});
-    document.getElementById('gcount').textContent=BN(shown)+'টি শব্দ';
+    document.getElementById('gcount').textContent=T.count.replace('{n}',N(shown));
   });
   var side=document.querySelector('nav.side');
   document.querySelectorAll('nav.side a').forEach(function(a){a.addEventListener('click',function(){side&&side.classList.remove('open')})});

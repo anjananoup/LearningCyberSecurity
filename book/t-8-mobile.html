@@ -1,422 +1,423 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>মোবাইল নিরাপত্তা আর মোবাইল ব্যাংকিং · নাজমা খালার সাইবার পাঠশালা</title><meta name="description" content="বাংলায় গল্পে গল্পে সাইবার নিরাপত্তা শেখো, একদম শুরু থেকে">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mobile Security and Payment Apps · Maya's Cyber School</title><meta name="description" content="Learn cybersecurity from zero through a story: passwords, phishing, networks, cryptography, web, cloud, incident response and ethical hacking.">
+<link rel="alternate" hreflang="en" href="t-8-mobile.html"><link rel="alternate" hreflang="bn" href="../bn/book/t-8-mobile.html"><script>(function(){try{var p=localStorage.getItem('lcs-lang');var l=document.documentElement.lang;
+if(p&&p!==l){var a=document.querySelector('link[rel=alternate][hreflang="'+p+'"]');if(a)location.replace(a.getAttribute('href')+location.hash);}}catch(e){}})();</script>
 <link rel="stylesheet" href="style.css"></head>
-<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><a href="../index.html"><b>নাজমা খালার সাইবার পাঠশালা</b></a></div>
-<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="../index.html">নাজমা খালার <span>সাইবার</span> পাঠশালা</a><small>গল্পে গল্পে সাইবার নিরাপত্তা</small><ol><li><a data-page="index" href="index.html"><b></b><span>ভূমিকা</span></a></li>
-<li class="part">প্রথম ভাগ · ভিত্তি</li>
-<li><a data-page="01-security-ki" href="01-security-ki.html"><b>১</b><span>সাইবার নিরাপত্তা কী</span></a></li>
-<li><a data-page="02-password" href="02-password.html"><b>২</b><span>পাসওয়ার্ড আর MFA</span></a></li>
-<li><a data-page="03-phishing" href="03-phishing.html"><b>৩</b><span>ফিশিং আর প্রতারণা</span></a></li>
-<li class="part">দ্বিতীয় ভাগ · নেটওয়ার্ক</li>
-<li><a data-page="04-internet" href="04-internet.html"><b>৪</b><span>ইন্টারনেট কীভাবে চলে</span></a></li>
-<li><a data-page="05-network" href="05-network.html"><b>৫</b><span>নেটওয়ার্কের নিরাপত্তা</span></a></li>
-<li class="part">তৃতীয় ভাগ · ক্রিপ্টোগ্রাফি</li>
-<li><a data-page="06-crypto" href="06-crypto.html"><b>৬</b><span>ক্রিপ্টোগ্রাফি</span></a></li>
-<li><a data-page="07-https" href="07-https.html"><b>৭</b><span>HTTPS আর সার্টিফিকেট</span></a></li>
-<li class="part">চতুর্থ ভাগ · যন্ত্র আর অ্যাপ</li>
-<li><a data-page="08-device" href="08-device.html"><b>৮</b><span>যন্ত্রের নিরাপত্তা</span></a></li>
-<li><a data-page="09-malware" href="09-malware.html"><b>৯</b><span>ম্যালওয়্যার</span></a></li>
-<li><a data-page="10-web" href="10-web.html"><b>১০</b><span>ওয়েব অ্যাপের নিরাপত্তা</span></a></li>
-<li><a data-page="11-cloud" href="11-cloud.html"><b>১১</b><span>ক্লাউড আর ব্যাকআপ</span></a></li>
-<li class="part">পঞ্চম ভাগ · প্রতিরক্ষা</li>
-<li><a data-page="12-soc" href="12-soc.html"><b>১২</b><span>লগ, মনিটরিং আর SOC</span></a></li>
-<li><a data-page="13-incident" href="13-incident.html"><b>১৩</b><span>ইনসিডেন্ট রেসপন্স</span></a></li>
-<li><a data-page="14-risk-law" href="14-risk-law.html"><b>১৪</b><span>ঝুঁকি, নীতি আর আইন</span></a></li>
-<li class="part">ষষ্ঠ ভাগ · আক্রমণকারীর চোখে আর সামনের পথ</li>
-<li><a data-page="15-ethical-hacking" href="15-ethical-hacking.html"><b>১৫</b><span>এথিক্যাল হ্যাকিং</span></a></li>
-<li><a data-page="16-career" href="16-career.html"><b>১৬</b><span>ক্যারিয়ার</span></a></li>
-<li class="part deep">গভীরে যাও · বিস্তারিত শাখা</li>
-<li><a data-page="t-1-encoding" href="t-1-encoding.html"><b>◆</b><span>সংখ্যা আর এনকোডিং</span></a></li>
-<li><a data-page="t-2-linux" href="t-2-linux.html"><b>◆</b><span>Linux কমান্ড লাইন</span></a></li>
-<li><a data-page="t-3-hash" href="t-3-hash.html"><b>◆</b><span>হ্যাশ আর পাসওয়ার্ড</span></a></li>
-<li><a data-page="t-4-rsa" href="t-4-rsa.html"><b>◆</b><span>পাবলিক কী-র অঙ্ক</span></a></li>
-<li><a data-page="t-5-wireshark" href="t-5-wireshark.html"><b>◆</b><span>প্যাকেট ধরে দেখা</span></a></li>
-<li><a data-page="t-6-sqli" href="t-6-sqli.html"><b>◆</b><span>SQL ইনজেকশন</span></a></li>
-<li><a data-page="t-7-xss" href="t-7-xss.html"><b>◆</b><span>XSS আর ব্রাউজার</span></a></li>
-<li><a data-page="t-8-mobile" href="t-8-mobile.html" aria-current="page"><b>◆</b><span>মোবাইল নিরাপত্তা</span></a></li>
-<li><a data-page="t-9-wireless-iot" href="t-9-wireless-iot.html"><b>◆</b><span>ওয়্যারলেস আর IoT</span></a></li>
-<li><a data-page="t-10-forensics" href="t-10-forensics.html"><b>◆</b><span>ডিজিটাল ফরেনসিক</span></a></li>
-<li><a data-page="t-11-threat-model" href="t-11-threat-model.html"><b>◆</b><span>থ্রেট মডেলিং</span></a></li>
-<li><a data-page="t-12-privacy" href="t-12-privacy.html"><b>◆</b><span>গোপনীয়তা ও পদচিহ্ন</span></a></li>
-<li><a data-page="t-13-ai-security" href="t-13-ai-security.html"><b>◆</b><span>AI আর নিরাপত্তা</span></a></li>
-<li><a data-page="t-14-secure-code" href="t-14-secure-code.html"><b>◆</b><span>নিরাপদ কোড</span></a></li></ol>
-<p class="side-links"><a href="../index.html">⌂ মূল পাতা</a><a href="glossary.html">📚 শব্দের মানে</a><a href="quiz.html">✏️ সব কুইজ এক জায়গায়</a><a href="https://github.com/anjananoup/LearningCyberSecurity">GitHub</a></p></nav>
-<main><div class="kicker">গভীরে যাও · শাখা ৮</div><h1>মোবাইল নিরাপত্তা আর মোবাইল ব্যাংকিং</h1><p class="subtitle">পকেটের ব্যাংক পকেটেই রাখা: অনুমতি, সাইডলোডিং, SIM সোয়াপ আর স্টকারওয়্যার</p><p class="backlinks">যুক্ত অধ্যায়: <a href="03-phishing.html">অধ্যায় ৩: ফিশিং আর প্রতারণা</a> · <a href="08-device.html">অধ্যায় ৮: যন্ত্রের নিরাপত্তা</a></p><div class="box sum">
-<p><span class="t">এই পাতা কাদের জন্য</span></p>
-<p><a href="03-phishing.html">অধ্যায় ৩</a> (সোশ্যাল ইঞ্জিনিয়ারিং) আর <a href="08-device.html">অধ্যায় ৮</a> (অ্যাপের অনুমতি, স্ক্রিন লক) পড়া থাকলে সবচেয়ে ভালো। কোনো প্রযুক্তিগত জ্ঞান লাগবে না, লাগবে নিজের ফোনটা হাতে। শিখবে: Android আর iPhone কীভাবে অ্যাপকে আলাদা রাখে, কোন অনুমতিগুলো সবচেয়ে বিপজ্জনক, বাইরে থেকে অ্যাপ বসানোর ঝুঁকি, SIM সোয়াপ কী আর কীভাবে টের পাবে, bKash-Nagad-এর মতো মোবাইল আর্থিক সেবা ব্যবহারের নিরাপদ অভ্যাস, আর কেউ গোপনে নজরদারির অ্যাপ বসালে কী করবে। পড়তে লাগবে ২৫ মিনিট।</p>
+<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="List of chapters">☰ Chapters</button><a href="../index.html"><b>Maya's Cyber School</b></a><a class="lang" data-lang="bn" hreflang="bn" href="../bn/book/t-8-mobile.html" aria-label="Read this page in Bangla">🌐 বাংলা</a></div>
+<div class="layout"><nav class="side" aria-label="Chapters"><a class="brand" href="../index.html">Maya's <span>Cyber</span> School</a><small>Cybersecurity through a story</small><div class="lang-row"><a class="lang" data-lang="bn" hreflang="bn" href="../bn/book/t-8-mobile.html" aria-label="Read this page in Bangla">🌐 বাংলা</a></div><ol><li><a data-page="index" href="index.html"><b></b><span>Introduction</span></a></li>
+<li class="part">Part 1 · Foundations</li>
+<li><a data-page="01-what-is-security" href="01-what-is-security.html"><b>1</b><span>What is security</span></a></li>
+<li><a data-page="02-password" href="02-password.html"><b>2</b><span>Passwords and MFA</span></a></li>
+<li><a data-page="03-phishing" href="03-phishing.html"><b>3</b><span>Phishing and scams</span></a></li>
+<li class="part">Part 2 · Networks</li>
+<li><a data-page="04-internet" href="04-internet.html"><b>4</b><span>How the Internet Works</span></a></li>
+<li><a data-page="05-network" href="05-network.html"><b>5</b><span>Network Security</span></a></li>
+<li class="part">Part 3 · Cryptography</li>
+<li><a data-page="06-crypto" href="06-crypto.html"><b>6</b><span>Cryptography</span></a></li>
+<li><a data-page="07-https" href="07-https.html"><b>7</b><span>HTTPS and certificates</span></a></li>
+<li class="part">Part 4 · Devices and apps</li>
+<li><a data-page="08-device" href="08-device.html"><b>8</b><span>Device security</span></a></li>
+<li><a data-page="09-malware" href="09-malware.html"><b>9</b><span>Malware</span></a></li>
+<li><a data-page="10-web" href="10-web.html"><b>10</b><span>Web app security</span></a></li>
+<li><a data-page="11-cloud" href="11-cloud.html"><b>11</b><span>Cloud and backups</span></a></li>
+<li class="part">Part 5 · Defense</li>
+<li><a data-page="12-soc" href="12-soc.html"><b>12</b><span>Logs, monitoring, SOC</span></a></li>
+<li><a data-page="13-incident" href="13-incident.html"><b>13</b><span>Incident response</span></a></li>
+<li><a data-page="14-risk-law" href="14-risk-law.html"><b>14</b><span>Risk, rules and law</span></a></li>
+<li class="part">Part 6 · Through the attacker's eyes, and what's next</li>
+<li><a data-page="15-ethical-hacking" href="15-ethical-hacking.html"><b>15</b><span>Ethical hacking</span></a></li>
+<li><a data-page="16-career" href="16-career.html"><b>16</b><span>Careers</span></a></li>
+<li class="part deep">Go deeper · deep dives</li>
+<li><a data-page="t-1-encoding" href="t-1-encoding.html"><b>◆</b><span>Numbers and Encoding</span></a></li>
+<li><a data-page="t-2-linux" href="t-2-linux.html"><b>◆</b><span>Linux command line</span></a></li>
+<li><a data-page="t-3-hash" href="t-3-hash.html"><b>◆</b><span>Hashing and passwords</span></a></li>
+<li><a data-page="t-4-rsa" href="t-4-rsa.html"><b>◆</b><span>Public-key math</span></a></li>
+<li><a data-page="t-5-wireshark" href="t-5-wireshark.html"><b>◆</b><span>Looking inside packets</span></a></li>
+<li><a data-page="t-6-sqli" href="t-6-sqli.html"><b>◆</b><span>SQL injection</span></a></li>
+<li><a data-page="t-7-xss" href="t-7-xss.html"><b>◆</b><span>XSS and the browser</span></a></li>
+<li><a data-page="t-8-mobile" href="t-8-mobile.html" aria-current="page"><b>◆</b><span>Mobile security</span></a></li>
+<li><a data-page="t-9-wireless-iot" href="t-9-wireless-iot.html"><b>◆</b><span>Wireless and IoT</span></a></li>
+<li><a data-page="t-10-forensics" href="t-10-forensics.html"><b>◆</b><span>Digital forensics</span></a></li>
+<li><a data-page="t-11-threat-model" href="t-11-threat-model.html"><b>◆</b><span>Threat modeling</span></a></li>
+<li><a data-page="t-12-privacy" href="t-12-privacy.html"><b>◆</b><span>Privacy and footprints</span></a></li>
+<li><a data-page="t-13-ai-security" href="t-13-ai-security.html"><b>◆</b><span>AI and security</span></a></li>
+<li><a data-page="t-14-secure-code" href="t-14-secure-code.html"><b>◆</b><span>Secure code</span></a></li></ol>
+<p class="side-links"><a href="../index.html">⌂ Home</a><a href="glossary.html">📚 Glossary</a><a href="quiz.html">✏️ All quizzes</a><a href="https://github.com/anjananoup/LearningCyberSecurity">GitHub</a></p></nav>
+<main><div class="kicker">Go deeper · deep dive 8</div><h1>Mobile Security and Payment Apps</h1><p class="subtitle">Keeping the bank in your pocket safe: permissions, sideloading, SIM swaps and stalkerware</p><p class="backlinks">Related chapters: <a href="03-phishing.html">Chapter 3: Phishing and scams</a> · <a href="08-device.html">Chapter 8: Device security</a></p><div class="box sum">
+<p><span class="t">Who this page is for</span></p>
+<p>Best after <a href="03-phishing.html">Chapter 3</a> (social engineering) and <a href="08-device.html">Chapter 8</a> (app permissions, screen lock). No technical knowledge needed, just your own phone in your hand. You'll learn: how Android and iPhone keep apps apart, which permissions are the most dangerous, the risk of installing apps from outside the store, what SIM swapping and port-out fraud are and how to block them, safe habits with Venmo, Zelle and Cash App, and what to do if someone secretly installs monitoring software on your phone. About 25 minutes.</p>
 </div>
-<p>এক মঙ্গলবার দুপুরে কামাল দৌড়ে এল। "খালা, WhatsApp-এ একটা মেসেজ এসেছে: bKash-এর নতুন অ্যাপ বেরিয়েছে, এটায় ক্যাশব্যাক বেশি! লিংক দিয়েছে, নামাব?"</p>
-<p>খালা কিছু বলার আগেই পাশের দোকানের রুনা আপা এসে ঢুকলেন, মুখ শুকনো। "নাজমা, কাল সন্ধ্যা থেকে আমার ফোনে নেটওয়ার্ক নেই। ভাবলাম টাওয়ারের সমস্যা। আজ সকালে ব্যাংক থেকে ফোন: আমার অ্যাকাউন্ট থেকে নাকি অনলাইনে টাকা গেছে!" (ঘটনাটা গল্পের।)</p>
-<p>খালা দুজনকে বসিয়ে মিতুকে ভিডিও কল দিলেন। মিতু দুটো কথা শুনেই বলল, "কামাল, লিংকে হাত দিও না। আর রুনা আপা, এখনই আপনার মোবাইল অপারেটরের কাস্টমার কেয়ারে যোগাযোগ করুন আর ব্যাংককে জানান। আপনার SIM সম্ভবত অন্য কারও হাতে।"</p>
-<p>তারপর বলল, "আজ সন্ধ্যায় আমি আসছি। সবাই ফোন নিয়ে বসবে।"</p>
-<h2 id="_1">ফোন আসলে একটা ছোট কম্পিউটার, আর তার চেয়েও বেশি</h2>
-<p>ল্যাপটপের সব নিরাপত্তার নিয়ম ফোনেও খাটে: আপডেট, স্ক্রিন লক, এনক্রিপশন, ন্যূনতম অধিকার। কিন্তু ফোনের তিনটা বাড়তি বৈশিষ্ট্য তাকে আরও লোভনীয় লক্ষ্য বানায়:</p>
+<p>One Tuesday morning, Ayaan ran into the kitchen. "Someone in my game's Discord says there's an app that gives you free in-game currency! There's a link. Can I download it?"</p>
+<p>Before Mom could answer, Dad walked in from his night shift at the hospital, frowning at his phone. "It's said 'SOS only' since about three in the morning. I thought it was the hospital's bad signal. But it still says it here. And I just got an email saying my password reset code was sent." (The story's details.)</p>
+<p>Maya grabbed Mom's phone and video-called Sami. Sami listened for ten seconds. "Ayaan, don't touch that link. Uncle, call your carrier right now from Aunty's phone and tell them you didn't ask to move your number. Your number may be on someone else's SIM."</p>
+<p>Then she added, "I'll come by tonight. Everyone bring your phone."</p>
+<h2 id="a-phone-is-a-small-computer-and-then-some">A phone is a small computer, and then some</h2>
+<p>Every laptop rule applies to phones too: updates, screen lock, encryption, least privilege. But phones have three extra traits that make them juicier targets:</p>
 <table>
 <thead>
 <tr>
-<th>বৈশিষ্ট্য</th>
-<th>কেন ঝুঁকি</th>
+<th>Trait</th>
+<th>Why it's a risk</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>SIM আর ফোন নম্বর</strong></td>
-<td>বেশির ভাগ অ্যাকাউন্টের OTP আর পাসওয়ার্ড রিসেট আসে SMS-এ। নম্বর যার, অনেক চাবি তার।</td>
+<td><strong>Your SIM and phone number</strong></td>
+<td>Many accounts send one-time codes and password resets by text. Whoever has the number has a lot of keys.</td>
 </tr>
 <tr>
-<td><strong>সব সময় সঙ্গে</strong></td>
-<td>হারায়, চুরি যায়, অন্যের হাতে দেওয়া হয়।</td>
+<td><strong>Always with you</strong></td>
+<td>Phones get lost, stolen and handed to other people.</td>
 </tr>
 <tr>
-<td><strong>পকেটের ব্যাংক</strong></td>
-<td>MFS অ্যাপ, ব্যাংকের অ্যাপ, কার্ডের তথ্য, সবই এখানে।</td>
+<td><strong>A wallet in your pocket</strong></td>
+<td>Payment apps, bank apps, saved cards: all on one device.</td>
 </tr>
 </tbody>
 </table>
-<h2 id="android-iphone">Android আর iPhone: দেয়ালগুলো কোথায়</h2>
-<p>দুটো প্রধান মোবাইল অপারেটিং সিস্টেমই একই মূল ধারণায় চলে: প্রতিটা অ্যাপ নিজের আলাদা ঘরে, যাকে বলে <strong>স্যান্ডবক্স</strong> <em>(Sandbox)</em>। একটা অ্যাপ আরেকটার ফাইল পড়তে পারে না, তোমার কন্টাক্ট বা ক্যামেরাও ধরতে পারে না, যতক্ষণ না তুমি অনুমতি দাও।</p>
+<h2 id="android-and-iphone-where-the-walls-are">Android and iPhone: where the walls are</h2>
+<p>Both major mobile operating systems work on the same core idea: every app lives in its own room, called a <strong>sandbox</strong>. One app can't read another app's files, your contacts or the camera unless you give permission.</p>
 <blockquote>
-<p>মিতু বলল, "একটা হোস্টেলের কথা ভাবো। প্রত্যেক ছাত্রের আলাদা ঘর, আলাদা তালা। রান্নাঘর বা ফোন ব্যবহার করতে হলে সুপারের অনুমতি লাগে। অপারেটিং সিস্টেম হলো সেই হোস্টেল সুপার। কিন্তু তুমি নিজে যদি কাউকে সব ঘরের মাস্টার চাবি দিয়ে দাও, সুপার কী করবে?"</p>
+<p>"Think of a school," Sami said that evening. "Every student has their own locker. To use the gym or the office phone you need a hall pass from the office. The operating system is the office. But if you hand someone the master key to every locker yourself, what can the office do?"</p>
 </blockquote>
 <table>
 <thead>
 <tr>
-<th>বিষয়</th>
+<th>Topic</th>
 <th>Android</th>
 <th>iPhone (iOS)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>অ্যাপ কোথা থেকে</td>
-<td>মূলত Google Play Store, তবে সেটিং বদলে বাইরে থেকেও বসানো যায়</td>
-<td>মূলত Apple App Store; বাইরে থেকে বসানো অনেক বেশি সীমিত (কিছু অঞ্চলে আইনের কারণে বিকল্প পথ খুলেছে)</td>
+<td>Where apps come from</td>
+<td>Mainly Google Play; a setting allows installing from elsewhere</td>
+<td>Mainly the Apple App Store; installing from elsewhere is much more limited (laws in some regions have opened other routes)</td>
 </tr>
 <tr>
-<td>অ্যাপ যাচাই</td>
-<td>Play Store-এর যাচাই আর <strong>Google Play Protect</strong> স্ক্যান</td>
-<td>App Store-এর পর্যালোচনা</td>
+<td>App checks</td>
+<td>Play Store review plus <strong>Google Play Protect</strong> scanning</td>
+<td>App Store review</td>
 </tr>
 <tr>
-<td>আপডেট</td>
-<td>Google দেয়, কিন্তু ফোনে পৌঁছায় নির্মাতা কোম্পানির মাধ্যমে; সস্তা ফোনে কম বছর</td>
-<td>Apple সরাসরি সব সমর্থিত ফোনে দেয়</td>
+<td>Updates</td>
+<td>Google makes them, but many phones get them through the phone's maker; budget phones get fewer years</td>
+<td>Apple sends them directly to all supported iPhones</td>
 </tr>
 <tr>
-<td>অনুমতি</td>
-<td>অ্যাপ চাইলে তখন জিজ্ঞেস করে; Settings-এ "Permission manager"</td>
-<td>চাইলে তখন জিজ্ঞেস করে; Settings-এ "Privacy &amp; Security"</td>
+<td>Permissions</td>
+<td>Asked when an app needs them; Settings has a "Permission manager"</td>
+<td>Asked when an app needs them; Settings has "Privacy &amp; Security"</td>
 </tr>
 </tbody>
 </table>
-<p>দুটোই যথেষ্ট নিরাপদ, <strong>যদি</strong> আপডেট থাকে আর তুমি নিজে দেয়াল না ভাঙো। দেয়াল ভাঙার তিনটা চেনা উপায়: বিপজ্জনক অনুমতি দেওয়া, বাইরে থেকে অ্যাপ বসানো, আর ফোন রুট বা জেলব্রেক করা।</p>
-<h2 id="_2">যে অনুমতিগুলো আসলে মাস্টার চাবি</h2>
-<p><a href="08-device.html">অধ্যায় ৮</a>-এ আমরা দেখেছি টর্চলাইটের কন্টাক্ট লাগে না। কিন্তু কিছু অনুমতি এত শক্তিশালী যে আলাদা করে চিনে রাখা দরকার। Android-এ এগুলোর অনেকগুলো থাকে Settings-এর "Special app access" বা কাছাকাছি নামের অংশে।</p>
+<p>Both are secure enough <strong>if</strong> they're updated and you don't break the walls yourself. The three usual ways people break them: granting dangerous permissions, installing apps from outside the store, and rooting or jailbreaking.</p>
+<h2 id="the-permissions-that-are-really-master-keys">The permissions that are really master keys</h2>
+<p>In <a href="08-device.html">Chapter 8</a> we saw that a flashlight doesn't need your contacts. But some permissions are so powerful you should learn them by name. On Android, many live under "Special app access" or a similar name in Settings.</p>
 <table>
 <thead>
 <tr>
-<th>অনুমতি</th>
-<th>কী পারে</th>
-<th>কেন বিপজ্জনক</th>
+<th>Permission</th>
+<th>What it can do</th>
+<th>Why it's dangerous</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>অ্যাক্সেসিবিলিটি</strong> <em>(Accessibility)</em></td>
-<td>পর্দায় যা আছে পড়া, তোমার হয়ে বোতাম চাপা, লেখা</td>
-<td>পুরো ফোন রিমোট কন্ট্রোলের মতো চালানো যায়, পিন দেখা, টাকা পাঠানোর বোতাম চাপা</td>
+<td><strong>Accessibility</strong></td>
+<td>Read what's on screen, tap and type for you</td>
+<td>The phone can be driven like a remote control: read your PIN, press "Send"</td>
 </tr>
 <tr>
-<td><strong>নোটিফিকেশন অ্যাক্সেস</strong></td>
-<td>সব নোটিফিকেশন পড়া</td>
-<td>নোটিফিকেশনে আসা OTP পড়ে ফেলা</td>
+<td><strong>Notification access</strong></td>
+<td>Read every notification</td>
+<td>Reads one-time codes that arrive as notifications</td>
 </tr>
 <tr>
-<td><strong>SMS পড়া</strong></td>
-<td>সব মেসেজ পড়া</td>
-<td>OTP চুরি</td>
+<td><strong>Read SMS</strong></td>
+<td>Read all texts</td>
+<td>Steals texted codes</td>
 </tr>
 <tr>
-<td><strong>অন্য অ্যাপের ওপর দেখানো</strong> <em>(Display over other apps)</em></td>
-<td>আরেকটা অ্যাপের ওপর নিজের পর্দা বসানো</td>
-<td>আসল ব্যাংকিং অ্যাপের ওপর নকল লগইন পর্দা দেখিয়ে পিন নেওয়া</td>
+<td><strong>Display over other apps</strong></td>
+<td>Draw its own screen on top of another app</td>
+<td>Shows a fake login over your real bank app</td>
 </tr>
 <tr>
-<td><strong>ডিভাইস অ্যাডমিন</strong> <em>(Device admin)</em></td>
-<td>ফোন লক, মোছা, নিজেকে আনইনস্টল আটকানো</td>
-<td>ক্ষতিকর অ্যাপকে সরানো কঠিন হয়ে যায়</td>
+<td><strong>Device admin</strong></td>
+<td>Lock or wipe the phone, block its own removal</td>
+<td>Makes a bad app hard to delete</td>
 </tr>
 <tr>
-<td><strong>অজানা অ্যাপ ইনস্টল</strong> <em>(Install unknown apps)</em></td>
-<td>এই অ্যাপের মাধ্যমে বাইরে থেকে অ্যাপ বসানো</td>
-<td>ব্রাউজার বা WhatsApp-কে এটা দিলে লিংক থেকে সরাসরি APK বসানো যায়</td>
+<td><strong>Install unknown apps</strong></td>
+<td>Install other apps through this one</td>
+<td>Lets a browser or chat app install APKs straight from a link</td>
 </tr>
 </tbody>
 </table>
-<p>ব্যাংকিং তথ্য চুরির জন্য তৈরি অনেক Android ম্যালওয়্যার ঠিক এই অনুমতিগুলো চায়, বিশেষ করে অ্যাক্সেসিবিলিটি। নতুন Android সংস্করণে বাইরে থেকে বসানো অ্যাপের জন্য এ ধরনের অনুমতি চালু করা কঠিন করা হয়েছে, তবু প্রতারকেরা ফোনে বা মেসেজে ধাপে ধাপে বুঝিয়ে মানুষকে দিয়েই সেটিং বদলায়। তাই নিয়ম একটাই: <strong>কেউ ফোনে বা মেসেজে "Settings-এ গিয়ে এটা চালু করুন" বললে থামো।</strong></p>
-<h2 id="_3">সাইডলোডিং: কামালের লিংক</h2>
-<p>সন্ধ্যায় মিতু কামালের লিংকটা নিজের ফোনে খুলল না, শুধু ঠিকানাটা পড়ল। bKash-এর অফিশিয়াল ওয়েবসাইটের ঠিকানা নয়, অদ্ভুত একটা ডোমেইন, যেখান থেকে একটা <code>.apk</code> ফাইল নামে।</p>
-<p>Play Store বা App Store-এর বাইরে থেকে অ্যাপ বসানোকে বলে <strong>সাইডলোডিং</strong> <em>(Sideloading)</em>। Android-এ অ্যাপ আসে <code>.apk</code> ফাইলে। স্টোরের বাইরের APK-তে কেউ কোনো যাচাই করেনি। দেখতে হুবহু bKash-এর মতো লোগো আর রং, কিন্তু ভেতরে কী আছে কেউ জানে না।</p>
-<p>"কিন্তু আপু, এটা তো bKash-এর লোগো দেওয়া!" কামাল বলল।</p>
-<p>"লোগো তো যে কেউ কপি করতে পারে, কামাল। শাড়ির দোকানে নকল ব্র্যান্ডের লেবেল দেখোনি? যে আসল কোম্পানি, তার অ্যাপ সব সময় অফিশিয়াল স্টোরে থাকে। আপডেটও আসে স্টোর থেকে, WhatsApp-এর লিংক থেকে কখনো না।"</p>
+<p>Android banking-theft apps ask for exactly these, especially Accessibility. Newer Android versions make that harder for apps from outside the store, so scammers talk people through changing the settings themselves. One rule: <strong>if someone on a call or in a message says "go into Settings and turn this on," stop.</strong></p>
+<h2 id="sideloading-ayaans-link">Sideloading: Ayaan's link</h2>
+<p>That evening, Sami didn't open Ayaan's link on any phone. She only read the address. It wasn't the game's official website, just a strange domain that downloaded an <code>.apk</code> file.</p>
+<p>Installing apps from outside Google Play or the App Store is called <strong>sideloading</strong>. On Android, apps come as <code>.apk</code> files. Nobody has checked an APK from outside the store. It can carry the game's logo and colors exactly, and contain anything at all.</p>
+<p>"But it has the game's logo!" Ayaan said.</p>
+<p>"Anyone can copy a logo. You've seen fake designer bags, right? A real company's app is always in the official store, and its updates come from the store too, never from a Discord link."</p>
 <div class="box warn">
-<p><span class="t">সাবধান: নকল অ্যাপের চেনা ফাঁদগুলো</span></p>
+<p><span class="t">Careful: the usual fake-app bait</span></p>
 <ul>
-<li>"নতুন ভার্সনে বেশি ক্যাশব্যাক / বেশি লিমিট"</li>
-<li>"আপনার অ্যাপ বন্ধ হয়ে যাবে, এই লিংক থেকে আপডেট করুন"</li>
-<li>"Facebook-এ কে আপনার প্রোফাইল দেখে জানুন"</li>
-<li>"ফ্রি ইন্টারনেট / ফ্রি টকটাইম অ্যাপ"</li>
-<li>"গেমের মড, আনলিমিটেড কয়েন" (রাফি, শুনছ?)</li>
-<li>কুরিয়ার বা পার্সেলের নামে "ডেলিভারি ট্র্যাক করতে এই অ্যাপ নামান"</li>
+<li>"Free in-game currency / free skins / unlimited coins"</li>
+<li>"Your app will stop working, update from this link"</li>
+<li>"See who viewed your profile"</li>
+<li>"Install this app to track your package delivery"</li>
 </ul>
-<p>এদের প্রায় সবারই একটা মিল: লিংক থেকে APK নামাতে বলে, তারপর "Install unknown apps" চালু করতে বলে।</p>
+<p>Almost all of them have one thing in common: they ask you to download an APK from a link, then to turn on "Install unknown apps."</p>
 </div>
-<h3 id="_4">রুট আর জেলব্রেক</h3>
-<p>কিছু মানুষ ফোনের নির্মাতার বেঁধে দেওয়া সীমা ভেঙে পুরো নিয়ন্ত্রণ নেয়। Android-এ একে বলে <strong>রুট করা</strong> <em>(Rooting)</em>, iPhone-এ <strong>জেলব্রেক</strong> <em>(Jailbreak)</em>। এতে স্যান্ডবক্সের দেয়াল দুর্বল হয়, নিয়মিত নিরাপত্তা আপডেট পাওয়া কঠিন হতে পারে, আর কোনো অ্যাপ রুটের ক্ষমতা পেলে সে সব অ্যাপের তথ্য ধরতে পারে। অনেক ব্যাংকিং আর MFS অ্যাপ রুট করা ফোনে চলতেই চায় না, ঠিক এই কারণে। টাকা-পয়সার ফোনে রুট বা জেলব্রেক নয়।</p>
-<h2 id="sim">SIM সোয়াপ: রুনা আপার কী হয়েছিল</h2>
-<p>এবার রুনা আপার ঘটনা। মিতু একটা ছবি এঁকে বোঝাল।</p>
+<h3 id="rooting-and-jailbreaking">Rooting and jailbreaking</h3>
+<p>Some people break through the limits the phone maker set, to take full control. On Android this is <strong>rooting</strong>; on iPhone, <strong>jailbreaking</strong>. It weakens the sandbox walls, can make regular security updates harder to get, and an app with root power can reach every other app's data. Many banking and payment apps refuse to run on rooted phones for exactly this reason. No rooting or jailbreaking on a phone that handles money.</p>
+<h2 id="sim-swaps-and-port-out-fraud-dads-morning">SIM swaps and port-out fraud: Dad's morning</h2>
+<p>Dad's carrier confirmed it: at 2:50 a.m., someone had moved his number to a new SIM, claiming to be him. The carrier reversed it within the hour. The thief had already asked Dad's email for a texted reset code, but his email also required an authenticator app, so the thief got nowhere. Sami drew the picture.</p>
 <figure>
-<svg viewBox="0 0 600 270" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
+<svg viewBox="0 0 600 270" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, system-ui, sans-serif" font-size="13">
 <defs><marker id="m8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5b6b67"/></marker></defs>
 <rect x="15" y="20" width="170" height="80" rx="8" fill="#f3effa" stroke="#7b5cc4"/>
-<text x="100" y="45" text-anchor="middle" fill="#7b5cc4" font-weight="700">১. তথ্য জোগাড়</text>
-<text x="100" y="67" text-anchor="middle" fill="#1f2d2b">নাম, নম্বর, NID-র ছবি</text>
-<text x="100" y="87" text-anchor="middle" fill="#5b6b67">ফেসবুক, ফিশিং, ফাঁস</text>
+<text x="100" y="45" text-anchor="middle" fill="#7b5cc4" font-weight="700">1. Gather info</text>
+<text x="100" y="67" text-anchor="middle" fill="#1f2d2b">Name, number, address</text>
+<text x="100" y="87" text-anchor="middle" fill="#5b6b67">Social media, leaks</text>
 <rect x="215" y="20" width="170" height="80" rx="8" fill="#fff6e8" stroke="#c0561f"/>
-<text x="300" y="45" text-anchor="middle" fill="#c0561f" font-weight="700">২. নতুন SIM তোলা</text>
-<text x="300" y="67" text-anchor="middle" fill="#1f2d2b">ভুয়া পরিচয় বা</text>
-<text x="300" y="87" text-anchor="middle" fill="#1f2d2b">ভেতরের কারও সাহায্যে</text>
+<text x="300" y="45" text-anchor="middle" fill="#c0561f" font-weight="700">2. Move the number</text>
+<text x="300" y="67" text-anchor="middle" fill="#1f2d2b">Pose as you to the</text>
+<text x="300" y="87" text-anchor="middle" fill="#1f2d2b">carrier: SIM or port</text>
 <rect x="415" y="20" width="170" height="80" rx="8" fill="#fff6e8" stroke="#c0561f"/>
-<text x="500" y="45" text-anchor="middle" fill="#c0561f" font-weight="700">৩. আসল SIM বন্ধ</text>
-<text x="500" y="67" text-anchor="middle" fill="#1f2d2b">রুনা আপার ফোনে</text>
-<text x="500" y="87" text-anchor="middle" fill="#1f2d2b">হঠাৎ "No service"</text>
+<text x="500" y="45" text-anchor="middle" fill="#c0561f" font-weight="700">3. Your SIM dies</text>
+<text x="500" y="67" text-anchor="middle" fill="#1f2d2b">Dad's phone suddenly</text>
+<text x="500" y="87" text-anchor="middle" fill="#1f2d2b">says "SOS only"</text>
 <rect x="215" y="150" width="370" height="80" rx="8" fill="#fff6e8" stroke="#c0561f"/>
-<text x="400" y="177" text-anchor="middle" fill="#c0561f" font-weight="700">৪. OTP এখন চোরের ফোনে</text>
-<text x="400" y="200" text-anchor="middle" fill="#1f2d2b">"পাসওয়ার্ড ভুলে গেছি" → SMS কোড → অ্যাকাউন্ট দখল</text>
-<text x="400" y="220" text-anchor="middle" fill="#5b6b67">ইমেইল, সোশ্যাল মিডিয়া, ব্যাংকের অনলাইন সেবা</text>
+<text x="400" y="177" text-anchor="middle" fill="#c0561f" font-weight="700">4. Your codes go to the thief</text>
+<text x="400" y="200" text-anchor="middle" fill="#1f2d2b">"Forgot password" → texted code → account taken</text>
+<text x="400" y="220" text-anchor="middle" fill="#5b6b67">Email, social media, payment apps, bank</text>
 <rect x="15" y="150" width="170" height="80" rx="8" fill="#e8eef7" stroke="#1d4e89"/>
-<text x="100" y="177" text-anchor="middle" fill="#1d4e89" font-weight="700">ঠেকানোর মুহূর্ত</text>
-<text x="100" y="200" text-anchor="middle" fill="#1f2d2b">হঠাৎ নেটওয়ার্ক গেলে</text>
-<text x="100" y="220" text-anchor="middle" fill="#1f2d2b">সঙ্গে সঙ্গে অপারেটরকে</text>
+<text x="100" y="177" text-anchor="middle" fill="#1d4e89" font-weight="700">Moment to stop it</text>
+<text x="100" y="200" text-anchor="middle" fill="#1f2d2b">Service gone for no</text>
+<text x="100" y="220" text-anchor="middle" fill="#1f2d2b">reason? Call carrier</text>
 <line x1="185" y1="60" x2="213" y2="60" stroke="#5b6b67" stroke-width="2" marker-end="url(#m8)"/>
 <line x1="385" y1="60" x2="413" y2="60" stroke="#5b6b67" stroke-width="2" marker-end="url(#m8)"/>
 <line x1="500" y1="100" x2="500" y2="148" stroke="#5b6b67" stroke-width="2" marker-end="url(#m8)"/>
 <line x1="215" y1="190" x2="187" y2="190" stroke="#1d4e89" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#m8)"/>
-<text x="300" y="258" text-anchor="middle" fill="#5b6b67">রুনা আপা ভেবেছিলেন টাওয়ারের সমস্যা, আর সেই কয়েক ঘণ্টাই চোরের দরকার ছিল</text>
+<text x="300" y="258" text-anchor="middle" fill="#5b6b67">Dad blamed bad signal, and those few hours are what a thief needs</text>
 </svg>
-<figcaption>SIM সোয়াপের ধাপ। নম্বর হাতে পেলে SMS-এ আসা সব কোড চোরের ফোনে যায়।</figcaption>
+<figcaption>How a SIM swap works. Once the thief has your number, every code sent by text goes to their phone.</figcaption>
 </figure>
 
-<p><strong>SIM সোয়াপ</strong> <em>(SIM Swap)</em> মানে আক্রমণকারী কোনোভাবে মোবাইল অপারেটরকে দিয়ে তোমার নম্বরের একটা নতুন SIM তুলে নেয়: ভুয়া কাগজপত্র দেখিয়ে, পরিচয় যাচাই এড়িয়ে, বা ভেতরের কারও সাহায্যে। নতুন SIM চালু হলেই তোমার পুরোনোটা বন্ধ হয়ে যায়। এরপর তোমার নম্বরে আসা সব কল আর SMS, সব OTP, চলে যায় চোরের ফোনে।</p>
-<p>এ জন্যই <a href="02-password.html">অধ্যায় ২</a>-এ মিতু বলেছিল, SMS-এর কোড কিছু না থাকার চেয়ে অনেক ভালো, কিন্তু সবচেয়ে শক্ত নয়। অথেনটিকেটর অ্যাপ বা পাসকি নম্বরের ওপর নির্ভর করে না।</p>
+<p>In a <strong>SIM swap</strong>, an attacker convinces your mobile carrier to move your number onto a SIM they control, using stolen personal details, fake ID or an inside helper. <strong>Port-out fraud</strong> is the cousin: they move your number to a different carrier. Either way, your SIM goes dead, and every call and text to your number, including one-time codes, now goes to the thief.</p>
+<p>That's why in <a href="02-password.html">Chapter 2</a> Sami said a texted code is far better than nothing, but not the strongest kind. An authenticator app, a passkey or a security key doesn't depend on your phone number. In the US, the FCC adopted rules in November 2023 requiring wireless carriers to use secure ways to verify a customer before moving a number to a new device or carrier, and to notify customers when a SIM change or port-out is requested. That helps, but your own settings matter too.</p>
 <table>
 <thead>
 <tr>
-<th>SIM সোয়াপ ঠেকাতে</th>
-<th>কেন</th>
+<th>To block a SIM swap</th>
+<th>Why</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>NID-র ছবি, জন্মতারিখ, মায়ের নাম সামাজিক মাধ্যমে বা অচেনা কাউকে না দেওয়া</td>
-<td>পরিচয়ের তথ্যই নতুন SIM তোলার কাঁচামাল</td>
+<td>Add a PIN or password to your carrier account, and turn on your carrier's number lock or port-out protection if it offers one</td>
+<td>The thief now needs something not found on social media</td>
 </tr>
 <tr>
-<td>জরুরি অ্যাকাউন্টে (ইমেইল আগে) অথেনটিকেটর অ্যাপ বা পাসকি</td>
-<td>নম্বর গেলেও কোড চোরের কাছে যাবে না</td>
+<td>Use an authenticator app, passkey or security key on important accounts, email first</td>
+<td>Losing your number doesn't hand over your codes</td>
 </tr>
 <tr>
-<td>হঠাৎ বিনা কারণে নেটওয়ার্ক চলে গেলে, বিশেষ করে অন্যদের ফোনে নেটওয়ার্ক থাকলে, সঙ্গে সঙ্গে অপারেটরকে জানানো</td>
-<td>প্রতিটা মিনিট জরুরি</td>
+<td>Don't post your full name, birthday, address and phone number publicly</td>
+<td>Those are the raw materials for pretending to be you</td>
 </tr>
 <tr>
-<td>অপারেটর থেকে "SIM বদলের অনুরোধ" ধরনের অপ্রত্যাশিত মেসেজ এলে গুরুত্ব দেওয়া</td>
-<td>অনেক সময় এটাই প্রথম সংকেত</td>
+<td>If your phone suddenly loses service for no reason, especially when others nearby have signal, call your carrier from another phone right away</td>
+<td>Every minute counts</td>
 </tr>
 <tr>
-<td>MFS-এর পিন কাউকে না জানানো</td>
-<td>SIM পেলেও পিন ছাড়া MFS অ্যাকাউন্ট থেকে টাকা তোলা কঠিন</td>
+<td>Take any carrier text or email about a "SIM change" or "port request" you didn't make seriously</td>
+<td>It's often the first warning</td>
 </tr>
 </tbody>
 </table>
-<p>শেষ সারিটা জরুরি। রুনা আপার MFS অ্যাকাউন্ট বেঁচে গিয়েছিল, কারণ পিন কেউ জানত না। কিন্তু তাঁর ব্যাংকের অনলাইন সেবায় পাসওয়ার্ড রিসেট হতো শুধু SMS কোডে। পরে ব্যাংক আর অপারেটরের সঙ্গে কথা বলে তিনি অ্যাকাউন্ট আটকান, থানায় জিডি করেন। কতটা ফেরত পাবেন, সেটা তদন্তের ওপর নির্ভর করছে (গল্পে)।</p>
-<h2 id="_5">মোবাইল আর্থিক সেবা: নিরাপদ অভ্যাস</h2>
-<p>বাংলাদেশে অনেক মানুষের কাছে bKash, Nagad, Rocket-এর মতো <strong>মোবাইল আর্থিক সেবা</strong> <em>(Mobile Financial Services, MFS)</em> ব্যাংক অ্যাকাউন্টের চেয়েও বেশি ব্যবহারের জিনিস। খালার দোকানের অর্ধেক লেনদেন এভাবে। তাই প্রতারণার বড় অংশও এখানে। প্রায় সব প্রতারণা একটা জিনিসই চায়: <strong>তোমার পিন বা OTP, বা তোমার নিজের হাতে টাকা পাঠানো।</strong></p>
+<p>If it happens, the FTC's advice is to contact your carrier immediately to get your number back, then change your account passwords, check your bank and card accounts for anything unusual, and visit IdentityTheft.gov if personal numbers may be exposed.</p>
+<h2 id="payment-apps-venmo-zelle-and-cash-app-habits">Payment apps: Venmo, Zelle and Cash App habits</h2>
+<p>The robotics team takes T-shirt money through Venmo, Mom gets paid by Zelle, and Ayaan's friends use Cash App. Payment apps are great, and scammers love them for the same reason: money moves fast. The FTC puts it simply: sending money through a payment app is like sending cash, and it's very hard to get back.</p>
 <div class="box math">
-<p><span class="t">মূল ধারণা: MFS-এর সোনালি নিয়ম</span></p>
-<p><strong>পিন আর OTP শুধু তোমার।</strong> কোনো কোম্পানির কাস্টমার কেয়ার, এজেন্ট, "অফিসের লোক", পুলিশ, আত্মীয়, কাউকে বলবে না। আসল প্রতিষ্ঠানের কারও তোমার পিন জানার কোনো দরকারই নেই।</p>
-<p>কেউ পিন বা OTP চাইলে সেই মুহূর্তেই বুঝে নাও এটা প্রতারণা। কথা থামাও, কল কেটে দাও, আর দরকার হলে অ্যাপে বা কোম্পানির অফিশিয়াল ওয়েবসাইটে দেওয়া হেল্পলাইনে <strong>নিজে</strong> ফোন করো।</p>
+<p><span class="t">Key idea: the golden rules of payment apps</span></p>
+<p><strong>Your login, PIN and one-time codes are yours alone.</strong> No real support agent, bank, police officer or company needs them. Your bank will never contact you to tell you to transfer money.</p>
+<p><strong>Know exactly who you're paying.</strong> If someone pressures you to pay right now, or only by payment app, gift card, crypto or wire, stop. Hang up and contact the person or company yourself, at a number you know is real.</p>
 </div>
 <table>
 <thead>
 <tr>
-<th>চেনা প্রতারণা</th>
-<th>যা ঘটে</th>
-<th>কী করবে</th>
+<th>Common scam</th>
+<th>What happens</th>
+<th>What to do</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>"ভুল করে টাকা পাঠিয়েছি"</strong></td>
-<td>একটা "টাকা এসেছে" SMS, তারপর ফোন: "ভাই, ভুলে পাঠিয়েছি, ফেরত দিন"</td>
-<td>SMS নয়, <strong>অ্যাপ খুলে</strong> ব্যালেন্স আর লেনদেন দেখো। SMS নকল হতে পারে। সত্যিই এলেও নিজে ফেরত পাঠিও না, তাঁকে প্রতিষ্ঠানের হেল্পলাইনে যোগাযোগ করতে বলো।</td>
+<td><strong>"I sent it by accident"</strong></td>
+<td>A stranger "accidentally" sends you money, then asks you to send it back</td>
+<td>Don't send it back yourself. The original payment may come from a stolen card and get reversed, while your payment is gone. Tell them to contact the app's support.</td>
 </tr>
 <tr>
-<td><strong>"আপনার অ্যাকাউন্ট বন্ধ হয়ে যাবে"</strong></td>
-<td>অফিসের লোক সেজে ফোন, যাচাইয়ের নামে OTP বা পিন চাওয়া</td>
-<td>কল কেটে দাও। <a href="03-phishing.html">অধ্যায় ৩</a>-এর ভয় আর তাড়াহুড়োর কৌশল।</td>
+<td><strong>Fake "payment received" message</strong></td>
+<td>An email or text says you've been paid, so please ship the item</td>
+<td>Check the balance inside the app, not in a message. Messages can be faked.</td>
 </tr>
 <tr>
-<td><strong>লটারি বা পুরস্কার</strong></td>
-<td>"আপনি জিতেছেন, পুরস্কার নিতে আগে চার্জ পাঠান" বা "কোড বলুন"</td>
-<td>যে প্রতিযোগিতায় নামই দাওনি, তাতে জেতা যায় না।</td>
+<td><strong>The look-alike account</strong></td>
+<td>A fake <code>@mapleridgebots</code> account with a slightly different handle asks parents to pay</td>
+<td>Post your official handle and QR code from your real accounts; check the handle and photo before paying.</td>
 </tr>
 <tr>
-<td><strong>নকল অ্যাপ বা লিংক</strong></td>
-<td>কামালের ঘটনা</td>
-<td>অ্যাপ শুধু অফিশিয়াল স্টোর থেকে।</td>
+<td><strong>"Your bank's fraud department"</strong></td>
+<td>A caller says your account is hacked and you must Zelle money to a "safe account" (<a href="03-phishing.html">Chapter 3</a>)</td>
+<td>Hang up. Call the number on your card.</td>
 </tr>
 <tr>
-<td><strong>অর্ডারের নামে অগ্রিম</strong></td>
-<td>নকল পেজ খালার দোকানের নামে অগ্রিম চায় (<a href="01-security-ki.html">অধ্যায় ১</a>)</td>
-<td>খদ্দেরকে জানিয়ে রাখো কোন অফিশিয়াল নম্বরে টাকা নাও।</td>
-</tr>
-<tr>
-<td><strong>"স্ক্রিন শেয়ার করুন, আমি ঠিক করে দিচ্ছি"</strong></td>
-<td>সাহায্যের নামে রিমোট অ্যাপ বসাতে বলা</td>
-<td>অচেনা কাউকে ফোনের পর্দা দেখাবে না, রিমোট অ্যাপ বসাবে না।</td>
+<td><strong>Prize or money-flipping</strong></td>
+<td>"You won! Pay a small fee to claim it," or "Send $100, get $1,000 back"</td>
+<td>You can't win a contest you never entered, and nobody multiplies your money.</td>
 </tr>
 </tbody>
 </table>
-<p>আরও কয়েকটা দৈনন্দিন অভ্যাস:</p>
+<p>A few more everyday habits:</p>
 <ul>
-<li>পিন হবে এমন সংখ্যা যা অন্যরা আন্দাজ করতে পারে না: জন্মসাল, ফোন নম্বরের শেষ অঙ্ক, <code>1234</code> বা <code>1111</code> নয়।</li>
-<li>পিন ফোনের নোটস, কন্টাক্ট বা মানিব্যাগের কাগজে লিখে রাখবে না।</li>
-<li>অ্যাপে পিন দেওয়ার সময় আশপাশে কেউ উঁকি দিচ্ছে কিনা দেখো, বিশেষ করে এজেন্টের দোকানে বা ভিড়ে।</li>
-<li>অ্যাপের লেনদেনের ইতিহাস মাঝে মাঝে দেখো, অচেনা কিছু থাকলে সঙ্গে সঙ্গে হেল্পলাইনে।</li>
-<li>দোকানের মার্চেন্ট অ্যাকাউন্ট আর ব্যক্তিগত অ্যাকাউন্ট আলাদা রাখো।</li>
-<li>ফোন বিক্রি বা মেরামতে দেওয়ার আগে MFS অ্যাপ থেকে লগআউট করো, দরকার হলে ফোন রিসেট করো।</li>
+<li>Turn on multi-factor authentication or a PIN inside the payment app.</li>
+<li>Set payments to private in your app's privacy settings, so strangers can't read who you pay.</li>
+<li>Look at the recipient's name, photo and handle before tapping "Pay"; when you send to someone new, a tiny test payment first is cheap insurance.</li>
+<li>Keep the team's or business's payment account separate from your personal one.</li>
 </ul>
+<p>If you sent money to a scammer, contact the payment app's support right away (through the app itself, not a number from a search ad), and report it at <a href="https://reportfraud.ftc.gov/">ReportFraud.ftc.gov</a>.</p>
+<div class="box local">
+<p><span class="t">Outside the US</span></p>
+<p>Most countries have their own popular payment apps, a cybercrime reporting portal and a police cyber unit; look them up on your government's official website. (Readers in Bangladesh: switch to the Bangla version for bKash and Nagad safety tips and local help lines.)</p>
+</div>
 <div class="box think">
-<p><span class="t">নিজে ভাবো</span></p>
-<p>শিউলির ফোনে SMS এল: "আপনার অ্যাকাউন্টে ৫,০০০ টাকা জমা হয়েছে।" এক মিনিট পর এক মহিলার ফোন, কাঁদো কাঁদো গলা: "আপা, ছেলের হাসপাতালের টাকা ভুল নম্বরে চলে গেছে, দয়া করে ফেরত দেন।" শিউলির মন গলে গেল। সে কী করবে, আর এই প্রতারণা কোন কোন মানসিক কৌশল ব্যবহার করছে?</p>
+<p><span class="t">Think it through</span></p>
+<p>Jess gets a Venmo notification: "@sunny-days-22 paid you $200." A minute later, a message: "OMG I sent that to the wrong person, it was my rent!! Please send it back, I'm begging you." Jess feels terrible for them. What should she do, and which tricks is this scam using?</p>
 <details>
-<summary>উত্তর দেখো</summary>
-<p>প্রথমে <strong>অ্যাপ খুলে</strong> দেখবে টাকা আসলেই এসেছে কিনা। প্রায়ই দেখা যায় আসেনি, SMS-টা অন্য কোনো সাধারণ নম্বর থেকে পাঠানো নকল বার্তা। এলেও নিজে থেকে ফেরত পাঠাবে না। মহিলাকে বলবে প্রতিষ্ঠানের হেল্পলাইনে যোগাযোগ করতে। আসল ভুল লেনদেন প্রতিষ্ঠানের নিয়মেই মেটানো যায়।</p>
-<p>কৌশলগুলো: <strong>সহানুভূতি আর সাহায্য করার ইচ্ছা</strong> (হাসপাতাল, কান্না), <strong>তাড়াহুড়ো</strong> (এখনই লাগবে), আর <strong>প্রমাণের ভান</strong> (নকল SMS)। <a href="03-phishing.html">অধ্যায় ৩</a>-এর প্রায় সব উপাদান এক ফোনকলে।</p>
+<summary>Show answer</summary>
+<p>First, open the app itself (not the notification or a message) and check whether the money really arrived. Even if it did, she shouldn't send it back herself. If the $200 came from a stolen card, it can be pulled back later, and the money Jess sent would be gone for good. She should tell the sender to contact Venmo support, and contact support herself.</p>
+<p>The tricks: <strong>sympathy and the urge to help</strong> (rent, begging), <strong>urgency</strong> (right now), and <strong>fake proof</strong> (a payment that may not stick). Almost every element of <a href="03-phishing.html">Chapter 3</a> in one message.</p>
 </details>
 </div>
-<h2 id="_6">ফোন হারালে: মোবাইলের বিশেষ কাজগুলো</h2>
-<p>পুরো পরিকল্পনা আছে <a href="08-device.html">অধ্যায় ৮</a>-এ। মোবাইল আর MFS-এর জন্য বাড়তি কয়েকটা কথা:</p>
+<h2 id="if-your-phone-is-lost-the-mobile-extras">If your phone is lost: the mobile extras</h2>
+<p>The full plan is in <a href="08-device.html">Chapter 8</a>. Three phone extras:</p>
 <ul>
-<li><strong>IMEI নম্বর এখনই লিখে রাখো।</strong> প্রতিটা ফোনের একটা নিজস্ব শনাক্তকরণ নম্বর থাকে, যার নাম IMEI। ফোনের ডায়ালারে <code>*#06#</code> চাপলে দেখা যায়, ফোনের বাক্সেও লেখা থাকে। থানায় জিডি করার সময় এটা কাজে লাগে।</li>
-<li><strong>SIM বন্ধ করাও সবার আগে।</strong> অপারেটরকে ফোন করে SIM বন্ধ করালে চোর তোমার নম্বরে OTP পাবে না। পরে একই নম্বরে নতুন SIM তোলা যায়।</li>
-<li><strong>MFS-এর হেল্পলাইনে</strong> জানিয়ে অ্যাকাউন্ট সাময়িক বন্ধ করাও। হেল্পলাইনের নম্বর আগেই অফিশিয়াল উৎস থেকে নিয়ে কাগজে লিখে রাখো, কারণ ফোন হারালে ফোনের কন্টাক্টও হারায়।</li>
-<li>অন্য যন্ত্র থেকে Google-এর <strong>Find My Device</strong> বা Apple-এর <strong>Find My</strong> দিয়ে ফোন লক বা মুছে দাও।</li>
+<li><strong>Write down your IMEI now.</strong> It's your phone's own ID number: dial <code>*#06#</code> or check the box. Police reports use it, and carriers can block a stolen phone by it.</li>
+<li><strong>Suspend your line and lock your money apps first.</strong> Keep your carrier's and bank's numbers on paper, because a lost phone takes its contacts with it.</li>
+<li><strong>Turn on the theft tools beforehand.</strong> Find My Device (Android) or Find My (iPhone) can locate, lock or erase the phone; Theft Detection Lock (Android) and Stolen Device Protection (iPhone) add extra locks if the phone is snatched, or if a thief who saw your passcode tries to change important settings.</li>
 </ul>
-<h2 id="_7">স্টকারওয়্যার: যখন নজরদার চেনা মানুষ</h2>
-<p>মিতু শেষে একটা কঠিন বিষয় তুলল, গলা একটু নিচু করে। "সব বিপদ অচেনা চোর থেকে আসে না।"</p>
-<p><strong>স্টকারওয়্যার</strong> <em>(Stalkerware)</em> হলো এমন অ্যাপ যা কারও ফোনে গোপনে বসিয়ে তার মেসেজ, কল, লোকেশন, ছবি, এমনকি আশপাশের শব্দ অন্য কাউকে পাঠায়। প্রায়ই বসায় খুব কাছের কেউ: সঙ্গী, প্রাক্তন সঙ্গী, পরিবারের সদস্য, যে কিছুক্ষণের জন্য ফোনটা হাতে পেয়েছিল। অনেক সময় এগুলো "পারিবারিক নজরদারি" বা "ফোন ট্র্যাকার" নামে বিক্রি হয়। কারও অজান্তে তার ফোনে নজরদারির অ্যাপ বসানো গোপনীয়তার গুরুতর লঙ্ঘন, আর অনেক দেশে অপরাধ।</p>
+<h2 id="stalkerware-when-the-watcher-is-someone-you-know">Stalkerware: when the watcher is someone you know</h2>
+<p>At the end, Sami lowered her voice. "Not every danger comes from a stranger."</p>
+<p><strong>Stalkerware</strong> is an app installed secretly on someone's phone to send their messages, calls, location, photos and more to someone else. It's often installed by someone close: a partner, an ex, a family member, anyone who had the phone in their hands for a few minutes. It's sometimes sold as "family monitoring" or a "phone tracker." Secretly installing monitoring software on someone else's phone is a serious invasion of privacy, and in many places a crime.</p>
 <table>
 <thead>
 <tr>
-<th>সম্ভাব্য লক্ষণ</th>
-<th>মনে রাখো</th>
+<th>Possible sign</th>
+<th>Keep in mind</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>কেউ এমন কথা জানে, যা শুধু তোমার মেসেজ বা লোকেশনে ছিল</td>
-<td>সবচেয়ে বড় সংকেত</td>
+<td>Someone knows things that were only in your messages or your location</td>
+<td>The biggest signal</td>
 </tr>
 <tr>
-<td>অচেনা অ্যাপ, বিশেষ করে যার আইকন লুকানো বা নাম সাধারণ ("System Service", "Sync")</td>
-<td>অনেক স্টকারওয়্যার নিজেকে লুকিয়ে রাখে</td>
+<td>An unknown app, especially with a hidden icon or a bland name like "System Service" or "Sync"</td>
+<td>Much stalkerware hides itself</td>
 </tr>
 <tr>
-<td>অ্যাক্সেসিবিলিটি, নোটিফিকেশন অ্যাক্সেস বা ডিভাইস অ্যাডমিনে অচেনা অ্যাপ</td>
-<td>ওপরের মাস্টার চাবির তালিকা</td>
+<td>Unknown apps under Accessibility, Notification access or Device admin</td>
+<td>The master-key list above</td>
 </tr>
 <tr>
-<td>ব্যাটারি দ্রুত শেষ, ডেটা খরচ বেশি, ফোন গরম</td>
-<td>এগুলো অনেক নিরীহ কারণেও হয়, একা প্রমাণ নয়</td>
+<td>Battery draining fast, data use up, phone hot</td>
+<td>These have plenty of innocent causes too; alone they prove nothing</td>
 </tr>
 <tr>
-<td>Google বা iCloud অ্যাকাউন্টে অচেনা যন্ত্র, বা Maps-এ লোকেশন শেয়ার চালু যা তুমি দাওনি</td>
-<td>অ্যাপ ছাড়াও অ্যাকাউন্টের মাধ্যমে নজরদারি হতে পারে</td>
+<td>An unknown device on your Google or Apple account, or location sharing you didn't turn on</td>
+<td>Tracking can happen through accounts, not just apps</td>
 </tr>
 </tbody>
 </table>
+<p>Not every tracker is an app. Small Bluetooth item trackers can be slipped into a bag, so iPhones and Android phones can now warn you when an unknown tracker seems to be moving with you. Location-sharing features in maps, family and social apps are fine when you chose them, and worth checking when you didn't.</p>
 <div class="box warn">
-<p><span class="t">সাবধান: আগে নিজের নিরাপত্তা</span></p>
-<p>স্টকারওয়্যার সন্দেহ হলে সঙ্গে সঙ্গে মুছে ফেলা সব সময় সবচেয়ে নিরাপদ পদক্ষেপ নয়। যে বসিয়েছে, সে টের পেতে পারে যে তুমি জেনে গেছ, আর মানুষটা যদি তোমার কাছের ও বিপজ্জনক হয়, পরিস্থিতি আরও খারাপ হতে পারে।</p>
-<p>তাই আগে একজন বিশ্বস্ত মানুষের সঙ্গে কথা বলো। দরকার হলে অন্য একটা নিরাপদ যন্ত্র থেকে সাহায্য চাও, প্রমাণ (স্ক্রিনশট, তারিখ) গুছিয়ে রাখো, আর পুলিশের সাইবার সহায়তা সেবার সাহায্য নাও (কোথায় জানাবে, তা আছে <a href="14-risk-law.html">অধ্যায় ১৪</a>-এ)। iPhone-এ <strong>Safety Check</strong> নামে একটা সুবিধা আছে, যা দিয়ে কার সঙ্গে কী শেয়ার হচ্ছে দেখা আর বন্ধ করা যায়। Google অ্যাকাউন্টেও "Your devices" আর লোকেশন শেয়ারিং দেখা যায়। সবচেয়ে নিশ্চিত সমাধান অনেক সময় ফোন পুরো রিসেট করা আর জরুরি অ্যাকাউন্টের পাসওয়ার্ড অন্য যন্ত্র থেকে বদলানো, কিন্তু কখন করবে, সেটা নিজের নিরাপত্তা ভেবে ঠিক করো।</p>
+<p><span class="t">Careful: your safety comes first</span></p>
+<p>If you suspect stalkerware, deleting it right away isn't always the safest move. The person who installed it may notice, and if that person is close to you and dangerous, things could get worse. The FTC advises getting support before making changes, and not using the possibly monitored phone to ask for help.</p>
+<p>So first talk to a trusted adult, from another device if you can. Write down what's happening and save evidence (screenshots, dates). In the US, the National Domestic Violence Hotline can help with a safety plan: call 1-800-799-7233, text START to 88788, or chat at <a href="https://www.thehotline.org/">thehotline.org</a>. If you're in immediate danger, call 911. iPhones have <strong>Safety Check</strong>, which shows and stops what you're sharing and with whom; your Google account shows "Your devices" and location sharing. A factory reset and new passwords set from another device often fix the problem, but choose the timing with your safety in mind.</p>
 </div>
-<p>শিউলি অনেকক্ষণ চুপ করে শুনল। তারপর বলল, "আমার এক বান্ধবীর এমন হয়েছিল মনে হয়। ওকে এই পাতাটা দেখাব।"</p>
+<div class="box local">
+<p><span class="t">Outside the US</span></p>
+<p>Most countries have domestic-violence and cybercrime help lines and police cyber units; look them up on your government's official website. (Readers in Bangladesh: switch to the Bangla version for local help lines.)</p>
+</div>
+<p>Jess, who had come over to see the robot footage, was quiet for a while. Then she said, "I think this might be happening to a friend of mine. I'm going to show her this page."</p>
 <div class="box lab">
-<p><span class="t">হাতে-কলমে: নিজের ফোনের মাস্টার চাবি পরীক্ষা (১৫ মিনিট)</span></p>
-<p>শুধু নিজের ফোনে। Android-এ মেনুর নাম কোম্পানিভেদে একটু আলাদা হতে পারে, Settings-এর সার্চে নাম লিখে খুঁজলে সহজ।</p>
+<p><span class="t">Hands-on: check your phone's master keys (15 minutes)</span></p>
+<p>Only on your own phone. On Android, menu names vary by maker; typing the name into the Settings search bar is easiest.</p>
 <ol>
 <li>
-<p><strong>অ্যাক্সেসিবিলিটি:</strong> Settings → Accessibility। নিচে "Installed apps" বা "Downloaded apps"-এ কোন অ্যাপ চালু আছে? চেনো না বা দরকার নেই এমনগুলো বন্ধ করো।</p>
+<p><strong>Accessibility:</strong> Settings, Accessibility. Under "Installed apps" or "Downloaded apps", which apps are turned on? Turn off any you don't recognize or need.</p>
 </li>
 <li>
-<p><strong>নোটিফিকেশন অ্যাক্সেস, ডিভাইস অ্যাডমিন, অজানা অ্যাপ ইনস্টল:</strong> Settings-এ "Special app access" খোঁজো। তিনটা তালিকাই দেখো। বিশেষ করে "Install unknown apps"-এ ব্রাউজার, WhatsApp বা ফাইল ম্যানেজারের অনুমতি থাকলে বন্ধ করো।</p>
+<p><strong>Notification access, Device admin, Install unknown apps:</strong> search Settings for "Special app access" and check all three lists. If your browser, a chat app or a file manager has "Install unknown apps", turn it off.</p>
 </li>
 <li>
-<p><strong>Play Protect:</strong> Play Store → প্রোফাইল ছবি → Play Protect। চালু আছে কিনা দেখো, একবার স্ক্যান চালাও।</p>
+<p><strong>Play Protect:</strong> Play Store, profile picture, Play Protect. Make sure it's on and run a scan.</p>
 </li>
 <li>
-<p><strong>iPhone:</strong> Settings → Privacy &amp; Security, প্রতিটা অনুমতি একবার দেখো। Safety Check থাকলে খুলে দেখো কী কী শেয়ার হচ্ছে।</p>
+<p><strong>iPhone:</strong> Settings, Privacy &amp; Security, and look through each permission. If you have Safety Check, open it and see what you're sharing.</p>
 </li>
 <li>
-<p><strong>IMEI:</strong> ডায়ালারে <code>*#06#</code> চেপে নম্বরটা কাগজে লিখে আলাদা জায়গায় রাখো।</p>
+<p><strong>Carrier and IMEI:</strong> check your carrier's app or website for an account PIN and a number lock or port-out protection. Dial <code>*#06#</code> and write the IMEI on paper.</p>
 </li>
 </ol>
 </div>
-<p>রাতে বাড়ি ফেরার আগে কামাল নিজের ফোন থেকে "সুপার টর্চলাইট", তিনটা গেমের মড আর একটা "ক্যাশব্যাক মাস্টার" অ্যাপ মুছে দিল। খালা হেসে বললেন, "দোকানের দরজায় যেমন যাকে-তাকে ঢুকতে দিই না, ফোনেও তাই।"</p>
-<section class="quiz"><h2 id="quiz">ছোট্ট কুইজ: নিজেকে যাচাই করো</h2><p class="quiz-note">উত্তরে চাপ দাও। সঙ্গে সঙ্গে দেখবে ঠিক হলো কিনা, আর কেন।</p><div class="q"><p class="qt"><b>১.</b> হঠাৎ কোনো কারণ ছাড়াই তোমার ফোনে &quot;No service&quot; দেখাচ্ছে, অথচ পাশের মানুষের একই অপারেটরে নেটওয়ার্ক আছে। সবচেয়ে বুদ্ধিমানের কাজ কী?</p><div class="opts"><button type="button" data-ok="0">কাল পর্যন্ত অপেক্ষা করা, হয়তো টাওয়ারের সমস্যা</button><button type="button" data-ok="1">সঙ্গে সঙ্গে অন্য ফোন থেকে অপারেটরকে জানানো আর জরুরি অ্যাকাউন্ট দেখা, কারণ এটা SIM সোয়াপের লক্ষণ হতে পারে</button><button type="button" data-ok="0">ফোন রিসেট করা</button><button type="button" data-ok="0">নতুন ফোন কেনা</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> SIM সোয়াপে চোর নতুন SIM চালু করলে আসলটা বন্ধ হয়ে যায়। দ্রুত অপারেটরকে জানালে চোরের হাতে সময় কমে।</p></div><div class="q"><p class="qt"><b>২.</b> কোন অনুমতিটা পেলে একটা অ্যাপ পর্দায় যা আছে পড়তে আর তোমার হয়ে বোতাম চাপতে পারে?</p><div class="opts"><button type="button" data-ok="0">ক্যামেরা</button><button type="button" data-ok="0">লোকেশন</button><button type="button" data-ok="1">অ্যাক্সেসিবিলিটি</button><button type="button" data-ok="0">ইন্টারনেট</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> অ্যাক্সেসিবিলিটি তৈরি হয়েছে সাহায্যের প্রযুক্তির জন্য, কিন্তু ক্ষতিকর অ্যাপ এটা দিয়ে প্রায় পুরো ফোন নিয়ন্ত্রণ করতে পারে। অনেক ব্যাংকিং ম্যালওয়্যার এটাই চায়।</p></div><div class="q"><p class="qt"><b>৩.</b> একটা SMS-এ লেখা তোমার MFS অ্যাকাউন্টে টাকা এসেছে, আর তারপর কেউ ফোন করে &quot;ভুলে পাঠিয়েছি&quot; বলে ফেরত চাইছে। প্রথম কাজ কী?</p><div class="opts"><button type="button" data-ok="0">সঙ্গে সঙ্গে টাকা ফেরত পাঠানো, কারণ অন্যের টাকা রাখা ঠিক না</button><button type="button" data-ok="0">ফোনকারীকে নিজের পিন বলে দেওয়া, যাতে সে নিজে ফেরত নিতে পারে</button><button type="button" data-ok="1">SMS-এর ওপর ভরসা না করে নিজে অ্যাপ খুলে লেনদেন দেখা, আর তাঁকে প্রতিষ্ঠানের হেল্পলাইনে যোগাযোগ করতে বলা</button><button type="button" data-ok="0">SMS-টা মুছে দেওয়া</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> SMS নকল হতে পারে। টাকা আসলেই এলেও ফেরতের কাজ প্রতিষ্ঠানের নিয়মে হওয়া উচিত। পিন কখনো কাউকে নয়।</p></div><p class="score" hidden></p></section>
+<p>Before bed, Ayaan deleted the "Free Skins Generator", two game mods and a "cashback" app from his phone. Dad set up a carrier account PIN and turned on the number lock. Mom smiled. "We don't let just anyone into the house. Same rule for the phone."</p>
+<section class="quiz"><h2 id="quiz">Quick quiz: check yourself</h2><p class="quiz-note">Tap an answer. You'll see right away whether it's right, and why.</p><div class="q"><p class="qt"><b>1.</b> Your phone suddenly shows &quot;SOS only&quot; for no reason, while other people nearby on the same carrier have signal. What&#x27;s the smartest move?</p><div class="opts"><button type="button" data-ok="0">Wait until tomorrow, it&#x27;s probably the tower</button><button type="button" data-ok="1">Call your carrier right away from another phone and check your important accounts, because it may be a SIM swap</button><button type="button" data-ok="0">Factory reset the phone</button><button type="button" data-ok="0">Buy a new phone</button></div><p class="why" hidden><b>Why:</b> When a thief activates a new SIM with your number, your SIM stops working. The faster you tell the carrier, the less time the thief has.</p></div><div class="q"><p class="qt"><b>2.</b> Which permission lets an app read what&#x27;s on your screen and tap buttons for you?</p><div class="opts"><button type="button" data-ok="0">Camera</button><button type="button" data-ok="0">Location</button><button type="button" data-ok="1">Accessibility</button><button type="button" data-ok="0">Internet</button></div><p class="why" hidden><b>Why:</b> Accessibility was made for assistive technology, but a malicious app can use it to control nearly the whole phone. Much banking malware asks for it.</p></div><div class="q"><p class="qt"><b>3.</b> A stranger sends you $200 on a payment app, then messages that it was a mistake and begs you to send it back. What&#x27;s the best first step?</p><div class="opts"><button type="button" data-ok="1">Check the app itself to see if the money really arrived, and tell them to contact the app&#x27;s support instead of sending it back yourself</button><button type="button" data-ok="0">Send it back right away, keeping someone else&#x27;s money is wrong</button><button type="button" data-ok="0">Give them your login so they can take it back themselves</button><button type="button" data-ok="0">Delete the message</button></div><p class="why" hidden><b>Why:</b> The original payment may be from a stolen card and get reversed later, leaving you out the money you sent. Let the app handle returns, and never share your login.</p></div><p class="score" hidden></p></section>
 <div class="box sum">
-<p><span class="t">এই শাখার সারকথা</span></p>
+<p><span class="t">Topic summary</span></p>
 <ul>
-<li>Android আর iPhone দুটোই অ্যাপকে <strong>স্যান্ডবক্সে</strong> আলাদা রাখে। নিরাপত্তা টেকে যদি <strong>আপডেট</strong> থাকে আর তুমি নিজে দেয়াল না ভাঙো।</li>
-<li>মাস্টার চাবির মতো অনুমতি: <strong>অ্যাক্সেসিবিলিটি</strong>, নোটিফিকেশন অ্যাক্সেস, SMS, অন্য অ্যাপের ওপর দেখানো, ডিভাইস অ্যাডমিন, অজানা অ্যাপ ইনস্টল। কেউ "Settings-এ গিয়ে চালু করুন" বললে থামো।</li>
-<li><strong>সাইডলোডিং</strong> (লিংক থেকে APK) আর <strong>রুট/জেলব্রেক</strong> দেয়াল ভাঙে। আসল কোম্পানির অ্যাপ আর আপডেট আসে শুধু অফিশিয়াল স্টোর থেকে।</li>
-<li><strong>SIM সোয়াপে</strong> তোমার নম্বর আর OTP চোরের হাতে যায়। পরিচয়ের তথ্য গোপন রাখো, জরুরি অ্যাকাউন্টে অথেনটিকেটর বা পাসকি, হঠাৎ নেটওয়ার্ক গেলে সঙ্গে সঙ্গে অপারেটরকে।</li>
-<li><strong>MFS-এর সোনালি নিয়ম:</strong> পিন আর OTP কাউকে না। ব্যালেন্স দেখো অ্যাপে, SMS-এ নয়। "ভুলে পাঠানো" টাকা নিজে ফেরত নয়, হেল্পলাইনের মাধ্যমে।</li>
-<li>ফোন হারালে: SIM বন্ধ, MFS অ্যাকাউন্ট সাময়িক বন্ধ, Find My Device, IMEI দিয়ে জিডি।</li>
-<li><strong>স্টকারওয়্যার</strong> প্রায়ই চেনা মানুষ বসায়। সন্দেহ হলে আগে নিজের নিরাপত্তা, বিশ্বস্ত মানুষ আর সাহায্যকারী সংস্থার সঙ্গে কথা, তারপর পদক্ষেপ।</li>
+<li>Android and iPhone keep apps apart in <strong>sandboxes</strong>. That protection holds if the phone is <strong>updated</strong> and you don't break the walls yourself.</li>
+<li>Master-key permissions: <strong>Accessibility</strong>, notification access, SMS, display over other apps, device admin, install unknown apps. If someone says "go into Settings and turn this on," stop.</li>
+<li><strong>Sideloading</strong> (an APK from a link) and <strong>rooting or jailbreaking</strong> break the walls. Real apps and their updates come only from the official store.</li>
+<li>In a <strong>SIM swap</strong> or <strong>port-out</strong>, your number and codes go to the thief. Add a carrier PIN and number lock, use authenticator apps or passkeys, and call your carrier fast if service vanishes.</li>
+<li><strong>Payment apps are like cash.</strong> Never share logins or codes, know who you're paying, check balances in the app, and don't send back "accidental" payments yourself. Report scams to the app and ReportFraud.ftc.gov.</li>
+<li>Lost phone: suspend the line, lock payment apps, use Find My, keep your IMEI on paper.</li>
+<li><strong>Stalkerware</strong> is often installed by someone you know. Safety first: talk to a trusted adult or a hotline, from another device, before you act.</li>
 </ul>
-</div><div class="done-row"><button id="done-btn" data-slug="t-8-mobile" type="button">এই পাতা পড়া শেষ ✓</button></div><div class="pager"><a class="" href="t-7-xss.html"><small>← আগে</small>XSS আর ব্রাউজার</a><a class="next" href="t-9-wireless-iot.html"><small>পরে →</small>ওয়্যারলেস আর IoT</a></div></main></div>
+</div><div class="done-row"><button id="done-btn" data-slug="t-8-mobile" type="button">I've finished this page ✓</button></div><div class="pager"><a class="" href="t-7-xss.html"><small>← Previous</small>XSS and the browser</a><a class="next" href="t-9-wireless-iot.html"><small>Next →</small>Wireless and IoT</a></div></main></div>
 <script>
 (function(){
-  var KEY='lcs-done';
-  var BN=function(s){return String(s).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})};
+  var KEY='lcs-done',LANG='lcs-lang',DIG='0123456789',T={on:'✓ Finished (press again to unmark)',off:"I've finished this page ✓",prog:'chapters done',all:'All chapters done! Now explore the deep dives',score:['out of', 'correct.', 'Excellent! Full marks.', 'Nice work. Read the explanations for the ones you missed.', 'No worries. Skim the chapter again and have another go.'],count:'{n} terms',bn:false};
+  var N=function(s){return String(s).replace(/\d/g,function(d){return DIG[d]})};
   function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
   function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  document.querySelectorAll('a.lang').forEach(function(a){a.addEventListener('click',function(){
+    try{localStorage.setItem(LANG,a.dataset.lang)}catch(e){}})});
   function paint(){
     var done=load();
     document.querySelectorAll('[data-page]').forEach(function(a){
       a.classList.toggle('done',done.indexOf(a.dataset.page)>=0)});
     var b=document.getElementById('done-btn');
-    if(b){var on=done.indexOf(b.dataset.slug)>=0;
-      b.textContent=on?'✓ পড়া শেষ (আবার না-পড়া করতে চাপো)':'এই পাতা পড়া শেষ ✓';
-      b.classList.toggle('on',on)}
+    if(b){var on=done.indexOf(b.dataset.slug)>=0;b.textContent=on?T.on:T.off;b.classList.toggle('on',on)}
     var bar=document.getElementById('prog-bar');
     if(bar){var total=+bar.dataset.total,n=done.filter(function(s){return /^\d\d-/.test(s)}).length;
       bar.style.width=Math.round(100*n/total)+'%';
-      document.getElementById('prog-text').textContent=BN(n+' / '+total)+' অধ্যায় শেষ';
+      document.getElementById('prog-text').textContent=N(n+' / '+total)+' '+T.prog;
       var next=document.querySelector('[data-chapter]:not(.done)');
       var go=document.getElementById('continue');
       if(go&&next){go.href=next.getAttribute('href');go.querySelector('span').textContent=next.dataset.title;}
-      if(go&&!next){go.querySelector('span').textContent='সব অধ্যায় শেষ! এবার শাখাগুলো ঘুরে দেখো';go.href='#deep';}
+      if(go&&!next){go.querySelector('span').textContent=T.all;go.href='#deep';}
     }
   }
   var b=document.getElementById('done-btn');
   if(b)b.onclick=function(){var d=load(),i=d.indexOf(b.dataset.slug);
     if(i>=0)d.splice(i,1);else d.push(b.dataset.slug);save(d);paint();};
   paint();
-  // quizzes
   document.querySelectorAll('.quiz').forEach(function(sec){
     var qs=sec.querySelectorAll('.q'),score=sec.querySelector('.score');
     qs.forEach(function(q){
@@ -429,23 +430,21 @@
           btn.classList.add(right?'yes':'no');
           q.querySelectorAll('button').forEach(function(o){o.disabled=true;if(o.dataset.ok==='1')o.classList.add('yes')});
           var w=q.querySelector('.why');if(w)w.hidden=false;
-          var answered=sec.querySelectorAll('.q.answered').length;
-          if(score&&answered===qs.length){
-            var r=sec.querySelectorAll('.q.right').length;
+          if(score&&sec.querySelectorAll('.q.answered').length===qs.length){
+            var r=sec.querySelectorAll('.q.right').length,s=T.score;
             score.hidden=false;
-            score.textContent=BN(qs.length)+'টির মধ্যে '+BN(r)+'টি ঠিক। '+(r===qs.length?'দারুণ! পুরো নম্বর।':(r>=qs.length/2?'ভালো হয়েছে। ভুলগুলোর ব্যাখ্যা আরেকবার পড়ে নাও।':'চিন্তা নেই, অধ্যায়টা আরেকবার চোখ বুলিয়ে আবার চেষ্টা করো।'));
+            score.textContent=(T.bn?N(qs.length)+s[0]+' '+N(r)+s[1]:N(r)+' '+s[0]+' '+N(qs.length)+' '+s[1])+' '+(r===qs.length?s[2]:(r>=qs.length/2?s[3]:s[4]));
           }
         });
       });
     });
   });
-  // glossary search
   var gs=document.getElementById('gsearch');
   if(gs)gs.addEventListener('input',function(){
     var v=gs.value.trim().toLowerCase(),shown=0;
     document.querySelectorAll('.term').forEach(function(t){
       var on=!v||t.textContent.toLowerCase().indexOf(v)>=0;t.hidden=!on;if(on)shown++});
-    document.getElementById('gcount').textContent=BN(shown)+'টি শব্দ';
+    document.getElementById('gcount').textContent=T.count.replace('{n}',N(shown));
   });
   var side=document.querySelector('nav.side');
   document.querySelectorAll('nav.side a').forEach(function(a){a.addEventListener('click',function(){side&&side.classList.remove('open')})});

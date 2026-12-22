@@ -1,507 +1,525 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>কম্পিউটার আর মোবাইলের নিরাপত্তা · নাজমা খালার সাইবার পাঠশালা</title><meta name="description" content="বাংলায় গল্পে গল্পে সাইবার নিরাপত্তা শেখো, একদম শুরু থেকে">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Securing Your Computer and Phone · Maya's Cyber School</title><meta name="description" content="Learn cybersecurity from zero through a story: passwords, phishing, networks, cryptography, web, cloud, incident response and ethical hacking.">
+<link rel="alternate" hreflang="en" href="08-device.html"><link rel="alternate" hreflang="bn" href="../bn/book/08-device.html"><script>(function(){try{var p=localStorage.getItem('lcs-lang');var l=document.documentElement.lang;
+if(p&&p!==l){var a=document.querySelector('link[rel=alternate][hreflang="'+p+'"]');if(a)location.replace(a.getAttribute('href')+location.hash);}}catch(e){}})();</script>
 <link rel="stylesheet" href="style.css"></head>
-<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><a href="../index.html"><b>নাজমা খালার সাইবার পাঠশালা</b></a></div>
-<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="../index.html">নাজমা খালার <span>সাইবার</span> পাঠশালা</a><small>গল্পে গল্পে সাইবার নিরাপত্তা</small><ol><li><a data-page="index" href="index.html"><b></b><span>ভূমিকা</span></a></li>
-<li class="part">প্রথম ভাগ · ভিত্তি</li>
-<li><a data-page="01-security-ki" href="01-security-ki.html"><b>১</b><span>সাইবার নিরাপত্তা কী</span></a></li>
-<li><a data-page="02-password" href="02-password.html"><b>২</b><span>পাসওয়ার্ড আর MFA</span></a></li>
-<li><a data-page="03-phishing" href="03-phishing.html"><b>৩</b><span>ফিশিং আর প্রতারণা</span></a></li>
-<li class="part">দ্বিতীয় ভাগ · নেটওয়ার্ক</li>
-<li><a data-page="04-internet" href="04-internet.html"><b>৪</b><span>ইন্টারনেট কীভাবে চলে</span></a></li>
-<li><a data-page="05-network" href="05-network.html"><b>৫</b><span>নেটওয়ার্কের নিরাপত্তা</span></a></li>
-<li class="part">তৃতীয় ভাগ · ক্রিপ্টোগ্রাফি</li>
-<li><a data-page="06-crypto" href="06-crypto.html"><b>৬</b><span>ক্রিপ্টোগ্রাফি</span></a></li>
-<li><a data-page="07-https" href="07-https.html"><b>৭</b><span>HTTPS আর সার্টিফিকেট</span></a></li>
-<li class="part">চতুর্থ ভাগ · যন্ত্র আর অ্যাপ</li>
-<li><a data-page="08-device" href="08-device.html" aria-current="page"><b>৮</b><span>যন্ত্রের নিরাপত্তা</span></a></li>
-<li><a data-page="09-malware" href="09-malware.html"><b>৯</b><span>ম্যালওয়্যার</span></a></li>
-<li><a data-page="10-web" href="10-web.html"><b>১০</b><span>ওয়েব অ্যাপের নিরাপত্তা</span></a></li>
-<li><a data-page="11-cloud" href="11-cloud.html"><b>১১</b><span>ক্লাউড আর ব্যাকআপ</span></a></li>
-<li class="part">পঞ্চম ভাগ · প্রতিরক্ষা</li>
-<li><a data-page="12-soc" href="12-soc.html"><b>১২</b><span>লগ, মনিটরিং আর SOC</span></a></li>
-<li><a data-page="13-incident" href="13-incident.html"><b>১৩</b><span>ইনসিডেন্ট রেসপন্স</span></a></li>
-<li><a data-page="14-risk-law" href="14-risk-law.html"><b>১৪</b><span>ঝুঁকি, নীতি আর আইন</span></a></li>
-<li class="part">ষষ্ঠ ভাগ · আক্রমণকারীর চোখে আর সামনের পথ</li>
-<li><a data-page="15-ethical-hacking" href="15-ethical-hacking.html"><b>১৫</b><span>এথিক্যাল হ্যাকিং</span></a></li>
-<li><a data-page="16-career" href="16-career.html"><b>১৬</b><span>ক্যারিয়ার</span></a></li>
-<li class="part deep">গভীরে যাও · বিস্তারিত শাখা</li>
-<li><a data-page="t-1-encoding" href="t-1-encoding.html"><b>◆</b><span>সংখ্যা আর এনকোডিং</span></a></li>
-<li><a data-page="t-2-linux" href="t-2-linux.html"><b>◆</b><span>Linux কমান্ড লাইন</span></a></li>
-<li><a data-page="t-3-hash" href="t-3-hash.html"><b>◆</b><span>হ্যাশ আর পাসওয়ার্ড</span></a></li>
-<li><a data-page="t-4-rsa" href="t-4-rsa.html"><b>◆</b><span>পাবলিক কী-র অঙ্ক</span></a></li>
-<li><a data-page="t-5-wireshark" href="t-5-wireshark.html"><b>◆</b><span>প্যাকেট ধরে দেখা</span></a></li>
-<li><a data-page="t-6-sqli" href="t-6-sqli.html"><b>◆</b><span>SQL ইনজেকশন</span></a></li>
-<li><a data-page="t-7-xss" href="t-7-xss.html"><b>◆</b><span>XSS আর ব্রাউজার</span></a></li>
-<li><a data-page="t-8-mobile" href="t-8-mobile.html"><b>◆</b><span>মোবাইল নিরাপত্তা</span></a></li>
-<li><a data-page="t-9-wireless-iot" href="t-9-wireless-iot.html"><b>◆</b><span>ওয়্যারলেস আর IoT</span></a></li>
-<li><a data-page="t-10-forensics" href="t-10-forensics.html"><b>◆</b><span>ডিজিটাল ফরেনসিক</span></a></li>
-<li><a data-page="t-11-threat-model" href="t-11-threat-model.html"><b>◆</b><span>থ্রেট মডেলিং</span></a></li>
-<li><a data-page="t-12-privacy" href="t-12-privacy.html"><b>◆</b><span>গোপনীয়তা ও পদচিহ্ন</span></a></li>
-<li><a data-page="t-13-ai-security" href="t-13-ai-security.html"><b>◆</b><span>AI আর নিরাপত্তা</span></a></li>
-<li><a data-page="t-14-secure-code" href="t-14-secure-code.html"><b>◆</b><span>নিরাপদ কোড</span></a></li></ol>
-<p class="side-links"><a href="../index.html">⌂ মূল পাতা</a><a href="glossary.html">📚 শব্দের মানে</a><a href="quiz.html">✏️ সব কুইজ এক জায়গায়</a><a href="https://github.com/anjananoup/LearningCyberSecurity">GitHub</a></p></nav>
-<main><div class="kicker">অধ্যায় ৮</div><h1>কম্পিউটার আর মোবাইলের নিরাপত্তা</h1><p class="subtitle">আপডেট, অ্যাকাউন্ট, এনক্রিপশন: নিজের যন্ত্রকে নিজের রাখা</p><p>শুক্রবার বিকেল। দোকানের ল্যাপটপটা চালু হতে লাগল পুরো সাত মিনিট। মিতু ঘড়ি ধরে বসে ছিল।</p>
-<p>পর্দার কোণে একটা হলুদ নোটিশ: "আপডেট প্রস্তুত। এখন রিস্টার্ট করবেন?" তার নিচে ছোট বোতাম: "পরে মনে করিয়ে দাও"।</p>
-<p>"খালা, এই বোতামটা শেষ কবে চেপেছ?"</p>
-<p>খালা কাঁধ ঝাঁকালেন। "রোজই চাপি। অর্ডারের সময় রিস্টার্ট দিলে কাজ আটকে যায়। কামাল বলে, আপডেট দিলে নাকি ল্যাপটপ আরও স্লো হয়।"</p>
-<p>মিতু সেটিংস খুলে দেখল, শেষ আপডেট হয়েছে সাত মাস আগে (সংখ্যাটা গল্পের)। ব্রাউজারও পুরোনো। ডেস্কটপে এমন তিনটা প্রোগ্রাম, যেগুলোর নাম কেউ বলতে পারল না। আর ল্যাপটপে অ্যাকাউন্ট একটাই, নাম "Shop", পাসওয়ার্ড দোকানের সবাই জানে, আর সেটা <strong>অ্যাডমিন</strong> অ্যাকাউন্ট।</p>
-<p>"মানে দোকানের সবাই এই ল্যাপটপের মালিক," মিতু বলল। "কামাল, শিউলি, রাফি, এমনকি রাফির বন্ধু যে গত সপ্তাহে গেম খেলতে এসেছিল, সেও।"</p>
-<p>খালা একটু থমকে গেলেন। "এটা তো দোকানের ক্যাশবাক্সের চাবি সবার হাতে দিয়ে রাখার মতো হয়ে গেল।"</p>
-<p>"ঠিক তাই। আজ আমরা ল্যাপটপ আর ফোন দুটোকেই ঠিক করব। কিন্তু আগে বুঝতে হবে যন্ত্রের ভেতরে আসলে কে কী করে।"</p>
-<h2 id="_1">অপারেটিং সিস্টেম: যন্ত্রের ম্যানেজার</h2>
-<p>তুমি যখন ল্যাপটপে Chrome খোলো বা ফোনে bKash অ্যাপ চালাও, অ্যাপটা সরাসরি হার্ডওয়্যারের সঙ্গে কথা বলে না। মাঝখানে একজন ম্যানেজার থাকে, যার নাম <strong>অপারেটিং সিস্টেম</strong> <em>(Operating System, OS)</em>। Windows, macOS, Linux, Android, iOS, সবাই অপারেটিং সিস্টেম।</p>
+<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="List of chapters">☰ Chapters</button><a href="../index.html"><b>Maya's Cyber School</b></a><a class="lang" data-lang="bn" hreflang="bn" href="../bn/book/08-device.html" aria-label="Read this page in Bangla">🌐 বাংলা</a></div>
+<div class="layout"><nav class="side" aria-label="Chapters"><a class="brand" href="../index.html">Maya's <span>Cyber</span> School</a><small>Cybersecurity through a story</small><div class="lang-row"><a class="lang" data-lang="bn" hreflang="bn" href="../bn/book/08-device.html" aria-label="Read this page in Bangla">🌐 বাংলা</a></div><ol><li><a data-page="index" href="index.html"><b></b><span>Introduction</span></a></li>
+<li class="part">Part 1 · Foundations</li>
+<li><a data-page="01-what-is-security" href="01-what-is-security.html"><b>1</b><span>What is security</span></a></li>
+<li><a data-page="02-password" href="02-password.html"><b>2</b><span>Passwords and MFA</span></a></li>
+<li><a data-page="03-phishing" href="03-phishing.html"><b>3</b><span>Phishing and scams</span></a></li>
+<li class="part">Part 2 · Networks</li>
+<li><a data-page="04-internet" href="04-internet.html"><b>4</b><span>How the Internet Works</span></a></li>
+<li><a data-page="05-network" href="05-network.html"><b>5</b><span>Network Security</span></a></li>
+<li class="part">Part 3 · Cryptography</li>
+<li><a data-page="06-crypto" href="06-crypto.html"><b>6</b><span>Cryptography</span></a></li>
+<li><a data-page="07-https" href="07-https.html"><b>7</b><span>HTTPS and certificates</span></a></li>
+<li class="part">Part 4 · Devices and apps</li>
+<li><a data-page="08-device" href="08-device.html" aria-current="page"><b>8</b><span>Device security</span></a></li>
+<li><a data-page="09-malware" href="09-malware.html"><b>9</b><span>Malware</span></a></li>
+<li><a data-page="10-web" href="10-web.html"><b>10</b><span>Web app security</span></a></li>
+<li><a data-page="11-cloud" href="11-cloud.html"><b>11</b><span>Cloud and backups</span></a></li>
+<li class="part">Part 5 · Defense</li>
+<li><a data-page="12-soc" href="12-soc.html"><b>12</b><span>Logs, monitoring, SOC</span></a></li>
+<li><a data-page="13-incident" href="13-incident.html"><b>13</b><span>Incident response</span></a></li>
+<li><a data-page="14-risk-law" href="14-risk-law.html"><b>14</b><span>Risk, rules and law</span></a></li>
+<li class="part">Part 6 · Through the attacker's eyes, and what's next</li>
+<li><a data-page="15-ethical-hacking" href="15-ethical-hacking.html"><b>15</b><span>Ethical hacking</span></a></li>
+<li><a data-page="16-career" href="16-career.html"><b>16</b><span>Careers</span></a></li>
+<li class="part deep">Go deeper · deep dives</li>
+<li><a data-page="t-1-encoding" href="t-1-encoding.html"><b>◆</b><span>Numbers and Encoding</span></a></li>
+<li><a data-page="t-2-linux" href="t-2-linux.html"><b>◆</b><span>Linux command line</span></a></li>
+<li><a data-page="t-3-hash" href="t-3-hash.html"><b>◆</b><span>Hashing and passwords</span></a></li>
+<li><a data-page="t-4-rsa" href="t-4-rsa.html"><b>◆</b><span>Public-key math</span></a></li>
+<li><a data-page="t-5-wireshark" href="t-5-wireshark.html"><b>◆</b><span>Looking inside packets</span></a></li>
+<li><a data-page="t-6-sqli" href="t-6-sqli.html"><b>◆</b><span>SQL injection</span></a></li>
+<li><a data-page="t-7-xss" href="t-7-xss.html"><b>◆</b><span>XSS and the browser</span></a></li>
+<li><a data-page="t-8-mobile" href="t-8-mobile.html"><b>◆</b><span>Mobile security</span></a></li>
+<li><a data-page="t-9-wireless-iot" href="t-9-wireless-iot.html"><b>◆</b><span>Wireless and IoT</span></a></li>
+<li><a data-page="t-10-forensics" href="t-10-forensics.html"><b>◆</b><span>Digital forensics</span></a></li>
+<li><a data-page="t-11-threat-model" href="t-11-threat-model.html"><b>◆</b><span>Threat modeling</span></a></li>
+<li><a data-page="t-12-privacy" href="t-12-privacy.html"><b>◆</b><span>Privacy and footprints</span></a></li>
+<li><a data-page="t-13-ai-security" href="t-13-ai-security.html"><b>◆</b><span>AI and security</span></a></li>
+<li><a data-page="t-14-secure-code" href="t-14-secure-code.html"><b>◆</b><span>Secure code</span></a></li></ol>
+<p class="side-links"><a href="../index.html">⌂ Home</a><a href="glossary.html">📚 Glossary</a><a href="quiz.html">✏️ All quizzes</a><a href="https://github.com/anjananoup/LearningCyberSecurity">GitHub</a></p></nav>
+<main><div class="kicker">Chapter 8</div><h1>Securing Your Computer and Phone</h1><p class="subtitle">Updates, accounts, encryption: keeping your own device yours</p><p>Saturday morning. Mom's work laptop took seven full minutes to start. Maya timed it on her phone.</p>
+<p>In the corner of the screen sat a yellow notice: "Updates are ready. Restart now?" Under it, a small button: "Remind me later."</p>
+<p>"Mom, when did you last click the other button?"</p>
+<p>Mom shrugged. "I click 'Remind me later' every day. If it restarts while I'm in the middle of a client's payroll, I lose an hour. And your dad says updates just make computers slower."</p>
+<p>Maya opened Settings. Last update: seven months ago (the story's number). Still on Windows 10. An old browser. Three programs nobody could name. And one user account, "Family", whose password everyone knew. It was an <strong>administrator</strong> account.</p>
+<p>"So everyone in this house owns this laptop," Maya said. "You, Dad, me, Ayaan, and Ayaan's friend who came over last week to play Roblox on it."</p>
+<p>Mom went quiet for a second. "This is the laptop with my clients' bank statements and tax files on it. That's like leaving the key to the fireproof box on the kitchen counter."</p>
+<p>Maya texted Sami. Twenty minutes later, her cousin was at the kitchen table with a coffee. "Before we fix anything," Sami said, "let's see who actually runs things inside a device."</p>
+<h2 id="the-operating-system-the-devices-manager">The operating system: the device's manager</h2>
+<p>When you open Chrome on a laptop or Venmo on a phone, the app doesn't talk to the hardware directly. In between sits a manager called the <strong>operating system</strong> <em>(OS)</em>. Windows, macOS, Linux, Android and iOS are all operating systems.</p>
 <blockquote>
-<p>মিতু বলল, "তোমার দোকানের কথা ভাবো, খালা। গুদামে মাল আছে, ক্যাশবাক্সে টাকা আছে, কর্মচারীরা কাজ করছে। কিন্তু কে কোন তাকে হাত দেবে, কে ক্যাশ খুলবে, কে শুধু প্যাকেট বাঁধবে, সেটা ঠিক করো তুমি। ল্যাপটপে সেই কাজটা করে অপারেটিং সিস্টেম।"</p>
+<p>"Think of the household budget, Aunty," Sami said. "There's money in the account, bills to pay, and people who want to spend. Somebody decides who gets the debit card, who can only see the balance, and who has to ask first. On a laptop, that somebody is the operating system."</p>
 </blockquote>
 <table>
 <thead>
 <tr>
-<th>অপারেটিং সিস্টেমের কাজ</th>
-<th>দোকানের তুলনা</th>
+<th>What the operating system does</th>
+<th>Household comparison</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>কোন অ্যাপ কতটা মেমরি আর প্রসেসর পাবে, ঠিক করা</td>
-<td>কোন কর্মচারী কোন টেবিলে কতক্ষণ কাজ করবে</td>
+<td>Decides how much memory and processor time each app gets</td>
+<td>Who uses the car, and for how long</td>
 </tr>
 <tr>
-<td>ফাইল কোথায় থাকবে, কে পড়তে বা বদলাতে পারবে</td>
-<td>গুদামের কোন তাকের চাবি কার কাছে</td>
+<td>Decides where files live and who can read or change them</td>
+<td>Who has the key to the filing cabinet</td>
 </tr>
 <tr>
-<td>কে লগইন করেছে, তার কী অধিকার</td>
-<td>কে মালিক, কে কর্মচারী</td>
+<td>Knows who is logged in and what they're allowed to do</td>
+<td>Parent versus kid</td>
 </tr>
 <tr>
-<td>নেটওয়ার্ক, ক্যামেরা, মাইক্রোফোন কে ব্যবহার করবে</td>
-<td>দোকানের ফোন আর CCTV কে ধরবে</td>
-</tr>
-<tr>
-<td>অ্যাপগুলোকে একে অপরের থেকে আলাদা রাখা</td>
-<td>এক কর্মচারী যেন আরেকজনের ড্রয়ার না খোলে</td>
+<td>Keeps apps separated from each other</td>
+<td>One sibling can't open another's diary</td>
 </tr>
 </tbody>
 </table>
-<p>অপারেটিং সিস্টেমের একদম ভেতরের অংশকে বলে <strong>কার্নেল</strong> <em>(Kernel)</em>। কার্নেলের পুরো ক্ষমতা আছে। সাধারণ অ্যাপগুলো চলে কম ক্ষমতা নিয়ে, আর কিছু দরকার হলে কার্নেলের কাছে "অনুরোধ" পাঠায়। তাই নিরাপত্তার হিসাবে অপারেটিং সিস্টেম হলো পাহারাদার। পাহারাদারের নিজের গায়ে ফুটো থাকলে পুরো দোকান অরক্ষিত।</p>
-<h2 id="_2">আপডেট কেন এত জরুরি</h2>
-<h3 id="_3">ফুটো আর জোড়াতালি</h3>
-<p>যেকোনো সফটওয়্যার মানুষের লেখা, আর মানুষ ভুল করে। Windows-এর মতো বিশাল প্রোগ্রামে কোটি কোটি লাইন কোড। কোথাও না কোথাও এমন ভুল থাকেই, যেটা কাজে লাগিয়ে কেউ এমন কিছু করতে পারে যা তার করার কথা না। এই ধরনের ভুলকে আমরা <a href="01-security-ki.html">প্রথম অধ্যায়ে</a> নাম দিয়েছিলাম <strong>দুর্বলতা</strong> <em>(Vulnerability)</em>।</p>
-<p>কোম্পানি যখন দুর্বলতার কথা জানতে পারে, তখন কোড ঠিক করে একটা সংশোধনী পাঠায়। একে বলে <strong>প্যাচ</strong> <em>(Patch)</em>, বাংলায় জোড়াতালি। আর প্যাচ বসানোর কাজটাই হলো <strong>আপডেট</strong> <em>(Update)</em> বা <strong>প্যাচিং</strong> <em>(Patching)</em>।</p>
+<p>Its innermost part, the <strong>kernel</strong>, has full power over the machine. Ordinary apps run with much less power and must ask the kernel for what they need. So the operating system is the guard, and if the guard has holes, the whole house is exposed.</p>
+<h2 id="why-updates-matter-so-much">Why updates matter so much</h2>
+<h3 id="holes-and-patches">Holes and patches</h3>
+<p>Software is written by people, and people make mistakes. Something as big as Windows has millions of lines of code, and somewhere in there are mistakes that let someone do what they shouldn't. In <a href="01-what-is-security.html">Chapter 1</a> we called that a <strong>vulnerability</strong>. When the maker fixes it, it sends out a correction called a <strong>patch</strong>. Installing patches is <strong>updating</strong>, or <strong>patching</strong>.</p>
 <blockquote>
-<p>"ধরো তুমি যে কোম্পানির তালা কিনেছ, তারা একদিন জানাল, 'আমাদের এই মডেলের তালা একটা নির্দিষ্ট কায়দায় চাপ দিলে খুলে যায়। দোকানে আসুন, বিনা পয়সায় ভেতরের স্প্রিং বদলে দেব।' তুমি কি 'পরে মনে করিয়ে দাও' বলবে?"</p>
+<p>"Say the company that made our front-door lock announced: 'This model opens if you push it a certain way. Bring it in and we'll replace the spring for free,'" Sami said. "Would you click 'Remind me later'?"</p>
 </blockquote>
-<p>খালা জোরে মাথা নাড়লেন। "পাগল! খবরটা তো চোরেরাও পড়বে।"</p>
-<p>মিতু হাসল। "এই হলো আসল কথা।"</p>
-<h3 id="_4">প্যাচ বের হওয়ার পরেই বিপদ বাড়ে</h3>
-<p>প্যাচ বের হলে চোরেরাও জেনে যায় কোথায় ফুটো ছিল। দক্ষ আক্রমণকারী প্যাচটা খুলে মিলিয়ে দেখে কী বদলেছে, আর সেখান থেকে বুঝে নেয় পুরোনো সংস্করণে কোথায় আঘাত করতে হবে। তারপর খোঁজে কার যন্ত্রে এখনো প্যাচ বসেনি। তাই প্যাচ বের হওয়ার পর যত দিন যায়, আপডেট না করা যন্ত্রের ঝুঁকি তত বাড়ে।</p>
+<p>Mom shook her head hard. "Of course not. The burglars read that announcement too."</p>
+<p>Sami smiled. "That's the whole point."</p>
+<h3 id="the-danger-grows-after-the-patch-is-out">The danger grows after the patch is out</h3>
+<p>Once a patch is public, attackers know where the hole was. They compare the old and new versions, work out how to attack the old one, and go looking for machines that haven't updated. The longer a patch sits uninstalled, the riskier the device gets.</p>
 <figure>
-<svg viewBox="0 0 600 230" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
+<svg viewBox="0 0 600 230" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, system-ui, sans-serif" font-size="13">
 <line x1="40" y1="110" x2="570" y2="110" stroke="#1f2d2b" stroke-width="2"/>
 <polygon points="570,105 580,110 570,115" fill="#1f2d2b"/>
-<circle cx="80" cy="110" r="8" fill="#c0561f"/>
-<circle cx="220" cy="110" r="8" fill="#1d4e89"/>
+<circle cx="90" cy="110" r="8" fill="#c0561f"/>
+<circle cx="225" cy="110" r="8" fill="#1d4e89"/>
 <circle cx="360" cy="110" r="8" fill="#2e8b57"/>
-<circle cx="480" cy="110" r="8" fill="#c0561f"/>
-<text x="80" y="85" text-anchor="middle" fill="#1f2d2b" font-weight="700">ভুলটা কোডে আছে</text>
-<text x="80" y="140" text-anchor="middle" fill="#5b6b67">কেউ জানে না,</text>
-<text x="80" y="158" text-anchor="middle" fill="#5b6b67">বা শুধু চোর জানে</text>
-<text x="220" y="85" text-anchor="middle" fill="#1d4e89" font-weight="700">কোম্পানি জানল</text>
-<text x="220" y="140" text-anchor="middle" fill="#5b6b67">প্যাচ বানানো শুরু</text>
-<text x="360" y="60" text-anchor="middle" fill="#2e8b57" font-weight="700">প্যাচ প্রকাশ</text>
-<text x="360" y="140" text-anchor="middle" fill="#5b6b67">যারা আপডেট দিল,</text>
-<text x="360" y="158" text-anchor="middle" fill="#5b6b67">তারা নিরাপদ</text>
-<text x="480" y="85" text-anchor="middle" fill="#c0561f" font-weight="700">চোরের হাতে কৌশল</text>
-<text x="480" y="140" text-anchor="middle" fill="#5b6b67">যারা আপডেট দেয়নি,</text>
-<text x="480" y="158" text-anchor="middle" fill="#5b6b67">তারা খোলা দরজা</text>
-<rect x="60" y="185" width="210" height="26" rx="4" fill="#fff6e8"/>
-<text x="165" y="203" text-anchor="middle" fill="#c0561f">এখানে আক্রমণ হলে: জিরো-ডে</text>
-<rect x="340" y="185" width="230" height="26" rx="4" fill="#e8eef7"/>
-<text x="455" y="203" text-anchor="middle" fill="#1d4e89">এখানে বিপদ ঠেকায় শুধু আপডেট</text>
+<circle cx="490" cy="110" r="8" fill="#c0561f"/>
+<text x="90" y="85" text-anchor="middle" fill="#1f2d2b" font-weight="700">Bug is in the code</text>
+<text x="90" y="140" text-anchor="middle" fill="#5b6b67">Nobody knows,</text>
+<text x="90" y="158" text-anchor="middle" fill="#5b6b67">or only attackers</text>
+<text x="225" y="85" text-anchor="middle" fill="#1d4e89" font-weight="700">Vendor learns</text>
+<text x="225" y="140" text-anchor="middle" fill="#5b6b67">Patch in progress</text>
+<text x="360" y="60" text-anchor="middle" fill="#2e8b57" font-weight="700">Patch released</text>
+<text x="360" y="140" text-anchor="middle" fill="#5b6b67">Those who update</text>
+<text x="360" y="158" text-anchor="middle" fill="#5b6b67">are protected</text>
+<text x="490" y="85" text-anchor="middle" fill="#c0561f" font-weight="700">Attack tools spread</text>
+<text x="490" y="140" text-anchor="middle" fill="#5b6b67">Those who don't</text>
+<text x="490" y="158" text-anchor="middle" fill="#5b6b67">are open doors</text>
+<rect x="45" y="185" width="235" height="26" rx="4" fill="#fff6e8"/>
+<text x="162" y="203" text-anchor="middle" fill="#c0561f">An attack here is a zero-day</text>
+<rect x="320" y="185" width="255" height="26" rx="4" fill="#e8eef7"/>
+<text x="447" y="203" text-anchor="middle" fill="#1d4e89">Here, only updating stops it</text>
 </svg>
-<figcaption>একটা দুর্বলতার জীবনকাল। প্যাচ প্রকাশের পর আপডেট না করা যন্ত্রই সবচেয়ে সহজ শিকার।</figcaption>
+<figcaption>The life of a vulnerability. After the patch is released, unpatched devices are the easiest targets.</figcaption>
 </figure>
 
 <div class="box math">
-<p><span class="t">মূল ধারণা: জিরো-ডে</span></p>
-<p>যে দুর্বলতার কথা সফটওয়্যার কোম্পানি এখনো জানে না, বা জানলেও প্যাচ দেওয়ার সময় পায়নি, তাকে বলে <strong>জিরো-ডে</strong> <em>(Zero-day)</em>। নামের মানে: কোম্পানির হাতে ঠিক করার জন্য "শূন্য দিন" সময় ছিল। জিরো-ডে দুর্লভ আর দামি, সাধারণত বড় লক্ষ্যের বিরুদ্ধে ব্যবহার হয়।</p>
-<p>নাজমা খালার মতো ছোট দোকানের জন্য বড় বিপদ জিরো-ডে নয়, বরং <strong>পুরোনো, জানা দুর্বলতা</strong>, যার প্যাচ মাসের পর মাস ধরে পড়ে আছে আর কেউ বসায়নি। ভালো খবর হলো, এই বিপদ ঠেকানো সবচেয়ে সহজ: আপডেট দাও।</p>
+<p><span class="t">Key idea: zero-day</span></p>
+<p>A vulnerability that the software maker doesn't know about yet, or hasn't had time to fix, is called a <strong>zero-day</strong>. The name means the vendor had "zero days" to fix it before it was attacked. Zero-days are rare and expensive, and are usually saved for big targets.</p>
+<p>For a home office like Mom's, the big danger isn't zero-days. It's <strong>old, known vulnerabilities</strong> whose patches have sat uninstalled for months. That's also the easiest danger to stop: install the updates.</p>
 </div>
-<h3 id="_5">কী কী আপডেট করতে হয়</h3>
-<p>শুধু Windows নয়। চোর যেকোনো দরজা দিয়ে ঢুকতে পারে।</p>
+<h3 id="what-needs-updating">What needs updating</h3>
 <table>
 <thead>
 <tr>
-<th>কী</th>
-<th>কেন জরুরি</th>
-<th>কীভাবে</th>
+<th>What</th>
+<th>Why it matters</th>
+<th>How</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>অপারেটিং সিস্টেম (Windows, Android, iOS)</td>
-<td>সবকিছুর ভিত্তি</td>
-<td>স্বয়ংক্রিয় আপডেট চালু রাখো</td>
+<td>Operating system (Windows, macOS, Android, iOS)</td>
+<td>The foundation of everything</td>
+<td>Turn on automatic updates</td>
 </tr>
 <tr>
-<td>ব্রাউজার (Chrome, Edge, Firefox)</td>
-<td>ইন্টারনেটের সবচেয়ে বড় দরজা</td>
-<td>সাধারণত নিজেই আপডেট হয়, শুধু মাঝে মাঝে বন্ধ করে আবার খোলো</td>
+<td>Browser (Chrome, Edge, Firefox, Safari)</td>
+<td>The biggest door to the internet</td>
+<td>Usually updates itself; close and reopen it now and then</td>
 </tr>
 <tr>
-<td>অন্য অ্যাপ (PDF রিডার, অফিস, জুম)</td>
-<td>পুরোনো অ্যাপ পুরোনো ফুটো</td>
-<td>অ্যাপের ভেতরে বা স্টোর থেকে আপডেট</td>
+<td>Other apps (PDF reader, office suite, bookkeeping software, Zoom)</td>
+<td>Old apps, old holes</td>
+<td>Update inside the app or from the store</td>
 </tr>
 <tr>
-<td>ওয়েবসাইটের প্লাগইন</td>
-<td>দোকানের ওয়েবসাইটও একটা সফটওয়্যার</td>
-<td><a href="10-web.html">অধ্যায় ১০</a>-এ বিস্তারিত</td>
+<td>Website plugins</td>
+<td>The fundraiser site is software too</td>
+<td>Details in <a href="10-web.html">Chapter 10</a></td>
 </tr>
 <tr>
-<td>রাউটারের ফার্মওয়্যার</td>
-<td><a href="05-network.html">অধ্যায় ৫</a>-এ দেখেছি</td>
-<td>রাউটারের অ্যাডমিন পাতা থেকে</td>
+<td>Router firmware</td>
+<td>We saw this in <a href="05-network.html">Chapter 5</a></td>
+<td>From the router's admin page or app</td>
 </tr>
 </tbody>
 </table>
-<p>মাইক্রোসফট সাধারণত প্রতি মাসের দ্বিতীয় মঙ্গলবার নিয়মিত নিরাপত্তা আপডেট ছাড়ে, যাকে অনেকে বলে <strong>প্যাচ টিউজডে</strong> <em>(Patch Tuesday)</em>। খুব জরুরি হলে মাঝখানেও আপডেট আসে।</p>
-<p>"আর কামাল যে বলে আপডেট দিলে স্লো হয়?" খালা জিজ্ঞেস করলেন।</p>
-<p>"কখনো কখনো আপডেটের প্রথম দিন ল্যাপটপ একটু ব্যস্ত থাকে, পেছনে কাজ সারে। কিন্তু সাত মাসের জমানো আপডেট, তিনটা অচেনা প্রোগ্রাম, আর পুরোনো ব্রাউজার, এগুলোই আসলে ল্যাপটপকে বেশি স্লো করে। আপডেটের সময়টা তুমি ঠিক করে দিতে পারো। Windows-এ <strong>অ্যাক্টিভ আওয়ার্স</strong> <em>(Active hours)</em> বলে একটা সেটিং আছে। দোকান খোলা থাকে সকাল দশটা থেকে রাত দশটা, তাই ওই সময়ে Windows নিজে থেকে রিস্টার্ট করবে না। রাতে করবে।"</p>
-<h3 id="_6">সাপোর্ট শেষ মানে আপডেটও শেষ</h3>
-<p>প্রতিটা অপারেটিং সিস্টেমের একটা মেয়াদ আছে। মেয়াদ ফুরালে কোম্পানি আর নিরাপত্তা আপডেট দেয় না। যেমন মাইক্রোসফট জানিয়েছে, Windows 10-এর সাধারণ সাপোর্ট শেষ হয়েছে ১৪ অক্টোবর ২০২৫ তারিখে। এরপরও ল্যাপটপ চলবে, কিন্তু নতুন ফুটো আর জোড়া লাগবে না। কিছু শর্তে বাড়তি সময়ের জন্য নিরাপত্তা আপডেট নেওয়ার ব্যবস্থা থাকলেও পাকা সমাধান হলো সমর্থিত সংস্করণে চলে যাওয়া।</p>
-<p>পুরোনো Android ফোনেরও একই কথা। অনেক সস্তা ফোন দুই-তিন বছর পর আর আপডেট পায় না। ফোন কেনার সময় দেখে নিও কোম্পানি কত বছর নিরাপত্তা আপডেট দেবে বলে জানিয়েছে।</p>
+<p>Microsoft usually releases its regular security updates on the second Tuesday of every month, which people call <strong>Patch Tuesday</strong>. Urgent fixes can arrive in between.</p>
+<p>"And what about Karim saying updates make it slow?" Mom asked.</p>
+<p>"On update day it can be busy for a while," Sami said. "But seven months of piled-up updates, three mystery programs and an old browser are what really slow it down. And you choose when updates happen: set <strong>active hours</strong> to nine to six, and Windows will restart at night instead."</p>
+<h3 id="end-of-support-means-end-of-updates">End of support means end of updates</h3>
+<p>Every operating system has an expiration date, after which security updates stop. Microsoft ended support for Windows 10 on <strong>October 14, 2025</strong>. The laptop still turns on, but new holes no longer get patched.</p>
+<p>As a bridge, Microsoft offers <strong>Extended Security Updates</strong> <em>(ESU)</em>: a program for personal PCs that, according to Microsoft, can keep Windows 10 getting security fixes until October 12, 2027, and a separate paid program for businesses, bought a year at a time for up to three years. ESU buys time. It isn't a home.</p>
+<p>Sami ran Microsoft's free <strong>PC Health Check</strong> app. The laptop was from 2021 and met the Windows 11 requirements, including a TPM 2.0 chip and Secure Boot (more on those later). "Good news, Aunty. You can upgrade to Windows 11 through Windows Update. We'll back up your client files first."</p>
+<p>Phones expire too: many budget Android phones stop getting updates after a few years, so check how many years of security updates the maker promises before you buy.</p>
+<h2 id="vulnerability-management-which-hole-first">Vulnerability management: which hole first?</h2>
+<p>"At the bank we have thousands of devices, and new vulnerabilities are announced every day," Sami said. "We can't fix everything at once, so we have a routine for deciding what comes first. It's called <strong>vulnerability management</strong>."</p>
+<p>Three names come up again and again:</p>
+<ul>
+<li><strong>CVE</strong> <em>(Common Vulnerabilities and Exposures)</em>: a public ID for each known vulnerability, like a case number, so advisories, news and scanners all point to the same problem. For example, <code>CVE-2024-3094</code> is the backdoor found hidden in the xz utils software in 2024.</li>
+<li><strong>CVSS</strong> <em>(Common Vulnerability Scoring System)</em>: a score from 0.0 to 10.0 for how severe a vulnerability is. The current version is <strong>CVSS v4.0</strong>. Higher means more severe.</li>
+<li><strong>KEV</strong> <em>(Known Exploited Vulnerabilities)</em>: a catalog published by the US Cybersecurity and Infrastructure Security Agency (CISA) listing vulnerabilities with reliable evidence that attackers are <strong>actually using them</strong> in the wild. You can browse it at <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">cisa.gov</a>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>CVSS v4.0 score</th>
+<th>Severity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.0</td>
+<td>None</td>
+</tr>
+<tr>
+<td>0.1 to 3.9</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>4.0 to 6.9</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>7.0 to 8.9</td>
+<td>High</td>
+</tr>
+<tr>
+<td>9.0 to 10.0</td>
+<td>Critical</td>
+</tr>
+</tbody>
+</table>
+<p>"So you fix the highest score first?" Maya asked.</p>
+<p>"Not always. CVSS measures how bad a hole is in general; it doesn't know your house. A critical bug in software you don't have is no risk to you. A high one that's in KEV and sits on your internet-facing server is an emergency. Severity is one input. Whether it's exploited and whether you run it matter just as much."</p>
+<figure>
+<svg viewBox="0 0 600 250" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, system-ui, sans-serif" font-size="13">
+<defs><marker id="a8v" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5b6b67"/></marker></defs>
+<rect x="20" y="30" width="160" height="70" rx="8" fill="#e8eef7" stroke="#1d4e89"/>
+<text x="100" y="58" text-anchor="middle" fill="#1d4e89" font-weight="700">1. Inventory</text>
+<text x="100" y="80" text-anchor="middle" fill="#1f2d2b">What do we have?</text>
+<rect x="220" y="30" width="160" height="70" rx="8" fill="#e8eef7" stroke="#1d4e89"/>
+<text x="300" y="58" text-anchor="middle" fill="#1d4e89" font-weight="700">2. Find</text>
+<text x="300" y="80" text-anchor="middle" fill="#1f2d2b">Advisories, scans</text>
+<rect x="420" y="30" width="160" height="70" rx="8" fill="#fff6e8" stroke="#c0561f"/>
+<text x="500" y="58" text-anchor="middle" fill="#c0561f" font-weight="700">3. Prioritize</text>
+<text x="500" y="80" text-anchor="middle" fill="#1f2d2b">CVSS + KEV + exposure</text>
+<rect x="420" y="150" width="160" height="70" rx="8" fill="#f3effa" stroke="#7b5cc4"/>
+<text x="500" y="178" text-anchor="middle" fill="#7b5cc4" font-weight="700">4. Fix</text>
+<text x="500" y="200" text-anchor="middle" fill="#1f2d2b">Patch or work around</text>
+<rect x="220" y="150" width="160" height="70" rx="8" fill="#f3effa" stroke="#7b5cc4"/>
+<text x="300" y="178" text-anchor="middle" fill="#7b5cc4" font-weight="700">5. Verify</text>
+<text x="300" y="200" text-anchor="middle" fill="#1f2d2b">Did it really apply?</text>
+<rect x="20" y="150" width="160" height="70" rx="8" fill="#ffffff" stroke="#2e8b57"/>
+<text x="100" y="178" text-anchor="middle" fill="#2e8b57" font-weight="700">6. Repeat</text>
+<text x="100" y="200" text-anchor="middle" fill="#1f2d2b">Every week or month</text>
+<line x1="180" y1="65" x2="218" y2="65" stroke="#5b6b67" stroke-width="2" marker-end="url(#a8v)"/>
+<line x1="380" y1="65" x2="418" y2="65" stroke="#5b6b67" stroke-width="2" marker-end="url(#a8v)"/>
+<line x1="500" y1="100" x2="500" y2="148" stroke="#5b6b67" stroke-width="2" marker-end="url(#a8v)"/>
+<line x1="420" y1="185" x2="382" y2="185" stroke="#5b6b67" stroke-width="2" marker-end="url(#a8v)"/>
+<line x1="220" y1="185" x2="182" y2="185" stroke="#5b6b67" stroke-width="2" marker-end="url(#a8v)"/>
+<line x1="100" y1="150" x2="100" y2="102" stroke="#2e8b57" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#a8v)"/>
+</svg>
+<figcaption>The vulnerability management cycle. You can't patch what you don't know you have, so it starts with an inventory.</figcaption>
+</figure>
+
+<p>For a home office the cycle is small: know what's installed (and remove what you don't use), turn on automatic updates, and act fast when the news says a flaw in something you use "is being actively exploited".</p>
 <div class="box think">
-<p><span class="t">নিজে ভাবো</span></p>
-<p>রাফি বলল, "আমার গেম চালানোর জন্য পুরোনো Windows-ই ভালো, নতুনটায় গেম ল্যাগ করে। আর আমি তো কোনো ব্যাংকের কাজ করি না, আমার ল্যাপটপে চোর কী নেবে?" তুমি রাফিকে কী বলবে?</p>
+<p><span class="t">Think it through</span></p>
+<p>Two vulnerabilities are announced on the same day. One is rated 9.8 (Critical) in a database program that nobody in the Rahman house uses. The other is rated 7.5 (High) in the browser everyone uses, and CISA has added it to the KEV catalog. Which should Mom deal with first?</p>
 <details>
-<summary>উত্তর দেখো</summary>
-<p>রাফির ল্যাপটপে আছে তার Facebook, Gmail, গেমের অ্যাকাউন্ট (যেগুলো বিক্রি করা যায়), আর ব্রাউজারে সেভ করা পাসওয়ার্ড। তার ওপর রাফি একই পাসওয়ার্ড সব জায়গায় ব্যবহার করে, তাই তার ল্যাপটপ থেকে চুরি হওয়া পাসওয়ার্ড দিয়ে অন্য অ্যাকাউন্টেও ঢোকা যাবে। আর একই Wi-Fi-তে দোকানের ল্যাপটপও আছে। একটা অরক্ষিত যন্ত্র পুরো নেটওয়ার্কের দুর্বল দরজা। "আমার কাছে নেওয়ার মতো কিছু নেই" কথাটা সাইবার নিরাপত্তায় প্রায় কখনো সত্যি হয় না।</p>
+<summary>Show answer</summary>
+<p>The browser one. It's in software she actually runs every day, and the KEV listing means attackers are already using it. The 9.8 is more severe on paper, but it can't hurt a computer that doesn't have the program. Priority comes from severity plus "is it being exploited?" plus "do we run it, and is it exposed?"</p>
 </details>
 </div>
-<h2 id="_7">একটা অ্যাকাউন্ট, সবার হাতে: সমস্যা কোথায়</h2>
-<p>মিতু খাতায় দুটো কলাম আঁকল। "এবার অ্যাকাউন্টের কথা। Windows-এ মোটা দাগে দুই রকম অ্যাকাউন্ট হয়।"</p>
+<h2 id="one-account-in-everyones-hands-whats-wrong-with-that">One account in everyone's hands: what's wrong with that</h2>
+<p>Maya drew two columns on the back of an envelope. "Now accounts. Windows has two main kinds."</p>
 <ul>
-<li><strong>অ্যাডমিনিস্ট্রেটর</strong> <em>(Administrator)</em> বা অ্যাডমিন: সব পারে। প্রোগ্রাম ইনস্টল, সিস্টেমের সেটিং বদল, অন্য ব্যবহারকারীর ফাইল দেখা, নিরাপত্তা বন্ধ করা।</li>
-<li><strong>স্ট্যান্ডার্ড ইউজার</strong> <em>(Standard User)</em>: নিজের কাজ পারে। ব্রাউজার চালানো, অফিসের কাজ, নিজের ফাইল রাখা। কিন্তু সিস্টেম বদলাতে গেলে অ্যাডমিনের অনুমতি লাগে।</li>
+<li><strong>Administrator</strong> (admin): can do everything. Install programs, change system settings, read other users' files, turn off security features.</li>
+<li><strong>Standard user</strong>: can do their own work. Browse, write documents, keep their own files. Changing the system needs an admin's permission.</li>
 </ul>
-<p>"সমস্যা তিনটা," মিতু আঙুল গুনল।</p>
+<p>"There are three problems with one shared admin account," Sami said, counting on her fingers.</p>
 <ol>
-<li>
-<p><strong>কে কী করেছে, বোঝার উপায় নেই।</strong> সবাই "Shop"। কাল যদি কেউ ভুল করে অর্ডারের ফাইল মুছে দেয়, বা অচেনা প্রোগ্রাম ইনস্টল করে, খাতায় শুধু লেখা থাকবে "Shop করেছে"।</p>
-</li>
-<li>
-<p><strong>যেকোনো ভুল সবার ভুল।</strong> কামাল একটা খারাপ ফাইল খুললে সেটা চলবে অ্যাডমিনের ক্ষমতা নিয়ে। মানে সেটা সিস্টেমের গভীরে বসে যেতে পারবে, নিরাপত্তা বন্ধ করার চেষ্টা করতে পারবে।</p>
-</li>
-<li>
-<p><strong>পাসওয়ার্ড বদলানো অসম্ভব।</strong> কেউ চাকরি ছেড়ে গেলেও পাসওয়ার্ড তার মাথায় থেকে যায়, কারণ বদলালে বাকি সবাইকে আবার জানাতে হবে।</p>
-</li>
+<li><strong>Nobody can tell who did what.</strong> If a client file disappears, the log just says "Family did it."</li>
+<li><strong>Anyone's mistake is everyone's mistake.</strong> A bad file Ayaan opens runs with admin power and can try to switch off security tools.</li>
+<li><strong>The password never really changes.</strong> Ayaan's friend knows it, and changing it means telling everyone again.</li>
 </ol>
 <div class="box math">
-<p><span class="t">মূল ধারণা: ন্যূনতম অধিকারের নীতি</span></p>
-<p><strong>ন্যূনতম অধিকারের নীতি</strong> <em>(Principle of Least Privilege)</em>: প্রত্যেক মানুষ আর প্রত্যেক প্রোগ্রাম ঠিক ততটুকু ক্ষমতা পাবে, যতটুকু তার কাজের জন্য লাগে। তার বেশি নয়।</p>
-<p>শিউলির কাজ অর্ডার দেখা আর মেসেজের উত্তর দেওয়া। তার প্রোগ্রাম ইনস্টল করার ক্ষমতা লাগে না। কামালের কাজ প্যাকিং আর কুরিয়ার বুকিং। তার ক্যাশের হিসাব বদলানোর ক্ষমতা লাগে না। ক্ষমতা কম থাকলে ভুল বা চুরির ক্ষতিও কম।</p>
+<p><span class="t">Key idea: the principle of least privilege</span></p>
+<p><strong>Principle of least privilege</strong>: every person and every program gets exactly as much power as their job needs, and no more.</p>
+<p>Ayaan doesn't need Mom's work laptop at all. Mom's daily bookkeeping doesn't need admin power. Less power means less damage from a mistake or a break-in.</p>
 </div>
 <figure>
-<svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
+<svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, system-ui, sans-serif" font-size="13">
 <rect x="20" y="20" width="270" height="220" rx="8" fill="#fff6e8" stroke="#c0561f"/>
-<text x="155" y="45" text-anchor="middle" fill="#c0561f" font-weight="700">আগে: একটাই অ্যাডমিন "Shop"</text>
+<text x="155" y="45" text-anchor="middle" fill="#c0561f" font-weight="700">Before: one admin, "Family"</text>
 <rect x="45" y="65" width="220" height="40" rx="6" fill="#ffffff" stroke="#c0561f"/>
-<text x="155" y="90" text-anchor="middle" fill="#1f2d2b">খালা, মিতু, কামাল, শিউলি, রাফি</text>
-<text x="155" y="130" text-anchor="middle" fill="#1f2d2b">সবাই সব পারে</text>
-<text x="155" y="160" text-anchor="middle" fill="#5b6b67">খারাপ ফাইল খুললে</text>
-<text x="155" y="180" text-anchor="middle" fill="#5b6b67">সেটাও সব পারে</text>
-<text x="155" y="215" text-anchor="middle" fill="#c0561f">কে কী করল, জানা যায় না</text>
+<text x="155" y="90" text-anchor="middle" fill="#1f2d2b">Mom, Dad, Maya, Ayaan, guests</text>
+<text x="155" y="130" text-anchor="middle" fill="#1f2d2b">Everyone can do everything</text>
+<text x="155" y="160" text-anchor="middle" fill="#5b6b67">A bad file opened by anyone</text>
+<text x="155" y="180" text-anchor="middle" fill="#5b6b67">can do everything too</text>
+<text x="155" y="215" text-anchor="middle" fill="#c0561f">No way to tell who did what</text>
 <rect x="310" y="20" width="270" height="220" rx="8" fill="#e8eef7" stroke="#1d4e89"/>
-<text x="445" y="45" text-anchor="middle" fill="#1d4e89" font-weight="700">পরে: আলাদা আলাদা অ্যাকাউন্ট</text>
+<text x="445" y="45" text-anchor="middle" fill="#1d4e89" font-weight="700">After: separate accounts</text>
 <rect x="330" y="62" width="230" height="34" rx="6" fill="#ffffff" stroke="#1d4e89"/>
-<text x="445" y="84" text-anchor="middle" fill="#1f2d2b">ShopAdmin: শুধু ইনস্টলের সময়</text>
-<rect x="330" y="104" width="110" height="30" rx="6" fill="#ffffff" stroke="#2e8b57"/>
-<text x="385" y="124" text-anchor="middle" fill="#1f2d2b">নাজমা</text>
-<rect x="450" y="104" width="110" height="30" rx="6" fill="#ffffff" stroke="#2e8b57"/>
-<text x="505" y="124" text-anchor="middle" fill="#1f2d2b">শিউলি</text>
-<rect x="330" y="142" width="110" height="30" rx="6" fill="#ffffff" stroke="#2e8b57"/>
-<text x="385" y="162" text-anchor="middle" fill="#1f2d2b">কামাল</text>
-<rect x="450" y="142" width="110" height="30" rx="6" fill="#ffffff" stroke="#2e8b57"/>
-<text x="505" y="162" text-anchor="middle" fill="#1f2d2b">রাফি</text>
-<text x="445" y="195" text-anchor="middle" fill="#2e8b57">সবুজগুলো স্ট্যান্ডার্ড ইউজার</text>
-<text x="445" y="218" text-anchor="middle" fill="#1d4e89">ভুলের ক্ষতি নিজের ঘরে আটকে থাকে</text>
+<text x="445" y="84" text-anchor="middle" fill="#1f2d2b">RahmanAdmin: installs only</text>
+<rect x="330" y="108" width="230" height="34" rx="6" fill="#ffffff" stroke="#2e8b57"/>
+<text x="445" y="130" text-anchor="middle" fill="#1f2d2b">Nasreen: daily bookkeeping</text>
+<rect x="330" y="152" width="230" height="30" rx="6" fill="#ffffff" stroke="#5b6b67" stroke-dasharray="4 3"/>
+<text x="445" y="172" text-anchor="middle" fill="#5b6b67">Kids: use their own devices</text>
+<text x="445" y="203" text-anchor="middle" fill="#2e8b57">Green is a standard user</text>
+<text x="445" y="225" text-anchor="middle" fill="#1d4e89">A mistake stays in one room</text>
 </svg>
-<figcaption>ন্যূনতম অধিকার: প্রতিদিনের কাজ স্ট্যান্ডার্ড অ্যাকাউন্টে, অ্যাডমিন অ্যাকাউন্ট তালাবন্ধ আলমারির মতো, শুধু দরকারে খোলা হয়।</figcaption>
+<figcaption>Least privilege: daily work happens in a standard account, and the admin account is like a locked cabinet, opened only when needed.</figcaption>
 </figure>
 
-<p>মিতু সেদিনই নতুন ব্যবস্থা করল। প্রত্যেকের নিজের স্ট্যান্ডার্ড অ্যাকাউন্ট, নিজের পাসওয়ার্ড। আর একটা আলাদা <strong>ShopAdmin</strong> অ্যাকাউন্ট, যার লম্বা পাসফ্রেজ শুধু খালা আর মিতু জানে, খালার পাসওয়ার্ড ম্যানেজারে রাখা। খালা নিজেও প্রতিদিনের কাজ করবেন স্ট্যান্ডার্ড অ্যাকাউন্ট থেকে।</p>
-<p>"আমি মালিক, আমাকেও স্ট্যান্ডার্ড?" খালা একটু আহত গলায় বললেন।</p>
-<p>"তুমি নিজের দোকানে চাবির গোছা কোমরে নিয়ে ঘোরো, না আলমারিতে রাখো? ভুল লিংকে ক্লিক তুমিও করতে পারো, খালা। তখন ক্ষতি যত কম হয়, তত ভালো।"</p>
-<h3 id="uac">UAC: "আপনি কি নিশ্চিত?"</h3>
-<p>স্ট্যান্ডার্ড অ্যাকাউন্ট থেকে কেউ প্রোগ্রাম ইনস্টল করতে গেলে Windows পর্দা একটু অন্ধকার করে একটা বাক্স দেখায়: অ্যাডমিন পাসওয়ার্ড দিন। এর নাম <strong>ইউজার অ্যাকাউন্ট কন্ট্রোল</strong> <em>(User Account Control, UAC)</em>। অ্যাডমিন অ্যাকাউন্টেও এটা আসে, তবে সেখানে শুধু "Yes" চাপলেই হয়।</p>
-<p>UAC হলো দারোয়ান যে জিজ্ঞেস করে, "ভেতরে কাকে ঢোকাচ্ছেন?" দারোয়ান তখনই কাজের, যখন তুমি থেমে ভাবো। না পড়ে প্রতিবার "Yes" চাপলে দারোয়ান থাকা আর না থাকা সমান। নিয়ম একটাই: <strong>তুমি নিজে ইচ্ছা করে কিছু ইনস্টল বা বদল করতে না গেলে UAC-এর বাক্স এলে "No" চাপো।</strong> হঠাৎ করে আসা UAC মানে কোনো প্রোগ্রাম চুপিচুপি ক্ষমতা চাইছে।</p>
-<h2 id="windows-security-edr">অ্যান্টিভাইরাস, Windows Security আর EDR</h2>
-<p>"এবার অ্যান্টিভাইরাস কিনতে হবে তো?" খালা ব্যাগ থেকে মানিব্যাগ বের করার ভঙ্গি করলেন।</p>
-<p>"আগে দেখি কী আছে।" মিতু <strong>Windows Security</strong> খুলল। Windows-এর সঙ্গেই একটা অ্যান্টিভাইরাস আসে, নাম <strong>Microsoft Defender Antivirus</strong>। ছোট দোকানের জন্য এটা চালু আর আপডেট থাকলেই সাধারণত যথেষ্ট।</p>
-<p>অ্যান্টিভাইরাস তিনভাবে খারাপ প্রোগ্রাম চেনার চেষ্টা করে:</p>
+<p>They set it up that afternoon. The work laptop became work-only; the kids would use the family desktop and their own devices. Mom got a <strong>standard</strong> account, "Nasreen". A separate admin account, <strong>RahmanAdmin</strong>, got a long passphrase stored in Mom's password manager from <a href="02-password.html">Chapter 2</a>.</p>
+<p>"I'm the business owner and I get a standard account?" Mom said, a little offended.</p>
+<p>"Do you walk around with the key to the fireproof box in your pocket all day, or keep it put away? You could click a bad link too, Aunty. When that happens, the less power that account has, the better."</p>
+<h3 id="uac-do-you-want-to-allow-this-app-to-make-changes">UAC: "Do you want to allow this app to make changes?"</h3>
+<p>When a standard account tries to install a program, Windows dims the screen and shows a box asking for an admin password. This is <strong>User Account Control</strong> <em>(UAC)</em>. Admin accounts see it too, but there you only have to click "Yes."</p>
+<p>UAC is a hall monitor asking, "Where's your pass?" It only works if you stop and think. One rule: <strong>if you didn't just choose to install or change something yourself and a UAC box appears, click "No."</strong> A surprise UAC box means some program is quietly asking for power.</p>
+<h2 id="antivirus-windows-security-and-edr">Antivirus, Windows Security and EDR</h2>
+<p>"So now I buy antivirus, right?" Mom reached for her purse.</p>
+<p>"Let's see what you already have." Sami opened <strong>Windows Security</strong>. Windows comes with built-in antivirus called <strong>Microsoft Defender Antivirus</strong>. For a home office, keeping it turned on and up to date is usually enough.</p>
+<p>Antivirus tries to spot bad programs in three main ways:</p>
 <table>
 <thead>
 <tr>
-<th>পদ্ধতি</th>
-<th>কীভাবে কাজ করে</th>
-<th>দুর্বলতা</th>
+<th>Method</th>
+<th>How it works</th>
+<th>Weakness</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>সিগনেচার</strong> <em>(Signature)</em></td>
-<td>জানা খারাপ ফাইলের "আঙুলের ছাপ" মিলিয়ে দেখে, থানায় দাগি আসামির ছবির মতো</td>
-<td>একদম নতুন ম্যালওয়্যার তালিকায় থাকে না</td>
+<td><strong>Signature</strong></td>
+<td>Matches the "fingerprint" of known bad files, like a wanted poster</td>
+<td>Brand-new malware isn't on the list yet</td>
 </tr>
 <tr>
-<td><strong>আচরণ দেখা</strong> <em>(Behavior / Heuristic)</em></td>
-<td>প্রোগ্রাম সন্দেহজনক কাজ করছে কিনা দেখে, যেমন হঠাৎ শত শত ফাইল বদলানো</td>
-<td>কখনো ভালো প্রোগ্রামকেও সন্দেহ করে</td>
+<td><strong>Behavior</strong> <em>(heuristic)</em></td>
+<td>Watches for suspicious actions, like suddenly changing hundreds of files</td>
+<td>Sometimes flags good programs</td>
 </tr>
 <tr>
-<td><strong>ক্লাউড যাচাই</strong></td>
-<td>অচেনা ফাইলের তথ্য কোম্পানির সার্ভারে পাঠিয়ে মিলিয়ে নেয়</td>
-<td>ইন্টারনেট লাগে</td>
+<td><strong>Cloud lookup</strong></td>
+<td>Checks unknown files against the vendor's online service</td>
+<td>Needs internet</td>
 </tr>
 </tbody>
 </table>
-<p>দুটো ভুল সাধারণ। এক, একসঙ্গে দুটো অ্যান্টিভাইরাস চালানো। দুজন দারোয়ান একই দরজায় ধাক্কাধাক্কি করলে কাজ ভালো হয় না, যন্ত্রও স্লো হয়। অন্য অ্যান্টিভাইরাস ইনস্টল করলে Defender নিজে থেকেই সরে দাঁড়ায়। দুই, "অ্যান্টিভাইরাস আছে, তাই যা খুশি করতে পারি" ভাবা। অ্যান্টিভাইরাস একটা স্তর, পুরো দেয়াল নয়। নতুন বা চালাকি করে লুকানো ম্যালওয়্যার প্রায়ই প্রথম কয়েক দিন ধরা পড়ে না।</p>
+<p>Two mistakes are common. Running two antivirus programs at once just makes two bouncers shove each other at the door (if you install another one, Defender steps aside on its own). And thinking "I have antivirus, so I can click anything": new or well-hidden malware often goes unnoticed for days.</p>
 <blockquote>
-<p>মিতু বলল, "আমাদের ব্যাংকে প্রতিটা কম্পিউটারে আরেক ধরনের সফটওয়্যার চলে, নাম <strong>EDR</strong> <em>(Endpoint Detection and Response)</em>। অ্যান্টিভাইরাস হলো দরজার দারোয়ান, যে চেনা চোরকে আটকায়। EDR হলো ঘরের ভেতরের CCTV, যে সব কিছু রেকর্ড করে রাখে: কোন প্রোগ্রাম কখন চালু হলো, কাকে চালু করল, কোথায় যোগাযোগ করল। সন্দেহজনক কিছু হলে আমাদের SOC-তে সতর্কবার্তা আসে, আর আমরা দূর থেকেই কম্পিউটারটা নেটওয়ার্ক থেকে আলাদা করে দিতে পারি।"</p>
+<p>"At the bank, every computer also runs <strong>EDR</strong> <em>(Endpoint Detection and Response)</em>," Sami said. "Antivirus is the bouncer who stops known troublemakers. EDR is the security camera inside, recording which program started, what started it and where it connected. If something looks wrong, our SOC gets an alert and can cut that computer off the network remotely."</p>
 </blockquote>
-<p>ছোট দোকানের জন্য EDR এখনই জরুরি না, কিন্তু ধারণাটা মনে রেখো। <a href="12-soc.html">অধ্যায় ১২</a>-এ মিতুর SOC-তে আবার দেখা হবে।</p>
-<h2 id="_8">যন্ত্র চুরি গেলে: ডিস্ক এনক্রিপশন আর স্ক্রিন লক</h2>
-<p>শিউলি জিজ্ঞেস করল, "আপু, ল্যাপটপটাই যদি কেউ চুরি করে নিয়ে যায়? সব পাসওয়ার্ড তো তখন বেকার।"</p>
-<p>ভালো প্রশ্ন। Windows-এর লগইন পাসওয়ার্ড শুধু Windows-এ ঢোকা আটকায়। চোর যদি ল্যাপটপ খুলে হার্ড ডিস্কটা বের করে অন্য কম্পিউটারে লাগায়, তাহলে ফাইলগুলো সোজা পড়ে ফেলতে পারবে, যদি না ডিস্কটা <strong>এনক্রিপ্ট</strong> করা থাকে।</p>
-<p><strong>ফুল-ডিস্ক এনক্রিপশন</strong> <em>(Full-disk Encryption)</em> পুরো ডিস্কের সব কিছু <a href="06-crypto.html">অধ্যায় ৬</a>-এর মতো এনক্রিপ্ট করে রাখে। ল্যাপটপ চালু করে ঠিকমতো লগইন করলে সব স্বাভাবিক দেখায়। কিন্তু ডিস্ক খুলে নিয়ে গেলে চোর পায় শুধু অর্থহীন হিজিবিজি।</p>
+<p>You'll see EDR in action in <a href="12-soc.html">Chapter 12</a>.</p>
+<h2 id="if-the-laptop-is-stolen-disk-encryption-secure-boot-and-screen-lock">If the laptop is stolen: disk encryption, secure boot and screen lock</h2>
+<p>Maya asked, "What if someone just steals the laptop? Mom sometimes works at the coffee shop."</p>
+<p>The Windows password only stops someone from logging into Windows. A thief who pulls out the drive and plugs it into another computer can read the files, unless the drive is <strong>encrypted</strong>. <strong>Full-disk encryption</strong> scrambles everything on the drive, as in <a href="06-crypto.html">Chapter 6</a>. Log in normally and everything looks the same; pull the drive out and it's gibberish.</p>
 <ul>
-<li><strong>Windows:</strong> Pro, Enterprise বা Education সংস্করণে আছে <strong>BitLocker</strong>। অনেক Windows Home ল্যাপটপে আছে <strong>ডিভাইস এনক্রিপশন</strong> <em>(Device Encryption)</em>, যা Microsoft অ্যাকাউন্ট দিয়ে সাইন ইন করলে নিজে থেকেই চালু হতে পারে। কোনটা আছে, দেখা যায় Settings-এ "Privacy &amp; security" অংশে।</li>
-<li><strong>Android আর iPhone:</strong> আধুনিক ফোনে স্ক্রিন লক (পিন, প্যাটার্ন বা পাসওয়ার্ড) দিলেই ভেতরের তথ্য এনক্রিপ্টেড থাকে। স্ক্রিন লক না দিলে এই সুরক্ষার মানে থাকে না।</li>
+<li><strong>Windows:</strong> Pro, Enterprise and Education editions have <strong>BitLocker</strong>. Many Windows Home laptops have <strong>Device Encryption</strong>, which can turn on automatically when you sign in with a Microsoft account. You can check under Settings, "Privacy &amp; security."</li>
+<li><strong>Mac:</strong> <strong>FileVault</strong> does the same job.</li>
+<li><strong>Android and iPhone:</strong> on modern phones, setting a screen lock (PIN, pattern or password) keeps the data encrypted. Without a screen lock, that protection means little.</li>
 </ul>
 <div class="box warn">
-<p><span class="t">সাবধান: রিকভারি কী হারিও না</span></p>
-<p>BitLocker বা ডিভাইস এনক্রিপশন চালু করলে একটা লম্বা <strong>রিকভারি কী</strong> <em>(Recovery Key)</em> তৈরি হয়। কোনো কারণে ল্যাপটপ পাসওয়ার্ড না নিলে বা হার্ডওয়্যার বদলালে এই কী লাগবে। কী হারালে তোমার নিজের ফাইলও আর ফেরত পাবে না, কারণ এনক্রিপশন ঠিক এটাই করে: চাবি ছাড়া কেউ খুলতে পারবে না, তুমিও না।</p>
-<p>রিকভারি কী Microsoft অ্যাকাউন্টে জমা থাকতে পারে। চাইলে প্রিন্ট করে আলমারির লকারে রাখো, পাসওয়ার্ড ম্যানেজারেও রাখতে পারো। ল্যাপটপের গায়ে স্টিকারে লিখে রাখবে না।</p>
+<p><span class="t">Careful: don't lose the recovery key</span></p>
+<p>When BitLocker or Device Encryption is turned on, a long <strong>recovery key</strong> is created. If the laptop ever refuses your password or the hardware changes, you'll need it. Lose the key and you lose your own files too, because that's exactly what encryption does: no key, no entry, not even for you.</p>
+<p>The recovery key may be saved in your Microsoft account. You can also print it and keep it in a safe place, or store it in your password manager. Never write it on a sticker on the laptop.</p>
 </div>
-<h3 id="_9">স্ক্রিন লক: ছোট অভ্যাস, বড় কাজ</h3>
-<p>খালা প্রায়ই ল্যাপটপ খোলা রেখে নিচে কুরিয়ারের লোকের সঙ্গে কথা বলতে যান। এর মধ্যে যে কেউ এসে খোলা Gmail থেকে মেইল পাঠাতে পারে, বা bKash মার্চেন্ট পোর্টাল খোলা থাকলে লেনদেনের হিসাব দেখতে পারে।</p>
+<h3 id="secure-boot-and-the-tpm-guarding-the-start-up">Secure boot and the TPM: guarding the start-up</h3>
+<p>Some nasty malware, called a <strong>bootkit</strong>, loads <strong>before</strong> Windows so antivirus starts too late to see it. Two features fight it:</p>
 <ul>
-<li>উঠে যাওয়ার সময় চাপো <strong>Windows কী + L</strong>। সঙ্গে সঙ্গে লক।</li>
-<li>Settings-এ ঠিক করো কয়েক মিনিট কিছু না করলে পর্দা নিজেই লক হবে।</li>
-<li>ফোনে স্ক্রিন টাইমআউট ৩০ সেকেন্ড বা ১ মিনিট।</li>
-<li>ফোনের পিন হোক অন্তত ৬ অঙ্কের, জন্মসাল বা <code>123456</code> নয়।</li>
+<li><strong>Secure Boot</strong>, a firmware (UEFI) setting, checks that each piece of start-up software is digitally signed by a trusted maker, like checking a school ID at the door. Tampered boot code is stopped.</li>
+<li>The <strong>TPM</strong> <em>(Trusted Platform Module)</em> is a small security chip that stores keys and records how start-up went. BitLocker uses it to unlock the drive only if start-up looks untouched.</li>
 </ul>
-<h2 id="_10">মোবাইল: অ্যাপের অনুমতি আর বিশ্বস্ত দোকান</h2>
-<p>কামালের ফোন হাতে নিয়ে মিতু চোখ কপালে তুলল। ফোনে ৯৪টা অ্যাপ (সংখ্যাটা গল্পের)। একটা "সুপার টর্চলাইট" অ্যাপ, যেটার অনুমতি আছে কন্টাক্ট, SMS, লোকেশন আর মাইক্রোফোনে।</p>
-<p>"কামাল, টর্চ জ্বালাতে তোমার কন্টাক্ট লিস্ট লাগে?"</p>
-<p>কামাল মাথা চুলকাল। "ইনস্টলের সময় 'Allow' চেপেছিলাম। না চাপলে চলে না তো।"</p>
-<p>Android আর iOS দুটোতেই প্রতিটা অ্যাপ নিজের আলাদা খাঁচায় চলে, যাকে বলে <strong>স্যান্ডবক্স</strong> <em>(Sandbox)</em>। একটা অ্যাপ আরেকটা অ্যাপের তথ্য বা ফোনের সংবেদনশীল জিনিস সরাসরি ধরতে পারে না, যদি না তুমি <strong>অনুমতি</strong> <em>(Permission)</em> দাও। তাই অনুমতিই হলো আসল চাবি।</p>
+<p>Both are Windows 11 requirements.</p>
+<h3 id="screen-lock-a-small-habit-that-does-a-lot">Screen lock: a small habit that does a lot</h3>
+<p>Mom often leaves the laptop open while she gets the door. Anyone could send an email from her open Gmail in that time.</p>
+<ul>
+<li>When you get up, press <strong>Windows key + L</strong> (on a Mac, Control + Command + Q). It locks instantly.</li>
+<li>In Settings, set the screen to lock automatically after a few minutes of no activity.</li>
+<li>On a phone, set screen timeout to 30 seconds or 1 minute.</li>
+<li>Use a phone PIN of at least 6 digits, not a birth year or <code>123456</code>.</li>
+</ul>
+<h2 id="phones-app-permissions-and-trusted-stores">Phones: app permissions and trusted stores</h2>
+<p>Sami picked up Ayaan's phone. It had 94 apps (the story's number), including a "Free Skins Generator" with permission to read contacts, SMS, location and the microphone.</p>
+<p>"Ayaan, why does a skins app need your text messages?"</p>
+<p>Ayaan scratched his head. "It asked when I installed it. If you say no, it doesn't work."</p>
+<p>Android and iOS run each app in its own box, a <strong>sandbox</strong>. An app can't touch another app's data or the phone's sensitive parts unless you grant <strong>permission</strong>. So permissions are the real keys.</p>
 <table>
 <thead>
 <tr>
-<th>অ্যাপ</th>
-<th>যুক্তিসঙ্গত অনুমতি</th>
-<th>সন্দেহজনক অনুমতি</th>
+<th>App</th>
+<th>Reasonable permission</th>
+<th>Suspicious permission</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>টর্চলাইট</td>
-<td>ক্যামেরার ফ্ল্যাশ</td>
-<td>কন্টাক্ট, SMS, লোকেশন</td>
+<td>Flashlight</td>
+<td>Camera flash</td>
+<td>Contacts, SMS, location</td>
 </tr>
 <tr>
-<td>ছবি এডিটর</td>
-<td>ছবি (বা শুধু বেছে নেওয়া ছবি)</td>
-<td>কল লগ, মাইক্রোফোন</td>
+<td>Photo editor</td>
+<td>Photos (or only selected photos)</td>
+<td>Call log, microphone</td>
 </tr>
 <tr>
-<td>কুরিয়ারের অ্যাপ</td>
-<td>লোকেশন (ডেলিভারির সময়), ক্যামেরা (রসিদ)</td>
-<td>SMS পড়া, অ্যাক্সেসিবিলিটি</td>
+<td>Delivery app</td>
+<td>Location while in use, camera for receipts</td>
+<td>Reading SMS, Accessibility</td>
 </tr>
 <tr>
-<td>গেম</td>
-<td>ইন্টারনেট</td>
-<td>SMS, কন্টাক্ট, অ্যাক্সেসিবিলিটি</td>
+<td>Game</td>
+<td>Internet</td>
+<td>SMS, contacts, Accessibility</td>
 </tr>
 </tbody>
 </table>
-<p>কয়েকটা অনুমতি বিশেষ বিপজ্জনক। <strong>SMS পড়ার অনুমতি</strong> পেলে অ্যাপ তোমার OTP পড়তে পারে। <strong>অ্যাক্সেসিবিলিটি</strong> <em>(Accessibility)</em> অনুমতি আসলে বানানো হয়েছে দৃষ্টি বা চলাফেরায় অসুবিধা থাকা মানুষের সাহায্যের জন্য, কিন্তু এটা পেলে অ্যাপ পর্দায় যা আছে পড়তে আর তোমার হয়ে বোতাম চাপতে পারে। ব্যাংকিং অ্যাপের তথ্য চুরির জন্য তৈরি অনেক ক্ষতিকর অ্যাপ ঠিক এই অনুমতিটাই চায়।</p>
-<p>নিয়মগুলো সহজ:</p>
+<p>Two are especially dangerous. <strong>Reading SMS</strong> lets an app read your one-time codes. <strong>Accessibility</strong>, built to help people with disabilities, lets an app read the screen and tap buttons for you, which is why banking malware loves it.</p>
 <ul>
-<li>অ্যাপ নামাও শুধু <strong>Google Play Store</strong> বা <strong>Apple App Store</strong> থেকে। Facebook গ্রুপ বা অচেনা ওয়েবসাইট থেকে APK ফাইল নামিয়ে ইনস্টল করবে না। এভাবে স্টোরের বাইরে থেকে অ্যাপ বসানোকে বলে <strong>সাইডলোডিং</strong> <em>(Sideloading)</em>।</li>
-<li>স্টোরেও নকল অ্যাপ থাকে। ডেভেলপারের নাম, রিভিউ আর ডাউনলোড সংখ্যা দেখে নাও।</li>
-<li>Android-এ <strong>Google Play Protect</strong> চালু রাখো, এটা অ্যাপ স্ক্যান করে।</li>
-<li>"শুধু অ্যাপ ব্যবহারের সময়" <em>(While using the app)</em> লোকেশন দাও, সব সময়ের জন্য নয়। ছবির জন্য সব ছবির বদলে বেছে নেওয়া ছবি দাও।</li>
-<li>মাসে একবার Settings-এ গিয়ে অনুমতিগুলো দেখো (Android-এ "Permission manager", iPhone-এ "Privacy &amp; Security")। যে অ্যাপ ব্যবহার করো না, মুছে দাও।</li>
+<li>Install apps only from <strong>Google Play</strong> or the <strong>Apple App Store</strong>. Installing from anywhere else (an APK from a Discord server or a website) is called <strong>sideloading</strong>, and nobody has checked those files.</li>
+<li>Fake apps exist in stores too: check the developer, reviews and downloads. On Android, keep <strong>Google Play Protect</strong> on.</li>
+<li>Give location "While using the app", not "Always", and share selected photos, not all of them.</li>
+<li>Once a month, review permissions and delete apps you don't use.</li>
 </ul>
-<p>মোবাইল নিরাপত্তার পুরো গল্প, SIM সোয়াপ আর bKash-Nagad ব্যবহারের নিরাপদ অভ্যাস পাবে <a href="t-8-mobile.html">শাখা: মোবাইল নিরাপত্তা</a>-য়।</p>
+<p>SIM swaps and safe habits with Venmo, Zelle and Cash App are in <a href="t-8-mobile.html">Deep dive: mobile security</a>.</p>
 <div class="box lab">
-<p><span class="t">হাতে-কলমে: নিজের যন্ত্র পরীক্ষা করো (১৫ মিনিট)</span></p>
-<p>শুধু নিজের যন্ত্রে করো।</p>
+<p><span class="t">Hands-on: check your own devices (15 minutes)</span></p>
+<p>Only on your own devices, or with the owner's permission.</p>
 <ol>
 <li>
-<p><strong>Windows:</strong> Start → Settings → Windows Update। "Check for updates" চাপো। শেষ কবে আপডেট হয়েছে লিখে রাখো।</p>
+<p><strong>Windows:</strong> Start, Settings, Windows Update. Click "Check for updates." Write down when the last update was installed. (Mac: System Settings, General, Software Update.)</p>
 </li>
 <li>
-<p><strong>অ্যাকাউন্টের ধরন:</strong> Settings → Accounts → Your info। তোমার নামের নিচে "Administrator" লেখা থাকলে ভাবো, প্রতিদিনের কাজের জন্য একটা স্ট্যান্ডার্ড অ্যাকাউন্ট বানানো যায় কিনা।</p>
+<p><strong>Account type:</strong> Settings, Accounts, Your info. If it says "Administrator" under your name, think about whether you could use a standard account for daily work.</p>
 </li>
 <li>
-<p><strong>Windows Security:</strong> Start মেনুতে "Windows Security" লিখে খোলো। "Virus &amp; threat protection" আর "Firewall &amp; network protection" সবুজ টিক আছে কিনা দেখো।</p>
+<p><strong>Windows Security:</strong> search "Windows Security" in the Start menu. Check that "Virus &amp; threat protection" and "Firewall &amp; network protection" show green checkmarks.</p>
 </li>
 <li>
-<p><strong>ফোন:</strong> Settings-এ অনুমতির তালিকা খুলে দেখো কোন কোন অ্যাপের কাছে SMS, কন্টাক্ট, মাইক্রোফোন আর অ্যাক্সেসিবিলিটির অনুমতি আছে। অপ্রয়োজনীয়গুলো বন্ধ করো।</p>
+<p><strong>Phone:</strong> open the permissions list in Settings and see which apps have SMS, contacts, microphone and Accessibility. Turn off the ones they don't need.</p>
 </li>
 </ol>
 </div>
-<h2 id="_11">ব্যাকআপ: এক নজরে</h2>
-<p>"আপু, সব করলাম। তবু যদি ল্যাপটপ নষ্ট হয়ে যায়?" শিউলি জিজ্ঞেস করল।</p>
-<p>"তখন কাজে আসবে <strong>ব্যাকআপ</strong> <em>(Backup)</em>: জরুরি ফাইলের একটা কপি অন্য কোথাও। হার্ড ডিস্ক নষ্ট হতে পারে, চা পড়ে যেতে পারে, চুরি হতে পারে, কোনো ম্যালওয়্যার সব ফাইল নষ্ট করে দিতে পারে। এর কোনোটাই আগে থেকে বলে কয়ে আসে না।"</p>
-<p>আপাতত মিতু একটা সহজ কাজ করল: দোকানের জরুরি ফোল্ডার (অর্ডারের ফাইল, ছবি, হিসাবের এক্সেল) একটা এক্সটার্নাল হার্ড ডিস্কে কপি করল। কিন্তু সে বলে রাখল, "এটা শুধু শুরু। ঠিকমতো ব্যাকআপ কীভাবে করতে হয়, কয়টা কপি, কোথায় রাখতে হয়, সেটা আমরা ক্লাউডের অধ্যায়ে পুরো নিয়ম মেনে সাজাব।" সেই গল্প <a href="11-cloud.html">অধ্যায় ১১</a>-এ।</p>
-<h2 id="_12">ফোন হারালে কী করবে: আগে থেকে পরিকল্পনা</h2>
-<p>খালার ফোনে আছে Facebook পেজের অ্যাডমিন অ্যাপ, Gmail, bKash মার্চেন্ট অ্যাপ, আর কুরিয়ারের অ্যাপ। ফোন হারানো মানে দোকানের অর্ধেক চাবি হারানো। বিপদের সময় মাথা ঠান্ডা থাকে না, তাই মিতু আগেই একটা তালিকা লিখে খালার ডায়েরিতে আঠা দিয়ে লাগিয়ে দিল।</p>
+<h2 id="many-devices-one-rulebook-mdm">Many devices, one rulebook: MDM</h2>
+<p>Sami's work phone is managed by her bank with <strong>MDM</strong> <em>(Mobile Device Management)</em>, which lets an organization push settings to thousands of phones and laptops at once: require a screen lock and encryption, install updates, allow only approved apps, and wipe a lost device remotely. When staff use their own phones (<strong>BYOD</strong>, <em>Bring Your Own Device</em>), MDM usually manages only a separate work profile, not personal photos. Your school's Chromebooks are probably managed the same way. MDM is this chapter's checklist at company scale.</p>
+<h2 id="backups-at-a-glance">Backups at a glance</h2>
+<p>"We did all this," Maya said. "What if the laptop still dies?"</p>
+<p>"That's what a <strong>backup</strong> is for: a copy of your important files somewhere else," Sami said. "Drives fail, coffee spills, malware ruins files, and none of it gives a warning."</p>
+<p>Before the Windows 11 upgrade, Sami copied Mom's client folders to an external drive. "This is only a start. How many copies, where, and how to test them, we'll set up properly later." That story is in <a href="11-cloud.html">Chapter 11</a>.</p>
+<h2 id="if-your-phone-is-lost-plan-ahead">If your phone is lost: plan ahead</h2>
+<p>Mom's phone has Gmail, her bank app, Zelle and the two-factor codes for her clients' portals. Losing it means losing half the keys to her business, and nobody thinks clearly in an emergency. So Maya wrote a short plan and taped it inside Mom's planner:</p>
 <table>
 <thead>
 <tr>
-<th>কখন</th>
-<th>কী করবে</th>
+<th>When</th>
+<th>What to do</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>এখনই, ফোন হারানোর আগে</strong></td>
-<td>Android-এ Google-এর "Find My Device", iPhone-এ "Find My" চালু আছে কিনা দেখো। স্ক্রিন লক দাও। ব্যাকআপ চালু রাখো। জরুরি অ্যাকাউন্টের রিকভারি কোড আর হেল্পলাইন নম্বর কাগজে লিখে আলাদা জায়গায় রাখো।</td>
+<td><strong>Now</strong></td>
+<td>Turn on Find My Device (Android) or Find My (iPhone), a screen lock, and Theft Detection Lock (Android) or Stolen Device Protection (iPhone) if your phone has it. Write your carrier's and bank's numbers and your recovery codes on paper.</td>
 </tr>
 <tr>
-<td><strong>হারানোর প্রথম ঘণ্টায়</strong></td>
-<td>অন্য যন্ত্র থেকে ফোনের লোকেশন দেখো, দরকার হলে ফোন লক করো বা পর্দায় বার্তা দেখাও। মোবাইল অপারেটরকে ফোন করে SIM বন্ধ করাও। মোবাইল ব্যাংকিং সেবার অফিশিয়াল হেল্পলাইনে জানিয়ে অ্যাকাউন্ট সাময়িক বন্ধ করাও।</td>
+<td><strong>First hour</strong></td>
+<td>From another device, locate and lock the phone. Call your carrier to suspend the line, and your bank at the number on your card.</td>
 </tr>
 <tr>
-<td><strong>তারপর</strong></td>
-<td>অন্য যন্ত্র থেকে Gmail আর Facebook-এ ঢুকে হারানো ফোনটাকে সাইন আউট করে দাও। জরুরি পাসওয়ার্ড বদলাও। থানায় জিডি করো।</td>
-</tr>
-<tr>
-<td><strong>ফেরত না পেলে</strong></td>
-<td>Find My Device থেকে ফোনের সব তথ্য দূর থেকে মুছে দাও (Erase)। নতুন ফোনে নতুন করে সব সেট করো।</td>
+<td><strong>Then</strong></td>
+<td>Sign the phone out of important accounts, change key passwords, file a police report if it was stolen, and erase it remotely if it won't come back.</td>
 </tr>
 </tbody>
 </table>
-<div class="box think">
-<p><span class="t">নিজে ভাবো</span></p>
-<p>খালার ফোনে স্ক্রিন লক নেই, কারণ "বারবার পিন দিতে বিরক্ত লাগে।" ফোনটা রিকশায় পড়ে গেল। যে পেল সে কী কী করতে পারবে? আর ফোনে ৬ অঙ্কের পিন থাকলে কী বদলাত?</p>
-<details>
-<summary>উত্তর দেখো</summary>
-<p>স্ক্রিন লক ছাড়া: Facebook পেজ থেকে খদ্দেরদের মেসেজ পাঠানো, Gmail পড়া আর পাসওয়ার্ড রিসেটের মেইল নেওয়া, SMS-এ আসা OTP দেখা, কন্টাক্ট আর ছবি নেওয়া। মানে প্রায় সবকিছু, কারণ ফোনে সব অ্যাপ লগইন করা থাকে।</p>
-<p>পিন থাকলে: ফোনের তথ্য এনক্রিপ্টেড, পর্দা খোলা যাবে না। চোর বড়জোর ফোনটা রিসেট করে বিক্রি করতে পারবে, তোমার তথ্য পাবে না। আর এই সময়ের মধ্যে খালা অন্য যন্ত্র থেকে সব অ্যাকাউন্ট থেকে ফোনটাকে বের করে দিতে পারবেন। দিনে কয়েকবার পিন দেওয়ার বিরক্তি এই সুরক্ষার তুলনায় খুব সামান্য, আর আঙুলের ছাপ বা মুখ চেনার সুবিধা থাকলে বিরক্তিও কমে যায়।</p>
-</details>
-</div>
-<h2 id="_13">হার্ডেনিং: সব মিলিয়ে একটা চেকলিস্ট</h2>
-<p>যন্ত্রকে আক্রমণের বিরুদ্ধে শক্ত করার কাজকে বলে <strong>হার্ডেনিং</strong> <em>(Hardening)</em>। মানে অপ্রয়োজনীয় দরজা বন্ধ করা, জরুরি দরজায় ভালো তালা দেওয়া। সন্ধ্যা নাগাদ মিতু আর শিউলি মিলে দোকানের ল্যাপটপে এই তালিকা ধরে কাজ শেষ করল।</p>
+<p>The phone-specific details are in <a href="t-8-mobile.html">Deep dive: mobile security</a>.</p>
+<h2 id="hardening-putting-it-all-in-one-checklist">Hardening: putting it all in one checklist</h2>
+<p>Making a device tougher is called <strong>hardening</strong>: close the doors you don't need, put good locks on the rest. By evening, Sami and Maya had worked through this list.</p>
 <div class="box math">
-<p><span class="t">নাজমার শাড়িঘরের যন্ত্র-চেকলিস্ট</span></p>
-<p><strong>ল্যাপটপ</strong></p>
+<p><span class="t">The Rahman home-office device checklist</span></p>
+<p><strong>Laptop</strong></p>
 <ul>
-<li>Windows আর ব্রাউজার আপডেট, স্বয়ংক্রিয় আপডেট চালু, অ্যাক্টিভ আওয়ার্স ঠিক করা</li>
-<li>প্রত্যেকের আলাদা স্ট্যান্ডার্ড অ্যাকাউন্ট, একটা আলাদা অ্যাডমিন অ্যাকাউন্ট</li>
-<li>পুরোনো, অচেনা আর অব্যবহৃত প্রোগ্রাম মুছে ফেলা</li>
-<li>Microsoft Defender আর ফায়ারওয়াল চালু</li>
-<li>ডিস্ক এনক্রিপশন চালু, রিকভারি কী নিরাপদে রাখা</li>
-<li>কয়েক মিনিট পর স্বয়ংক্রিয় স্ক্রিন লক</li>
-<li>জরুরি ফাইলের ব্যাকআপ (পুরো নিয়ম অধ্যায় ১১-এ)</li>
+<li>Upgraded to a supported Windows version; automatic updates on, active hours set; browser updated</li>
+<li>Work laptop is work-only; Mom uses a standard account; a separate admin account for installs</li>
+<li>Old, unknown and unused programs removed</li>
+<li>Microsoft Defender and the firewall on</li>
+<li>Disk encryption on, recovery key stored safely; Secure Boot on</li>
+<li>Automatic screen lock after a few minutes</li>
+<li>Important files backed up (full rules in Chapter 11)</li>
 </ul>
-<p><strong>ফোন</strong></p>
+<p><strong>Phone</strong></p>
 <ul>
-<li>অপারেটিং সিস্টেম আর অ্যাপ আপডেট</li>
-<li>৬ অঙ্কের পিন বা তার চেয়ে শক্ত স্ক্রিন লক</li>
-<li>অপ্রয়োজনীয় অনুমতি বন্ধ, অব্যবহৃত অ্যাপ মোছা</li>
-<li>শুধু অফিশিয়াল স্টোর থেকে অ্যাপ</li>
-<li>Find My Device / Find My চালু</li>
+<li>Operating system and apps updated</li>
+<li>Screen lock with at least a 6-digit PIN</li>
+<li>Unneeded permissions off, unused apps deleted</li>
+<li>Apps only from the official store</li>
+<li>Find My Device / Find My on, theft protection on</li>
 </ul>
 </div>
-<p>খালা তালিকাটা পড়ে বললেন, "এ তো দোকান বন্ধের সময়ের রুটিনের মতো। শাটার নামাও, তালা দাও, বাতি নেভাও, ক্যাশ গোনো। একদিন বাদ দিলে কিছু হয় না, কিন্তু যেদিন হয় সেদিন সব যায়।"</p>
-<h2 id="_14">মোট কথা: স্তরে স্তরে সুরক্ষা</h2>
-<p><a href="01-security-ki.html">প্রথম অধ্যায়ের</a> গভীর প্রতিরক্ষার কথা মনে আছে? যন্ত্রের নিরাপত্তাও তেমনই কয়েকটা স্তর।</p>
-<table>
-<thead>
-<tr>
-<th>স্তর</th>
-<th>কী ঠেকায়</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>আপডেট</td>
-<td>জানা ফুটো দিয়ে ঢোকা</td>
-</tr>
-<tr>
-<td>স্ট্যান্ডার্ড অ্যাকাউন্ট আর UAC</td>
-<td>ভেতরে ঢুকলেও সিস্টেম দখল</td>
-</tr>
-<tr>
-<td>অ্যান্টিভাইরাস / EDR</td>
-<td>চেনা খারাপ প্রোগ্রাম চলা, সন্দেহজনক আচরণ</td>
-</tr>
-<tr>
-<td>অনুমতি আর অফিশিয়াল স্টোর</td>
-<td>অ্যাপের মাধ্যমে তথ্য চুরি</td>
-</tr>
-<tr>
-<td>এনক্রিপশন আর স্ক্রিন লক</td>
-<td>যন্ত্র হাতে পেয়ে তথ্য পড়া</td>
-</tr>
-<tr>
-<td>ব্যাকআপ</td>
-<td>সব ব্যর্থ হলে তথ্য হারানো</td>
-</tr>
-</tbody>
-</table>
-<p>কোনো একটা স্তর নিখুঁত নয়। কিন্তু চোরকে যত বেশি স্তর পার হতে হয়, তার কাজ তত কঠিন, আর ধরা পড়ার সম্ভাবনা তত বেশি।</p>
-<section class="quiz"><h2 id="quiz">ছোট্ট কুইজ: নিজেকে যাচাই করো</h2><p class="quiz-note">উত্তরে চাপ দাও। সঙ্গে সঙ্গে দেখবে ঠিক হলো কিনা, আর কেন।</p><div class="q"><p class="qt"><b>১.</b> একটা সফটওয়্যারের দুর্বলতার প্যাচ প্রকাশিত হওয়ার পর, যে যন্ত্রে আপডেট দেওয়া হয়নি তার ঝুঁকি কেমন হয়?</p><div class="opts"><button type="button" data-ok="0">কমে যায়, কারণ সমস্যা এখন সমাধান হয়ে গেছে</button><button type="button" data-ok="1">বাড়ে, কারণ আক্রমণকারীরা প্যাচ দেখে বুঝে যায় পুরোনো সংস্করণে কোথায় ফুটো</button><button type="button" data-ok="0">একই থাকে, প্যাচের সঙ্গে ঝুঁকির কোনো সম্পর্ক নেই</button><button type="button" data-ok="0">শুধু জিরো-ডে হলে বাড়ে</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> প্যাচ প্রকাশ মানে দুর্বলতার খবর সবার কাছে, চোরেরও। তখন আপডেট না করা যন্ত্রই সবচেয়ে সহজ শিকার।</p></div><div class="q"><p class="qt"><b>২.</b> জিরো-ডে দুর্বলতা কোনটা?</p><div class="opts"><button type="button" data-ok="0">যে দুর্বলতা শূন্য ক্ষতি করে</button><button type="button" data-ok="0">যে দুর্বলতার প্যাচ এক বছর আগে বেরিয়েছে</button><button type="button" data-ok="1">যে দুর্বলতার কথা কোম্পানি এখনো জানে না বা ঠিক করার সময় পায়নি</button><button type="button" data-ok="0">যে দুর্বলতা শুধু রাত বারোটায় কাজ করে</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> জিরো-ডে মানে কোম্পানির হাতে ঠিক করার জন্য শূন্য দিন ছিল। এর বিরুদ্ধে আপডেট তখনো নেই।</p></div><div class="q"><p class="qt"><b>৩.</b> দোকানের সবাই একটাই অ্যাডমিন অ্যাকাউন্ট ব্যবহার করলে সবচেয়ে বড় সমস্যা কোনটা?</p><div class="opts"><button type="button" data-ok="0">ল্যাপটপের ব্যাটারি দ্রুত শেষ হয়</button><button type="button" data-ok="0">ইন্টারনেট স্লো হয়ে যায়</button><button type="button" data-ok="0">Windows আপডেট নিতে পারে না</button><button type="button" data-ok="1">কে কী করেছে বোঝা যায় না, আর যেকোনো খারাপ প্রোগ্রাম পুরো ক্ষমতা নিয়ে চলে</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> শেয়ার করা অ্যাডমিন অ্যাকাউন্ট ন্যূনতম অধিকারের নীতি ভাঙে। জবাবদিহি থাকে না, আর একজনের ভুল পুরো সিস্টেমের ক্ষতি করতে পারে।</p></div><div class="q"><p class="qt"><b>৪.</b> ফুল-ডিস্ক এনক্রিপশন (যেমন BitLocker) মূলত কোন বিপদ থেকে বাঁচায়?</p><div class="opts"><button type="button" data-ok="1">ল্যাপটপ চুরি হলে চোর ডিস্ক খুলে ফাইল পড়ে ফেলা থেকে</button><button type="button" data-ok="0">ফিশিং মেইলে ক্লিক করা থেকে</button><button type="button" data-ok="0">ইন্টারনেট থেকে ভাইরাস নামানো থেকে</button><button type="button" data-ok="0">ভুল করে ফাইল মুছে ফেলা থেকে</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> এনক্রিপশন যন্ত্র বন্ধ অবস্থায় ডিস্কের তথ্য পাহারা দেয়। চালু আর লগইন করা অবস্থায় কেউ ম্যালওয়্যার চালালে বা তুমি ফাইল মুছলে এটা কিছু করে না।</p></div><div class="q"><p class="qt"><b>৫.</b> একটা &quot;ব্যাটারি সেভার&quot; অ্যাপ অ্যাক্সেসিবিলিটি আর SMS পড়ার অনুমতি চাইছে। তুমি কী করবে?</p><div class="opts"><button type="button" data-ok="0">অনুমতি দেবে, না দিলে অ্যাপ চলবে না</button><button type="button" data-ok="0">শুধু অ্যাক্সেসিবিলিটি দেবে, SMS দেবে না</button><button type="button" data-ok="1">অনুমতি দেবে না, অ্যাপটা মুছে দেবে, কারণ ব্যাটারি বাঁচাতে এসব লাগে না</button><button type="button" data-ok="0">ফোন রিস্টার্ট করে আবার চেষ্টা করবে</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> অ্যাক্সেসিবিলিটি দিয়ে অ্যাপ পর্দা পড়তে আর বোতাম চাপতে পারে, SMS দিয়ে OTP পড়তে পারে। কাজের সঙ্গে না মেলা অনুমতি চাওয়া বড় সতর্কসংকেত।</p></div><p class="score" hidden></p></section>
+<p>Mom read it and nodded. "Like the nightly routine. Lock the back door, turn off the stove. Skip it one night and probably nothing happens. But the night something does, it's everything."</p>
+<p>Every item on that list is one layer of the defense in depth you met in <a href="01-what-is-security.html">Chapter 1</a>: updates stop entry through known holes, standard accounts limit what an intruder can do, antivirus and EDR catch bad programs, permissions keep apps in their lane, encryption protects a device in the wrong hands, and backups save you when everything else fails. No layer is perfect, but every extra one makes the attacker's job harder.</p>
+<section class="quiz"><h2 id="quiz">Quick quiz: check yourself</h2><p class="quiz-note">Tap an answer. You'll see right away whether it's right, and why.</p><div class="q"><p class="qt"><b>1.</b> After a patch for a vulnerability is released, what happens to the risk for a device that hasn&#x27;t installed it?</p><div class="opts"><button type="button" data-ok="0">It goes down, because the problem is now solved</button><button type="button" data-ok="1">It goes up, because attackers can study the patch to find the hole in the old version</button><button type="button" data-ok="0">It stays the same, patches have nothing to do with risk</button><button type="button" data-ok="0">It goes up only if the vulnerability is a zero-day</button></div><p class="why" hidden><b>Why:</b> A released patch announces the vulnerability to everyone, attackers included. From then on, unpatched devices are the easiest targets.</p></div><div class="q"><p class="qt"><b>2.</b> What does CISA&#x27;s Known Exploited Vulnerabilities (KEV) catalog tell you?</p><div class="opts"><button type="button" data-ok="0">Every vulnerability that has a CVE number</button><button type="button" data-ok="0">Only vulnerabilities with a CVSS score of 10.0</button><button type="button" data-ok="1">Vulnerabilities with reliable evidence that attackers are actually using them</button><button type="button" data-ok="0">Vulnerabilities that can never be patched</button></div><p class="why" hidden><b>Why:</b> KEV lists flaws that are being exploited in the wild, which makes them a top priority if you run the affected software.</p></div><div class="q"><p class="qt"><b>3.</b> What is the biggest problem when everyone in a home office shares one admin account?</p><div class="opts"><button type="button" data-ok="0">The battery drains faster</button><button type="button" data-ok="0">The internet gets slower</button><button type="button" data-ok="0">Windows can&#x27;t install updates</button><button type="button" data-ok="1">Nobody can tell who did what, and any bad program runs with full power</button></div><p class="why" hidden><b>Why:</b> A shared admin account breaks the principle of least privilege. There&#x27;s no accountability, and one person&#x27;s mistake can damage the whole system.</p></div><div class="q"><p class="qt"><b>4.</b> Full-disk encryption (like BitLocker or FileVault) mainly protects against which danger?</p><div class="opts"><button type="button" data-ok="1">A thief removing the drive from a stolen laptop and reading the files</button><button type="button" data-ok="0">Clicking a link in a phishing email</button><button type="button" data-ok="0">Downloading a virus from the internet</button><button type="button" data-ok="0">Deleting a file by accident</button></div><p class="why" hidden><b>Why:</b> Encryption guards data while the device is off. If the device is on and logged in, it doesn&#x27;t stop malware you run or files you delete.</p></div><div class="q"><p class="qt"><b>5.</b> A &quot;battery saver&quot; app asks for Accessibility and SMS permissions. What should you do?</p><div class="opts"><button type="button" data-ok="0">Allow them, or the app won&#x27;t work</button><button type="button" data-ok="0">Allow Accessibility but not SMS</button><button type="button" data-ok="0">Restart the phone and try again</button><button type="button" data-ok="1">Refuse, and delete the app, because saving battery doesn&#x27;t need either one</button></div><p class="why" hidden><b>Why:</b> With Accessibility an app can read the screen and tap buttons; with SMS it can read your one-time codes. Permissions that don&#x27;t match the app&#x27;s job are a big red flag.</p></div><p class="score" hidden></p></section>
 <div class="box sum">
-<p><span class="t">এই অধ্যায়ের সারকথা</span></p>
+<p><span class="t">Chapter summary</span></p>
 <ul>
-<li><strong>অপারেটিং সিস্টেম</strong> যন্ত্রের ম্যানেজার আর পাহারাদার: কে কী পারবে, কোন অ্যাপ কী ধরবে, সব ঠিক করে।</li>
-<li><strong>প্যাচ</strong> দুর্বলতার জোড়াতালি। প্যাচ বের হওয়ার পর আপডেট না করা যন্ত্রের ঝুঁকি বাড়ে। ছোট ব্যবসার বড় বিপদ পুরোনো জানা ফুটো, জিরো-ডে নয়। সাপোর্ট শেষ হওয়া অপারেটিং সিস্টেম মানে আপডেটও শেষ।</li>
-<li><strong>ন্যূনতম অধিকার:</strong> প্রত্যেকের আলাদা স্ট্যান্ডার্ড অ্যাকাউন্ট, অ্যাডমিন শুধু দরকারে। হঠাৎ আসা UAC বাক্সে "No"।</li>
-<li><strong>Microsoft Defender</strong> চালু রাখলেই সাধারণত যথেষ্ট, দুটো অ্যান্টিভাইরাস একসঙ্গে নয়। অ্যান্টিভাইরাস একটা স্তর মাত্র। EDR হলো কম্পিউটারের ভেতরের CCTV।</li>
-<li><strong>ডিস্ক এনক্রিপশন</strong> চুরি যাওয়া যন্ত্রের তথ্য বাঁচায়, রিকভারি কী নিরাপদে রাখো। <strong>স্ক্রিন লক</strong> আর Windows + L অভ্যাস করো।</li>
-<li>মোবাইলে অ্যাপ শুধু অফিশিয়াল স্টোর থেকে, কাজের সঙ্গে না মেলা <strong>অনুমতি</strong> দেবে না, বিশেষ করে SMS আর অ্যাক্সেসিবিলিটি।</li>
-<li>ফোন হারানোর <strong>পরিকল্পনা</strong> আগেই লিখে রাখো।</li>
+<li>The <strong>operating system</strong> is the device's manager and guard.</li>
+<li>A <strong>patch</strong> fixes a vulnerability; once it's out, unpatched devices get riskier. Old known holes, not zero-days, are the big danger for a home office. An unsupported OS (Windows 10 after October 14, 2025) gets no new fixes; ESU is only a bridge.</li>
+<li><strong>Vulnerability management</strong> is a cycle: inventory, find, prioritize, fix, verify, repeat. <strong>CVE</strong> is the ID, <strong>CVSS v4.0</strong> the severity score, and CISA's <strong>KEV</strong> catalog shows what's actually being exploited.</li>
+<li><strong>Least privilege:</strong> daily work in a standard account, admin only when needed. A surprise UAC box gets a "No."</li>
+<li>Built-in <strong>Microsoft Defender</strong> is usually enough; don't run two antivirus programs. EDR is the security camera inside.</li>
+<li><strong>Disk encryption</strong> protects a stolen device (keep the recovery key safe), <strong>Secure Boot</strong> and the <strong>TPM</strong> guard start-up, and the <strong>screen lock</strong> habit protects the open one.</li>
+<li>Phones: official stores only, no <strong>permissions</strong> that don't fit the job. <strong>MDM</strong> does all this for a whole organization. Write your <strong>lost-phone plan</strong> now.</li>
 </ul>
 </div>
-<p class="cliff">পরের সপ্তাহে ঈদের অফারের ব্যানার বানাতে হবে। দোকানের ল্যাপটপে ভালো ডিজাইন সফটওয়্যার নেই। কামাল একটা Facebook গ্রুপে লিংক পেল: "Photoshop ফুল ভার্সন, একদম ফ্রি! ইনস্টল লাগে না, অ্যাডমিন পাসওয়ার্ডও লাগে না।" সে নিজের অ্যাকাউন্ট থেকে ফাইলটা নামিয়ে ডাবল-ক্লিক করল। পর্দায় এক মুহূর্তের জন্য একটা কালো বাক্স ভেসে উঠে মিলিয়ে গেল, তারপর Photoshop খুলল। কামাল খুশি হয়ে ব্যানার বানাতে বসল।</p><section class="deep-box"><h2 id="deeper">আরও গভীরে যাও</h2><p>এই অধ্যায়ের ধারণাগুলো নিয়ে বিস্তারিত শাখা:</p><div class="deep-grid"><a class="deep-card" data-page="t-2-linux" href="t-2-linux.html"><b>Linux কমান্ড লাইন</b><small>ফাইল, অনুমতি, ইউজার, লগ আর SSH: টার্মিনালে প্রথম পা</small></a><a class="deep-card" data-page="t-8-mobile" href="t-8-mobile.html"><b>মোবাইল নিরাপত্তা</b><small>পকেটের ব্যাংক পকেটেই রাখা: অনুমতি, সাইডলোডিং, SIM সোয়াপ আর স্টকারওয়্যার</small></a></div></section><div class="done-row"><button id="done-btn" data-slug="08-device" type="button">এই পাতা পড়া শেষ ✓</button></div><div class="pager"><a class="" href="07-https.html"><small>← আগে</small>HTTPS আর সার্টিফিকেট</a><a class="next" href="09-malware.html"><small>পরে →</small>ম্যালওয়্যার</a></div></main></div>
+<p class="cliff">The next weekend, the team needed a hype video for the season launch, and Leo's laptop didn't have a good video editor. In a Discord server he found a link: "Pro video editor, full version, totally free! No license key, no admin password needed." He downloaded it to his own account and double-clicked. A black window flashed on the screen for a split second and vanished. Then the editor opened, looking perfect. Leo grinned, dragged in the robot footage, and started cutting.</p><section class="deep-box"><h2 id="deeper">Go deeper</h2><p>Deep dives on this chapter's ideas:</p><div class="deep-grid"><a class="deep-card" data-page="t-2-linux" href="t-2-linux.html"><b>Linux command line</b><small>Files, permissions, users, logs and SSH: your first steps in the terminal</small></a><a class="deep-card" data-page="t-8-mobile" href="t-8-mobile.html"><b>Mobile security</b><small>Keeping the bank in your pocket safe: permissions, sideloading, SIM swaps and stalkerware</small></a></div></section><div class="done-row"><button id="done-btn" data-slug="08-device" type="button">I've finished this page ✓</button></div><div class="pager"><a class="" href="07-https.html"><small>← Previous</small>HTTPS and certificates</a><a class="next" href="09-malware.html"><small>Next →</small>Malware</a></div></main></div>
 <script>
 (function(){
-  var KEY='lcs-done';
-  var BN=function(s){return String(s).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})};
+  var KEY='lcs-done',LANG='lcs-lang',DIG='0123456789',T={on:'✓ Finished (press again to unmark)',off:"I've finished this page ✓",prog:'chapters done',all:'All chapters done! Now explore the deep dives',score:['out of', 'correct.', 'Excellent! Full marks.', 'Nice work. Read the explanations for the ones you missed.', 'No worries. Skim the chapter again and have another go.'],count:'{n} terms',bn:false};
+  var N=function(s){return String(s).replace(/\d/g,function(d){return DIG[d]})};
   function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
   function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  document.querySelectorAll('a.lang').forEach(function(a){a.addEventListener('click',function(){
+    try{localStorage.setItem(LANG,a.dataset.lang)}catch(e){}})});
   function paint(){
     var done=load();
     document.querySelectorAll('[data-page]').forEach(function(a){
       a.classList.toggle('done',done.indexOf(a.dataset.page)>=0)});
     var b=document.getElementById('done-btn');
-    if(b){var on=done.indexOf(b.dataset.slug)>=0;
-      b.textContent=on?'✓ পড়া শেষ (আবার না-পড়া করতে চাপো)':'এই পাতা পড়া শেষ ✓';
-      b.classList.toggle('on',on)}
+    if(b){var on=done.indexOf(b.dataset.slug)>=0;b.textContent=on?T.on:T.off;b.classList.toggle('on',on)}
     var bar=document.getElementById('prog-bar');
     if(bar){var total=+bar.dataset.total,n=done.filter(function(s){return /^\d\d-/.test(s)}).length;
       bar.style.width=Math.round(100*n/total)+'%';
-      document.getElementById('prog-text').textContent=BN(n+' / '+total)+' অধ্যায় শেষ';
+      document.getElementById('prog-text').textContent=N(n+' / '+total)+' '+T.prog;
       var next=document.querySelector('[data-chapter]:not(.done)');
       var go=document.getElementById('continue');
       if(go&&next){go.href=next.getAttribute('href');go.querySelector('span').textContent=next.dataset.title;}
-      if(go&&!next){go.querySelector('span').textContent='সব অধ্যায় শেষ! এবার শাখাগুলো ঘুরে দেখো';go.href='#deep';}
+      if(go&&!next){go.querySelector('span').textContent=T.all;go.href='#deep';}
     }
   }
   var b=document.getElementById('done-btn');
   if(b)b.onclick=function(){var d=load(),i=d.indexOf(b.dataset.slug);
     if(i>=0)d.splice(i,1);else d.push(b.dataset.slug);save(d);paint();};
   paint();
-  // quizzes
   document.querySelectorAll('.quiz').forEach(function(sec){
     var qs=sec.querySelectorAll('.q'),score=sec.querySelector('.score');
     qs.forEach(function(q){
@@ -514,23 +532,21 @@
           btn.classList.add(right?'yes':'no');
           q.querySelectorAll('button').forEach(function(o){o.disabled=true;if(o.dataset.ok==='1')o.classList.add('yes')});
           var w=q.querySelector('.why');if(w)w.hidden=false;
-          var answered=sec.querySelectorAll('.q.answered').length;
-          if(score&&answered===qs.length){
-            var r=sec.querySelectorAll('.q.right').length;
+          if(score&&sec.querySelectorAll('.q.answered').length===qs.length){
+            var r=sec.querySelectorAll('.q.right').length,s=T.score;
             score.hidden=false;
-            score.textContent=BN(qs.length)+'টির মধ্যে '+BN(r)+'টি ঠিক। '+(r===qs.length?'দারুণ! পুরো নম্বর।':(r>=qs.length/2?'ভালো হয়েছে। ভুলগুলোর ব্যাখ্যা আরেকবার পড়ে নাও।':'চিন্তা নেই, অধ্যায়টা আরেকবার চোখ বুলিয়ে আবার চেষ্টা করো।'));
+            score.textContent=(T.bn?N(qs.length)+s[0]+' '+N(r)+s[1]:N(r)+' '+s[0]+' '+N(qs.length)+' '+s[1])+' '+(r===qs.length?s[2]:(r>=qs.length/2?s[3]:s[4]));
           }
         });
       });
     });
   });
-  // glossary search
   var gs=document.getElementById('gsearch');
   if(gs)gs.addEventListener('input',function(){
     var v=gs.value.trim().toLowerCase(),shown=0;
     document.querySelectorAll('.term').forEach(function(t){
       var on=!v||t.textContent.toLowerCase().indexOf(v)>=0;t.hidden=!on;if(on)shown++});
-    document.getElementById('gcount').textContent=BN(shown)+'টি শব্দ';
+    document.getElementById('gcount').textContent=T.count.replace('{n}',N(shown));
   });
   var side=document.querySelector('nav.side');
   document.querySelectorAll('nav.side a').forEach(function(a){a.addEventListener('click',function(){side&&side.classList.remove('open')})});

@@ -1,0 +1,591 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>সংখ্যা আর এনকোডিং · মায়ার সাইবার পাঠশালা</title><meta name="description" content="গল্পে গল্পে একদম শুরু থেকে সাইবার নিরাপত্তা শেখো: পাসওয়ার্ড, ফিশিং, নেটওয়ার্ক, ক্রিপ্টোগ্রাফি, ওয়েব, ক্লাউড, ইনসিডেন্ট রেসপন্স আর এথিক্যাল হ্যাকিং।">
+<link rel="alternate" hreflang="bn" href="t-1-encoding.html"><link rel="alternate" hreflang="en" href="../../book/t-1-encoding.html"><script>(function(){try{var p=localStorage.getItem('lcs-lang');var l=document.documentElement.lang;
+if(p&&p!==l){var a=document.querySelector('link[rel=alternate][hreflang="'+p+'"]');if(a)location.replace(a.getAttribute('href')+location.hash);}}catch(e){}})();</script>
+<link rel="stylesheet" href="../../book/style.css"></head>
+<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><a href="../index.html"><b>মায়ার সাইবার পাঠশালা</b></a><a class="lang" data-lang="en" hreflang="en" href="../../book/t-1-encoding.html" aria-label="Read this page in English">🌐 English</a></div>
+<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="../index.html">মায়ার <span>সাইবার</span> পাঠশালা</a><small>গল্পে গল্পে সাইবার নিরাপত্তা</small><div class="lang-row"><a class="lang" data-lang="en" hreflang="en" href="../../book/t-1-encoding.html" aria-label="Read this page in English">🌐 English</a></div><ol><li><a data-page="index" href="index.html"><b></b><span>ভূমিকা</span></a></li>
+<li class="part">প্রথম ভাগ · ভিত্তি</li>
+<li><a data-page="01-what-is-security" href="01-what-is-security.html"><b>১</b><span>সাইবার নিরাপত্তা কী</span></a></li>
+<li><a data-page="02-password" href="02-password.html"><b>২</b><span>পাসওয়ার্ড আর MFA</span></a></li>
+<li><a data-page="03-phishing" href="03-phishing.html"><b>৩</b><span>ফিশিং আর প্রতারণা</span></a></li>
+<li class="part">দ্বিতীয় ভাগ · নেটওয়ার্ক</li>
+<li><a data-page="04-internet" href="04-internet.html"><b>৪</b><span>ইন্টারনেট কীভাবে চলে</span></a></li>
+<li><a data-page="05-network" href="05-network.html"><b>৫</b><span>নেটওয়ার্কের নিরাপত্তা</span></a></li>
+<li class="part">তৃতীয় ভাগ · ক্রিপ্টোগ্রাফি</li>
+<li><a data-page="06-crypto" href="06-crypto.html"><b>৬</b><span>ক্রিপ্টোগ্রাফি</span></a></li>
+<li><a data-page="07-https" href="07-https.html"><b>৭</b><span>HTTPS আর সার্টিফিকেট</span></a></li>
+<li class="part">চতুর্থ ভাগ · যন্ত্র আর অ্যাপ</li>
+<li><a data-page="08-device" href="08-device.html"><b>৮</b><span>যন্ত্রের নিরাপত্তা</span></a></li>
+<li><a data-page="09-malware" href="09-malware.html"><b>৯</b><span>ম্যালওয়্যার</span></a></li>
+<li><a data-page="10-web" href="10-web.html"><b>১০</b><span>ওয়েব অ্যাপের নিরাপত্তা</span></a></li>
+<li><a data-page="11-cloud" href="11-cloud.html"><b>১১</b><span>ক্লাউড আর ব্যাকআপ</span></a></li>
+<li class="part">পঞ্চম ভাগ · প্রতিরক্ষা</li>
+<li><a data-page="12-soc" href="12-soc.html"><b>১২</b><span>লগ, মনিটরিং আর SOC</span></a></li>
+<li><a data-page="13-incident" href="13-incident.html"><b>১৩</b><span>ইনসিডেন্ট রেসপন্স</span></a></li>
+<li><a data-page="14-risk-law" href="14-risk-law.html"><b>১৪</b><span>ঝুঁকি, নিয়ম আর আইন</span></a></li>
+<li class="part">ষষ্ঠ ভাগ · আক্রমণকারীর চোখে আর সামনের পথ</li>
+<li><a data-page="15-ethical-hacking" href="15-ethical-hacking.html"><b>১৫</b><span>এথিক্যাল হ্যাকিং</span></a></li>
+<li><a data-page="16-career" href="16-career.html"><b>১৬</b><span>ক্যারিয়ার</span></a></li>
+<li class="part deep">গভীরে যাও · বিস্তারিত শাখা</li>
+<li><a data-page="t-1-encoding" href="t-1-encoding.html" aria-current="page"><b>◆</b><span>সংখ্যা আর এনকোডিং</span></a></li>
+<li><a data-page="t-2-linux" href="t-2-linux.html"><b>◆</b><span>Linux কমান্ড লাইন</span></a></li>
+<li><a data-page="t-3-hash" href="t-3-hash.html"><b>◆</b><span>হ্যাশ আর পাসওয়ার্ড</span></a></li>
+<li><a data-page="t-4-rsa" href="t-4-rsa.html"><b>◆</b><span>পাবলিক কী-র অঙ্ক</span></a></li>
+<li><a data-page="t-5-wireshark" href="t-5-wireshark.html"><b>◆</b><span>প্যাকেট খুলে দেখা</span></a></li>
+<li><a data-page="t-6-sqli" href="t-6-sqli.html"><b>◆</b><span>SQL ইনজেকশন</span></a></li>
+<li><a data-page="t-7-xss" href="t-7-xss.html"><b>◆</b><span>XSS আর ব্রাউজার</span></a></li>
+<li><a data-page="t-8-mobile" href="t-8-mobile.html"><b>◆</b><span>মোবাইল নিরাপত্তা</span></a></li>
+<li><a data-page="t-9-wireless-iot" href="t-9-wireless-iot.html"><b>◆</b><span>ওয়্যারলেস আর IoT</span></a></li>
+<li><a data-page="t-10-forensics" href="t-10-forensics.html"><b>◆</b><span>ডিজিটাল ফরেনসিক</span></a></li>
+<li><a data-page="t-11-threat-model" href="t-11-threat-model.html"><b>◆</b><span>থ্রেট মডেলিং</span></a></li>
+<li><a data-page="t-12-privacy" href="t-12-privacy.html"><b>◆</b><span>গোপনীয়তা ও পদচিহ্ন</span></a></li>
+<li><a data-page="t-13-ai-security" href="t-13-ai-security.html"><b>◆</b><span>AI আর নিরাপত্তা</span></a></li>
+<li><a data-page="t-14-secure-code" href="t-14-secure-code.html"><b>◆</b><span>নিরাপদ কোড</span></a></li></ol>
+<p class="side-links"><a href="../index.html">⌂ মূল পাতা</a><a href="glossary.html">📚 শব্দের মানে</a><a href="quiz.html">✏️ সব কুইজ এক জায়গায়</a><a href="https://github.com/anjananoup/LearningCyberSecurity">GitHub</a></p></nav>
+<main><div class="kicker">গভীরে যাও · শাখা ১</div><h1>সংখ্যা আর এনকোডিং</h1><p class="subtitle">বাইনারি, হেক্স, ইউনিকোড, Base64: কম্পিউটার কীভাবে সব কিছু সংখ্যায় লেখে</p><p class="backlinks">যুক্ত অধ্যায়: <a href="04-internet.html">অধ্যায় ৪: ইন্টারনেট কীভাবে চলে</a> · <a href="06-crypto.html">অধ্যায় ৬: ক্রিপ্টোগ্রাফি</a></p><div class="box sum">
+<p><span class="t">এই পাতা কাদের জন্য</span></p>
+<p>চতুর্থ অধ্যায় পড়া থাকলে ভালো (IP অ্যাড্রেসের ২৫৫ কোথা থেকে এল, এই পাতায় তার উত্তর)। আর কিছু লাগবে না, শুধু যোগ আর গুণ। শিখবে: বাইনারি আর হেক্স সংখ্যা, অক্ষর কীভাবে সংখ্যা হয় (ASCII, ইউনিকোড), একটা বাংলা অক্ষর কীভাবে ঠিক তিনটা বাইট হয় (UTF-8, হাতে হিসাব করে), Base64 আর URL এনকোডিং, আর কেন <strong>এনকোডিং মানে লুকানো নয়</strong>। পড়তে লাগবে মোটামুটি ২০ মিনিট।</p>
+</div>
+<p>লিও ফোন বাড়িয়ে ধরে রোবটিক্স ল্যাবে ঢুকে পড়ল। "মায়া, দেখো! একটা টেক্সটে লিংক এসেছে, লিংকের শেষে লেখা <code>dXNlcj1sZW8=</code>। এটা নিশ্চয়ই গোপন কোড। হ্যাকাররা কিছু একটা এনক্রিপ্ট করেছে!"</p>
+<p>ঠিক তখনই মায়া ল্যাপটপের দিকে ভুরু কুঁচকে তাকিয়ে আছে। এইমাত্র সে টি-শার্টের অর্ডারগুলো একটা CSV ফাইলে নামিয়ে স্প্রেডশিটে খুলেছে। লিওর দাদার নাম দেখাচ্ছে <code>JosÃ© Martinez</code>। আর ওর নানু, যিনি আয়ানের জন্য শার্ট অর্ডার দেওয়ার সময় পরিবারের নামটা বাংলায় লিখেছিলেন, এখন দেখাচ্ছেন <code>à¦°à¦¹à¦®à¦¾à¦¨</code>। "ফাইলটা কি নষ্ট হয়ে গেল? নাকি ভাইরাস?"</p>
+<p>মায়াকে নিতে আসা সামি দুটো পর্দাতেই চোখ বুলিয়ে হেসে ফেলল। "একই গল্পের দুই মাথা। কোনোটাই গোপন কোড নয়, কোনোটাই ভাইরাস নয়। কম্পিউটার সব কিছু সংখ্যায় লেখে, আর সেই সংখ্যা লেখার কয়েকটা 'হাতের লেখা' আছে। ভুল হাতের লেখা ধরে ফাইল পড়লে বাংলা হয়ে যায় হিজিবিজি। আর ঠিক হাতের লেখা জানলে লিওর 'গোপন কোড' যে কেউ দুই সেকেন্ডে পড়ে ফেলবে।"</p>
+<h2 id="_1">১. শেষ পর্যন্ত সবই সংখ্যা: বাইনারি</h2>
+<p>কম্পিউটারের ভেতরে আছে কোটি কোটি খুদে সুইচ। প্রতিটা সুইচ হয় বন্ধ, নয় চালু। বন্ধকে বলি <code>0</code>, চালুকে <code>1</code>। একটা সুইচের তথ্যকে বলে <strong>বিট</strong> <em>(Bit)</em>।</p>
+<p>একটা সুইচে মাত্র দুটো অবস্থা। পাশাপাশি দুটো সুইচে চারটা: ০০, ০১, ১০, ১১। তিনটায় আটটা। প্রতিটা নতুন সুইচ সম্ভাবনা দ্বিগুণ করে। ৮টা সুইচের একটা দলকে বলে <strong>বাইট</strong> <em>(Byte)</em>, আর এক বাইটে ২⁸ = ২৫৬টা আলাদা অবস্থা: ০ থেকে ২৫৫ পর্যন্ত সংখ্যা।</p>
+<p>আমরা গুনি দশ আঙুলে, তাই আমাদের সংখ্যায় প্রতিটা ঘরের দাম আগেরটার দশ গুণ: একক, দশক, শতক। কম্পিউটার গোনে দুই আঙুলে, তাই প্রতিটা ঘরের দাম আগেরটার দ্বিগুণ। এটাই <strong>বাইনারি</strong> <em>(Binary)</em>। এক বাইটের আটটা ঘরের দাম:</p>
+<table>
+<thead>
+<tr>
+<th>ঘর</th>
+<th>৮ম</th>
+<th>৭ম</th>
+<th>৬ষ্ঠ</th>
+<th>৫ম</th>
+<th>৪র্থ</th>
+<th>৩য়</th>
+<th>২য়</th>
+<th>১ম</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>দাম</td>
+<td>১২৮</td>
+<td>৬৪</td>
+<td>৩২</td>
+<td>১৬</td>
+<td>৮</td>
+<td>৪</td>
+<td>২</td>
+<td>১</td>
+</tr>
+</tbody>
+</table>
+<p>যে ঘরগুলোতে <code>1</code>, তাদের দাম যোগ করলেই সংখ্যা। যেমন <code>11000000</code> মানে ১২৮ + ৬৪ = <strong>১৯২</strong>। আর সবগুলো <code>1</code>, মানে <code>11111111</code> = ১২৮ + ৬৪ + ৩২ + ১৬ + ৮ + ৪ + ২ + ১ = <strong>২৫৫</strong>। চতুর্থ অধ্যায়ের প্রশ্নের উত্তর এটাই: IPv4 ঠিকানার প্রতিটা অংশ এক বাইট, তাই ২৫৫-এর বেশি হতে পারে না। কম্পিউটারের চোখে <code>192.168.1.1</code> আসলে ৩২টা সুইচ:</p>
+<pre><code class="language-text">192      .168      .1        .1
+11000000  10101000  00000001  00000001
+</code></pre>
+<p>উল্টো দিকে, সাধারণ সংখ্যা থেকে বাইনারিতে যাওয়ার সহজ নিয়ম: সবচেয়ে বড় ঘর থেকে শুরু করো; সেই ঘরের দাম যদি তোমার সংখ্যার বাকি অংশে ধরে, সেখানে <code>1</code> বসাও আর দামটা বিয়োগ করো।</p>
+<div class="box think">
+<p><span class="t">নিজে ভাবো</span></p>
+<p>১৬৮-কে বাইনারিতে লেখো। তারপর ওপরের <code>192.168.1.1</code>-এর দ্বিতীয় অংশের সঙ্গে মিলিয়ে দেখো।</p>
+<details>
+<summary>উত্তর দেখো</summary>
+<p>১৬৮-এ ১২৮ ধরে: <code>1</code>, বাকি ৪০। ৬৪ ধরে না: <code>0</code>। ৩২ ধরে: <code>1</code>, বাকি ৮। ১৬ ধরে না: <code>0</code>। ৮ ধরে: <code>1</code>, বাকি ০। শেষ তিন ঘর <code>0</code>।</p>
+<p>উত্তর: <code>10101000</code>। যাচাই: ১২৮ + ৩২ + ৮ = ১৬৮।</p>
+</details>
+</div>
+<h2 id="_2">২. হেক্স: বাইনারির খাটো রূপ</h2>
+<p>বাইনারি কম্পিউটারের জন্য চমৎকার, মানুষের জন্য যন্ত্রণা। <code>10101000</code> পড়তে গেলে চোখ ঘোলা হয়ে যায়। তাই নিরাপত্তার কাজে প্রায় সব জায়গায় দেখবে <strong>হেক্সাডেসিমাল</strong> <em>(Hexadecimal)</em>, সংক্ষেপে <strong>হেক্স</strong>: ষোলো-ভিত্তিক সংখ্যা।</p>
+<p>ষোলোটা অঙ্ক লাগে, কিন্তু আমাদের আছে মোটে দশটা (০ থেকে ৯)। বাকি ছয়টা ধার করা হয় ইংরেজি বর্ণমালা থেকে: <code>A</code>=১০, <code>B</code>=১১, <code>C</code>=১২, <code>D</code>=১৩, <code>E</code>=১৪, <code>F</code>=১৫।</p>
+<p>হেক্সের আসল সুবিধা: <strong>চার বিট মানে ঠিক একটা হেক্স অঙ্ক।</strong> চার বিটে ১৬টা অবস্থা, হেক্সেও ১৬টা অঙ্ক। তাই এক বাইট সব সময় ঠিক দুটো হেক্স অঙ্ক।</p>
+<table>
+<thead>
+<tr>
+<th>বাইনারি</th>
+<th>হেক্স</th>
+<th>দশভিত্তিক</th>
+<th></th>
+<th>বাইনারি</th>
+<th>হেক্স</th>
+<th>দশভিত্তিক</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0000</code></td>
+<td><code>0</code></td>
+<td>০</td>
+<td></td>
+<td><code>1000</code></td>
+<td><code>8</code></td>
+<td>৮</td>
+</tr>
+<tr>
+<td><code>0001</code></td>
+<td><code>1</code></td>
+<td>১</td>
+<td></td>
+<td><code>1001</code></td>
+<td><code>9</code></td>
+<td>৯</td>
+</tr>
+<tr>
+<td><code>0010</code></td>
+<td><code>2</code></td>
+<td>২</td>
+<td></td>
+<td><code>1010</code></td>
+<td><code>A</code></td>
+<td>১০</td>
+</tr>
+<tr>
+<td><code>0011</code></td>
+<td><code>3</code></td>
+<td>৩</td>
+<td></td>
+<td><code>1011</code></td>
+<td><code>B</code></td>
+<td>১১</td>
+</tr>
+<tr>
+<td><code>0100</code></td>
+<td><code>4</code></td>
+<td>৪</td>
+<td></td>
+<td><code>1100</code></td>
+<td><code>C</code></td>
+<td>১২</td>
+</tr>
+<tr>
+<td><code>0101</code></td>
+<td><code>5</code></td>
+<td>৫</td>
+<td></td>
+<td><code>1101</code></td>
+<td><code>D</code></td>
+<td>১৩</td>
+</tr>
+<tr>
+<td><code>0110</code></td>
+<td><code>6</code></td>
+<td>৬</td>
+<td></td>
+<td><code>1110</code></td>
+<td><code>E</code></td>
+<td>১৪</td>
+</tr>
+<tr>
+<td><code>0111</code></td>
+<td><code>7</code></td>
+<td>৭</td>
+<td></td>
+<td><code>1111</code></td>
+<td><code>F</code></td>
+<td>১৫</td>
+</tr>
+</tbody>
+</table>
+<p><code>10101000</code>-কে মাঝখানে ভাঙো: <code>1010</code> আর <code>1000</code>, মানে <code>A</code> আর <code>8</code>। সুতরাং ১৬৮ = হেক্সে <code>A8</code>। আর ২৫৫ = <code>1111 1111</code> = <code>FF</code>। সংখ্যাটা যে হেক্স, বোঝাতে সামনে প্রায়ই <code>0x</code> লেখা হয়: <code>0xA8</code>।</p>
+<p>হেক্স কোথায় কোথায় দেখবে:</p>
+<ul>
+<li><strong>MAC অ্যাড্রেস</strong>: <code>3C:52:82:1A:9F:07</code>, ছয় বাইট, প্রতিটা দুই হেক্স অঙ্কে।</li>
+<li><strong>IPv6 ঠিকানা</strong>: <code>2001:db8::20</code>।</li>
+<li><strong>হ্যাশ</strong>: <code>SHA-256</code>-এর ফল ৬৪টা হেক্স অঙ্ক (<a href="t-3-hash.html">শাখা: হ্যাশ</a>)।</li>
+<li><strong>রং</strong>: এই বইয়ের কমলা রং <code>#c0561f</code>, মানে লাল <code>C0</code>, সবুজ <code>56</code>, নীল <code>1F</code>।</li>
+<li><strong>প্যাকেটের ভেতরটা</strong>: Wireshark-এর মতো যন্ত্র প্যাকেটের প্রতিটা বাইট হেক্সে দেখায় (<a href="t-5-wireshark.html">শাখা: প্যাকেট ধরে দেখা</a>)।</li>
+</ul>
+<h2 id="ascii">৩. অক্ষর থেকে সংখ্যা: ASCII</h2>
+<p>সংখ্যা তো হলো। কিন্তু "Maya" নামটা কম্পিউটার রাখবে কীভাবে? উপায় একটাই: সবাই মিলে একটা তালিকায় একমত হও, কোন অক্ষর কোন নম্বর পাবে। তারপর অক্ষরের বদলে নম্বর রাখো।</p>
+<p>ইংরেজির জন্য এমন একটা পুরোনো তালিকার নাম <strong>ASCII</strong> <em>(American Standard Code for Information Interchange)</em>। এতে ১২৮টা ঘর: ইংরেজির বড় হাতের আর ছোট হাতের অক্ষর, অঙ্ক, যতিচিহ্ন আর কয়েকটা নিয়ন্ত্রণ-চিহ্ন।</p>
+<table>
+<thead>
+<tr>
+<th>অক্ষর</th>
+<th>দশভিত্তিক</th>
+<th>হেক্স</th>
+<th>বাইনারি</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(ফাঁকা জায়গা)</td>
+<td>৩২</td>
+<td><code>20</code></td>
+<td><code>00100000</code></td>
+</tr>
+<tr>
+<td><code>0</code></td>
+<td>৪৮</td>
+<td><code>30</code></td>
+<td><code>00110000</code></td>
+</tr>
+<tr>
+<td><code>A</code></td>
+<td>৬৫</td>
+<td><code>41</code></td>
+<td><code>01000001</code></td>
+</tr>
+<tr>
+<td><code>M</code></td>
+<td>৭৭</td>
+<td><code>4D</code></td>
+<td><code>01001101</code></td>
+</tr>
+<tr>
+<td><code>a</code></td>
+<td>৯৭</td>
+<td><code>61</code></td>
+<td><code>01100001</code></td>
+</tr>
+</tbody>
+</table>
+<p>খেয়াল করো, বড় হাতের <code>A</code> (৬৫) আর ছোট হাতের <code>a</code> (৯৭) আলাদা নম্বর। এই জন্যই পাসওয়ার্ডে <code>Maya</code> আর <code>maya</code> কম্পিউটারের চোখে সম্পূর্ণ আলাদা।</p>
+<p>কিন্তু ১২৮টা ঘরে বাংলার কোনো জায়গা নেই। নেই আরবি, চীনা, হিন্দির, এমনকি হোসে নামের <code>é</code>-রও। তাই দেশ আর কোম্পানিগুলো নিজের নিজের তালিকা বানাল, আর শুরু হলো বিশৃঙ্খলা। যেমন বাংলাদেশে বহু বছর বাংলা লেখা হতো বিজয়ের মতো ফন্ট-নির্ভর পদ্ধতিতে: কম্পিউটারে আসলে জমা থাকত ইংরেজি অক্ষরের নম্বর, আর একটা বিশেষ ফন্ট সেগুলোকে বাংলার চেহারায় আঁকত। ফন্টটা না থাকলে বাংলার জায়গায় দেখা যেত ইংরেজি অক্ষরের হিজিবিজি।</p>
+<h2 id="_3">৪. ইউনিকোড: পৃথিবীর সব অক্ষরের এক খাতা</h2>
+<p>সমাধানের নাম <strong>ইউনিকোড</strong> <em>(Unicode)</em>। ভাবনাটা সোজা: পৃথিবীর প্রতিটা লিপির প্রতিটা অক্ষরকে একটা করে নিজস্ব নম্বর দাও, একটাই বিশাল যৌথ খাতায়। এই নম্বরকে বলে <strong>কোড পয়েন্ট</strong> <em>(Code Point)</em>, লেখা হয় <code>U+</code> আর তারপর একটা হেক্স সংখ্যা দিয়ে।</p>
+<p>বাংলা লিপির জন্য খাতায় আছে নিজস্ব একটা অংশ, <code>U+0980</code> থেকে <code>U+09FF</code>। কয়েকটা উদাহরণ:</p>
+<table>
+<thead>
+<tr>
+<th>অক্ষর</th>
+<th>কোড পয়েন্ট</th>
+<th>ইউনিকোডের নাম</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>অ</td>
+<td><code>U+0985</code></td>
+<td>BENGALI LETTER A</td>
+</tr>
+<tr>
+<td>ক</td>
+<td><code>U+0995</code></td>
+<td>BENGALI LETTER KA</td>
+</tr>
+<tr>
+<td>া (আ-কার)</td>
+<td><code>U+09BE</code></td>
+<td>BENGALI VOWEL SIGN AA</td>
+</tr>
+<tr>
+<td>্ (হসন্ত)</td>
+<td><code>U+09CD</code></td>
+<td>BENGALI SIGN VIRAMA</td>
+</tr>
+<tr>
+<td>ষ</td>
+<td><code>U+09B7</code></td>
+<td>BENGALI LETTER SSA</td>
+</tr>
+<tr>
+<td>é</td>
+<td><code>U+00E9</code></td>
+<td>LATIN SMALL LETTER E WITH ACUTE</td>
+</tr>
+</tbody>
+</table>
+<p>মজার ব্যাপার: পর্দায় যা একটা অক্ষর দেখায়, খাতায় তা প্রায়ই কয়েকটা কোড পয়েন্ট।</p>
+<ul>
+<li><strong>কা</strong> = ক (<code>U+0995</code>) + া (<code>U+09BE</code>): দুটো কোড পয়েন্ট।</li>
+<li><strong>ক্ষ</strong> = ক (<code>U+0995</code>) + ্ (<code>U+09CD</code>) + ষ (<code>U+09B7</code>): তিনটা কোড পয়েন্ট। ফন্ট এই তিনটাকে জুড়ে একটাই যুক্তাক্ষর আঁকে।</li>
+</ul>
+<p>তাই পরিবারের নাম "রহমান" পর্দায় চারটা অক্ষরের মতো দেখালেও খাতায় পাঁচটা কোড পয়েন্ট: র, হ, ম, া, ন।</p>
+<h2 id="utf-8">৫. UTF-8: কোড পয়েন্টকে বাইটে সাজানো</h2>
+<p>খাতায় নম্বর তো পাওয়া গেল। কিন্তু ফাইলে বা প্যাকেটে <code>U+0995</code> নম্বরটা কোন বাইটগুলো হয়ে বসবে? এর নিয়মকে বলে <strong>এনকোডিং</strong> <em>(Encoding)</em>। আজকের ইন্টারনেটে সবচেয়ে প্রচলিত এনকোডিং <strong>UTF-8</strong>।</p>
+<p>UTF-8-এর চালাকিটা হলো: ছোট নম্বর কম বাইটে, বড় নম্বর বেশি বাইটে:</p>
+<table>
+<thead>
+<tr>
+<th>কোড পয়েন্টের সীমা</th>
+<th>কত বাইট</th>
+<th>বাইটের ছাঁচ (x-এর জায়গায় নম্বরের বিট বসবে)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>U+0000</code> থেকে <code>U+007F</code></td>
+<td>১</td>
+<td><code>0xxxxxxx</code></td>
+</tr>
+<tr>
+<td><code>U+0080</code> থেকে <code>U+07FF</code></td>
+<td>২</td>
+<td><code>110xxxxx 10xxxxxx</code></td>
+</tr>
+<tr>
+<td><code>U+0800</code> থেকে <code>U+FFFF</code></td>
+<td>৩</td>
+<td><code>1110xxxx 10xxxxxx 10xxxxxx</code></td>
+</tr>
+<tr>
+<td><code>U+10000</code> থেকে <code>U+10FFFF</code></td>
+<td>৪</td>
+<td><code>11110xxx 10xxxxxx 10xxxxxx 10xxxxxx</code></td>
+</tr>
+</tbody>
+</table>
+<p>প্রথম সারিটা দেখো: ASCII-র ১২৮টা অক্ষর UTF-8-এ হুবহু আগের মতো এক বাইট। তাই পুরোনো সব ইংরেজি লেখা কোনো বদল ছাড়াই বৈধ UTF-8। এই বুদ্ধিদীপ্ত সিদ্ধান্তই UTF-8-এর জয়ের বড় কারণ।</p>
+<p>বাকি সারিগুলো সবার জন্য। <code>é</code> (<code>U+00E9</code>) দ্বিতীয় সারিতে: দুই বাইট, <code>C3 A9</code>। প্রতিটা বাংলা অক্ষর তৃতীয় সারিতে: তিন বাইট। আর ইমোজি থাকে চতুর্থ সারিতে: রোবটের মুখ, <code>U+1F916</code>, চার বাইট, <code>F0 9F A4 96</code>।</p>
+<h3 id="_4">হাতে হিসাব: ক কীভাবে তিন বাইট হয়</h3>
+<p>ক-এর কোড পয়েন্ট <code>U+0995</code>। এটা <code>U+0800</code> থেকে <code>U+FFFF</code>-এর মধ্যে, তাই <strong>তিন বাইট</strong>। ধাপে ধাপে:</p>
+<p><strong>ধাপ ১.</strong> হেক্স থেকে বাইনারি, প্রতিটা হেক্স অঙ্ক চার বিট:</p>
+<pre><code class="language-text">0      9      9      5
+0000   1001   1001   0101
+</code></pre>
+<p><strong>ধাপ ২.</strong> তিন বাইটের ছাঁচে x আছে ৪ + ৬ + ৬ = ১৬টা। আমাদের ১৬টা বিটকে সেই মাপে ভাগ করো:</p>
+<pre><code class="language-text">0000 | 100110 | 010101
+</code></pre>
+<p><strong>ধাপ ৩.</strong> ছাঁচে বসাও:</p>
+<pre><code class="language-text">1110 xxxx    10 xxxxxx    10 xxxxxx
+1110 0000    10 100110    10 010101
+= 11100000   = 10100110   = 10010101
+</code></pre>
+<p><strong>ধাপ ৪.</strong> প্রতিটা বাইট আবার হেক্সে:</p>
+<pre><code class="language-text">11100000 = 1110 0000 = E0
+10100110 = 1010 0110 = A6
+10010101 = 1001 0101 = 95
+</code></pre>
+<figure>
+<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
+<defs><marker id="u1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b6b67"/></marker></defs>
+<text x="300" y="22" text-anchor="middle" fill="#5b6b67">ক (U+0995) কীভাবে UTF-8-এ তিন বাইট হয়</text>
+<g fill="#1f2d2b" font-weight="700"><text x="15" y="70">U+0995 বিটে</text><text x="15" y="130">UTF-8-এর ছাঁচ</text><text x="15" y="190">ফল</text></g>
+<rect x="190" y="48" width="120" height="34" rx="6" fill="#e8eef7" stroke="#1d4e89" stroke-width="1.5"/>
+<rect x="320" y="48" width="120" height="34" rx="6" fill="#fff6e8" stroke="#c0561f" stroke-width="1.5"/>
+<rect x="450" y="48" width="120" height="34" rx="6" fill="#f3effa" stroke="#7b5cc4" stroke-width="1.5"/>
+<g fill="#fff" stroke="#5b6b67" stroke-width="1.5"><rect x="190" y="108" width="120" height="34" rx="6"/><rect x="320" y="108" width="120" height="34" rx="6"/><rect x="450" y="108" width="120" height="34" rx="6"/></g>
+<g fill="#eef6f0" stroke="#2e8b57" stroke-width="1.5"><rect x="190" y="168" width="120" height="34" rx="6"/><rect x="320" y="168" width="120" height="34" rx="6"/><rect x="450" y="168" width="120" height="34" rx="6"/></g>
+<g text-anchor="middle" fill="#1f2d2b"><text x="250" y="70">0000</text><text x="380" y="70">100110</text><text x="510" y="70">010101</text><text x="250" y="130">1110 xxxx</text><text x="380" y="130">10 xxxxxx</text><text x="510" y="130">10 xxxxxx</text><text x="250" y="190">11100000 = E0</text><text x="380" y="190">10100110 = A6</text><text x="510" y="190">10010101 = 95</text></g>
+<g stroke="#5b6b67" stroke-width="1.5" marker-end="url(#u1)"><line x1="250" y1="83" x2="250" y2="106"/><line x1="380" y1="83" x2="380" y2="106"/><line x1="510" y1="83" x2="510" y2="106"/><line x1="250" y1="143" x2="250" y2="166"/><line x1="380" y1="143" x2="380" y2="166"/><line x1="510" y1="143" x2="510" y2="166"/></g>
+</svg>
+<figcaption>ক-এর কোড পয়েন্টের ১৬টা বিট ৪, ৬ আর ৬-এর দলে ভাগ হয়ে তিন বাইটের ছাঁচের x-গুলোতে বসে, তারপর হেক্সে পড়া হয়: E0 A6 95।</figcaption>
+</figure>
+
+<div class="box math">
+<p><span class="t">মূল ধারণা</span></p>
+<p><strong>ক = <code>U+0995</code> = UTF-8-এ তিনটা বাইট: <code>E0 A6 95</code></strong></p>
+<p>বাংলা লিপির পুরো অংশটা (<code>U+0980</code> থেকে <code>U+09FF</code>) তিন বাইটের সীমায় পড়ে। তাই প্রতিটা বাংলা কোড পয়েন্ট UTF-8-এ তিন বাইট, যেখানে প্রতিটা ইংরেজি অক্ষর এক বাইট। "রহমান"-এর পাঁচটা কোড পয়েন্ট মানে ১৫ বাইট; "Rahman" মাত্র ৬ বাইট।</p>
+</div>
+<h3 id="_5">মায়ার হিজিবিজির রহস্য</h3>
+<p>এবার মায়ার CSV-র ব্যাপারটা বোঝা যায়। ফাইলে "José" আর "রহমান" ঠিকঠাক UTF-8-এ লেখা ছিল। কিন্তু যে প্রোগ্রাম দিয়ে খোলা হলো, সে ধরে নিল ফাইলটা পুরোনো এক-বাইটের কোনো এনকোডিংয়ে লেখা (যেমন Windows-1252), যেখানে প্রতিটা বাইট মানে আলাদা একটা পশ্চিম ইউরোপীয় অক্ষর। ফলে <code>é</code>-র দুটো বাইট <code>C3 A9</code> পড়া হলো দুটো অক্ষর হিসেবে: <code>Ã</code> আর <code>©</code>। আর ক-এর তিনটা বাইট <code>E0 A6 95</code> পড়া হতো তিনটা অক্ষর হিসেবে: <code>à</code>, <code>¦</code> আর <code>•</code>।</p>
+<pre><code class="language-text">é      →  C3 A9     →  Ã©
+José   →  5 bytes   →  JosÃ©
+ক      →  E0 A6 95  →  à¦•
+রহমান  →  15 bytes  →  à¦°à¦¹à¦®à¦¾à¦¨
+</code></pre>
+<p>একটা বাইটও নষ্ট হয়নি, শুধু ভুল তালিকা ধরে পড়া হয়েছে। এই হিজিবিজির একটা নামও আছে: <strong>মোজিবাকে</strong> <em>(Mojibake)</em>, জাপানি শব্দ। সমাধান: CSV-তে ডাবল-ক্লিক না করে স্প্রেডশিটের "Import" বা "Get Data" বিকল্প দিয়ে খোলো আর এনকোডিং হিসেবে UTF-8 বেছে নাও। Google Sheets-এ CSV আমদানি করলে সাধারণত এই সমস্যা হয় না।</p>
+<div class="box warn">
+<p><span class="t">সাবধান: দেখতে এক, আসলে আলাদা</span></p>
+<p>ইউনিকোডে এমন অনেক অক্ষর আছে যারা দেখতে হুবহু এক, কিন্তু নম্বর আলাদা। যেমন ইংরেজি <code>a</code> হলো <code>U+0061</code>, আর সিরিলিক (রুশ বর্ণমালার) <code>а</code> হলো <code>U+0430</code>। চোখে কোনো তফাত নেই।</p>
+<p>প্রতারকেরা এটা দিয়ে নকল ডোমেইন বানায়: <code>mаpleridgebots.example</code>, যেখানে <code>а</code>-টা সিরিলিক। দেখতে হুবহু আসল ঠিকানার মতো, কিন্তু সম্পূর্ণ আলাদা সাইট। কম্পিউটারের ভেতরে এমন নাম লেখা হয় <code>xn--</code> দিয়ে শুরু হওয়া একটা রূপে (এখানে <code>xn--mpleridgebots-w1k.example</code>), আর অনেক ব্রাউজার সন্দেহজনকভাবে লিপি মেশানো নাম দেখলে ঠিকানার ঘরে এই আসল রূপটাই দেখায়। ঠিকানার ঘরে হঠাৎ <code>xn--</code> দেখলে থামো। আর তৃতীয় অধ্যায়ের নিয়ম মনে রাখো: চেনা সাইটে যাও নিজে টাইপ করে বা বুকমার্ক থেকে, লিংকে ক্লিক করে নয়।</p>
+</div>
+<h2 id="base64">৬. Base64: বাইটকে টেক্সটের পোশাক পরানো</h2>
+<p>এবার লিওর "গোপন কোড"।</p>
+<p>কিছু ব্যবস্থা শুধু সাধারণ টেক্সট বইতে পারে, যেমন পুরোনো ইমেইলের নিয়ম বা একটা ওয়েব ঠিকানা। কিন্তু ছবি, PDF বা যেকোনো বাইনারি ফাইলের বাইট হতে পারে যা-খুশি, আর তার অনেকগুলোই ছাপার অযোগ্য। সমাধান: বাইটগুলো এমনভাবে লেখো, যাতে শুধু ৬৪টা নিরীহ চিহ্ন ব্যবহার হয়: <code>A-Z</code>, <code>a-z</code>, <code>0-9</code>, <code>+</code> আর <code>/</code>। এর নাম <strong>Base64</strong>।</p>
+<p>নিয়মটা এরকম: তিনটা বাইট (২৪ বিট) নাও, ছয় বিট করে চার টুকরো করো। ছয় বিটে ০ থেকে ৬৩, আর প্রতিটা নম্বরের জন্য তালিকার একটা চিহ্ন (০ = <code>A</code>, ২৫ = <code>Z</code>, ২৬ = <code>a</code>, ৫১ = <code>z</code>, ৫২ = <code>0</code>, ৬১ = <code>9</code>, ৬২ = <code>+</code>, ৬৩ = <code>/</code>)।</p>
+<p>"Man" শব্দটা দিয়ে দেখি:</p>
+<pre><code class="language-text">অক্ষর:     M          a          n
+ASCII:     77         97         110
+বাইনারি:   01001101   01100001   01101110
+
+ছয় বিট করে:  010011   010110   000101   101110
+নম্বর:        19       22       5        46
+চিহ্ন:        T        W        F        u
+</code></pre>
+<p>"Man" হয়ে গেল <code>TWFu</code>। তিনটা বাইট সব সময় চারটা চিহ্ন হয়, তাই Base64 করলে আকার প্রায় এক-তৃতীয়াংশ বাড়ে। বাইটের সংখ্যা তিন দিয়ে বিভাজ্য না হলে শেষে <code>=</code> বসিয়ে ভরাট করা হয়: "Hi" হয় <code>SGk=</code>। কোনো লেখার শেষে এক বা দুটো <code>=</code> দেখলে প্রায় নিশ্চিত, এটা Base64।</p>
+<p>বাংলাও Base64 হয়, কারণ Base64 অক্ষর চেনে না, শুধু বাইট চেনে। ক-এর UTF-8 বাইট <code>E0 A6 95</code>, ঠিক তিনটা, তাই Base64-এ চারটা চিহ্ন: <code>4KaV</code>।</p>
+<p>লিওর লিংকের শেষের <code>dXNlcj1sZW8=</code> ডিকোড করলে দাঁড়ায় <code>user=leo</code>। মোটেই গোপন কোড নয়: ওয়েবসাইট শুধু তথ্যটুকু ঠিকানায় গুছিয়ে বয়ে নেওয়ার জন্য Base64 করেছে। (লিংকটা কে পাঠিয়েছে আর কোন সাইটে নিয়ে যায়, সেটা আলাদা প্রশ্ন। অচেনা লিংক অচেনাই থাকে; তৃতীয় অধ্যায় খাটে।)</p>
+<h3 id="_6">এনকোডিং মানে এনক্রিপশন নয়</h3>
+<p>মায়ার কাঁধের ওপর দিয়ে পড়তে থাকা জেস জিজ্ঞেস করল, "তাহলে কেউ যদি পাসওয়ার্ড Base64 করে রাখে?"</p>
+<p>"সেটা পাসওয়ার্ড খোলা রেখে দেওয়ারই সমান," সামি বলল। Base64-এ কোনো চাবি নেই। নিয়মটা সবার জানা, যে কেউ উল্টে দিতে পারে। যেমন HTTP Basic authentication নামের পুরোনো ধাঁচের একটা লগইন পদ্ধতিতে ব্রাউজার <code>admin:admin</code>-কে Base64 করে পাঠায় <code>YWRtaW46YWRtaW4=</code> হিসেবে। HTTPS না থাকলে মাঝপথের যে কেউ এক সেকেন্ডে এটাকে আবার <code>admin:admin</code> বানিয়ে ফেলবে।</p>
+<div class="box math">
+<p><span class="t">মূল ধারণা</span></p>
+<p><strong>তিনটা জিনিস, তিনটা উদ্দেশ্য</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>উদ্দেশ্য</th>
+<th>চাবি লাগে?</th>
+<th>উল্টানো যায়?</th>
+<th>উদাহরণ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>এনকোডিং</strong></td>
+<td>তথ্যকে অন্য রূপে লেখা, যাতে কোনো ব্যবস্থা বইতে পারে</td>
+<td>না</td>
+<td>হ্যাঁ, যে কেউ</td>
+<td>UTF-8, Base64, URL এনকোডিং</td>
+</tr>
+<tr>
+<td><strong>এনক্রিপশন</strong></td>
+<td>তথ্য গোপন রাখা</td>
+<td>হ্যাঁ</td>
+<td>শুধু চাবি যার কাছে</td>
+<td>AES (<a href="06-crypto.html">অধ্যায় ৬</a>)</td>
+</tr>
+<tr>
+<td><strong>হ্যাশিং</strong></td>
+<td>তথ্যের আঙুলের ছাপ নেওয়া</td>
+<td>না</td>
+<td>না, এক দিকের রাস্তা</td>
+<td>SHA-256 (<a href="t-3-hash.html">শাখা: হ্যাশ</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>মনে রাখার সহজ উপায়: এনকোডিং হলো অনুবাদ, এনক্রিপশন হলো তালা, হ্যাশিং হলো আঙুলের ছাপ।</p>
+</div>
+<p>নিরাপত্তার কাজে Base64 প্রায়ই চোখে পড়ে উল্টো কারণে: আক্রমণকারীরা ক্ষতিকর নির্দেশ Base64-এ লুকায়, যাতে হালকা চোখে বা সরল খোঁজার যন্ত্রে আলাদা করে ধরা না পড়ে। তাই সামির মতো SOC-এর বিশ্লেষকেরা সন্দেহজনক লম্বা Base64 লেখা দেখলে প্রথমেই সেটা ডিকোড করে পড়েন। ছদ্মবেশ, কিন্তু গোপন নয়।</p>
+<h2 id="url">৭. URL এনকোডিং</h2>
+<p>ওয়েব ঠিকানাতেও কিছু চিহ্নের বিশেষ মানে আছে। <code>?</code> মানে "এখান থেকে প্রশ্ন শুরু", <code>&amp;</code> মানে "আরেকটা তথ্য", <code>=</code> নাম আর মানকে আলাদা করে, আর <code>/</code> মানে ফোল্ডার। ফাঁকা জায়গা তো চলেই না। তাহলে কেউ দোকানের সার্চ বক্সে "team tee" লিখলে কী হয়?</p>
+<p>সমাধান হলো সমস্যার চিহ্নটার বাইটকে <code>%</code> আর তারপর দুটো হেক্স অঙ্কে লেখা। একে বলে <strong>URL এনকোডিং</strong> বা <strong>পার্সেন্ট এনকোডিং</strong> <em>(Percent-encoding)</em>:</p>
+<table>
+<thead>
+<tr>
+<th>চিহ্ন</th>
+<th>বাইট (হেক্স)</th>
+<th>URL-এ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ফাঁকা জায়গা</td>
+<td><code>20</code></td>
+<td><code>%20</code> (ফর্মে কখনো <code>+</code>)</td>
+</tr>
+<tr>
+<td><code>&amp;</code></td>
+<td><code>26</code></td>
+<td><code>%26</code></td>
+</tr>
+<tr>
+<td><code>=</code></td>
+<td><code>3D</code></td>
+<td><code>%3D</code></td>
+</tr>
+<tr>
+<td>ক</td>
+<td><code>E0 A6 95</code></td>
+<td><code>%E0%A6%95</code></td>
+</tr>
+</tbody>
+</table>
+<p>বাংলা অক্ষরের বেলায় আগে তার UTF-8 বাইট বের করা হয়, তারপর প্রতিটা বাইটের সামনে <code>%</code>। তাই মায়া যখন দোকানের সার্চ পরীক্ষা করতে বাংলায় "রোবট" লেখে, ঠিকানায় আসলে যায়:</p>
+<pre><code class="language-text">?s=%E0%A6%B0%E0%A7%8B%E0%A6%AC%E0%A6%9F
+</code></pre>
+<p>চারটা কোড পয়েন্ট, বারোটা বাইট, প্রতিটা বাইট <code>%</code>-সহ তিনটা চিহ্নে লেখা। ব্রাউজারের ঠিকানার ঘর সাধারণত সুন্দর করে "রোবট" দেখায়, কিন্তু ঠিকানাটা কপি করে অন্য কোথাও পেস্ট করলে এই আসল রূপটা বেরিয়ে আসে।</p>
+<p>নিরাপত্তার দিক থেকে দুটো কথা। এক, প্রতারকেরা লিংকের আসল গন্তব্য লুকাতে প্রায়ই বাড়তি পার্সেন্ট এনকোডিং চাপায়, যাতে এক নজরে বোঝা না যায় কোথায় যাচ্ছে। দুই, ওয়েবসাইট বানানোর সময় ইনপুট যাচাই করতে হয় ডিকোড করার <strong>পরে</strong>; নইলে <code>%3C</code> (মানে <code>&lt;</code>) বা দুবার এনকোড করা চিহ্ন যাচাই ফাঁকি দিয়ে ঢুকে পড়তে পারে। কেন এটা বিপজ্জনক, দেখবে <a href="10-web.html">অধ্যায় ১০</a> আর <a href="t-7-xss.html">শাখা: XSS</a>-এ।</p>
+<div class="box lab">
+<p><span class="t">হাতে-কলমে</span></p>
+<p>এগুলো একদম নিরাপদ, শুধু তোমার নিজের কম্পিউটারে হিসাব করে। Python বসানো থাকলে টার্মিনালে <code>python</code> (বা <code>python3</code>) লিখে চেষ্টা করো:</p>
+<pre><code class="language-python">&gt;&gt;&gt; hex(ord(&quot;ক&quot;))                 # কোড পয়েন্ট
+'0x995'
+&gt;&gt;&gt; &quot;ক&quot;.encode(&quot;utf-8&quot;)           # UTF-8 বাইট
+b'\xe0\xa6\x95'
+&gt;&gt;&gt; &quot;é&quot;.encode(&quot;utf-8&quot;)
+b'\xc3\xa9'
+&gt;&gt;&gt; len(&quot;রহমান&quot;), len(&quot;রহমান&quot;.encode(&quot;utf-8&quot;))
+(5, 15)
+&gt;&gt;&gt; import base64
+&gt;&gt;&gt; base64.b64encode(b&quot;Man&quot;)
+b'TWFu'
+&gt;&gt;&gt; base64.b64decode(&quot;dXNlcj1sZW8=&quot;)
+b'user=leo'
+&gt;&gt;&gt; from urllib.parse import quote
+&gt;&gt;&gt; quote(&quot;ক&quot;)
+'%E0%A6%95'
+</code></pre>
+<p><code>len("রহমান")</code> পাঁচ বলছে কারণ সে কোড পয়েন্ট গোনে; বাইট গুনলে পনেরো। Linux, Mac বা উইন্ডোজের WSL-এ Python ছাড়াই এর কিছুটা করা যায়:</p>
+<pre><code class="language-bash">echo -n 'Man' | base64          # TWFu
+echo 'TWFu' | base64 -d         # Man
+echo -n 'ক' | xxd               # e0a6 95 দেখাবে
+</code></pre>
+<p><code>-n</code> না দিলে <code>echo</code> শেষে একটা নতুন-লাইন চিহ্ন যোগ করে, আর ফল বদলে যায়। চেষ্টা করে দেখো কী আলাদা হয়।</p>
+</div>
+<div class="box think">
+<p><span class="t">নিজে ভাবো</span></p>
+<p>কেউ মায়াকে মেসেজ দিল: "দলের অ্যাকাউন্টের নতুন পাসওয়ার্ড, নিরাপত্তার জন্য এনক্রিপ্ট করে দিলাম: <code>Um9ib3RzQDIwMjY=</code>"। এটা কি সত্যিই এনক্রিপ্ট করা? সে কীভাবে বুঝবে?</p>
+<details>
+<summary>উত্তর দেখো</summary>
+<p>শেষের <code>=</code> আর শুধু অক্ষর-অঙ্কের মিশেল দেখে মনে হয় এটা Base64। ডিকোড করলে দাঁড়ায় <code>Robots@2026</code>। কোনো চাবি ছাড়াই খুলে গেল, তাই এটা এনক্রিপশন নয়, শুধু এনকোডিং। যে Base64 পাঠিয়ে বলে "নিরাপত্তার জন্য এনক্রিপ্ট করলাম", সে হয় তফাতটা বোঝে না, নয় ভুল বোঝাচ্ছে। আর টেক্সট মেসেজে পাসওয়ার্ড পাঠানোটাই খারাপ অভ্যাস; এর ঠিক যন্ত্র হলো শেয়ার করা পাসওয়ার্ড ম্যানেজার (অধ্যায় ২)।</p>
+</details>
+</div>
+<section class="quiz"><h2 id="quiz">ছোট্ট কুইজ: নিজেকে যাচাই করো</h2><p class="quiz-note">উত্তরে চাপ দাও। সঙ্গে সঙ্গে দেখবে ঠিক হলো কিনা, আর কেন।</p><div class="q"><p class="qt"><b>১.</b> বাংলা অক্ষর ক-এর কোড পয়েন্ট <code>U+0995</code>। UTF-8-এ এটা কোন বাইটগুলো হয়?</p><div class="opts"><button type="button" data-ok="0"><code>09 95</code></button><button type="button" data-ok="0"><code>C9 95</code></button><button type="button" data-ok="1"><code>E0 A6 95</code></button><button type="button" data-ok="0"><code>4K aV</code></button></div><p class="why" hidden><b>ব্যাখ্যা:</b> <code>U+0995</code> তিন বাইটের সীমায় পড়ে। এর বিটগুলো <code>1110xxxx 10xxxxxx 10xxxxxx</code> ছাঁচে বসালে পাওয়া যায় <code>11100000 10100110 10010101</code>, মানে <code>E0 A6 95</code>।</p></div><div class="q"><p class="qt"><b>২.</b> একটা ওয়েবসাইট পাসওয়ার্ড Base64 করে জমা রাখে। এটা কতটা নিরাপদ?</p><div class="opts"><button type="button" data-ok="1">একেবারেই নয়: Base64-এ কোনো চাবি নেই, তাই যে কেউ উল্টে আসল পাসওয়ার্ড পড়তে পারে</button><button type="button" data-ok="0">খুব নিরাপদ, কারণ Base64 সামরিক মানের এনক্রিপশন</button><button type="button" data-ok="0">মোটামুটি নিরাপদ, যদি শেষে দুটো = থাকে</button><button type="button" data-ok="0">নিরাপদ, কারণ Base64 একটা হ্যাশ</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> Base64 এনকোডিং, এনক্রিপশন বা হ্যাশ নয়। নিয়ম সবার জানা, তাই যে কেউ ডিকোড করতে পারে। পাসওয়ার্ড রাখতে হয় ধীরগতির পাসওয়ার্ড হ্যাশ দিয়ে।</p></div><div class="q"><p class="qt"><b>৩.</b> এক বাইটে সবচেয়ে বড় যে সংখ্যা ধরে, হেক্সে সেটা কীভাবে লেখা হয়?</p><div class="opts"><button type="button" data-ok="0"><code>99</code></button><button type="button" data-ok="0"><code>100</code></button><button type="button" data-ok="0"><code>F</code></button><button type="button" data-ok="1"><code>FF</code></button></div><p class="why" hidden><b>ব্যাখ্যা:</b> এক বাইট আট বিট; সবগুলো 1 হলে ২৫৫। চার বিটে একটা হেক্স অঙ্ক, তাই <code>1111 1111</code> = <code>FF</code>।</p></div><p class="score" hidden></p></section>
+<div class="box sum">
+<p><span class="t">এই শাখার সারকথা</span></p>
+<ul>
+<li>কম্পিউটারের সব কিছু <strong>বিট</strong> (০ বা ১)। আট বিটে এক <strong>বাইট</strong>, যাতে ০ থেকে ২৫৫। এই জন্যই IPv4 ঠিকানার প্রতিটা অংশ ২৫৫ পর্যন্ত।</li>
+<li><strong>হেক্স</strong> ষোলো-ভিত্তিক: চার বিটে এক অঙ্ক, এক বাইটে দুই অঙ্ক (<code>FF</code> = ২৫৫)। MAC অ্যাড্রেস, IPv6, হ্যাশ আর প্যাকেটের ভেতরটা, সবখানে হেক্স।</li>
+<li><strong>ASCII</strong> ইংরেজির ১২৮টা অক্ষরের তালিকা (<code>A</code> = ৬৫)। <strong>ইউনিকোড</strong> পৃথিবীর সব অক্ষরের খাতা; বাংলা <code>U+0980</code> থেকে <code>U+09FF</code>। পর্দার একটা অক্ষর প্রায়ই কয়েকটা কোড পয়েন্ট (কা = ক + া)।</li>
+<li><strong>UTF-8</strong> কোড পয়েন্টকে ১ থেকে ৪ বাইটে লেখে। <code>é</code> দুই বাইট (<code>C3 A9</code>); প্রতিটা বাংলা কোড পয়েন্ট তিন বাইট: <strong>ক = <code>E0 A6 95</code></strong>। ভুল এনকোডিং ধরে পড়লে লেখা হয়ে যায় হিজিবিজি (মোজিবাকে)।</li>
+<li>দেখতে এক এমন আলাদা অক্ষর দিয়ে নকল ডোমেইন বানানো যায়। ঠিকানার ঘরে <code>xn--</code> দেখলে সাবধান।</li>
+<li><strong>Base64</strong> বাইটকে ৬৪টা নিরীহ চিহ্নে লেখে, তিন বাইটে চার চিহ্ন, শেষে <code>=</code> দিয়ে ভরাট। <strong>URL এনকোডিং</strong> সমস্যার চিহ্নকে <code>%</code> আর হেক্সে লেখে।</li>
+<li><strong>এনকোডিং মানে লুকানো নয়।</strong> এনকোডিং অনুবাদ, এনক্রিপশন তালা, হ্যাশিং আঙুলের ছাপ।</li>
+</ul>
+</div><div class="done-row"><button id="done-btn" data-slug="t-1-encoding" type="button">এই পাতা পড়া শেষ ✓</button></div><div class="pager"><a class="" href="16-career.html"><small>← আগে</small>ক্যারিয়ার</a><a class="next" href="t-2-linux.html"><small>পরে →</small>Linux কমান্ড লাইন</a></div></main></div>
+<script>
+(function(){
+  var KEY='lcs-done',LANG='lcs-lang',DIG='০১২৩৪৫৬৭৮৯',T={on:'✓ পড়া শেষ (আবার না-পড়া করতে চাপো)',off:'এই পাতা পড়া শেষ ✓',prog:'অধ্যায় শেষ',all:'সব অধ্যায় শেষ! এবার শাখাগুলো ঘুরে দেখো',score:['টির মধ্যে', 'টি ঠিক।', 'দারুণ! পুরো নম্বর।', 'ভালো হয়েছে। ভুলগুলোর ব্যাখ্যা আরেকবার পড়ে নাও।', 'চিন্তা নেই, অধ্যায়টা আরেকবার চোখ বুলিয়ে আবার চেষ্টা করো।'],count:'{n}টি শব্দ',bn:true};
+  var N=function(s){return String(s).replace(/\d/g,function(d){return DIG[d]})};
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+  function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  document.querySelectorAll('a.lang').forEach(function(a){a.addEventListener('click',function(){
+    try{localStorage.setItem(LANG,a.dataset.lang)}catch(e){}})});
+  function paint(){
+    var done=load();
+    document.querySelectorAll('[data-page]').forEach(function(a){
+      a.classList.toggle('done',done.indexOf(a.dataset.page)>=0)});
+    var b=document.getElementById('done-btn');
+    if(b){var on=done.indexOf(b.dataset.slug)>=0;b.textContent=on?T.on:T.off;b.classList.toggle('on',on)}
+    var bar=document.getElementById('prog-bar');
+    if(bar){var total=+bar.dataset.total,n=done.filter(function(s){return /^\d\d-/.test(s)}).length;
+      bar.style.width=Math.round(100*n/total)+'%';
+      document.getElementById('prog-text').textContent=N(n+' / '+total)+' '+T.prog;
+      var next=document.querySelector('[data-chapter]:not(.done)');
+      var go=document.getElementById('continue');
+      if(go&&next){go.href=next.getAttribute('href');go.querySelector('span').textContent=next.dataset.title;}
+      if(go&&!next){go.querySelector('span').textContent=T.all;go.href='#deep';}
+    }
+  }
+  var b=document.getElementById('done-btn');
+  if(b)b.onclick=function(){var d=load(),i=d.indexOf(b.dataset.slug);
+    if(i>=0)d.splice(i,1);else d.push(b.dataset.slug);save(d);paint();};
+  paint();
+  document.querySelectorAll('.quiz').forEach(function(sec){
+    var qs=sec.querySelectorAll('.q'),score=sec.querySelector('.score');
+    qs.forEach(function(q){
+      q.querySelectorAll('button').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          if(q.classList.contains('answered'))return;
+          q.classList.add('answered');
+          var right=btn.dataset.ok==='1';
+          q.classList.add(right?'right':'wrong');
+          btn.classList.add(right?'yes':'no');
+          q.querySelectorAll('button').forEach(function(o){o.disabled=true;if(o.dataset.ok==='1')o.classList.add('yes')});
+          var w=q.querySelector('.why');if(w)w.hidden=false;
+          if(score&&sec.querySelectorAll('.q.answered').length===qs.length){
+            var r=sec.querySelectorAll('.q.right').length,s=T.score;
+            score.hidden=false;
+            score.textContent=(T.bn?N(qs.length)+s[0]+' '+N(r)+s[1]:N(r)+' '+s[0]+' '+N(qs.length)+' '+s[1])+' '+(r===qs.length?s[2]:(r>=qs.length/2?s[3]:s[4]));
+          }
+        });
+      });
+    });
+  });
+  var gs=document.getElementById('gsearch');
+  if(gs)gs.addEventListener('input',function(){
+    var v=gs.value.trim().toLowerCase(),shown=0;
+    document.querySelectorAll('.term').forEach(function(t){
+      var on=!v||t.textContent.toLowerCase().indexOf(v)>=0;t.hidden=!on;if(on)shown++});
+    document.getElementById('gcount').textContent=T.count.replace('{n}',N(shown));
+  });
+  var side=document.querySelector('nav.side');
+  document.querySelectorAll('nav.side a').forEach(function(a){a.addEventListener('click',function(){side&&side.classList.remove('open')})});
+})();
+</script>
+</body></html>

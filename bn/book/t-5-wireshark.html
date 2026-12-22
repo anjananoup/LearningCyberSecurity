@@ -1,0 +1,418 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>প্যাকেট খুলে দেখা: Wireshark · মায়ার সাইবার পাঠশালা</title><meta name="description" content="গল্পে গল্পে একদম শুরু থেকে সাইবার নিরাপত্তা শেখো: পাসওয়ার্ড, ফিশিং, নেটওয়ার্ক, ক্রিপ্টোগ্রাফি, ওয়েব, ক্লাউড, ইনসিডেন্ট রেসপন্স আর এথিক্যাল হ্যাকিং।">
+<link rel="alternate" hreflang="bn" href="t-5-wireshark.html"><link rel="alternate" hreflang="en" href="../../book/t-5-wireshark.html"><script>(function(){try{var p=localStorage.getItem('lcs-lang');var l=document.documentElement.lang;
+if(p&&p!==l){var a=document.querySelector('link[rel=alternate][hreflang="'+p+'"]');if(a)location.replace(a.getAttribute('href')+location.hash);}}catch(e){}})();</script>
+<link rel="stylesheet" href="../../book/style.css"></head>
+<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><a href="../index.html"><b>মায়ার সাইবার পাঠশালা</b></a><a class="lang" data-lang="en" hreflang="en" href="../../book/t-5-wireshark.html" aria-label="Read this page in English">🌐 English</a></div>
+<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="../index.html">মায়ার <span>সাইবার</span> পাঠশালা</a><small>গল্পে গল্পে সাইবার নিরাপত্তা</small><div class="lang-row"><a class="lang" data-lang="en" hreflang="en" href="../../book/t-5-wireshark.html" aria-label="Read this page in English">🌐 English</a></div><ol><li><a data-page="index" href="index.html"><b></b><span>ভূমিকা</span></a></li>
+<li class="part">প্রথম ভাগ · ভিত্তি</li>
+<li><a data-page="01-what-is-security" href="01-what-is-security.html"><b>১</b><span>সাইবার নিরাপত্তা কী</span></a></li>
+<li><a data-page="02-password" href="02-password.html"><b>২</b><span>পাসওয়ার্ড আর MFA</span></a></li>
+<li><a data-page="03-phishing" href="03-phishing.html"><b>৩</b><span>ফিশিং আর প্রতারণা</span></a></li>
+<li class="part">দ্বিতীয় ভাগ · নেটওয়ার্ক</li>
+<li><a data-page="04-internet" href="04-internet.html"><b>৪</b><span>ইন্টারনেট কীভাবে চলে</span></a></li>
+<li><a data-page="05-network" href="05-network.html"><b>৫</b><span>নেটওয়ার্কের নিরাপত্তা</span></a></li>
+<li class="part">তৃতীয় ভাগ · ক্রিপ্টোগ্রাফি</li>
+<li><a data-page="06-crypto" href="06-crypto.html"><b>৬</b><span>ক্রিপ্টোগ্রাফি</span></a></li>
+<li><a data-page="07-https" href="07-https.html"><b>৭</b><span>HTTPS আর সার্টিফিকেট</span></a></li>
+<li class="part">চতুর্থ ভাগ · যন্ত্র আর অ্যাপ</li>
+<li><a data-page="08-device" href="08-device.html"><b>৮</b><span>যন্ত্রের নিরাপত্তা</span></a></li>
+<li><a data-page="09-malware" href="09-malware.html"><b>৯</b><span>ম্যালওয়্যার</span></a></li>
+<li><a data-page="10-web" href="10-web.html"><b>১০</b><span>ওয়েব অ্যাপের নিরাপত্তা</span></a></li>
+<li><a data-page="11-cloud" href="11-cloud.html"><b>১১</b><span>ক্লাউড আর ব্যাকআপ</span></a></li>
+<li class="part">পঞ্চম ভাগ · প্রতিরক্ষা</li>
+<li><a data-page="12-soc" href="12-soc.html"><b>১২</b><span>লগ, মনিটরিং আর SOC</span></a></li>
+<li><a data-page="13-incident" href="13-incident.html"><b>১৩</b><span>ইনসিডেন্ট রেসপন্স</span></a></li>
+<li><a data-page="14-risk-law" href="14-risk-law.html"><b>১৪</b><span>ঝুঁকি, নিয়ম আর আইন</span></a></li>
+<li class="part">ষষ্ঠ ভাগ · আক্রমণকারীর চোখে আর সামনের পথ</li>
+<li><a data-page="15-ethical-hacking" href="15-ethical-hacking.html"><b>১৫</b><span>এথিক্যাল হ্যাকিং</span></a></li>
+<li><a data-page="16-career" href="16-career.html"><b>১৬</b><span>ক্যারিয়ার</span></a></li>
+<li class="part deep">গভীরে যাও · বিস্তারিত শাখা</li>
+<li><a data-page="t-1-encoding" href="t-1-encoding.html"><b>◆</b><span>সংখ্যা আর এনকোডিং</span></a></li>
+<li><a data-page="t-2-linux" href="t-2-linux.html"><b>◆</b><span>Linux কমান্ড লাইন</span></a></li>
+<li><a data-page="t-3-hash" href="t-3-hash.html"><b>◆</b><span>হ্যাশ আর পাসওয়ার্ড</span></a></li>
+<li><a data-page="t-4-rsa" href="t-4-rsa.html"><b>◆</b><span>পাবলিক কী-র অঙ্ক</span></a></li>
+<li><a data-page="t-5-wireshark" href="t-5-wireshark.html" aria-current="page"><b>◆</b><span>প্যাকেট খুলে দেখা</span></a></li>
+<li><a data-page="t-6-sqli" href="t-6-sqli.html"><b>◆</b><span>SQL ইনজেকশন</span></a></li>
+<li><a data-page="t-7-xss" href="t-7-xss.html"><b>◆</b><span>XSS আর ব্রাউজার</span></a></li>
+<li><a data-page="t-8-mobile" href="t-8-mobile.html"><b>◆</b><span>মোবাইল নিরাপত্তা</span></a></li>
+<li><a data-page="t-9-wireless-iot" href="t-9-wireless-iot.html"><b>◆</b><span>ওয়্যারলেস আর IoT</span></a></li>
+<li><a data-page="t-10-forensics" href="t-10-forensics.html"><b>◆</b><span>ডিজিটাল ফরেনসিক</span></a></li>
+<li><a data-page="t-11-threat-model" href="t-11-threat-model.html"><b>◆</b><span>থ্রেট মডেলিং</span></a></li>
+<li><a data-page="t-12-privacy" href="t-12-privacy.html"><b>◆</b><span>গোপনীয়তা ও পদচিহ্ন</span></a></li>
+<li><a data-page="t-13-ai-security" href="t-13-ai-security.html"><b>◆</b><span>AI আর নিরাপত্তা</span></a></li>
+<li><a data-page="t-14-secure-code" href="t-14-secure-code.html"><b>◆</b><span>নিরাপদ কোড</span></a></li></ol>
+<p class="side-links"><a href="../index.html">⌂ মূল পাতা</a><a href="glossary.html">📚 শব্দের মানে</a><a href="quiz.html">✏️ সব কুইজ এক জায়গায়</a><a href="https://github.com/anjananoup/LearningCyberSecurity">GitHub</a></p></nav>
+<main><div class="kicker">গভীরে যাও · শাখা ৫</div><h1>প্যাকেট খুলে দেখা: Wireshark</h1><p class="subtitle">নিজের কম্পিউটারের প্যাকেট ধরে DNS, TCP হ্যান্ডশেক আর HTTPS নিজের চোখে দেখা</p><p class="backlinks">যুক্ত অধ্যায়: <a href="04-internet.html">অধ্যায় ৪: ইন্টারনেট কীভাবে চলে</a> · <a href="05-network.html">অধ্যায় ৫: নেটওয়ার্কের নিরাপত্তা</a> · <a href="12-soc.html">অধ্যায় ১২: লগ, মনিটরিং আর SOC</a></p><div class="box sum">
+<p><span class="t">এই পাতা কাদের জন্য</span></p>
+<p>আগে <a href="04-internet.html">অধ্যায় ৪</a> পড়া থাকা জরুরি (প্যাকেট, IP, পোর্ট, TCP, DNS, HTTP)। <a href="05-network.html">অধ্যায় ৫</a> পড়া থাকলেও কাজে লাগবে, আর হেক্স পড়তে সাহায্য করবে <a href="t-1-encoding.html">শাখা: সংখ্যা আর এনকোডিং</a>। শিখবে: Wireshark বসানো আর প্রথম ক্যাপচার, ক্যাপচার ফিল্টার আর ডিসপ্লে ফিল্টারের পার্থক্য, একটা DNS প্রশ্ন পড়া, TCP-র থ্রি-ওয়ে হ্যান্ডশেক নিজের চোখে দেখা, আর HTTP বনাম HTTPS প্যাকেটে কী দেখা যায় আর কী যায় না। লাগবে নিজের একটা কম্পিউটার। পড়ে হাতে করে দেখতে লাগবে মোটামুটি ৪০ মিনিট।</p>
+</div>
+<p>অধ্যায় ৪-এর পরের শনিবার সামি ল্যাপটপ নিয়ে হাজির। "গত সপ্তাহে খাম, ঠিকানা আর পোর্টের অনেক গল্প বলেছি। আজ খামগুলো সত্যি সত্যি দেখবে।"</p>
+<p>জেস অবাক। "প্যাকেট দেখা যায়? আমি তো ভাবতাম ওগুলো বিদ্যুতের মতো তারের ভেতর দিয়ে ছুটে যায়।"</p>
+<p>"একটা যন্ত্র আছে, যা তোমার কম্পিউটার থেকে বেরোনো আর ঢোকা প্রতিটা প্যাকেটের একটা কপি রেখে খুলে দেখায়। নাম <strong>Wireshark</strong>। নেটওয়ার্ক নিয়ে কাজ করে এমন প্রায় সবার কাছে এটা থাকে। আমার অফিসে কোনো সতর্কবার্তা এলে কখনো কখনো প্যাকেট খুলেই শুধু বোঝা যায় আসলে কী ঘটেছিল।"</p>
+<p>আম্মু ইনভয়েস থেকে চোখ তুলল। "অন্যের চিঠি খুলে পড়ার যন্ত্র? এ তো ভালো কথা না।"</p>
+<p>"ঠিক ধরেছ," সামি বলল। "তাই শুরুতেই নিয়মগুলো।"</p>
+<div class="box warn">
+<p><span class="t">আইন ও নৈতিকতা: শুধু নিজের প্যাকেট</span></p>
+<ul>
+<li>Wireshark চালাবে <strong>শুধু নিজের কম্পিউটারে আর নিজের নেটওয়ার্কে</strong>, বা নেটওয়ার্কের মালিকের লিখিত অনুমতি নিয়ে। স্কুলে বা অফিসে আগে দায়িত্বপ্রাপ্ত মানুষটিকে জিজ্ঞেস করো।</li>
+<li>অন্যের ইন্টারনেট চলাচলের প্যাকেট ধরা, বা কফিশপের Wi-Fi-তে বসে আশপাশের মানুষ কী করছে দেখার চেষ্টা করা, যুক্তরাষ্ট্রের ফেডারেল আর অঙ্গরাজ্যের ওয়্যারট্যাপিং ও কম্পিউটার অপরাধ আইনে অপরাধ হতে পারে। "শুধু শিখছিলাম" কোনো অজুহাত নয়।</li>
+<li>তোমার নিজের ক্যাপচার ফাইলেও তোমার কুকি, ব্যক্তিগত তথ্য, এমনকি এনক্রিপশনহীন কোনো পাসওয়ার্ড থাকতে পারে। এগুলো অনলাইনে দেবে না, কারও সঙ্গে শেয়ারও করবে না।</li>
+</ul>
+</div>
+<h2 id="wireshark">১. Wireshark বসানো</h2>
+<p>Wireshark বিনা মূল্যের, ওপেন সোর্স। নামাবে শুধু তার নিজের সাইট <a href="https://www.wireshark.org">wireshark.org</a> থেকে। অন্য কোনো সাইট থেকে "ফ্রি Wireshark" নামানো মানে <a href="08-device.html">অধ্যায় ৮</a> আর <a href="09-malware.html">অধ্যায় ৯</a>-এর বিপদ ডেকে আনা।</p>
+<ul>
+<li><strong>Windows-এ:</strong> ইনস্টলের সময় <strong>Npcap</strong> নামে একটা ছোট অংশ বসাতে বলবে। এটাই নেটওয়ার্ক কার্ড থেকে প্যাকেটের কপি তুলে আনে, তাই বসাতে হবে।</li>
+<li><strong>Linux-এ</strong> (Ubuntu ধরনের): <code>sudo apt install wireshark</code>। জিজ্ঞেস করতে পারে সাধারণ ব্যবহারকারী প্যাকেট ধরতে পারবে কিনা। নিজের কম্পিউটারে "হ্যাঁ" দিয়ে নিজেকে <code>wireshark</code> দলে যোগ করলে প্রতিবার admin হয়ে চালাতে হয় না। Linux নিয়ে আরও আছে <a href="t-2-linux.html">শাখা: Linux কমান্ড লাইন</a>-এ।</li>
+<li><strong>Mac-এ:</strong> সাইটের Mac সংস্করণ, যা প্যাকেট ধরার অনুমতির জন্য একটা ছোট সহকারী অংশও বসাতে বলবে।</li>
+</ul>
+<p>একটা ভালো খবর: এখনকার বাসা আর স্কুলের নেটওয়ার্কে সুইচ আর Wi-Fi-র এনক্রিপশনের কারণে সাধারণভাবে তুমি <strong>শুধু নিজের কম্পিউটারের প্যাকেট</strong> দেখবে, পাশের জনেরটা নয়। শেখার জন্য সেটুকুই যথেষ্ট, আর সেটাই উচিত।</p>
+<h2 id="_1">২. প্রথম ক্যাপচার</h2>
+<p>Wireshark খুললে নেটওয়ার্ক সংযোগের তালিকা আসে: Wi-Fi, Ethernet আর আরও কয়েকটা। যেটার পাশে ছোট্ট ঢেউয়ের মতো রেখা নড়ছে, সেটা দিয়েই এখন তথ্য যাচ্ছে, সাধারণত Wi-Fi। দুবার ক্লিক করো, ক্যাপচার শুরু।</p>
+<p>মুহূর্তে পর্দা সারি সারি লাইনে ভরে গেল। জেস চমকে উঠল। "আমি তো কিছুই করছি না! এত প্যাকেট আসছে কোথা থেকে?"</p>
+<p>"তোমার কম্পিউটার চুপচাপ বসে নেই। আপডেট খুঁজছে, ঘড়ি মেলাচ্ছে, ব্রাউজারের খোলা ট্যাব নতুন তথ্য আনছে, নেটওয়ার্কের অন্য যন্ত্রকে 'আমি আছি' জানাচ্ছে। সবই এখানে দেখা যায়।" ওপরের লাল চৌকো বোতাম চাপলে ক্যাপচার থামে।</p>
+<p>জানালাটা তিন ভাগে ভাগ করা:</p>
+<table>
+<thead>
+<tr>
+<th>অংশ</th>
+<th>কী দেখায়</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ওপরে: প্যাকেটের তালিকা</strong></td>
+<td>প্রতি সারিতে একটা প্যাকেট: ক্রম নম্বর (No.), সময়, প্রেরক (Source), প্রাপক (Destination), প্রোটোকল, আকার আর এক লাইনের সারাংশ (Info)</td>
+</tr>
+<tr>
+<td><strong>মাঝে: খুঁটিনাটি</strong></td>
+<td>বাছাই করা প্যাকেটের খাম, একটার ভেতর আরেকটা: Frame, Ethernet বা Wi-Fi, IP, TCP বা UDP, তারপর DNS বা HTTP। অধ্যায় ৪-এর সেই স্তরগুলো, ক্রম মেনে</td>
+</tr>
+<tr>
+<td><strong>নিচে: বাইট</strong></td>
+<td>প্যাকেটের প্রতিটা বাইট হেক্সে, পাশে ছাপার যোগ্য অক্ষর</td>
+</tr>
+</tbody>
+</table>
+<p>মাঝের অংশে কোনো লাইনে ক্লিক করলে নিচের অংশে তার বাইটগুলো রঙিন হয়ে ওঠে। প্যাকেটের "খাম" যে আসলে কয়েকটা বাইট মাত্র, এটা দেখার সবচেয়ে ভালো উপায়।</p>
+<h2 id="_2">৩. দুই রকম ফিল্টার</h2>
+<p>হাজার হাজার প্যাকেটের মধ্যে দরকারিটা খুঁজতে ফিল্টার লাগে। Wireshark-এ ফিল্টার দুই রকম, আর দুটোর ভাষা আলাদা। নতুনরা প্রায়ই এখানে গুলিয়ে ফেলে।</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>ক্যাপচার ফিল্টার <em>(Capture Filter)</em></th>
+<th>ডিসপ্লে ফিল্টার <em>(Display Filter)</em></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>কখন কাজ করে</td>
+<td>ক্যাপচার শুরুর আগে বসাতে হয়</td>
+<td>যেকোনো সময়, ক্যাপচারের সময় বা পরে</td>
+</tr>
+<tr>
+<td>কী করে</td>
+<td>যা মেলে না, তা <strong>ধরাই হয় না</strong></td>
+<td>সব রাখা থাকে, শুধু যা মেলে তা <strong>দেখায়</strong></td>
+</tr>
+<tr>
+<td>ভুলের দাম</td>
+<td>হারানো প্যাকেট আর ফেরত আসে না</td>
+<td>ফিল্টার মুছলেই সব আবার দেখা যায়</td>
+</tr>
+<tr>
+<td>ভাষা</td>
+<td>পুরোনো pcap/BPF ভাষা</td>
+<td>Wireshark-এর নিজস্ব ভাষা</td>
+</tr>
+<tr>
+<td>উদাহরণ</td>
+<td><code>host 192.168.1.10</code>, <code>port 53</code>, <code>not port 443</code></td>
+<td><code>dns</code>, <code>ip.addr == 192.168.1.10</code>, <code>tcp.port == 80</code></td>
+</tr>
+</tbody>
+</table>
+<p>শেখার সময় সাধারণত ক্যাপচার ফিল্টার ছাড়াই সব ধরো, তারপর ডিসপ্লে ফিল্টার দিয়ে খোঁজো। প্যাকেটের তালিকার ঠিক ওপরে ডিসপ্লে ফিল্টারের ঘর। লেখার সময় ঘরটা <strong>সবুজ</strong> হলে ভাষা ঠিক আছে, <strong>লাল</strong> হলে ভুল।</p>
+<p>কয়েকটা কাজের ডিসপ্লে ফিল্টার:</p>
+<table>
+<thead>
+<tr>
+<th>ফিল্টার</th>
+<th>কী দেখায়</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dns</code></td>
+<td>শুধু DNS প্রশ্ন আর উত্তর</td>
+</tr>
+<tr>
+<td><code>http.request</code></td>
+<td>শুধু HTTP অনুরোধ</td>
+</tr>
+<tr>
+<td><code>tls</code></td>
+<td>HTTPS-এর তালাবন্ধ প্যাকেট</td>
+</tr>
+<tr>
+<td><code>quic</code></td>
+<td>HTTP/3-এর প্যাকেট, যা UDP-র ওপর চলে</td>
+</tr>
+<tr>
+<td><code>ip.addr == 192.168.1.10</code></td>
+<td>এই ঠিকানায় আসা বা যাওয়া সব</td>
+</tr>
+<tr>
+<td><code>tcp.port == 443</code></td>
+<td>এই পোর্টের সব TCP প্যাকেট</td>
+</tr>
+<tr>
+<td><code>tcp.flags.syn == 1 &amp;&amp; tcp.flags.ack == 0</code></td>
+<td>প্রতিটা নতুন TCP সংযোগের শুধু প্রথম প্যাকেট</td>
+</tr>
+<tr>
+<td><code>dns &amp;&amp; !(ip.addr == 192.168.1.1)</code></td>
+<td>রাউটার ছাড়া অন্য কোথাও যাওয়া DNS প্রশ্ন</td>
+</tr>
+</tbody>
+</table>
+<p><code>&amp;&amp;</code> মানে "এবং", <code>||</code> মানে "অথবা", <code>!</code> মানে "না"। চাইলে ইংরেজিতে <code>and</code>, <code>or</code>, <code>not</code> লিখলেও চলে।</p>
+<h2 id="dns">৪. পরীক্ষা ১: একটা DNS প্রশ্ন ধরো</h2>
+<p>অধ্যায় ৪-এর ঠিকানা বইয়ের প্রশ্নটা এবার ধরা যাক।</p>
+<ol>
+<li>
+<p>Wireshark-এ Wi-Fi-তে ক্যাপচার শুরু করো।</p>
+</li>
+<li>
+<p>একটা টার্মিনাল খোলো (Windows-এ Command Prompt) আর লেখো <code>nslookup example.com</code>। (<code>example.com</code> উদাহরণের জন্য সংরক্ষিত একটা আসল ডোমেইন, তাই যেকোনো জায়গা থেকে কাজ করে।)</p>
+</li>
+<li>
+<p>ক্যাপচার থামিয়ে ডিসপ্লে ফিল্টারে লেখো <code>dns</code>।</p>
+</li>
+</ol>
+<p>মোটামুটি এরকম কয়েকটা লাইন দেখবে (তোমার ঠিকানা আর নম্বর আলাদা হবে):</p>
+<pre><code class="language-text">No.  Source         Destination    Protocol  Info
+41   192.168.1.10   192.168.1.1    DNS       Standard query 0x1a2b A example.com
+42   192.168.1.1    192.168.1.10   DNS       Standard query response 0x1a2b A example.com A 203.0.113.10
+43   192.168.1.10   192.168.1.1    DNS       Standard query 0x1a2c AAAA example.com
+44   192.168.1.1    192.168.1.10   DNS       Standard query response 0x1a2c AAAA example.com AAAA 2001:db8::10
+</code></pre>
+<p>একটা একটা করে পড়ি:</p>
+<ul>
+<li><strong>প্রেরক আর প্রাপক:</strong> প্রশ্ন গেছে তোমার কম্পিউটার (<code>192.168.1.10</code>) থেকে রাউটারে (<code>192.168.1.1</code>), উত্তর এসেছে উল্টো পথে। এখানে রাউটার নিজেই রিজলভারের কাজ করছে, বা প্রশ্নটা তোমার ইন্টারনেট সেবাদাতার কাছে পৌঁছে দিচ্ছে।</li>
+<li><strong><code>A</code> আর <code>AAAA</code>:</strong> <code>A</code> মানে "IPv4 ঠিকানা দাও", <code>AAAA</code> মানে "IPv6 ঠিকানা দাও"। <code>nslookup</code> দুটোই চায়।</li>
+<li><strong><code>0x1a2b</code>:</strong> প্রশ্নের একটা নম্বর, যাকে বলে <strong>ট্রানজেকশন আইডি</strong> <em>(Transaction ID)</em>। উত্তরেও একই নম্বর থাকে, তাই কম্পিউটার বোঝে কোন উত্তর কোন প্রশ্নের। হেক্সে লেখা, খেয়াল করেছ?</li>
+</ul>
+<p>এবার ৪১ নম্বর লাইনে ক্লিক করে মাঝের অংশ খোলো। খামগুলো দেখবে: <code>Internet Protocol Version 4</code>, তার ভেতরে <code>User Datagram Protocol</code> (<code>Dst Port: 53</code>), তার ভেতরে <code>Domain Name System (query)</code>, আর <code>Queries</code>-এর নিচে <code>example.com</code>।</p>
+<div class="box think">
+<p><span class="t">নিজে ভাবো</span></p>
+<p>ওপরের ক্যাপচার থেকে তিনটা জিনিস বলো: (ক) এখানে DNS কি TCP ব্যবহার করছে, না UDP? (খ) কোন পোর্টে? (গ) তোমার Wi-Fi-র পথে কেউ এই প্যাকেট দেখতে পেলে কী জানবে?</p>
+<details>
+<summary>উত্তর দেখো</summary>
+<p>(ক) UDP, খুঁটিনাটি অংশে লেখা <code>User Datagram Protocol</code>। অধ্যায় ৪-এ বলেছিলাম সাধারণ DNS প্রশ্ন UDP-তে যায়, এই তার প্রমাণ। (খ) পোর্ট <code>53</code>। (গ) সে জানবে তুমি <code>example.com</code>-এ যেতে চাইছ। সাধারণ DNS খোলা পোস্টকার্ড। তাই এখনকার অনেক ব্রাউজার আর ফোন DNS প্রশ্নও এনক্রিপ্ট করে পাঠাতে পারে (যেমন DNS over HTTPS)। ব্রাউজার সেটা ব্যবহার করলে তার খোঁজগুলো Wireshark-এ আর <code>dns</code> লাইন হিসেবে দেখা যায় না। (<code>nslookup</code> নিজে অবশ্য সাধারণ DNS-ই ব্যবহার করে।)</p>
+</details>
+</div>
+<h2 id="tcp-">৫. পরীক্ষা ২: TCP-র থ্রি-ওয়ে হ্যান্ডশেক</h2>
+<p>অধ্যায় ৪-এ শিখেছ, কথা শুরুর আগে TCP তিন ধাপে পরিচয় সেরে নেয়। এবার নিজের চোখে দেখো।</p>
+<ol>
+<li>
+<p>ক্যাপচার চালু রেখে ব্রাউজারে কোনো সাইট খোলো, যেমন <code>https://example.com</code>।</p>
+</li>
+<li>
+<p>ক্যাপচার থামিয়ে এই ফিল্টার দাও: <code>tcp.flags.syn == 1 &amp;&amp; tcp.flags.ack == 0</code>। প্রতিটা নতুন সংযোগের প্রথম প্যাকেট দেখাবে।</p>
+</li>
+<li>
+<p>যেকোনো একটায় ডান-ক্লিক করে <strong>Conversation Filter</strong>, তারপর <strong>TCP</strong> বেছে নাও। এখন শুধু সেই একটা সংযোগ দেখবে।</p>
+</li>
+</ol>
+<p>প্রথম তিনটা লাইন হবে এরকম:</p>
+<pre><code class="language-text">Source         Destination    Info
+192.168.1.10   203.0.113.10   51544 → 443 [SYN] Seq=0 Win=64240 Len=0 MSS=1460
+203.0.113.10   192.168.1.10   443 → 51544 [SYN, ACK] Seq=0 Ack=1 Win=65535 Len=0
+192.168.1.10   203.0.113.10   51544 → 443 [ACK] Seq=1 Ack=1 Win=64240 Len=0
+</code></pre>
+<figure>
+<svg viewBox="0 0 600 270" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
+<defs><marker id="w5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4e89"/></marker><marker id="w6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0561f"/></marker></defs>
+<rect x="60" y="15" width="140" height="40" rx="8" fill="#fff6e8" stroke="#c0561f" stroke-width="1.5"/>
+<text x="130" y="40" text-anchor="middle" fill="#1f2d2b">তোমার কম্পিউটার</text>
+<rect x="400" y="15" width="140" height="40" rx="8" fill="#e8eef7" stroke="#1d4e89" stroke-width="1.5"/>
+<text x="470" y="40" text-anchor="middle" fill="#1f2d2b">ওয়েব সার্ভার</text>
+<g stroke="#5b6b67" stroke-width="1.5"><line x1="130" y1="55" x2="130" y2="255"/><line x1="470" y1="55" x2="470" y2="255"/></g>
+<line x1="130" y1="80" x2="468" y2="120" stroke="#c0561f" stroke-width="2" marker-end="url(#w6)"/>
+<line x1="470" y1="140" x2="132" y2="180" stroke="#1d4e89" stroke-width="2" marker-end="url(#w5)"/>
+<line x1="130" y1="200" x2="468" y2="240" stroke="#c0561f" stroke-width="2" marker-end="url(#w6)"/>
+<g font-size="12" text-anchor="middle"><text x="300" y="88" fill="#c0561f" font-weight="700">১. SYN, Seq=0</text><text x="300" y="104" fill="#5b6b67">"কথা বলতে চাই"</text><text x="300" y="148" fill="#1d4e89" font-weight="700">২. SYN-ACK, Seq=0, Ack=1</text><text x="300" y="164" fill="#5b6b67">"শুনছি, তুমিও শুনছ তো?"</text><text x="300" y="208" fill="#c0561f" font-weight="700">৩. ACK, Seq=1, Ack=1</text><text x="300" y="224" fill="#5b6b67">"হ্যাঁ, শুরু করো"</text></g>
+<g font-size="11" fill="#5b6b67"><text x="20" y="262">পোর্ট 51544</text><text x="520" y="262">পোর্ট 443</text></g>
+</svg>
+<figcaption>থ্রি-ওয়ে হ্যান্ডশেক, Wireshark-এর আপেক্ষিক ক্রম নম্বর দিয়ে। তিন নম্বর প্যাকেটের পর আসল তথ্য চলাচল শুরু হয়।</figcaption>
+</figure>
+
+<p>কয়েকটা জিনিস খেয়াল করার মতো:</p>
+<ul>
+<li><strong><code>Seq</code> আর <code>Ack</code>:</strong> <code>Seq</code> (Sequence) মানে "আমার খামের নম্বর এখান থেকে গোনা শুরু"। <code>Ack</code> (Acknowledgment) মানে "তোমার এই নম্বর পর্যন্ত পেয়েছি, এরপরেরটা পাঠাও"। SYN নিজেই একটা নম্বর খরচ করে, তাই উত্তরে <code>Ack=1</code>।</li>
+<li><strong>আসল নম্বর শূন্য নয়।</strong> পড়ার সুবিধার জন্য Wireshark দেখায় <code>Seq=0</code>, যাকে বলে আপেক্ষিক নম্বর। খুঁটিনাটি অংশে <code>Sequence Number (raw)</code> দেখলে আসল নম্বর পাবে: বিশাল এক এলোমেলো সংখ্যা। এলোমেলো রাখা হয় ইচ্ছা করেই, নিরাপত্তার জন্য: নম্বর আন্দাজ করা গেলে বাইরের কেউ নকল প্যাকেট ঢুকিয়ে দিতে পারত।</li>
+<li><strong>শেষটাও দেখো।</strong> সংযোগের শেষে <code>[FIN, ACK]</code> দেখবে, মানে "আমার কথা শেষ"। আর <code>[RST]</code> মানে হঠাৎ "এই সংযোগ বাতিল", যেমন বন্ধ পোর্টে কেউ টোকা দিলে।</li>
+</ul>
+<p>এই হ্যান্ডশেকের একটা অপব্যবহার অধ্যায় ৫-এ দেখেছ: হাজার হাজার SYN পাঠিয়ে হ্যান্ডশেক কখনো শেষ না করা, যাতে সার্ভারের অপেক্ষার তালিকা ভরে যায়। Wireshark-এ অগণিত SYN, অথচ কোনো ACK ফিরছে না, এমন ছবি দেখলে বিশ্লেষকের ভুরু কুঁচকে ওঠে।</p>
+<h2 id="http-https">৬. পরীক্ষা ৩: HTTP বনাম HTTPS</h2>
+<p>এটাই আজকের আসল পরীক্ষা: খোলা পোস্টকার্ড আর তালাবন্ধ বাক্সের পার্থক্য।</p>
+<h3 id="http">ক. HTTP: নিজের কম্পিউটারে ছোট্ট একটা সার্ভার</h3>
+<p>অন্যের সাইটের প্যাকেট খুলতে যাব না। তার বদলে নিজের কম্পিউটারেই ছোট্ট একটা ওয়েবসাইট চালাই। Python বসানো থাকলে একটা খালি ফোল্ডারে <code>test.html</code> নামে একটা ফাইল বানাও, ভেতরে লেখো <code>Maple Ridge Robotics: test page</code>। তারপর সেই ফোল্ডারে টার্মিনাল খুলে চালাও (Mac আর Linux-এ <code>python</code>-এর বদলে লেখো <code>python3</code>):</p>
+<pre><code class="language-bash">python -m http.server 8000 --bind 127.0.0.1
+</code></pre>
+<p><code>--bind 127.0.0.1</code> মানে সার্ভারটা শুধু তোমার নিজের কম্পিউটার থেকেই খোলা যাবে, নেটওয়ার্কের আর কেউ নয়। <code>127.0.0.1</code> হলো প্রতিটা কম্পিউটারের নিজের দিকে ফেরানো বিশেষ ঠিকানা, যাকে বলে <strong>লুপব্যাক</strong> <em>(Loopback)</em>।</p>
+<p>এবার Wireshark-এ লুপব্যাক সংযোগে ক্যাপচার শুরু করো। Windows-এ এর নাম সাধারণত "Adapter for loopback traffic capture" (Npcap বসানোর সময় এই বিকল্প চালু রাখো), Linux-এ <code>lo</code>। ব্রাউজারে খোলো:</p>
+<pre><code class="language-text">http://127.0.0.1:8000/test.html?name=Jess&amp;size=M&amp;phone=555-0142
+</code></pre>
+<p>শেষে নাম, সাইজ আর ফোনের অংশটা রাখলাম, যেন কেউ অর্ডারের ফর্ম পূরণ করেছে। ক্যাপচার থামিয়ে ফিল্টার দাও <code>http</code>। <code>GET /test.html?...</code> লাইনে ডান-ক্লিক করে <strong>Follow</strong>, তারপর <strong>TCP Stream</strong>। একটা জানালায় পুরো কথোপকথন ভেসে উঠবে:</p>
+<pre><code class="language-http">GET /test.html?name=Jess&amp;size=M&amp;phone=555-0142 HTTP/1.1
+Host: 127.0.0.1:8000
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) ...
+
+HTTP/1.0 200 OK
+Server: SimpleHTTP/0.6 Python/3.12.1
+Content-type: text/html
+...
+</code></pre>
+<p>নাম, ফোন নম্বর, কোন পাতা, কোন ব্রাউজার, সব পরিষ্কার পড়া যাচ্ছে। (পরীক্ষার পাতায় ইংরেজি ছাড়া অন্য লেখা, যেমন বাংলা থাকলে জানালার নিচে "Show data as" থেকে UTF-8 বাছো। ASCII বাছলে ইংরেজি বর্ণমালার বাইরের অক্ষর ফুটকি হয়ে দেখায়, কারণ প্রতিটা অক্ষর কয়েকটা বাইট নেয়, যা ASCII-র তালিকায় নেই।)</p>
+<p>জেস পর্দার দিকে তাকিয়ে রইল। "HTTP-র অর্ডারকে যখন খোলা পোস্টকার্ড বলেছিলে, এটাই তাহলে তার মানে।"</p>
+<h3 id="https">খ. HTTPS: তালাবন্ধ বাক্স</h3>
+<p>এবার Wi-Fi-তে নতুন ক্যাপচার শুরু করো, আর ব্রাউজারে খোলো <code>https://example.com</code>। থামিয়ে ফিল্টার দাও <code>tls</code>।</p>
+<p>এবার ছবিটা অন্য রকম। প্রথমে কয়েকটা পরিচয়ের প্যাকেট: <code>Client Hello</code>, <code>Server Hello</code>। তারপর সারি সারি <code>Application Data</code>। যেকোনো <code>Application Data</code> লাইনে ক্লিক করে নিচের বাইট দেখো: এলোমেলো হেক্স, পড়ার মতো কোনো শব্দ নেই। Follow করলেও শুধু হিজিবিজি। কোন পাতা চাওয়া হলো, কী উত্তর এল, কুকি, ফর্মের তথ্য, সব তালাবন্ধ।</p>
+<p>তবে একটা জিনিস খোলা থেকে যায়। <code>Client Hello</code> প্যাকেট খুলে <code>Extension: server_name</code> খোঁজো, অথবা ফিল্টার দাও <code>tls.handshake.extensions_server_name</code>। সেখানে লেখা <code>example.com</code>। তালা লাগানোর আগেই ব্রাউজারকে সার্ভারকে জানাতে হয় সে কোন সাইট চায়, কারণ একটা সার্ভারে অনেক সাইট থাকতে পারে। একে বলে <strong>SNI</strong> <em>(Server Name Indication)</em>। আর তার আগের DNS প্রশ্নেও নামটা ছিল। (নতুন একটা ব্যবস্থা, <strong>ECH</strong> <em>(Encrypted Client Hello)</em>, এই নামটাও লুকায়। Chrome আর Firefox এটা সমর্থন করে, কিন্তু কাজ করে কেবল তখনই, যখন ওয়েবসাইটের সার্ভারও সমর্থন করে, তাই অনেক সাইটে এখনো SNI দেখতে পাবে।)</p>
+<p>একটা ছোট খটকা: কোনো কোনো সাইটে <code>tls</code> ফিল্টারে কিছুই না-ও আসতে পারে। নতুন অনেক সাইট <strong>HTTP/3</strong> ব্যবহার করে, যা TCP-র বদলে UDP-র ওপর <strong>QUIC</strong> নামের প্রোটোকলে চলে। তখন ফিল্টার দাও <code>quic</code>। তালার ব্যাপারটা একই।</p>
+<table>
+<thead>
+<tr>
+<th>প্যাকেট দেখে কেউ যা জানবে</th>
+<th>HTTP</th>
+<th>HTTPS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>তোমার আর সার্ভারের IP অ্যাড্রেস</td>
+<td>হ্যাঁ</td>
+<td>হ্যাঁ</td>
+</tr>
+<tr>
+<td>কোন সাইট (ডোমেইনের নাম)</td>
+<td>হ্যাঁ</td>
+<td>সাধারণত হ্যাঁ (DNS আর SNI থেকে)</td>
+</tr>
+<tr>
+<td>সাইটের কোন পাতা (<code>/checkout</code>)</td>
+<td>হ্যাঁ</td>
+<td>না</td>
+</tr>
+<tr>
+<td>ফর্মের তথ্য, পাসওয়ার্ড, কুকি</td>
+<td>হ্যাঁ</td>
+<td>না</td>
+</tr>
+<tr>
+<td>পাতার লেখা আর ছবি</td>
+<td>হ্যাঁ</td>
+<td>না</td>
+</tr>
+<tr>
+<td>তথ্য বদলে দিতে পারবে?</td>
+<td>হ্যাঁ, ধরা না পড়ে</td>
+<td>না, বদলালে ব্রাউজার টের পায়</td>
+</tr>
+</tbody>
+</table>
+<div class="box math">
+<p><span class="t">মূল ধারণা</span></p>
+<p>HTTPS সবকিছু লুকায় না। <strong>কার সঙ্গে</strong> কথা বলছ (ঠিকানা আর সাধারণত সাইটের নাম) দেখা যায়। কিন্তু <strong>কী</strong> বলছ, তা তালাবন্ধ, আর পথে কেউ বদলে দিলে ধরা পড়ে। এই তালা কীভাবে কাজ করে, তা <a href="06-crypto.html">অধ্যায় ৬</a> আর <a href="07-https.html">অধ্যায় ৭</a>-এর বিষয়।</p>
+</div>
+<p>কাজ শেষে টার্মিনালে <code>Ctrl+C</code> চেপে Python সার্ভার বন্ধ করো।</p>
+<h2 id="soc-wireshark">৭. SOC-এ Wireshark</h2>
+<p>আম্মু জিজ্ঞেস করল, "তাহলে অফিসে তুমি সারা রাত এই নীল-সবুজ লাইন দেখো?"</p>
+<p>সামি হাসল। "সারা রাত না। ব্যাংকের নেটওয়ার্কে প্রতি সেকেন্ডে এত প্যাকেট যে কারও পক্ষে সব দেখা অসম্ভব। প্রথমে অন্য যন্ত্র সতর্কবার্তা দেয় (<a href="12-soc.html">অধ্যায় ১২</a>)। তারপর সন্দেহজনক ঘটনার সময়ের প্যাকেট আলাদা করে Wireshark-এ খুলি। প্রশ্নগুলো সব সময় একই: কে কার সঙ্গে কথা বলেছে, কোন পোর্টে, কত তথ্য গেছে, আর ভেতরে কী ছিল।"</p>
+<p>এর জন্য Wireshark-এর কয়েকটা মেনু খুব কাজের:</p>
+<ul>
+<li><strong>Statistics → Conversations:</strong> প্রতিটা ঠিকানা-জোড়ার মধ্যে কত প্যাকেট আর কত বাইট গেছে। হঠাৎ কোনো অচেনা ঠিকানায় বিপুল তথ্য গেলে এখানেই চোখে পড়ে।</li>
+<li><strong>Statistics → Protocol Hierarchy:</strong> ক্যাপচারে কোন প্রোটোকল কত ভাগ। অফিসের কম্পিউটারে অদ্ভুত কোনো প্রোটোকল দেখা গেলে প্রশ্ন ওঠে।</li>
+<li><strong>Analyze → Expert Information:</strong> Wireshark-এর নিজের সতর্কতার তালিকা, যেমন বারবার পাঠানো প্যাকেট বা রিসেট, গোলমাল ধরার দ্রুত উপায়।</li>
+<li><strong>File → Save As:</strong> ক্যাপচার <code>.pcapng</code> ফাইলে রেখে পরে আবার খোলা যায়। তদন্তে এটা প্রমাণ, তাই যত্নে রাখতে হয় (<a href="t-10-forensics.html">শাখা: ডিজিটাল ফরেনসিক</a>)।</li>
+</ul>
+<p>Wireshark-এর সঙ্গে আসে <strong>tshark</strong>, একটা কমান্ড-লাইন সংস্করণ, যা জানালা ছাড়াই একই ফিল্টারের কাজ করে, বড় ফাইল বা স্ক্রিপ্টের জন্য সুবিধাজনক।</p>
+<p>অনুশীলনের জন্য Wireshark-এর উইকি আর অনেক শেখার প্ল্যাটফর্মে শেখার উদ্দেশ্যেই বানানো নমুনা ক্যাপচার ফাইল পাওয়া যায়। অন্যের নেটওয়ার্কের ধারেকাছে না গিয়েও সেগুলো খুলে নানা প্রোটোকল চেনা যায়।</p>
+<section class="quiz"><h2 id="quiz">ছোট্ট কুইজ: নিজেকে যাচাই করো</h2><p class="quiz-note">উত্তরে চাপ দাও। সঙ্গে সঙ্গে দেখবে ঠিক হলো কিনা, আর কেন।</p><div class="q"><p class="qt"><b>১.</b> ক্যাপচারের পর শুধু DNS প্যাকেট দেখতে চাও, কিন্তু বাকিগুলোও ফাইলে রাখতে চাও। কোনটা ব্যবহার করবে?</p><div class="opts"><button type="button" data-ok="0">ক্যাপচার ফিল্টার <code>port 53</code></button><button type="button" data-ok="1">ডিসপ্লে ফিল্টার <code>dns</code></button><button type="button" data-ok="0">নতুন করে ক্যাপচার শুরু করা</button><button type="button" data-ok="0">নিচের বাইটের অংশে খোঁজা</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> ডিসপ্লে ফিল্টার শুধু দেখানো বদলায়, সব প্যাকেট ধরা থাকে। ক্যাপচার ফিল্টার বসাতে হয় শুরুর আগে, আর সে যা বাদ দেয় তা আর ফেরত পাওয়া যায় না।</p></div><div class="q"><p class="qt"><b>২.</b> TCP থ্রি-ওয়ে হ্যান্ডশেকের সঠিক ক্রম কোনটা?</p><div class="opts"><button type="button" data-ok="0">ACK, SYN, SYN-ACK</button><button type="button" data-ok="0">SYN, ACK, FIN</button><button type="button" data-ok="0">SYN-ACK, SYN, ACK</button><button type="button" data-ok="1">SYN, SYN-ACK, ACK</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> ক্লায়েন্ট SYN পাঠায়, সার্ভার SYN-ACK দিয়ে উত্তর দেয়, ক্লায়েন্ট ACK দিয়ে নিশ্চিত করে। তারপর আসল তথ্য চলাচল শুরু হয়।</p></div><div class="q"><p class="qt"><b>৩.</b> তোমার Wi-Fi-র পথে কেউ HTTPS প্যাকেট দেখলে সাধারণত কী জানতে পারবে?</p><div class="opts"><button type="button" data-ok="0">তুমি ফর্মে কোন পাসওয়ার্ড দিলে</button><button type="button" data-ok="1">তুমি কোন সার্ভারের সঙ্গে কথা বলছ, আর সাধারণত সাইটের নাম</button><button type="button" data-ok="0">সাইটের কোন পাতা খুললে</button><button type="button" data-ok="0">পাতার পুরো লেখা</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> HTTPS বিষয়বস্তু তালাবন্ধ রাখে। কিন্তু IP অ্যাড্রেস খোলা থাকে, আর সাইটের নাম সাধারণত DNS প্রশ্ন আর SNI থেকে দেখা যায়।</p></div><p class="score" hidden></p></section>
+<div class="box sum">
+<p><span class="t">এই শাখার সারকথা</span></p>
+<ul>
+<li><strong>Wireshark</strong> নিজের কম্পিউটারের প্যাকেট ধরে খুলে দেখায়। নামাবে শুধু wireshark.org থেকে, চালাবে <strong>শুধু নিজের যন্ত্রে বা অনুমতি নিয়ে</strong>, ক্যাপচার ফাইল শেয়ার করবে না।</li>
+<li>জানালার তিন ভাগ: প্যাকেটের তালিকা, স্তরে স্তরে খুঁটিনাটি, আর হেক্সে বাইট।</li>
+<li><strong>ক্যাপচার ফিল্টার</strong> (<code>port 53</code>) আগে বসে, যা মেলে না তা ধরেই না। <strong>ডিসপ্লে ফিল্টার</strong> (<code>dns</code>, <code>tcp.port == 443</code>) যেকোনো সময় কাজ করে, শুধু দেখানো বদলায়।</li>
+<li>DNS প্রশ্ন সাধারণত যায় UDP পোর্ট <code>53</code>-এ, এনক্রিপশন ছাড়া: পথে যে কেউ দেখতে পায় তুমি কোন সাইট চাইছ।</li>
+<li>TCP-র হ্যান্ডশেক <strong>SYN → SYN-ACK → ACK</strong>। Wireshark আপেক্ষিক নম্বর দেখায়, আসল নম্বর এলোমেলো।</li>
+<li><strong>HTTP</strong>-তে Follow TCP Stream করলে সব পড়া যায়। <strong>HTTPS</strong>-এ বিষয়বস্তু তালাবন্ধ, কিন্তু ঠিকানা আর সাধারণত সাইটের নাম (SNI) খোলা। HTTP/3 দেখা যায় <code>quic</code> হিসেবে।</li>
+<li>SOC-এ Wireshark তদন্তের যন্ত্র: Conversations, Protocol Hierarchy আর Expert Information দিয়ে অস্বাভাবিক কিছু খোঁজা।</li>
+</ul>
+</div><div class="done-row"><button id="done-btn" data-slug="t-5-wireshark" type="button">এই পাতা পড়া শেষ ✓</button></div><div class="pager"><a class="" href="t-4-rsa.html"><small>← আগে</small>পাবলিক কী-র অঙ্ক</a><a class="next" href="t-6-sqli.html"><small>পরে →</small>SQL ইনজেকশন</a></div></main></div>
+<script>
+(function(){
+  var KEY='lcs-done',LANG='lcs-lang',DIG='০১২৩৪৫৬৭৮৯',T={on:'✓ পড়া শেষ (আবার না-পড়া করতে চাপো)',off:'এই পাতা পড়া শেষ ✓',prog:'অধ্যায় শেষ',all:'সব অধ্যায় শেষ! এবার শাখাগুলো ঘুরে দেখো',score:['টির মধ্যে', 'টি ঠিক।', 'দারুণ! পুরো নম্বর।', 'ভালো হয়েছে। ভুলগুলোর ব্যাখ্যা আরেকবার পড়ে নাও।', 'চিন্তা নেই, অধ্যায়টা আরেকবার চোখ বুলিয়ে আবার চেষ্টা করো।'],count:'{n}টি শব্দ',bn:true};
+  var N=function(s){return String(s).replace(/\d/g,function(d){return DIG[d]})};
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+  function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  document.querySelectorAll('a.lang').forEach(function(a){a.addEventListener('click',function(){
+    try{localStorage.setItem(LANG,a.dataset.lang)}catch(e){}})});
+  function paint(){
+    var done=load();
+    document.querySelectorAll('[data-page]').forEach(function(a){
+      a.classList.toggle('done',done.indexOf(a.dataset.page)>=0)});
+    var b=document.getElementById('done-btn');
+    if(b){var on=done.indexOf(b.dataset.slug)>=0;b.textContent=on?T.on:T.off;b.classList.toggle('on',on)}
+    var bar=document.getElementById('prog-bar');
+    if(bar){var total=+bar.dataset.total,n=done.filter(function(s){return /^\d\d-/.test(s)}).length;
+      bar.style.width=Math.round(100*n/total)+'%';
+      document.getElementById('prog-text').textContent=N(n+' / '+total)+' '+T.prog;
+      var next=document.querySelector('[data-chapter]:not(.done)');
+      var go=document.getElementById('continue');
+      if(go&&next){go.href=next.getAttribute('href');go.querySelector('span').textContent=next.dataset.title;}
+      if(go&&!next){go.querySelector('span').textContent=T.all;go.href='#deep';}
+    }
+  }
+  var b=document.getElementById('done-btn');
+  if(b)b.onclick=function(){var d=load(),i=d.indexOf(b.dataset.slug);
+    if(i>=0)d.splice(i,1);else d.push(b.dataset.slug);save(d);paint();};
+  paint();
+  document.querySelectorAll('.quiz').forEach(function(sec){
+    var qs=sec.querySelectorAll('.q'),score=sec.querySelector('.score');
+    qs.forEach(function(q){
+      q.querySelectorAll('button').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          if(q.classList.contains('answered'))return;
+          q.classList.add('answered');
+          var right=btn.dataset.ok==='1';
+          q.classList.add(right?'right':'wrong');
+          btn.classList.add(right?'yes':'no');
+          q.querySelectorAll('button').forEach(function(o){o.disabled=true;if(o.dataset.ok==='1')o.classList.add('yes')});
+          var w=q.querySelector('.why');if(w)w.hidden=false;
+          if(score&&sec.querySelectorAll('.q.answered').length===qs.length){
+            var r=sec.querySelectorAll('.q.right').length,s=T.score;
+            score.hidden=false;
+            score.textContent=(T.bn?N(qs.length)+s[0]+' '+N(r)+s[1]:N(r)+' '+s[0]+' '+N(qs.length)+' '+s[1])+' '+(r===qs.length?s[2]:(r>=qs.length/2?s[3]:s[4]));
+          }
+        });
+      });
+    });
+  });
+  var gs=document.getElementById('gsearch');
+  if(gs)gs.addEventListener('input',function(){
+    var v=gs.value.trim().toLowerCase(),shown=0;
+    document.querySelectorAll('.term').forEach(function(t){
+      var on=!v||t.textContent.toLowerCase().indexOf(v)>=0;t.hidden=!on;if(on)shown++});
+    document.getElementById('gcount').textContent=T.count.replace('{n}',N(shown));
+  });
+  var side=document.querySelector('nav.side');
+  document.querySelectorAll('nav.side a').forEach(function(a){a.addEventListener('click',function(){side&&side.classList.remove('open')})});
+})();
+</script>
+</body></html>

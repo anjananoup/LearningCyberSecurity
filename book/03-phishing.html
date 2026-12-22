@@ -1,434 +1,522 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>সোশ্যাল ইঞ্জিনিয়ারিং আর ফিশিং · নাজমা খালার সাইবার পাঠশালা</title><meta name="description" content="বাংলায় গল্পে গল্পে সাইবার নিরাপত্তা শেখো, একদম শুরু থেকে">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Social Engineering and Phishing · Maya's Cyber School</title><meta name="description" content="Learn cybersecurity from zero through a story: passwords, phishing, networks, cryptography, web, cloud, incident response and ethical hacking.">
+<link rel="alternate" hreflang="en" href="03-phishing.html"><link rel="alternate" hreflang="bn" href="../bn/book/03-phishing.html"><script>(function(){try{var p=localStorage.getItem('lcs-lang');var l=document.documentElement.lang;
+if(p&&p!==l){var a=document.querySelector('link[rel=alternate][hreflang="'+p+'"]');if(a)location.replace(a.getAttribute('href')+location.hash);}}catch(e){}})();</script>
 <link rel="stylesheet" href="style.css"></head>
-<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><a href="../index.html"><b>নাজমা খালার সাইবার পাঠশালা</b></a></div>
-<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="../index.html">নাজমা খালার <span>সাইবার</span> পাঠশালা</a><small>গল্পে গল্পে সাইবার নিরাপত্তা</small><ol><li><a data-page="index" href="index.html"><b></b><span>ভূমিকা</span></a></li>
-<li class="part">প্রথম ভাগ · ভিত্তি</li>
-<li><a data-page="01-security-ki" href="01-security-ki.html"><b>১</b><span>সাইবার নিরাপত্তা কী</span></a></li>
-<li><a data-page="02-password" href="02-password.html"><b>২</b><span>পাসওয়ার্ড আর MFA</span></a></li>
-<li><a data-page="03-phishing" href="03-phishing.html" aria-current="page"><b>৩</b><span>ফিশিং আর প্রতারণা</span></a></li>
-<li class="part">দ্বিতীয় ভাগ · নেটওয়ার্ক</li>
-<li><a data-page="04-internet" href="04-internet.html"><b>৪</b><span>ইন্টারনেট কীভাবে চলে</span></a></li>
-<li><a data-page="05-network" href="05-network.html"><b>৫</b><span>নেটওয়ার্কের নিরাপত্তা</span></a></li>
-<li class="part">তৃতীয় ভাগ · ক্রিপ্টোগ্রাফি</li>
-<li><a data-page="06-crypto" href="06-crypto.html"><b>৬</b><span>ক্রিপ্টোগ্রাফি</span></a></li>
-<li><a data-page="07-https" href="07-https.html"><b>৭</b><span>HTTPS আর সার্টিফিকেট</span></a></li>
-<li class="part">চতুর্থ ভাগ · যন্ত্র আর অ্যাপ</li>
-<li><a data-page="08-device" href="08-device.html"><b>৮</b><span>যন্ত্রের নিরাপত্তা</span></a></li>
-<li><a data-page="09-malware" href="09-malware.html"><b>৯</b><span>ম্যালওয়্যার</span></a></li>
-<li><a data-page="10-web" href="10-web.html"><b>১০</b><span>ওয়েব অ্যাপের নিরাপত্তা</span></a></li>
-<li><a data-page="11-cloud" href="11-cloud.html"><b>১১</b><span>ক্লাউড আর ব্যাকআপ</span></a></li>
-<li class="part">পঞ্চম ভাগ · প্রতিরক্ষা</li>
-<li><a data-page="12-soc" href="12-soc.html"><b>১২</b><span>লগ, মনিটরিং আর SOC</span></a></li>
-<li><a data-page="13-incident" href="13-incident.html"><b>১৩</b><span>ইনসিডেন্ট রেসপন্স</span></a></li>
-<li><a data-page="14-risk-law" href="14-risk-law.html"><b>১৪</b><span>ঝুঁকি, নীতি আর আইন</span></a></li>
-<li class="part">ষষ্ঠ ভাগ · আক্রমণকারীর চোখে আর সামনের পথ</li>
-<li><a data-page="15-ethical-hacking" href="15-ethical-hacking.html"><b>১৫</b><span>এথিক্যাল হ্যাকিং</span></a></li>
-<li><a data-page="16-career" href="16-career.html"><b>১৬</b><span>ক্যারিয়ার</span></a></li>
-<li class="part deep">গভীরে যাও · বিস্তারিত শাখা</li>
-<li><a data-page="t-1-encoding" href="t-1-encoding.html"><b>◆</b><span>সংখ্যা আর এনকোডিং</span></a></li>
-<li><a data-page="t-2-linux" href="t-2-linux.html"><b>◆</b><span>Linux কমান্ড লাইন</span></a></li>
-<li><a data-page="t-3-hash" href="t-3-hash.html"><b>◆</b><span>হ্যাশ আর পাসওয়ার্ড</span></a></li>
-<li><a data-page="t-4-rsa" href="t-4-rsa.html"><b>◆</b><span>পাবলিক কী-র অঙ্ক</span></a></li>
-<li><a data-page="t-5-wireshark" href="t-5-wireshark.html"><b>◆</b><span>প্যাকেট ধরে দেখা</span></a></li>
-<li><a data-page="t-6-sqli" href="t-6-sqli.html"><b>◆</b><span>SQL ইনজেকশন</span></a></li>
-<li><a data-page="t-7-xss" href="t-7-xss.html"><b>◆</b><span>XSS আর ব্রাউজার</span></a></li>
-<li><a data-page="t-8-mobile" href="t-8-mobile.html"><b>◆</b><span>মোবাইল নিরাপত্তা</span></a></li>
-<li><a data-page="t-9-wireless-iot" href="t-9-wireless-iot.html"><b>◆</b><span>ওয়্যারলেস আর IoT</span></a></li>
-<li><a data-page="t-10-forensics" href="t-10-forensics.html"><b>◆</b><span>ডিজিটাল ফরেনসিক</span></a></li>
-<li><a data-page="t-11-threat-model" href="t-11-threat-model.html"><b>◆</b><span>থ্রেট মডেলিং</span></a></li>
-<li><a data-page="t-12-privacy" href="t-12-privacy.html"><b>◆</b><span>গোপনীয়তা ও পদচিহ্ন</span></a></li>
-<li><a data-page="t-13-ai-security" href="t-13-ai-security.html"><b>◆</b><span>AI আর নিরাপত্তা</span></a></li>
-<li><a data-page="t-14-secure-code" href="t-14-secure-code.html"><b>◆</b><span>নিরাপদ কোড</span></a></li></ol>
-<p class="side-links"><a href="../index.html">⌂ মূল পাতা</a><a href="glossary.html">📚 শব্দের মানে</a><a href="quiz.html">✏️ সব কুইজ এক জায়গায়</a><a href="https://github.com/anjananoup/LearningCyberSecurity">GitHub</a></p></nav>
-<main><div class="kicker">অধ্যায় ৩</div><h1>সোশ্যাল ইঞ্জিনিয়ারিং আর ফিশিং</h1><p class="subtitle">তালা না ভেঙে মানুষের মন খোলার কৌশল, আর তা থেকে বাঁচার উপায়</p><p>খালা ফোনটা কানে ধরে রেখেছেন। মিতু ইশারায় বলল, স্পিকার দাও। খালা স্পিকার চালু করলেন।</p>
-<p>"আপা, শুনতে পাচ্ছেন? আমি রাশেদ, বিকাশ কাস্টমার কেয়ার থেকে। আমার আইডি নম্বর ৪৭২১। আপনার মার্চেন্ট অ্যাকাউন্টে আজ বিকালে একটা সন্দেহজনক লেনদেন ধরা পড়েছে। নিয়ম অনুযায়ী আধা ঘণ্টার মধ্যে ভেরিফাই না করলে অ্যাকাউন্টটা সাময়িক বন্ধ হয়ে যাবে। ঈদের সময়, বুঝতেই পারছেন, তখন সব পেমেন্ট আটকে যাবে।"</p>
-<p>গলাটা খুব ভদ্র, খুব নিশ্চিত। পেছনে অফিসের মতো টুকটাক শব্দ, কি-বোর্ডের খটখট।</p>
-<p>"আপনার ফোনে এখনই একটা ভেরিফিকেশন কোড গেছে। শুধু কোডটা বলুন, আমি সিস্টেমে বসিয়ে দিচ্ছি, এক মিনিটের কাজ।"</p>
-<p>খালার ফোনে সত্যিই একটা এসএমএস এসেছে, ছয় অঙ্কের কোড। নিচে ছোট করে লেখা: "এই কোড কাউকে দেবেন না।"</p>
-<p>খালা মিতুর দিকে তাকালেন। মিতু মাথা নাড়ল, না।</p>
-<p>খালা গলা পরিষ্কার করে বললেন, "রাশেদ সাহেব, আপনি যে নম্বর থেকে ফোন দিয়েছেন, ওটা তো সাধারণ মোবাইল নম্বর।"</p>
-<p>"আপা, এটা আমাদের অফিসিয়াল সার্ভিস নম্বর। সময় কিন্তু চলে যাচ্ছে। আপনি সহযোগিতা না করলে আমার কিছু করার থাকবে না, সিস্টেম নিজেই ব্লক করে দেবে।"</p>
-<p>"ঠিক আছে। আমি নিজে বিকাশের হেল্পলাইনে ফোন করে জেনে নিচ্ছি।"</p>
-<p>এক মুহূর্ত নীরবতা। তারপর লাইন কেটে গেল।</p>
-<p>খালা তখনই বিকাশের অফিসিয়াল হেল্পলাইন ১৬২৪৭-এ ফোন দিলেন। জানা গেল, অ্যাকাউন্টে কোনো সমস্যা নেই। আর কোডটা এসেছিল কারণ কেউ অন্য একটা ফোনে খালার নম্বর দিয়ে অ্যাকাউন্টে ঢোকার চেষ্টা করছিল। খালা কোডটা বলে দিলে সেই কেউ খালার অ্যাকাউন্টে ঢুকে পড়ত।</p>
-<p>খালা ধপ করে চেয়ারে বসলেন। "গলাটা এত ভদ্র ছিল, মিতু! আর ঠিক জানত আমি মার্চেন্ট, ঈদের ব্যস্ততা আছে।"</p>
-<p>"ওটাই তো ওদের কাজ, খালা। কাল তোমার পেজ গেছে একটা মেসেজে, আজ প্রায় বিকাশ যাচ্ছিল একটা ফোনে। দুইবারই চোর কোনো কম্পিউটার ভাঙেনি। ভেঙেছে মানুষের মন। এর একটা নাম আছে।"</p>
-<h2 id="_1">সোশ্যাল ইঞ্জিনিয়ারিং: তালা না ভেঙে মানুষ ভাঙা</h2>
+<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="List of chapters">☰ Chapters</button><a href="../index.html"><b>Maya's Cyber School</b></a><a class="lang" data-lang="bn" hreflang="bn" href="../bn/book/03-phishing.html" aria-label="Read this page in Bangla">🌐 বাংলা</a></div>
+<div class="layout"><nav class="side" aria-label="Chapters"><a class="brand" href="../index.html">Maya's <span>Cyber</span> School</a><small>Cybersecurity through a story</small><div class="lang-row"><a class="lang" data-lang="bn" hreflang="bn" href="../bn/book/03-phishing.html" aria-label="Read this page in Bangla">🌐 বাংলা</a></div><ol><li><a data-page="index" href="index.html"><b></b><span>Introduction</span></a></li>
+<li class="part">Part 1 · Foundations</li>
+<li><a data-page="01-what-is-security" href="01-what-is-security.html"><b>1</b><span>What is security</span></a></li>
+<li><a data-page="02-password" href="02-password.html"><b>2</b><span>Passwords and MFA</span></a></li>
+<li><a data-page="03-phishing" href="03-phishing.html" aria-current="page"><b>3</b><span>Phishing and scams</span></a></li>
+<li class="part">Part 2 · Networks</li>
+<li><a data-page="04-internet" href="04-internet.html"><b>4</b><span>How the Internet Works</span></a></li>
+<li><a data-page="05-network" href="05-network.html"><b>5</b><span>Network Security</span></a></li>
+<li class="part">Part 3 · Cryptography</li>
+<li><a data-page="06-crypto" href="06-crypto.html"><b>6</b><span>Cryptography</span></a></li>
+<li><a data-page="07-https" href="07-https.html"><b>7</b><span>HTTPS and certificates</span></a></li>
+<li class="part">Part 4 · Devices and apps</li>
+<li><a data-page="08-device" href="08-device.html"><b>8</b><span>Device security</span></a></li>
+<li><a data-page="09-malware" href="09-malware.html"><b>9</b><span>Malware</span></a></li>
+<li><a data-page="10-web" href="10-web.html"><b>10</b><span>Web app security</span></a></li>
+<li><a data-page="11-cloud" href="11-cloud.html"><b>11</b><span>Cloud and backups</span></a></li>
+<li class="part">Part 5 · Defense</li>
+<li><a data-page="12-soc" href="12-soc.html"><b>12</b><span>Logs, monitoring, SOC</span></a></li>
+<li><a data-page="13-incident" href="13-incident.html"><b>13</b><span>Incident response</span></a></li>
+<li><a data-page="14-risk-law" href="14-risk-law.html"><b>14</b><span>Risk, rules and law</span></a></li>
+<li class="part">Part 6 · Through the attacker's eyes, and what's next</li>
+<li><a data-page="15-ethical-hacking" href="15-ethical-hacking.html"><b>15</b><span>Ethical hacking</span></a></li>
+<li><a data-page="16-career" href="16-career.html"><b>16</b><span>Careers</span></a></li>
+<li class="part deep">Go deeper · deep dives</li>
+<li><a data-page="t-1-encoding" href="t-1-encoding.html"><b>◆</b><span>Numbers and Encoding</span></a></li>
+<li><a data-page="t-2-linux" href="t-2-linux.html"><b>◆</b><span>Linux command line</span></a></li>
+<li><a data-page="t-3-hash" href="t-3-hash.html"><b>◆</b><span>Hashing and passwords</span></a></li>
+<li><a data-page="t-4-rsa" href="t-4-rsa.html"><b>◆</b><span>Public-key math</span></a></li>
+<li><a data-page="t-5-wireshark" href="t-5-wireshark.html"><b>◆</b><span>Looking inside packets</span></a></li>
+<li><a data-page="t-6-sqli" href="t-6-sqli.html"><b>◆</b><span>SQL injection</span></a></li>
+<li><a data-page="t-7-xss" href="t-7-xss.html"><b>◆</b><span>XSS and the browser</span></a></li>
+<li><a data-page="t-8-mobile" href="t-8-mobile.html"><b>◆</b><span>Mobile security</span></a></li>
+<li><a data-page="t-9-wireless-iot" href="t-9-wireless-iot.html"><b>◆</b><span>Wireless and IoT</span></a></li>
+<li><a data-page="t-10-forensics" href="t-10-forensics.html"><b>◆</b><span>Digital forensics</span></a></li>
+<li><a data-page="t-11-threat-model" href="t-11-threat-model.html"><b>◆</b><span>Threat modeling</span></a></li>
+<li><a data-page="t-12-privacy" href="t-12-privacy.html"><b>◆</b><span>Privacy and footprints</span></a></li>
+<li><a data-page="t-13-ai-security" href="t-13-ai-security.html"><b>◆</b><span>AI and security</span></a></li>
+<li><a data-page="t-14-secure-code" href="t-14-secure-code.html"><b>◆</b><span>Secure code</span></a></li></ol>
+<p class="side-links"><a href="../index.html">⌂ Home</a><a href="glossary.html">📚 Glossary</a><a href="quiz.html">✏️ All quizzes</a><a href="https://github.com/anjananoup/LearningCyberSecurity">GitHub</a></p></nav>
+<main><div class="kicker">Chapter 3</div><h1>Social Engineering and Phishing</h1><p class="subtitle">How scammers hack people instead of computers, and how to stop them</p><p>Mom was still holding the phone to her ear. Maya mouthed, "Speaker." Mom tapped it.</p>
+<p>"Ma'am, this is Daniel from your bank's fraud department, employee ID 4721. Someone in Florida just tried to send a $1,940 Zelle payment from your checking account. We blocked it, but whoever did this still has access. We need to move your balance into a protected account in your name."</p>
+<p>The voice was calm and polite. Keyboards clicked in the background. It sounded exactly like a call center.</p>
+<p>"I'm sending a verification code to your phone right now. Please read it back to me so I can confirm it's really you."</p>
+<p>Mom's phone buzzed. A text from her bank's short code, six digits. Underneath, in small letters: <em>Never share this code. We will never call you to ask for it.</em></p>
+<p>Mom looked at Maya. Maya shook her head, hard.</p>
+<p>"Daniel," Mom said slowly, "your text says you will never call me to ask for this code. And you are calling me to ask for this code."</p>
+<p>"Ma'am, that message is automatic. Every minute we wait, the fraudster can move more money. If you don't cooperate, I can't guarantee your funds."</p>
+<p>"Then I'll call the number on the back of my debit card and ask them myself."</p>
+<p>A short silence. Then the line went dead.</p>
+<p>Mom called the number on her card. A real fraud specialist checked: no Zelle payment, no block, no "protected account." But someone had just tried to sign in to her online banking from a new phone, and that sign-in was waiting for a six-digit code. If Mom had read it out, "Daniel" would have walked into her account and moved the money himself. The bank locked online banking and helped her set a new password.</p>
+<p>Mom sat down at the kitchen table. "He knew my name. He knew which bank. The caller ID even said the bank's name."</p>
+<p>"Caller ID can be faked, Mom," Maya said. "Last week someone stole the team's Instagram with one message. Tonight someone almost stole your savings with one call. Nobody broke a computer. They broke a person."</p>
+<p>Sami called back ten minutes later. "That," she said, "has a name."</p>
+<h2 id="social-engineering-hacking-the-person">Social engineering: hacking the person</h2>
 <div class="box math">
-<p><span class="t">মূল ধারণা: সোশ্যাল ইঞ্জিনিয়ারিং</span></p>
-<p><strong>সোশ্যাল ইঞ্জিনিয়ারিং</strong> <em>(Social Engineering)</em> মানে মানুষকে ভুলিয়ে, ভয় দেখিয়ে বা লোভ দেখিয়ে এমন কিছু করিয়ে নেওয়া যা সে স্বাভাবিক অবস্থায় করত না: পাসওয়ার্ড বা কোড বলে দেওয়া, লিংকে চাপ দেওয়া, টাকা পাঠানো, কোনো অ্যাপ ইনস্টল করা, দরজা খুলে দেওয়া।</p>
-<p>এর সবচেয়ে পরিচিত রূপ <strong>ফিশিং</strong> <em>(Phishing)</em>। ইংরেজি fishing (মাছ ধরা) শব্দ থেকে নাম। টোপ ফেলা হয়, কেউ না কেউ গিলবেই।</p>
+<p><span class="t">Key idea: social engineering</span></p>
+<p><strong>Social engineering</strong> means tricking, scaring or tempting a person into doing something they normally wouldn't: giving away a password or code, clicking a link, sending money, installing an app, or holding a door open.</p>
+<p>Its best-known form is <strong>phishing</strong>. The name plays on "fishing": the scammer casts bait out to many people and waits for someone to bite.</p>
 </div>
-<p>"চোরেরা এটা কেন করে, জানো?" মিতু বলল। "কারণ এটা সস্তা আর সহজ। একটা আধুনিক কম্পিউটার সিস্টেমের দুর্বলতা খুঁজে বের করতে অনেক দক্ষতা আর সময় লাগে। কিন্তু একটা ফোন করে কাউকে ভয় দেখাতে কিছুই লাগে না। এক ঘণ্টায় পঞ্চাশটা ফোন, একজন ফাঁদে পড়লেই লাভ।"</p>
-<h2 id="_2">মনের ছয়টা বোতাম</h2>
-<p>"প্রতারকেরা মানুষের মনের কয়েকটা বোতাম চাপে," মিতু খাতায় লিখল। "বোতামগুলো চিনে ফেললে ফাঁদ চেনা সহজ।"</p>
+<p>"Why phone calls?" Maya asked. "Isn't hacking about code?"</p>
+<p>"Because it's cheap and it works," Sami said. "Finding a hole in a bank's systems takes skill and time. A scary phone call takes nothing. Fifty calls an hour, and if one person reads back a code, the hour paid off."</p>
+<h2 id="the-six-buttons-scammers-push">The six buttons scammers push</h2>
+<p>Sami came over the next evening with a notebook. "Scammers press the same few buttons in our heads. Name the buttons and you start to see them."</p>
 <table>
 <thead>
 <tr>
-<th>বোতাম</th>
-<th>প্রতারক যা বলে</th>
-<th>কেন কাজ করে</th>
+<th>Button</th>
+<th>What the scammer says</th>
+<th>Why it works</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>তাড়া</strong> <em>(Urgency)</em></td>
-<td>"আধা ঘণ্টার মধ্যে", "এখনই", "আজই শেষ দিন"</td>
-<td>তাড়ায় মানুষ ভাবার সময় পায় না</td>
+<td><strong>Urgency</strong></td>
+<td>"Right now", "within 24 hours", "every minute counts"</td>
+<td>When we rush, we stop thinking</td>
 </tr>
 <tr>
-<td><strong>ভয়</strong> <em>(Fear)</em></td>
-<td>"অ্যাকাউন্ট বন্ধ হবে", "পেজ মুছে যাবে", "মামলা হবে"</td>
-<td>ভয় পেলে মানুষ সমস্যা থেকে বাঁচার প্রথম পথটাই ধরে</td>
+<td><strong>Fear</strong></td>
+<td>"Your account is compromised", "you'll be arrested", "your page will be deleted"</td>
+<td>Fear makes us grab the first way out</td>
 </tr>
 <tr>
-<td><strong>কর্তৃত্ব</strong> <em>(Authority)</em></td>
-<td>"বিকাশ অফিস থেকে", "Meta Support", "থানা থেকে বলছি", "আইডি নম্বর ৪৭২১"</td>
-<td>বড় প্রতিষ্ঠান বা কর্মকর্তার কথা মানুষ সহজে মানে</td>
+<td><strong>Authority</strong></td>
+<td>"Your bank's fraud department", "Meta Support", "the sheriff's office", "employee ID 4721"</td>
+<td>People tend to obey official-sounding voices</td>
 </tr>
 <tr>
-<td><strong>লোভ</strong> <em>(Greed)</em></td>
-<td>"আপনি লটারিতে জিতেছেন", "ঘরে বসে দিনে দুই হাজার টাকা", "ফ্রি গেম ডায়মন্ড"</td>
-<td>পুরস্কারের আশায় মানুষ সতর্কতা ভুলে যায়</td>
+<td><strong>Greed</strong></td>
+<td>"You won a gift card", "earn $500 a day from home", "free game currency"</td>
+<td>The hope of a prize switches off caution</td>
 </tr>
 <tr>
-<td><strong>সাহায্য করার ইচ্ছা</strong> <em>(Helpfulness)</em></td>
-<td>"ভাই, ভুল করে আপনার নম্বরে টাকা চলে গেছে, একটু ফেরত দিবেন?"</td>
-<td>ভালো মানুষ অন্যের বিপদে সাহায্য করতে চায়</td>
+<td><strong>Helpfulness</strong></td>
+<td>"I'm stuck in a meeting, can you do me a quick favor?"</td>
+<td>Good people want to help</td>
 </tr>
 <tr>
-<td><strong>বিশ্বাস ও চেনা ভাব</strong> <em>(Trust, Familiarity)</em></td>
-<td>পরিচিত লোগো, পরিচিত নাম, বন্ধুর হ্যাক হওয়া আইডি থেকে মেসেজ, "সবাই তো নিচ্ছে"</td>
-<td>চেনা জিনিসকে মানুষ প্রশ্ন করে না</td>
+<td><strong>Trust and familiarity</strong></td>
+<td>A real logo, a friend's hacked account, a name you know, "everyone's doing it"</td>
+<td>We don't question what feels familiar</td>
 </tr>
 </tbody>
 </table>
-<p>খালা টেবিলটা দেখে হাসলেন। "রাশেদ সাহেব তো একসঙ্গে চারটা বোতাম চেপেছেন।"</p>
+<p>Mom read the table twice. "Daniel pressed four of these at once."</p>
 <div class="box think">
-<p><span class="t">নিজে ভাবো</span></p>
-<p>রাতের ফোনে "রাশেদ" কোন কোন বোতাম চেপেছিল? আর প্রথম অধ্যায়ের "Meta Support Center"-এর মেসেজে কোনগুলো?</p>
+<p><span class="t">Think it through</span></p>
+<p>Which buttons did "Daniel" press on the phone? And which ones did the fake "Meta Support" message from <a href="01-what-is-security.html">Chapter 1</a> press?</p>
 <details>
-<summary>উত্তর দেখো</summary>
-<p><strong>রাশেদের ফোন:</strong> কর্তৃত্ব ("বিকাশ কাস্টমার কেয়ার", "আইডি নম্বর"), তাড়া ("আধা ঘণ্টার মধ্যে", "সময় চলে যাচ্ছে"), ভয় ("অ্যাকাউন্ট বন্ধ, ঈদে সব পেমেন্ট আটকে যাবে"), আর বিশ্বাস (ভদ্র গলা, পেছনে অফিসের শব্দ, খালা যে মার্চেন্ট তা জানা)।</p>
-<p><strong>Meta Support-এর মেসেজ:</strong> কর্তৃত্ব (নাম আর লোগো), ভয় ("পেজ স্থায়ীভাবে মুছে ফেলা হবে"), তাড়া ("২৪ ঘণ্টার মধ্যে"), আর চেনা ভাব (আসলের মতো দেখতে লগইন পাতা)।</p>
-<p>খেয়াল করো, দুটোতেই <strong>তাড়া আর ভয়</strong> একসঙ্গে। এই জুটি দেখলেই সবচেয়ে বেশি সাবধান হবে।</p>
+<summary>Show answer</summary>
+<p><strong>Daniel:</strong> authority (fraud department, employee ID, spoofed caller ID), urgency ("every minute"), fear ("I can't guarantee your funds") and trust (calm voice, call-center noise, Mom's name and bank).</p>
+<p><strong>"Meta Support":</strong> authority (name and logo), fear ("your account will be removed"), urgency (a deadline) and familiarity (a login page just like the real one).</p>
+<p>Both used <strong>urgency and fear together</strong>. When you see that pair, slow down the most.</p>
 </details>
 </div>
-<h2 id="_3">প্রতারণার চার ধাপ</h2>
-<p>মিতু বলল, "বেশির ভাগ সোশ্যাল ইঞ্জিনিয়ারিং একটা নকশা মেনে চলে। নকশাটা চিনলে মাঝপথেই থামানো যায়।"</p>
+<h2 id="the-four-steps-of-a-con">The four steps of a con</h2>
+<p>"Most cons follow a pattern," Sami said. "Know it, and you can stop it halfway."</p>
 <figure>
-<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
+<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, system-ui, sans-serif" font-size="13">
 <defs><marker id="ah3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1f2d2b"/></marker></defs>
 <rect x="10" y="30" width="125" height="80" rx="10" fill="#e8eef7" stroke="#1d4e89" stroke-width="2"/>
-<text x="72" y="58" text-anchor="middle" font-weight="700" fill="#1d4e89">১. খোঁজখবর</text>
-<text x="72" y="80" text-anchor="middle" font-size="12" fill="#5b6b67">পেজ দেখে জানল</text>
-<text x="72" y="96" text-anchor="middle" font-size="12" fill="#5b6b67">খালা মার্চেন্ট</text>
+<text x="72" y="58" text-anchor="middle" font-weight="700" fill="#1d4e89">1. Research</text>
+<text x="72" y="80" text-anchor="middle" font-size="12" fill="#5b6b67">name and bank</text>
+<text x="72" y="96" text-anchor="middle" font-size="12" fill="#5b6b67">from a data leak</text>
 <rect x="160" y="30" width="125" height="80" rx="10" fill="#f3effa" stroke="#7b5cc4" stroke-width="2"/>
-<text x="222" y="58" text-anchor="middle" font-weight="700" fill="#7b5cc4">২. বিশ্বাস তৈরি</text>
-<text x="222" y="80" text-anchor="middle" font-size="12" fill="#5b6b67">ভদ্র গলা, নাম,</text>
-<text x="222" y="96" text-anchor="middle" font-size="12" fill="#5b6b67">আইডি নম্বর</text>
+<text x="222" y="58" text-anchor="middle" font-weight="700" fill="#7b5cc4">2. Build trust</text>
+<text x="222" y="80" text-anchor="middle" font-size="12" fill="#5b6b67">calm voice, ID,</text>
+<text x="222" y="96" text-anchor="middle" font-size="12" fill="#5b6b67">fake caller ID</text>
 <rect x="310" y="30" width="125" height="80" rx="10" fill="#fff6e8" stroke="#c0561f" stroke-width="2"/>
-<text x="372" y="58" text-anchor="middle" font-weight="700" fill="#c0561f">৩. চাপ দিয়ে আদায়</text>
-<text x="372" y="80" text-anchor="middle" font-size="12" fill="#5b6b67">"আধা ঘণ্টা",</text>
-<text x="372" y="96" text-anchor="middle" font-size="12" fill="#5b6b67">"কোডটা বলুন"</text>
+<text x="372" y="58" text-anchor="middle" font-weight="700" fill="#c0561f">3. Pressure</text>
+<text x="372" y="80" text-anchor="middle" font-size="12" fill="#5b6b67">"every minute",</text>
+<text x="372" y="96" text-anchor="middle" font-size="12" fill="#5b6b67">"read the code"</text>
 <rect x="460" y="30" width="125" height="80" rx="10" fill="#f4f4f4" stroke="#5b6b67" stroke-width="2"/>
-<text x="522" y="58" text-anchor="middle" font-weight="700" fill="#1f2d2b">৪. সরে পড়া</text>
-<text x="522" y="80" text-anchor="middle" font-size="12" fill="#5b6b67">টাকা সরিয়ে</text>
-<text x="522" y="96" text-anchor="middle" font-size="12" fill="#5b6b67">নম্বর বন্ধ</text>
+<text x="522" y="58" text-anchor="middle" font-weight="700" fill="#1f2d2b">4. Vanish</text>
+<text x="522" y="80" text-anchor="middle" font-size="12" fill="#5b6b67">money moved,</text>
+<text x="522" y="96" text-anchor="middle" font-size="12" fill="#5b6b67">number dropped</text>
 <line x1="135" y1="70" x2="157" y2="70" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#ah3)"/>
 <line x1="285" y1="70" x2="307" y2="70" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#ah3)"/>
 <line x1="435" y1="70" x2="457" y2="70" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#ah3)"/>
 <rect x="160" y="140" width="275" height="56" rx="10" fill="#ffffff" stroke="#2e8b57" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="297" y="163" text-anchor="middle" font-weight="700" fill="#2e8b57">এখানে থামাও: ফোন রাখো,</text>
-<text x="297" y="183" text-anchor="middle" font-weight="700" fill="#2e8b57">নিজে চেনা নম্বরে যাচাই করো</text>
+<text x="297" y="163" text-anchor="middle" font-weight="700" fill="#2e8b57">Stop here: hang up, then</text>
+<text x="297" y="183" text-anchor="middle" font-weight="700" fill="#2e8b57">check through a number you know</text>
 <line x1="372" y1="112" x2="372" y2="137" stroke="#2e8b57" stroke-width="1.6"/>
 </svg>
-<figcaption>সোশ্যাল ইঞ্জিনিয়ারিংয়ের সাধারণ নকশা। তৃতীয় ধাপে, যখন তোমাকে দিয়ে কিছু করানোর চাপ আসে, সেখানেই থামার সবচেয়ে ভালো সুযোগ।</figcaption>
+<figcaption>The usual pattern of a social engineering attack. Step 3, when someone pushes you to act, is your best chance to stop it.</figcaption>
 </figure>
 
-<h2 id="_4">ফাঁদের রকমফের</h2>
-<p>"ফিশিং শুধু ইমেইলে হয় না," মিতু বলল। "মাধ্যম আর কৌশল অনুযায়ী আলাদা আলাদা নাম আছে।"</p>
+<p>"How did he know my name and bank?" Mom asked.</p>
+<p>"Probably a data breach. Leaked customer lists get sold. Knowing your name proves nothing. It's just step one."</p>
+<h2 id="the-many-faces-of-phishing">The many faces of phishing</h2>
+<p>"Phishing isn't only email," Sami said. "It has a name for every channel and trick."</p>
 <table>
 <thead>
 <tr>
-<th>নাম</th>
-<th>কী</th>
-<th>আমাদের দেশে চেনা উদাহরণ</th>
+<th>Name</th>
+<th>What it is</th>
+<th>Example from this week</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>ফিশিং</strong> <em>(Phishing)</em></td>
-<td>ইমেইল বা মেসেজে নকল লিংক, নকল লগইন পাতা</td>
-<td>"আপনার পেজ কপিরাইট লঙ্ঘনের জন্য মুছে ফেলা হবে"</td>
+<td><strong>Phishing</strong></td>
+<td>Fake links and login pages by email or message</td>
+<td>"Your account will be removed"</td>
 </tr>
 <tr>
-<td><strong>স্পিয়ার ফিশিং</strong> <em>(Spear Phishing)</em></td>
-<td>একজন নির্দিষ্ট মানুষ বা প্রতিষ্ঠানকে লক্ষ্য করে, তার তথ্য জেনে বানানো ফাঁদ</td>
-<td>"নাজমা আপা, আপনার ঈদ কালেকশনের ১২টা শাড়ির অর্ডার দিতে চাই, ক্যাটালগ এই লিংকে দেখে দাম বলুন"</td>
+<td><strong>Spear phishing</strong></td>
+<td>A trap built for one person or business, using details about them</td>
+<td>An email that knows Mom's client and his supplier</td>
 </tr>
 <tr>
-<td><strong>স্মিশিং</strong> <em>(Smishing)</em></td>
-<td>এসএমএস দিয়ে ফিশিং</td>
-<td>"আপনার পার্সেল আটকে আছে, ২০ টাকা ফি দিয়ে এই লিংকে ঠিকানা নিশ্চিত করুন"</td>
+<td><strong>Smishing</strong></td>
+<td>Phishing by text message</td>
+<td>"Unpaid toll balance, pay today"</td>
 </tr>
 <tr>
-<td><strong>ভিশিং</strong> <em>(Vishing)</em></td>
-<td>ফোনকলে প্রতারণা (voice phishing)</td>
-<td>"বিকাশ অফিস থেকে বলছি, কোডটা বলুন"</td>
+<td><strong>Vishing</strong></td>
+<td>Phishing by phone call</td>
+<td>"Daniel" from the fake fraud department</td>
 </tr>
 <tr>
-<td><strong>প্রিটেক্সটিং</strong> <em>(Pretexting)</em></td>
-<td>একটা বিশ্বাসযোগ্য গল্প বা পরিচয় সাজিয়ে তথ্য বা টাকা আদায়</td>
-<td>"আমি আপনার কুরিয়ার কোম্পানির নতুন ম্যানেজার, সিস্টেম আপডেট হচ্ছে, আপনার পোর্টালের পাসওয়ার্ডটা লাগবে"</td>
+<td><strong>Business email compromise (BEC)</strong></td>
+<td>Posing as a boss, client or supplier to redirect a payment</td>
+<td>"We changed banks, pay this new account"</td>
 </tr>
 <tr>
-<td><strong>বেইটিং</strong> <em>(Baiting)</em></td>
-<td>লোভনীয় টোপ ফেলা: ফ্রি জিনিস, রাস্তায় পড়ে থাকা পেন ড্রাইভ</td>
-<td>"ফ্রি গেম ডায়মন্ড, শুধু গেমের অ্যাকাউন্ট দিয়ে লগইন করুন"</td>
+<td><strong>Pretexting</strong></td>
+<td>A made-up story or role to get information or access</td>
+<td>A "locked-out employee" calling the IT help desk</td>
 </tr>
 <tr>
-<td><strong>কুইড প্রো কো</strong> <em>(Quid Pro Quo)</em></td>
-<td>"কিছু দেবো, বদলে কিছু চাই" ধরনের ফাঁদ</td>
-<td>"আমি ফ্রিতে আপনার পেজের ফলোয়ার বাড়িয়ে দিচ্ছি, শুধু পেজে আমাকে অ্যাডমিন বানান"</td>
+<td><strong>Quishing</strong></td>
+<td>Phishing through a QR code</td>
+<td>A fake sticker on a parking pay station</td>
 </tr>
 <tr>
-<td><strong>টেইলগেটিং</strong> <em>(Tailgating)</em></td>
-<td>অনুমতি ছাড়া কারও পেছন পেছন সুরক্ষিত জায়গায় ঢুকে পড়া</td>
-<td>হাতে ভারী বাক্স নিয়ে অফিসের দরজায় দাঁড়ানো লোক, কেউ ভদ্রতা করে দরজা খুলে দিল</td>
+<td><strong>MFA fatigue (push bombing)</strong></td>
+<td>Flooding someone with sign-in prompts until they tap Approve</td>
+<td>Fifteen "Is this you?" prompts at midnight</td>
+</tr>
+<tr>
+<td><strong>Baiting</strong></td>
+<td>A tempting lure: free stuff, a found USB stick</td>
+<td>"Free game skins, just log in"</td>
+</tr>
+<tr>
+<td><strong>Tailgating</strong></td>
+<td>Following someone through a secure door</td>
+<td>A stranger with a big box at the school's side door</td>
 </tr>
 </tbody>
 </table>
-<p>শিউলি জিজ্ঞেস করল, "স্পিয়ার ফিশিং কেন বেশি ভয়ের?"</p>
-<p>"কারণ সেটা তোমার জন্য মাপমতো বানানো। সাধারণ ফিশিং অনেক সময় বানান ভুল, অচেনা গল্পে ভরা। কিন্তু কেউ যদি তোমার পেজ ঘেঁটে জানে তুমি কী বিক্রি করো, কে তোমার সাপ্লায়ার, কোন কুরিয়ার ব্যবহার করো, তাহলে তার মেসেজ একদম আসল মনে হবে। আর এখন AI দিয়ে নিখুঁত ভাষায় এমন মেসেজ লেখা আরও সহজ হয়েছে।" (AI আর প্রতারণা নিয়ে আলাদা একটা শাখা আছে।)</p>
-<h2 id="_5">বার্তা আর লিংক পড়তে শেখা</h2>
-<p>"আমি তো মেসেজ দেখে বুঝব না কোনটা আসল," খালা বললেন।</p>
-<p>"পুরোপুরি বোঝা সব সময় সম্ভব না। কিন্তু কয়েকটা জিনিস দেখার অভ্যাস করলে বেশির ভাগ ফাঁদ ধরা পড়ে।"</p>
-<h3 id="_6">পাঁচটা প্রশ্ন, যে কোনো মেসেজে</h3>
+<p>"The help desk one really happened," Sami added. "In 2023, attackers got into MGM Resorts' systems after phoning its IT help desk and talking their way into account access. No fancy exploit. A phone call."</p>
+<p>Jess, on a video call, asked, "Why is spear phishing scarier?"</p>
+<p>"It's made to measure. Ordinary phishing is often clumsy. But someone who studies your posts, your team and your mom's business can write a message that feels real, and AI now writes it in perfect English in seconds." (More in <a href="t-13-ai-security.html">Deep dive: AI and security</a>.)</p>
+<h2 id="four-traps-in-one-week">Four traps in one week</h2>
+<p>The rest of the week became a phishing exhibition.</p>
+<h3 id="the-toll-text">The toll text</h3>
+<p>On Tuesday, Maya got a text:</p>
+<pre><code class="language-text">Ohio Toll Services: Your vehicle has an unpaid toll balance of $4.15.
+Pay by today to avoid a $50 late fee: https://ohio-tolls-pay.example/m
+</code></pre>
+<p>"I barely drive," Maya laughed.</p>
+<p>"Toll texts are one of the most common text scams right now," Sami said. "The amount is tiny so you won't think twice. The goal is your card number on that fake page." The FTC's advice: don't click and don't reply. If you're worried, contact your state's tolling agency through a number or website you already know, then report the text and delete it.</p>
+<h3 id="the-new-bank-details-email">The "new bank details" email</h3>
+<p>On Wednesday, Mom got an email that looked like it came from Dan Rivera, who owns Rivera Lawn Care, one of her bookkeeping clients. Mom pays his supplier bills for him.</p>
+<pre><code class="language-text">From: Dan Rivera &lt;dan@riveralawn-care.example&gt;
+Subject: Greenleaf invoice, URGENT
+
+Hi Nasreen, Greenleaf Supply switched banks. Please pay their
+invoice ($8,350) to the new account in the attached PDF today.
+They're threatening to hold our spring order. I'm on job sites
+all day so email only please. Thanks, Dan
+</code></pre>
+<p>Everything looked right: Dan's name, his supplier, his usual sign-off. But Dan's real address is <code>dan@riveralawncare.example</code>. This one had a hyphen: <code>riveralawn-care.example</code>, a different domain anyone can buy for a few dollars.</p>
+<p>"<strong>Business email compromise</strong>," Sami said. "The FBI calls it one of the most financially damaging online crimes. The recipe: a change in where the money goes, plus urgency, plus a reason you can't just call."</p>
+<p>Mom called Dan on the number saved in her phone. He had sent nothing.</p>
+<p>"Sometimes the email comes from the real address," Sami warned, "because the criminal broke into the real mailbox. So the rule isn't just 'check the address.' It's this: <strong>any change in payment details is confirmed through a channel you already trust</strong>, like a number you saved months ago. Never the number in the email."</p>
+<div class="box math">
+<p><span class="t">Key idea: SPF, DKIM and DMARC</span></p>
+<p>Email was invented with no proof of who sent it. Three add-ons help a domain prove itself:</p>
+<ul>
+<li><strong>SPF</strong> is a public guest list: "these mail servers may send email for <code>riveralawncare.example</code>."</li>
+<li><strong>DKIM</strong> is a digital wax seal: the sending domain signs each message, so receivers can tell it wasn't forged or changed.</li>
+<li><strong>DMARC</strong> is the domain's instruction: "if a message claims to be from us but fails the checks, send it to spam or reject it."</li>
+</ul>
+<p>Together they make faking an <strong>exact</strong> address much harder. They do <strong>not</strong> stop a look-alike domain (which passes its own checks) or a hacked real mailbox. So they can't replace calling to check.</p>
+</div>
+<figure>
+<svg viewBox="0 0 600 230" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, system-ui, sans-serif" font-size="13">
+<rect x="10" y="20" width="180" height="70" rx="10" fill="#e8eef7" stroke="#1d4e89" stroke-width="2"/>
+<text x="100" y="47" text-anchor="middle" font-weight="700" fill="#1d4e89">SPF: guest list</text>
+<text x="100" y="69" text-anchor="middle" font-size="12" fill="#5b6b67">Is this server allowed?</text>
+<rect x="210" y="20" width="180" height="70" rx="10" fill="#f3effa" stroke="#7b5cc4" stroke-width="2"/>
+<text x="300" y="47" text-anchor="middle" font-weight="700" fill="#7b5cc4">DKIM: wax seal</text>
+<text x="300" y="69" text-anchor="middle" font-size="12" fill="#5b6b67">Signed and unchanged?</text>
+<rect x="410" y="20" width="180" height="70" rx="10" fill="#fff6e8" stroke="#c0561f" stroke-width="2"/>
+<text x="500" y="47" text-anchor="middle" font-weight="700" fill="#c0561f">DMARC: the rule</text>
+<text x="500" y="69" text-anchor="middle" font-size="12" fill="#5b6b67">If checks fail: spam it</text>
+<rect x="10" y="120" width="285" height="90" rx="10" fill="#ffffff" stroke="#2e8b57" stroke-width="2"/>
+<text x="152" y="145" text-anchor="middle" font-weight="700" fill="#2e8b57">Helps against</text>
+<text x="152" y="168" text-anchor="middle" font-size="12" fill="#1f2d2b">a fake email using the exact</text>
+<text x="152" y="186" text-anchor="middle" font-size="12" fill="#1f2d2b">address dan@riveralawncare.example</text>
+<rect x="305" y="120" width="285" height="90" rx="10" fill="#ffffff" stroke="#c0561f" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="447" y="145" text-anchor="middle" font-weight="700" fill="#c0561f">Does not stop</text>
+<text x="447" y="168" text-anchor="middle" font-size="12" fill="#1f2d2b">look-alike domains or a real</text>
+<text x="447" y="186" text-anchor="middle" font-size="12" fill="#1f2d2b">mailbox that was broken into</text>
+</svg>
+<figcaption>Email authentication checks whether a message really came from the domain it names. A look-alike domain is a different domain, so it can pass its own checks.</figcaption>
+</figure>
+
+<h3 id="midnight-prompts">Midnight prompts</h3>
+<p>At 12:14 a.m. on Thursday, Jess messaged the group chat: "My phone keeps buzzing. 'Are you trying to sign in?' I've pressed Deny like fifteen times."</p>
+<p>Sami answered in the morning. "That's <strong>MFA fatigue</strong>, or push bombing. Someone has your password and hopes you'll tap Approve just to make it stop. You did right. Now change that password, and never approve a prompt you didn't start." Services fight this with <strong>number matching</strong> (you type a number shown on the sign-in screen) and, better still, the passkeys from <a href="02-password.html">Chapter 2</a>, which a phishing site can't trick.</p>
+<h3 id="gift-cards-and-a-parking-sticker">Gift cards and a parking sticker</h3>
+<p>On Friday, two more. A text reached Mom from an unknown number:</p>
+<pre><code class="language-text">Hi, it's Ms. Carter. Are you free? I need a quick favor for the
+team. I'm stuck in a meeting. Can you grab four $100 gift cards
+and text me the codes? I'll pay you back tonight.
+</code></pre>
+<p>Mom laughed. "Ms. Carter calls me Mrs. Rahman, and she uses the team app." The FTC is blunt: no real business or government agency will ever tell you to pay with gift cards. Anyone asking for gift card codes is a scammer.</p>
+<p>That evening, at the scrimmage downtown, Dad went to scan a QR code on the parking pay station. Maya noticed the sticker was crooked and covered part of the original instructions. They paid with the city's official parking app instead. A QR code is a link you can't read with your eyes, so a sticker is all a scammer needs. Read the address your camera shows before opening it, and pay through an app or site you already know.</p>
+<h2 id="learning-to-read-messages-and-links">Learning to read messages and links</h2>
+<p>"I can't always tell what's real," Mom admitted.</p>
+<p>"Nobody can," Sami said. "But a few habits catch most traps."</p>
+<h3 id="five-questions-for-any-message">Five questions for any message</h3>
 <ol>
 <li>
-<p><strong>কে পাঠিয়েছে, আসলে?</strong> ফেসবুকে "Meta Support" নামের যে কেউ একটা পেজ খুলতে পারে। ইমেইলে দেখানো নামটা যা খুশি লেখা যায়, আসল ঠিকানাটা দেখো। ফোনে "বিকাশ অফিস" বলা খুব সহজ, কলার আইডির নামও নকল করা যায়।</p>
+<p><strong>Who really sent it?</strong> Anyone can name an account "Meta Support." An email's display name can be anything, so look at the actual address. Caller ID can be spoofed.</p>
 </li>
 <li>
-<p><strong>কী করতে বলছে?</strong> লিংকে চাপ, কোড বলা, পাসওয়ার্ড দেওয়া, টাকা পাঠানো, অ্যাপ ইনস্টল। এই পাঁচটার যে কোনোটা চাইলেই থামো।</p>
+<p><strong>What does it want?</strong> A click, a code, a password, money, an app install. Any of these means stop.</p>
 </li>
 <li>
-<p><strong>তাড়া আর ভয় আছে?</strong> "২৪ ঘণ্টা", "বন্ধ হবে", "শেষ সুযোগ"। আসল প্রতিষ্ঠান সাধারণত তোমাকে ভেবে দেখার সময় দেয়।</p>
+<p><strong>Urgency and fear?</strong> "24 hours", "suspended", "last chance". Real organizations give you time to check.</p>
 </li>
 <li>
-<p><strong>এই পথে কি এই প্রতিষ্ঠান আসলে যোগাযোগ করে?</strong> ফেসবুক তোমার অ্যাকাউন্ট বা পেজের সমস্যা জানায় অ্যাকাউন্টের ভেতরের নিজস্ব জায়গায় (যেমন সাপোর্ট ইনবক্স বা অ্যাকাউন্ট স্ট্যাটাস), কোনো সাধারণ পেজের মেসেজে না। বিকাশ জানিয়ে রেখেছে, তারা কখনো তোমার পিন চাইবে না।</p>
+<p><strong>Is this how they really contact people?</strong> Instagram shows real account problems inside the app's own account status screens, not in a DM. Banks won't call to ask for a code or tell you to move money to "protect" it.</p>
 </li>
 <li>
-<p><strong>লিংকটা আসলে কোথায় যাচ্ছে?</strong> এটা শিখতে একটু অনুশীলন লাগে, চলো দেখি।</p>
+<p><strong>Where does the link really go?</strong> Let's practice.</p>
 </li>
 </ol>
-<h3 id="_7">ঠিকানা পড়ার নিয়ম</h3>
-<p>মিতু খাতায় একটা লম্বা ঠিকানা লিখল, প্রথম অধ্যায়ের নকল পেজের ধরনে। (বইয়ের নকল উদাহরণে আমরা আসল কারও ঠিকানা ব্যবহার করছি না, তাই শেষে <code>.example</code> রেখেছি। বাস্তবে সেখানে থাকবে যে কোনো সাধারণ ডোমেইন।)</p>
+<h3 id="how-to-read-a-web-address">How to read a web address</h3>
+<p>Sami wrote an address like the fake page from Chapter 1. (Fake addresses in this book end in <code>.example</code>, a name reserved for examples. In real life it would be any ordinary domain.)</p>
 <figure>
-<svg viewBox="0 0 600 230" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
+<svg viewBox="0 0 600 230" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, system-ui, sans-serif" font-size="13">
 <rect x="10" y="30" width="580" height="46" rx="8" fill="#f4f6f9" stroke="#5b6b67"/>
 <text x="22" y="59" font-family="monospace" font-size="14" fill="#5b6b67">https://</text>
-<text x="88" y="59" font-family="monospace" font-size="14" fill="#1d4e89">facebook.com.</text>
-<text x="197" y="59" font-family="monospace" font-size="14" fill="#c0561f" font-weight="700">page-appeal.example</text>
-<text x="359" y="59" font-family="monospace" font-size="14" fill="#5b6b67">/login?id=8812</text>
-<line x1="88" y1="86" x2="355" y2="86" stroke="#1f2d2b"/>
-<text x="221" y="104" text-anchor="middle" font-size="12">হোস্ট: :// আর পরের প্রথম / এর মাঝখানের অংশ</text>
-<line x1="197" y1="20" x2="355" y2="20" stroke="#c0561f" stroke-width="2"/>
-<text x="276" y="14" text-anchor="middle" font-size="12" fill="#c0561f" font-weight="700">আসল মালিক: ডান দিকের শেষ অংশ</text>
+<text x="90" y="59" font-family="monospace" font-size="14" fill="#1d4e89">instagram.com.</text>
+<text x="208" y="59" font-family="monospace" font-size="14" fill="#c0561f" font-weight="700">account-appeal.example</text>
+<text x="394" y="59" font-family="monospace" font-size="14" fill="#5b6b67">/login?id=8812</text>
+<line x1="90" y1="86" x2="392" y2="86" stroke="#1f2d2b"/>
+<text x="241" y="104" text-anchor="middle" font-size="12">Host: everything between :// and the first /</text>
+<line x1="208" y1="20" x2="392" y2="20" stroke="#c0561f" stroke-width="2"/>
+<text x="300" y="14" text-anchor="middle" font-size="12" fill="#c0561f" font-weight="700">Real owner: the rightmost part</text>
 <rect x="10" y="125" width="285" height="90" rx="8" fill="#e8eef7"/>
-<text x="22" y="148" font-weight="700" fill="#1d4e89">বাঁ দিকের অংশ ধোঁকা</text>
-<text x="22" y="170" font-size="12">"facebook.com." এখানে শুধু একটা</text>
-<text x="22" y="188" font-size="12">সাবডোমেইন, যে কেউ বসাতে পারে</text>
-<text x="22" y="206" font-size="12">নিজের ডোমেইনের সামনে</text>
+<text x="22" y="148" font-weight="700" fill="#1d4e89">The left side is the disguise</text>
+<text x="22" y="170" font-size="12">"instagram.com." here is just a</text>
+<text x="22" y="188" font-size="12">subdomain that anyone can put in</text>
+<text x="22" y="206" font-size="12">front of their own domain</text>
 <rect x="305" y="125" width="285" height="90" rx="8" fill="#fff6e8"/>
-<text x="317" y="148" font-weight="700" fill="#c0561f">ডান দিক থেকে পড়ো</text>
-<text x="317" y="170" font-size="12">হোস্টের শেষ দুই অংশ (এখানে</text>
-<text x="317" y="188" font-size="12">page-appeal.example) যার, পাতাটা</text>
-<text x="317" y="206" font-size="12">তার। ফেসবুকের এখানে কিছু নেই।</text>
+<text x="317" y="148" font-weight="700" fill="#c0561f">Read from the right</text>
+<text x="317" y="170" font-size="12">Whoever owns the last two parts</text>
+<text x="317" y="188" font-size="12">(account-appeal.example) owns</text>
+<text x="317" y="206" font-size="12">the page. Instagram does not.</text>
 </svg>
-<figcaption>একটা নকল ঠিকানার শরীর। শুরুতে "facebook.com" দেখে ভুলো না। হোস্টের ডান দিকের শেষ অংশই বলে দেয় পাতাটা আসলে কার।</figcaption>
+<figcaption>The anatomy of a fake address. Don't be fooled by "instagram.com" at the start. The rightmost part of the host tells you who really owns the page.</figcaption>
 </figure>
 
 <div class="box math">
-<p><span class="t">মূল ধারণা: ঠিকানা পড়ার তিন ধাপ</span></p>
+<p><span class="t">Key idea: reading an address in three steps</span></p>
 <ol>
 <li>
-<p><code>://</code> এর পর থেকে <strong>প্রথম</strong> <code>/</code> পর্যন্ত অংশটা আলাদা করো। এটা <strong>হোস্ট</strong> <em>(Host)</em>। এর পরের সব কিছু (পথ, <code>?</code> এর পরের অংশ) মালিক নির্ধারণ করে না।</p>
+<p>Find the part between <code>://</code> and the <strong>first</strong> <code>/</code>. That's the <strong>host</strong>. What comes after it doesn't decide who owns the page.</p>
 </li>
 <li>
-<p>হোস্টটা <strong>ডান দিক থেকে</strong> পড়ো। শেষ দুই অংশ, যেমন <code>facebook.com</code> বা <code>bkash.com</code>, হলো আসল <strong>ডোমেইন</strong>। এটা যার নামে নিবন্ধিত, পাতাটা তার নিয়ন্ত্রণে। কিছু দেশের ঠিকানায় শেষে তিন অংশ লাগে, যেমন <code>.com.bd</code> বা <code>.gov.bd</code> এর আগে প্রতিষ্ঠানের নাম।</p>
+<p>Read the host <strong>from the right</strong>. The last two parts, like <code>instagram.com</code>, are the real <strong>domain</strong>, and whoever registered it controls the page. (Some countries use three parts, like <code>.co.uk</code>.)</p>
 </li>
 <li>
-<p>ডোমেইনের বাঁ দিকে যা থাকে (যেমন <code>m.facebook.com</code>-এর <code>m</code>, বা <code>business.facebook.com</code>-এর <code>business</code>), সেগুলো <strong>সাবডোমেইন</strong>। আসল ডোমেইন ঠিক থাকলে সাবডোমেইন সমস্যা না।</p>
+<p>Anything left of the domain (<code>www</code>, <code>help</code>) is a <strong>subdomain</strong>. If the domain is right, the subdomain is fine.</p>
 </li>
 </ol>
 </div>
-<p>নকল ঠিকানার আরও কিছু চেনা কৌশল:</p>
+<p>More tricks:</p>
 <ul>
-<li><strong>কাছাকাছি বানান:</strong> <code>faceb00k</code> (o-এর জায়গায় শূন্য), <code>bkassh</code>, <code>rn</code> দেখতে <code>m</code>-এর মতো।</li>
-<li><strong>বাড়তি শব্দ:</strong> <code>bkash-support</code>, <code>meta-help-center</code>, <code>facebook-security-check</code>। আসল প্রতিষ্ঠানের নামের সঙ্গে হাইফেন দিয়ে শব্দ জুড়ে নতুন ডোমেইন কিনে নেওয়া খুব সহজ।</li>
-<li><strong>অন্য দেশের বা অন্য ধরনের শেষাংশ:</strong> আসল <code>.com</code>, নকল হয়তো অন্য কোনো শেষাংশ।</li>
-<li><strong>অন্য লিপির একই রকম দেখতে অক্ষর:</strong> কিছু ভাষার অক্ষর দেখতে হুবহু ইংরেজি a বা o-এর মতো। ব্রাউজার অনেক সময় এমন ঠিকানাকে <code>xn--</code> দিয়ে শুরু হওয়া অদ্ভুত রূপে দেখায়। এমন দেখলে সাবধান।</li>
-<li><strong>লেখা আর লিংক আলাদা:</strong> মেসেজে লেখা থাকতে পারে <code>www.bkash.com</code>, কিন্তু তার নিচের আসল লিংক অন্য কোথাও। কম্পিউটারে লিংকের ওপর মাউস রাখলে (না চেপে) নিচে আসল ঠিকানা দেখায়। ফোনে লিংকের ওপর আঙুল চেপে ধরে রাখলে আসল ঠিকানা দেখায়।</li>
-<li><strong>ছোট করা লিংক:</strong> লিংক ছোট করার সেবা আসল ঠিকানা লুকিয়ে ফেলে। অচেনা কারও পাঠানো ছোট লিংকে বাড়তি সন্দেহ।</li>
+<li><strong>Near-miss spelling:</strong> <code>instagrarn</code> ("rn" looks like "m"), <code>mapleridgebot.example</code> (one letter missing).</li>
+<li><strong>Extra words:</strong> <code>instagram-support</code>, <code>mapleridgebots-shop.example</code>. A brand plus a hyphenated word is a brand-new domain anyone can buy.</li>
+<li><strong>Look-alike letters:</strong> some letters in other alphabets look exactly like English "a" or "o". Browsers may show such addresses starting with <code>xn--</code>. Be careful.</li>
+<li><strong>Text and link don't match:</strong> a message can show <code>www.instagram.com</code> while the link goes elsewhere. Hover over it on a computer, or press and hold on a phone, to see the real address.</li>
+<li><strong>Shortened links</strong> hide the real address. Be extra suspicious when they come from strangers.</li>
 </ul>
-<p>আর মনে রাখো: <strong>ঠিকানার পাশে তালার চিহ্ন থাকলেই পাতা আসল না।</strong> তালা শুধু বলে তোমার আর ওই পাতার মাঝখানের যোগাযোগ এনক্রিপ্টেড। পাতাটা চোরের হলেও তালা থাকতে পারে। এ নিয়ে <a href="07-https.html">অধ্যায় ৭</a>-এ বিস্তারিত।</p>
+<p>And remember: <strong>a padlock does not mean the site is real.</strong> It only means the connection is encrypted. A thief's site can have one too. More in <a href="07-https.html">Chapter 7</a>.</p>
 <div class="box think">
-<p><span class="t">নিজে ভাবো</span></p>
-<p>নিচের প্রতিটা ঠিকানার আসল ডোমেইন কী? কোনগুলো আসলেই ফেসবুক বা বিকাশের? (নকলগুলো বইয়ের বানানো উদাহরণ।)</p>
+<p><span class="t">Think it through</span></p>
+<p>What is the real domain of each address below? Which ones really belong to Instagram or to the team? (The fakes are made-up examples.)</p>
 <ol>
-<li><code>https://m.facebook.com/settings</code></li>
-<li><code>https://facebook.com-login.example/page</code></li>
-<li><code>https://www.bkash.com/en/help</code></li>
-<li><code>https://bkash.com.verify-account.example/</code></li>
-<li><code>https://secure-facebook.example/facebook.com/login</code></li>
+<li><code>https://help.instagram.com/settings</code></li>
+<li><code>https://instagram.com-login.example/page</code></li>
+<li><code>https://mapleridgebots.example/shop/tshirt</code></li>
+<li><code>https://mapleridgebots.example.order-status.example/track</code></li>
+<li><code>https://secure-login.example/instagram.com/verify</code></li>
 </ol>
 <details>
-<summary>উত্তর দেখো</summary>
+<summary>Show answer</summary>
 <ol>
 <li>
-<p>হোস্ট <code>m.facebook.com</code>, ডোমেইন <strong><code>facebook.com</code></strong>। আসল। <code>m</code> শুধু সাবডোমেইন।</p>
+<p>Domain <strong><code>instagram.com</code></strong>. Real; <code>help</code> is a subdomain.</p>
 </li>
 <li>
-<p>হোস্ট <code>facebook.com-login.example</code>। ডান দিক থেকে শেষ দুই অংশ <strong><code>com-login.example</code></strong>। নকল। "facebook" আর "com" দুটোই আছে, কিন্তু হাইফেন দিয়ে জোড়া নতুন একটা ডোমেইনের অংশ মাত্র।</p>
+<p>Domain <strong><code>com-login.example</code></strong>. Fake: "instagram" and "com" are only pieces of a new hyphenated domain.</p>
 </li>
 <li>
-<p>হোস্ট <code>www.bkash.com</code>, ডোমেইন <strong><code>bkash.com</code></strong>। আসল।</p>
+<p>Domain <strong><code>mapleridgebots.example</code></strong>. Real, the team's site.</p>
 </li>
 <li>
-<p>হোস্ট <code>bkash.com.verify-account.example</code>, ডোমেইন <strong><code>verify-account.example</code></strong>। নকল। "bkash.com" এখানে সাবডোমেইন হিসেবে সামনে বসানো।</p>
+<p>Domain <strong><code>order-status.example</code></strong>. Fake: the team's name is a subdomain in front.</p>
 </li>
 <li>
-<p>হোস্ট <code>secure-facebook.example</code>, ডোমেইন <strong><code>secure-facebook.example</code></strong>। নকল। প্রথম <code>/</code> এর পরের <code>facebook.com/login</code> শুধু পথ, মালিকানার সঙ্গে সম্পর্ক নেই।</p>
+<p>Domain <strong><code>secure-login.example</code></strong>. Fake: <code>instagram.com/verify</code> after the first <code>/</code> is only the path.</p>
 </li>
 </ol>
-<p>সবচেয়ে নিরাপদ অভ্যাস: গুরুত্বপূর্ণ সাইটে মেসেজের লিংক দিয়ে না ঢুকে নিজে অ্যাপ খোলো বা ঠিকানা নিজে টাইপ করো।</p>
+<p>Safest habit: for important accounts, skip the link. Open the app or type the address yourself.</p>
 </details>
 </div>
-<h2 id="_8">বাংলাদেশে চেনা কয়েকটা ফাঁদ</h2>
-<p>পরের দুদিনে খালার দোকানেই যেন ফিশিংয়ের প্রদর্শনী বসল।</p>
-<p><strong>ভুল করে টাকা পাঠানো।</strong> কামালের ফোনে এসএমএস এলো, দেখতে বিকাশের লেনদেনের মতো: "Cash In Tk 5,000.00 ... Balance ..."। তার একটু পরে ফোন: "ভাই, ভুল করে আপনার নম্বরে পাঁচ হাজার টাকা চলে গেছে, মেয়ের হাসপাতালের টাকা, দয়া করে ফেরত দিন।" কামাল প্রায় পাঠিয়েই দিচ্ছিল। শিউলি বলল, "আগে অ্যাপ খুলে ব্যালান্স দেখো।" ব্যালান্সে কোনো নতুন টাকা নেই। এসএমএসটা এসেছিল একটা সাধারণ মোবাইল নম্বর থেকে। শিউলি মনে করিয়ে দিল, এসএমএসের প্রেরকের নামও নকল করা যায়, তাই সব সময় অ্যাপে বা অফিসিয়াল উপায়ে ব্যালান্স দেখাই আসল পরীক্ষা। আর সত্যিই কেউ ভুল করে টাকা পাঠালে তার উচিত নিজের মোবাইল ব্যাংকিং সেবার হেল্পলাইনে জানানো। তোমার নিজে থেকে কাউকে টাকা পাঠানোর দরকার নেই।</p>
-<p><strong>লটারি আর পুরস্কার।</strong> "অভিনন্দন! আপনি আমাদের ঈদ লটারিতে ৫০,০০০ টাকা জিতেছেন। পুরস্কার পেতে প্রসেসিং ফি ৫০০ টাকা পাঠান।" যে লটারিতে তুমি অংশই নাওনি, তাতে জেতা যায় না। আর পুরস্কার দিতে কেউ আগে টাকা চায় না।</p>
-<p><strong>ঘরে বসে আয়, "টাস্ক" কাজ।</strong> কামাল টেলিগ্রামে একটা গ্রুপে যোগ দিয়েছিল: "ভিডিওতে লাইক দিন, প্রতিটায় ৫০ টাকা।" প্রথম দিন সত্যিই দুশো টাকা পেল। তারপর বলা হলো, "বড় টাস্কের জন্য আগে দুই হাজার টাকা জমা দিন, ফেরত পাবেন তিন হাজার।" এই ফাঁদে প্রথমে ছোট টাকা দিয়ে বিশ্বাস কেনা হয়, তারপর বড় টাকা নিয়ে উধাও।</p>
-<p><strong>"আপনার অ্যাকাউন্ট বন্ধ হবে।"</strong> শিউলির ইমেইলে এলো: "আপনার পেজ আমাদের নীতিমালা ভঙ্গ করেছে, এখানে আপিল করুন।" ঠিক প্রথম অধ্যায়ের মতো। এবার শিউলি লিংকে না চেপে নিজে ফেসবুক অ্যাপ খুলে পেজের নোটিফিকেশন দেখল। কোনো সতর্কবার্তা নেই।</p>
-<p><strong>পার্সেল আটকে আছে।</strong> "আপনার পার্সেলের ঠিকানা অসম্পূর্ণ, ২৪ ঘণ্টার মধ্যে লিংকে ক্লিক করে ফি দিন।" যারা অনলাইনে কেনাকাটা করে, তারা প্রায় সবসময় কোনো না কোনো পার্সেলের অপেক্ষায় থাকে। এজন্যই ফাঁদটা কাজ করে। অর্ডারের খবর নাও যে দোকান বা কুরিয়ার থেকে কিনেছ, তাদের অ্যাপ বা চেনা নম্বর থেকে।</p>
-<p><strong>ফ্রি গেম ডায়মন্ড।</strong> রাফি একটা ইউটিউব ভিডিওর নিচে লিংক পেয়েছিল: "ফ্রিতে গেমের ডায়মন্ড, শুধু গেমের অ্যাকাউন্ট দিয়ে লগইন করুন।" লগইন পাতাটা দেখতে আসল গেমের মতো। এটা বেইটিং আর ফিশিং একসঙ্গে। রাফি পাসওয়ার্ড দিলে অ্যাকাউন্টটাই যেত।</p>
-<p><strong>সাপ্লায়ারের নতুন নম্বর।</strong> খালার পুরোনো শাড়ির সাপ্লায়ার, নারায়ণগঞ্জের হাবিব সাহেবের নাম দিয়ে একটা অচেনা হোয়াটসঅ্যাপ নম্বর থেকে মেসেজ: "আপা, আমার আগের বিকাশ নম্বরটা বন্ধ, এবারের টাকা এই নতুন নম্বরে পাঠাবেন।" খালা হাবিব সাহেবের <strong>পুরোনো, চেনা</strong> নম্বরে ফোন দিলেন। হাবিব সাহেব অবাক: "আমি তো কোনো নম্বর বদলাইনি!" বড় কোম্পানিতে এই ফাঁদ ইমেইলে হয়, অনেক বড় অঙ্কের টাকায়। নিয়ম একই: টাকা পাঠানোর ঠিকানা বদলের খবর <strong>সবসময়</strong> আগের চেনা পথে যাচাই করো।</p>
-<h2 id="_9">সোনালি নিয়ম</h2>
-<p>মিতু দেয়ালের কাগজে বড় বড় করে লিখল:</p>
+<h2 id="samis-three-rules">Sami's three rules</h2>
+<p>Sami taped three rules to the fridge, next to the family calendar.</p>
 <blockquote>
-<p><strong>নিয়ম ৬। পিন, পাসওয়ার্ড, ওটিপি বা ভেরিফিকেশন কোড কাউকে বলা যাবে না। কাউকে না।</strong></p>
-<p>বিকাশ, ব্যাংক, ফেসবুক, পুলিশ, মিতু, শিউলি, কেউ না। আসল প্রতিষ্ঠান কখনো ফোন করে কোড চায় না। কোড চাওয়া মানেই প্রতারণা। ফোনে কথা বলতে বলতে কোড টাইপও করবে না।</p>
-<p><strong>নিয়ম ৭। নিজে যোগাযোগ করে যাচাই করো।</strong></p>
-<p>কেউ নিজেকে বিকাশ, ব্যাংক, কুরিয়ার বা সাপ্লায়ার বললে ফোন রেখে দাও। তারপর <strong>তোমার নিজের জানা</strong> নম্বরে ফোন করো: কার্ডের পেছনের নম্বর, অফিসিয়াল ওয়েবসাইট বা অ্যাপে দেওয়া নম্বর, আগে থেকে ফোনে সেভ করা নম্বর। যে ফোন করেছে, তার দেওয়া নম্বরে না।</p>
-<p><strong>নিয়ম ৮। তাড়া দেখলে ধীর হও।</strong></p>
-<p>"এখনই" শুনলে পাঁচ মিনিট অপেক্ষা করো, কাউকে জিজ্ঞেস করো। আসল সমস্যা পাঁচ মিনিটে পালিয়ে যায় না, প্রতারক যায়।</p>
+<p><strong>Rule 1. Never share a PIN, password or verification code. With anyone.</strong></p>
+<p>Not the bank, not Instagram, not the police, not Sami, not Maya. A real company never calls to ask for a code. Asking for the code is the scam.</p>
+<p><strong>Rule 2. Verify through a channel you already know.</strong></p>
+<p>If someone says they're your bank, a client, the school or a coach, hang up or stop replying. Then contact them <strong>your own</strong> way: the number on your card or statement, the official app, a number saved long before today. Never the number, link or email the message gave you.</p>
+<p><strong>Rule 3. When someone rushes you, slow down.</strong></p>
+<p>When you hear "right now," wait five minutes and ask someone. A real problem doesn't vanish in five minutes. A scammer does.</p>
 </blockquote>
-<p>খালা বললেন, "রাশেদ সাহেবের সঙ্গে আমি ঠিক এটাই করেছিলাম! ফোন রেখে ১৬২৪৭-এ ফোন দিলাম।"</p>
-<p>"আর দেখলে তো, যেই বললে নিজে যাচাই করবে, লাইন কেটে গেল। আসল কর্মী হলে বলত, 'অবশ্যই আপা, যাচাই করে নিন।'"</p>
-<h2 id="_10">ভুল করে ফেললে কী করবে</h2>
-<p>শিউলি জিজ্ঞেস করল, "আর যদি কেউ সত্যিই লিংকে চেপে ফেলে, বা কোড বলে ফেলে?"</p>
-<p>"লজ্জা পেয়ে চুপ করে থাকাটাই সবচেয়ে বড় ভুল," মিতু বলল। "প্রতারকেরা পেশাদার। বুদ্ধিমান মানুষও ফাঁদে পড়ে। যত তাড়াতাড়ি বলবে, তত বেশি বাঁচানো যাবে।"</p>
+<p>"That's what I did with Daniel," Mom said.</p>
+<p>"And the second you said you'd check, he hung up. A real employee would say, 'Of course, call us back.' And no real bank tells you to move money to a 'safe account.' Your money is safest where it already is."</p>
+<h2 id="what-to-do-if-you-clicked-typed-or-paid">What to do if you clicked, typed or paid</h2>
+<p>Jess asked, "And if someone actually falls for it?"</p>
+<p>"Staying quiet out of embarrassment is the biggest mistake," Sami said. "Scammers are professionals, and smart people get fooled every day. The faster you act, the more you save."</p>
 <table>
 <thead>
 <tr>
-<th>কী হয়েছে</th>
-<th>সঙ্গে সঙ্গে যা করবে</th>
+<th>What happened</th>
+<th>What to do right away</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>শুধু লিংকে চেপেছি, কিছু লিখিনি</td>
-<td>পাতাটা বন্ধ করো। কিছু ডাউনলোড হয়ে থাকলে খুলবে না, মুছে দাও। ফোন বা কম্পিউটারের নিরাপত্তা স্ক্যান চালাও। সাধারণত বড় ক্ষতি হয় না, কিন্তু সতর্ক থাকো।</td>
+<td>I clicked a link but typed nothing</td>
+<td>Close the page. Delete anything that downloaded without opening it. Run a security scan and stay alert.</td>
 </tr>
 <tr>
-<td>নকল পাতায় পাসওয়ার্ড দিয়েছি</td>
-<td><strong>অন্য একটা নিরাপদ যন্ত্র থেকে</strong> সঙ্গে সঙ্গে আসল সাইটে পাসওয়ার্ড বদলাও। একই পাসওয়ার্ড আর যেখানে যেখানে আছে, সব বদলাও। "সব ডিভাইস থেকে লগ আউট" চাপো। MFA চালু করো।</td>
+<td>I typed my password on a fake page</td>
+<td>From a <strong>safe device</strong>, change it on the real site and everywhere you reused it. Sign out of all devices. Turn on MFA, ideally a passkey.</td>
 </tr>
 <tr>
-<td>কোড বা ওটিপি বলে দিয়েছি</td>
-<td>যে সেবার কোড, তার <strong>অফিসিয়াল হেল্পলাইনে</strong> এখনই ফোন করো (বিকাশের জন্য ১৬২৪৭)। অ্যাকাউন্টে ঢুকতে পারলে পাসওয়ার্ড বা পিন বদলাও, অচেনা ডিভাইস সরাও।</td>
+<td>I shared a code or approved a prompt</td>
+<td>Call the service's <strong>official</strong> fraud line (number on your card or in the official app). Change your password, remove unknown devices, check recent activity.</td>
 </tr>
 <tr>
-<td>টাকা পাঠিয়ে ফেলেছি</td>
-<td><strong>সময়ই সব।</strong> সঙ্গে সঙ্গে নিজের মোবাইল ব্যাংকিং সেবা বা ব্যাংকের অফিসিয়াল হেল্পলাইনে জানাও, লেনদেনের আইডি, সময় আর প্রতারকের নম্বর দাও। তারপর থানায় সাধারণ ডায়েরি (জিডি) করো। জরুরি বিপদে জাতীয় জরুরি সেবা ৯৯৯।</td>
+<td>I sent money (Zelle, Venmo, wire, ACH, gift cards)</td>
+<td><strong>Time is everything.</strong> Call your bank or payment app using the number on your card or statement and report fraud. For a business wire or ACH, ask the bank to request a <strong>recall</strong>. For gift cards, call the card company and keep the card and receipt. Then report it.</td>
 </tr>
 <tr>
-<td>প্রতারকের কথায় কোনো অ্যাপ ইনস্টল করেছি</td>
-<td>ফোন বা কম্পিউটার ইন্টারনেট থেকে বিচ্ছিন্ন করো, অ্যাপটা মুছে দাও। দূর থেকে ফোন নিয়ন্ত্রণের অ্যাপ হলে বিপদ বড়: অন্য নিরাপদ যন্ত্র থেকে সব গুরুত্বপূর্ণ পাসওয়ার্ড বদলাও, ব্যাংক আর মোবাইল ব্যাংকিং হেল্পলাইনে জানাও। দরকারে অভিজ্ঞ কারও সাহায্য নাও। (<a href="09-malware.html">অধ্যায় ৯</a>-এ বিস্তারিত)</td>
+<td>I installed an app the scammer suggested</td>
+<td>Disconnect from the internet and uninstall it. If it was a remote-control app, change important passwords from another device and call your bank. (<a href="09-malware.html">Chapter 9</a> has more.)</td>
 </tr>
 </tbody>
 </table>
-<p>সব ক্ষেত্রেই আরও দুটো কাজ: <strong>প্রমাণ রাখো</strong> (স্ক্রিনশট, নম্বর, লিংক, সময়, লেনদেনের আইডি), আর পরিবার বা সহকর্মীদের <strong>জানাও</strong>, যাতে একই প্রতারক তাদের কাছে না যায়। ফেসবুক, ইমেইল বা ফোনের "রিপোর্ট" অপশন দিয়ে প্রতারকের অ্যাকাউন্ট বা নম্বর রিপোর্ট করো।</p>
+<p>Always <strong>keep evidence</strong> (screenshots, numbers, links, times, transaction IDs) and <strong>tell people</strong> around you, so the scammer can't try them next.</p>
+<h3 id="where-to-report-in-the-us">Where to report in the US</h3>
+<p>Reporting helps investigators connect cases and warns others. The official routes (checked December 2026; confirm on the official sites):</p>
+<ul>
+<li><strong>Your bank or payment app first</strong>, using the number on your card, statement or official app. Speed can save money.</li>
+<li><strong>Spam texts:</strong> use your messaging app's "report junk" option, or forward the text to <strong>7726</strong> (SPAM) so carriers can block similar ones (<a href="https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages">FTC guide</a>).</li>
+<li><strong>Scams and impostors:</strong> the FTC at <a href="https://reportfraud.ftc.gov">ReportFraud.ftc.gov</a>.</li>
+<li><strong>Internet crime, including BEC:</strong> the FBI's Internet Crime Complaint Center at <a href="https://www.ic3.gov">ic3.gov</a>. For BEC, the FBI says to contact your bank right away to request a recall, then file with IC3.</li>
+<li><strong>The platform:</strong> report the account, message or number inside Instagram, Gmail or your phone.</li>
+<li><strong>Local police:</strong> if you lost money or feel threatened. In an emergency, call 911.</li>
+</ul>
+<div class="box local">
+<p><span class="t">Outside the US</span></p>
+<p>Most countries have their own cybercrime reporting portal, police cyber unit and consumer-fraud agency; look them up on your government's official website. (Readers in Bangladesh: switch to the Bangla version for local help lines and laws.)</p>
+</div>
 <div class="box warn">
-<p><span class="t">আইন ও নৈতিকতা</span></p>
-<p>ফিশিং বোঝার জন্য কখনো নিজে নকল লগইন পাতা বানিয়ে বন্ধুকে "মজা করে" পাঠাবে না। কারও পাসওয়ার্ড বা কোড এভাবে নেওয়া, এমনকি পরীক্ষার নামে, অপরাধ হতে পারে এবং সম্পর্কও নষ্ট করে। বড় প্রতিষ্ঠানগুলো কর্মীদের সচেতন করতে "ফিশিং সিমুলেশন" চালায়, কিন্তু সেটা হয় প্রতিষ্ঠানের লিখিত অনুমোদনে, পরিষ্কার নিয়ম মেনে, আর কারও আসল পাসওয়ার্ড সংগ্রহ না করে। তুমি শিখবে বার্তা চিনতে আর অন্যদের সাবধান করতে।</p>
+<p><span class="t">Law and ethics</span></p>
+<p>Never build a fake login page and send it to a friend "as a joke." Collecting someone's password or code that way, even as a "test," can be a crime under the federal Computer Fraud and Abuse Act and state laws, and it wrecks friendships. Companies run "phishing simulations" only with written approval, clear rules, and without collecting anyone's real password. Your job is to recognize these messages and warn others.</p>
 </div>
 <div class="box lab">
-<p><span class="t">হাতে-কলমে: লিংক না চেপে পড়া</span></p>
-<p>নিজের ফোন আর নিজের ইনবক্স দিয়ে করো। কোনো লিংকে চাপবে না।</p>
+<p><span class="t">Hands-on: read links without clicking</span></p>
+<p>Use your own phone and your own inbox. Don't click any link.</p>
 <ol>
 <li>
-<p>ফোনের এসএমএস বা ইমেইলের স্প্যাম ফোল্ডার থেকে ৫টা মেসেজ বাছো, যেগুলোতে লিংক আছে।</p>
+<p>Pick five messages with links from your spam or junk folder.</p>
 </li>
 <li>
-<p>প্রতিটা লিংকের ওপর আঙুল চেপে ধরো (কম্পিউটারে মাউস রাখো), "লিংক কপি" করো। একটা নোট অ্যাপে পেস্ট করো।</p>
+<p>Press and hold each link (on a computer, hover) and choose "Copy link." Paste it into a notes app.</p>
 </li>
 <li>
-<p>প্রতিটার <strong>হোস্ট</strong> আলাদা করে লেখো, তারপর <strong>ডান দিক থেকে</strong> পড়ে আসল ডোমেইন বের করো।</p>
+<p>Write down each <strong>host</strong>, then read it <strong>from the right</strong> to find the real domain.</p>
 </li>
 <li>
-<p>মেসেজে যে প্রতিষ্ঠানের নাম বলা আছে, আর আসল ডোমেইন, দুটো কি মেলে? মেসেজে মনের ছয় বোতামের কোনগুলো চাপা হয়েছে?</p>
+<p>Does the organization in the message match the domain? Which of the six buttons does it press?</p>
 </li>
 <li>
-<p>Gmail ব্যবহার করলে একটা ইমেইল খুলে প্রেরকের নামের ওপর চাপো (কম্পিউটারে নামের পাশের ছোট তীরচিহ্নে)। দেখানো নামের পেছনে আসল ইমেইল ঠিকানাটা কী, দেখো।</p>
+<p>In Gmail on a computer, open an email, click the three-dot menu and choose "Show original" to see its SPF, DKIM and DMARC results. Compare a real company email with a suspicious one.</p>
 </li>
 </ol>
-<p>প্রতিটা সন্দেহজনক মেসেজ শেষে "স্প্যাম" বা "রিপোর্ট" চেপে মুছে দাও।</p>
+<p>Then mark the suspicious messages as junk and delete them.</p>
 </div>
-<section class="quiz"><h2 id="quiz">ছোট্ট কুইজ: নিজেকে যাচাই করো</h2><p class="quiz-note">উত্তরে চাপ দাও। সঙ্গে সঙ্গে দেখবে ঠিক হলো কিনা, আর কেন।</p><div class="q"><p class="qt"><b>১.</b> কেউ ফোন করে নিজেকে ব্যাংকের কর্মকর্তা বলে দাবি করছে আর বলছে এখনই কোড না দিলে অ্যাকাউন্ট বন্ধ হবে। সবচেয়ে ভালো কাজ কোনটা?</p><div class="opts"><button type="button" data-ok="0">কোড বলে দেওয়া, কারণ অ্যাকাউন্ট বন্ধ হলে বিপদ</button><button type="button" data-ok="0">কলারের কাছ থেকে তার অফিসের নম্বর নিয়ে সেখানে ফোন করা</button><button type="button" data-ok="1">ফোন রেখে কার্ড বা অফিসিয়াল ওয়েবসাইটে দেওয়া নিজের জানা নম্বরে ফোন করে যাচাই করা</button><button type="button" data-ok="0">কলারকে কর্মচারী আইডি নম্বর জিজ্ঞেস করা, মিললে কোড দেওয়া</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> কলারের দেওয়া নম্বর বা আইডি নম্বর দুটোই প্রতারক নিজেই সাজাতে পারে। নিজের জানা, অফিসিয়াল পথে যাচাই করাই নিরাপদ। আর কোড কাউকেই বলা যাবে না।</p></div><div class="q"><p class="qt"><b>২.</b> <code>https://bkash.com.secure-login.example/verify</code> ঠিকানাটার আসল ডোমেইন কোনটা?</p><div class="opts"><button type="button" data-ok="0">bkash.com</button><button type="button" data-ok="1">secure-login.example</button><button type="button" data-ok="0">verify</button><button type="button" data-ok="0">com.secure-login</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> হোস্ট হলো :// থেকে প্রথম / পর্যন্ত, মানে bkash.com.secure-login.example। ডান দিক থেকে শেষ দুই অংশ secure-login.example, তাই পাতাটা তাদের। bkash.com এখানে শুধু সাবডোমেইন হিসেবে বসানো।</p></div><div class="q"><p class="qt"><b>৩.</b> একজন নির্দিষ্ট মানুষের ব্যবসা, সাপ্লায়ার আর অভ্যাস জেনে তার জন্য মাপমতো বানানো ফিশিং মেসেজকে কী বলে?</p><div class="opts"><button type="button" data-ok="0">স্মিশিং</button><button type="button" data-ok="1">স্পিয়ার ফিশিং</button><button type="button" data-ok="0">টেইলগেটিং</button><button type="button" data-ok="0">বেইটিং</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> স্পিয়ার মানে বর্শা: একটা নির্দিষ্ট লক্ষ্যে ছোড়া। এই মেসেজ বেশি বিশ্বাসযোগ্য হয়, তাই বেশি বিপজ্জনক।</p></div><div class="q"><p class="qt"><b>৪.</b> সাপ্লায়ারের নাম দিয়ে অচেনা নম্বর থেকে মেসেজ এলো, &quot;এবার টাকা নতুন বিকাশ নম্বরে পাঠান।&quot; কী করা উচিত?</p><div class="opts"><button type="button" data-ok="0">নতুন নম্বরে টাকা পাঠানো, নাম তো মিলছে</button><button type="button" data-ok="0">নতুন নম্বরে ফোন করে জিজ্ঞেস করা মেসেজটা সত্যি কিনা</button><button type="button" data-ok="0">অল্প টাকা পাঠিয়ে পরীক্ষা করা</button><button type="button" data-ok="1">সাপ্লায়ারের আগের, চেনা নম্বরে ফোন করে নিশ্চিত হওয়া</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> নতুন নম্বরটা প্রতারকের হলে সেখানে ফোন করলে প্রতারকই &quot;হ্যাঁ&quot; বলবে। টাকা পাঠানোর ঠিকানা বদলের খবর সবসময় আগের চেনা পথে যাচাই করতে হয়।</p></div><div class="q"><p class="qt"><b>৫.</b> কেউ ভুল করে নকল পাতায় নিজের ইমেইলের পাসওয়ার্ড দিয়ে ফেলেছে। প্রথম কাজ কোনটা?</p><div class="opts"><button type="button" data-ok="0">কিছুদিন অপেক্ষা করে দেখা কিছু হয় কিনা</button><button type="button" data-ok="1">নিরাপদ যন্ত্র থেকে আসল সাইটে পাসওয়ার্ড বদলানো, একই পাসওয়ার্ড যেখানে আছে সেখানেও বদলানো, আর সব ডিভাইস থেকে লগ আউট করা</button><button type="button" data-ok="0">নকল পাতায় আবার গিয়ে ভুল পাসওয়ার্ড দিয়ে আসা</button><button type="button" data-ok="0">ফোনটা ফ্যাক্টরি রিসেট করা</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> চোর পাসওয়ার্ড পাওয়ার কয়েক মিনিটের মধ্যেই ব্যবহার করতে পারে। সঙ্গে সঙ্গে বদলানো আর অন্য সব জায়গায়ও বদলানো সবচেয়ে জরুরি।</p></div><p class="score" hidden></p></section>
+<section class="quiz"><h2 id="quiz">Quick quiz: check yourself</h2><p class="quiz-note">Tap an answer. You'll see right away whether it's right, and why.</p><div class="q"><p class="qt"><b>1.</b> A caller says they&#x27;re from your bank&#x27;s fraud department and tells you to read back a code or your account will be frozen. What&#x27;s the best move?</p><div class="opts"><button type="button" data-ok="0">Read the code, because a frozen account is worse</button><button type="button" data-ok="0">Ask for the caller&#x27;s direct number and call them back on it</button><button type="button" data-ok="1">Hang up and call the number on the back of your card or on your statement</button><button type="button" data-ok="0">Ask for their employee ID and share the code if it sounds real</button></div><p class="why" hidden><b>Why:</b> Caller ID, phone numbers and employee IDs can all be faked by the scammer. Checking through a channel you already know is the safe path, and a verification code should never be shared with anyone.</p></div><div class="q"><p class="qt"><b>2.</b> What is the real domain in <code>https://instagram.com.secure-login.example/verify</code>?</p><div class="opts"><button type="button" data-ok="0">instagram.com</button><button type="button" data-ok="1">secure-login.example</button><button type="button" data-ok="0">verify</button><button type="button" data-ok="0">com.secure-login</button></div><p class="why" hidden><b>Why:</b> The host runs from :// to the first /, so it&#x27;s instagram.com.secure-login.example. Read from the right, the last two parts are secure-login.example, so the page is theirs. &quot;instagram.com&quot; is just a subdomain placed in front.</p></div><div class="q"><p class="qt"><b>3.</b> An email that looks like it&#x27;s from a client says their supplier changed banks and asks you to pay an invoice to a new account today. What should you do?</p><div class="opts"><button type="button" data-ok="1">Call the client on a number you already had saved and confirm before paying</button><button type="button" data-ok="0">Reply to the email and ask if it&#x27;s real</button><button type="button" data-ok="0">Pay a small amount first to test the new account</button><button type="button" data-ok="0">Check that the email passed SPF, DKIM and DMARC, then pay</button></div><p class="why" hidden><b>Why:</b> This is classic business email compromise. Replying reaches the scammer, and a look-alike domain or a hacked real mailbox can pass the email checks. Any change in payment details must be confirmed through a channel you already trust.</p></div><div class="q"><p class="qt"><b>4.</b> Your phone shows many &quot;Are you trying to sign in?&quot; prompts that you didn&#x27;t start. What&#x27;s happening, and what do you do?</p><div class="opts"><button type="button" data-ok="0">A bug in the app; approve one to make it stop</button><button type="button" data-ok="1">MFA fatigue: someone has your password, so deny the prompts and change the password</button><button type="button" data-ok="0">A normal security check that you can ignore</button><button type="button" data-ok="0">A phishing link; restart the phone</button></div><p class="why" hidden><b>Why:</b> Push bombing means an attacker already knows your password and hopes you&#x27;ll tap Approve out of tiredness. Deny, change the password and, if you can, switch to number matching or a passkey.</p></div><div class="q"><p class="qt"><b>5.</b> Someone gave their email password to a fake page by mistake. What should they do first?</p><div class="opts"><button type="button" data-ok="0">Wait a few days to see if anything happens</button><button type="button" data-ok="0">Go back to the fake page and type a wrong password</button><button type="button" data-ok="1">From a safe device, change the password on the real site and everywhere it was reused, and sign out of all devices</button><button type="button" data-ok="0">Factory reset their phone</button></div><p class="why" hidden><b>Why:</b> A thief can use a stolen password within minutes. Changing it right away, everywhere it was reused, and kicking out other sessions is the most urgent step.</p></div><p class="score" hidden></p></section>
 <div class="box sum">
-<p><span class="t">এই অধ্যায়ের সারকথা</span></p>
+<p><span class="t">Chapter summary</span></p>
 <ul>
-<li><strong>সোশ্যাল ইঞ্জিনিয়ারিং</strong> মানে যন্ত্র না ভেঙে মানুষকে দিয়ে কাজ করিয়ে নেওয়া। এর সবচেয়ে পরিচিত রূপ <strong>ফিশিং</strong>।</li>
-<li>প্রতারকেরা মনের ছয় বোতাম চাপে: <strong>তাড়া, ভয়, কর্তৃত্ব, লোভ, সাহায্যের ইচ্ছা, বিশ্বাস</strong>। তাড়া আর ভয় একসঙ্গে দেখলে সবচেয়ে বেশি সাবধান।</li>
-<li>রকমফের: ফিশিং, <strong>স্পিয়ার ফিশিং</strong>, <strong>স্মিশিং</strong> (এসএমএস), <strong>ভিশিং</strong> (ফোন), প্রিটেক্সটিং, বেইটিং, কুইড প্রো কো, টেইলগেটিং।</li>
-<li><strong>ঠিকানা পড়ো ডান দিক থেকে</strong>: হোস্টের শেষ অংশই আসল মালিক। শুরুতে "facebook.com" লেখা থাকলেই পাতা ফেসবুকের না। তালার চিহ্নও আসল হওয়ার প্রমাণ না।</li>
-<li><strong>সোনালি নিয়ম</strong>: পিন, পাসওয়ার্ড, ওটিপি কাউকে না। যোগাযোগ এলে ফোন রেখে <strong>নিজের জানা নম্বরে</strong> যাচাই করো। তাড়া দেখলে ধীর হও। টাকা পাঠানোর নম্বর বদলের খবর আগের চেনা পথে যাচাই।</li>
-<li>ভুল হয়ে গেলে লজ্জা না পেয়ে <strong>সঙ্গে সঙ্গে</strong> ব্যবস্থা নাও: পাসওয়ার্ড বদলাও, অফিসিয়াল হেল্পলাইনে জানাও, প্রমাণ রাখো, জিডি করো।</li>
+<li><strong>Social engineering</strong> means getting a person to do the attacker's work instead of breaking a machine. Its best-known form is <strong>phishing</strong>.</li>
+<li>Scammers press six buttons: <strong>urgency, fear, authority, greed, helpfulness, trust</strong>. When urgency and fear show up together, slow down most.</li>
+<li>Forms: phishing, <strong>spear phishing</strong>, <strong>smishing</strong> (texts), <strong>vishing</strong> (calls), <strong>business email compromise</strong>, pretexting, <strong>quishing</strong> (QR codes), <strong>MFA fatigue</strong>, baiting, tailgating. Gift card demands are always a scam.</li>
+<li><strong>Read addresses from the right:</strong> the rightmost part of the host is the real owner. "instagram.com" at the start doesn't make a page Instagram's, and a padlock doesn't prove a site is real.</li>
+<li><strong>SPF, DKIM and DMARC</strong> make exact-address spoofing harder but don't stop look-alike domains or hacked mailboxes.</li>
+<li><strong>Sami's rules:</strong> never share a PIN, password or code; verify through a channel you already know; slow down when rushed. Confirm any change in payment details by phone on a number you already had. Never move money to a "safe account."</li>
+<li>If you slip, act <strong>immediately</strong>: change passwords, call your bank using the number on your card, keep evidence, and report: forward spam texts to <strong>7726</strong>, scams to <strong>ReportFraud.ftc.gov</strong>, internet crime and BEC to <strong>ic3.gov</strong>.</li>
 </ul>
 </div>
-<p class="cliff">সব শুনে শিউলি অনেকক্ষণ চুপ করে ছিল। তারপর বলল, "আপু, একটা জিনিস মাথায় ঘুরছে। সিলেটের রুবিনা আপা যখন আমাদের ওয়েবসাইটে অর্ডার দেন, নাম, ঠিকানা, ফোন নম্বর লেখেন, তখন তথ্যগুলো আসলে কোথা দিয়ে কোথায় যায়? মাঝপথে কেউ দেখে ফেলতে পারে না?" মিতু হাসল। "এই প্রশ্নের উত্তর দিতে গেলে ইন্টারনেট জিনিসটা কীভাবে চলে, সেটাই বুঝতে হবে।"</p><section class="deep-box"><h2 id="deeper">আরও গভীরে যাও</h2><p>এই অধ্যায়ের ধারণাগুলো নিয়ে বিস্তারিত শাখা:</p><div class="deep-grid"><a class="deep-card" data-page="t-8-mobile" href="t-8-mobile.html"><b>মোবাইল নিরাপত্তা</b><small>পকেটের ব্যাংক পকেটেই রাখা: অনুমতি, সাইডলোডিং, SIM সোয়াপ আর স্টকারওয়্যার</small></a><a class="deep-card" data-page="t-12-privacy" href="t-12-privacy.html"><b>গোপনীয়তা ও পদচিহ্ন</b><small>অনলাইনে কী কী রেখে যাও, কে তা জোড়া দিতে পারে, আর বিপদে কোথায় সাহায্য পাবে</small></a><a class="deep-card" data-page="t-13-ai-security" href="t-13-ai-security.html"><b>AI আর নিরাপত্তা</b><small>নকল কণ্ঠ, নিখুঁত ফিশিং, চ্যাটবটের ফাঁক আর পাহারায় AI</small></a></div></section><div class="done-row"><button id="done-btn" data-slug="03-phishing" type="button">এই পাতা পড়া শেষ ✓</button></div><div class="pager"><a class="" href="02-password.html"><small>← আগে</small>পাসওয়ার্ড আর MFA</a><a class="next" href="04-internet.html"><small>পরে →</small>ইন্টারনেট কীভাবে চলে</a></div></main></div>
+<p class="cliff">That Saturday, the team sold forty T-shirts on the website in one afternoon. Jess watched the order notifications pop up and went quiet. "Maya, a question keeps bugging me. When someone's grandma in Texas buys a T-shirt on our site and types her name, address and card number, where does that data actually go? Could someone read it on the way?" Maya called Sami. Sami laughed. "To answer that, we have to understand how the internet actually works."</p><section class="deep-box"><h2 id="deeper">Go deeper</h2><p>Deep dives on this chapter's ideas:</p><div class="deep-grid"><a class="deep-card" data-page="t-8-mobile" href="t-8-mobile.html"><b>Mobile security</b><small>Keeping the bank in your pocket safe: permissions, sideloading, SIM swaps and stalkerware</small></a><a class="deep-card" data-page="t-12-privacy" href="t-12-privacy.html"><b>Privacy and footprints</b><small>What you leave behind online, who can piece it together, and where to get help</small></a><a class="deep-card" data-page="t-13-ai-security" href="t-13-ai-security.html"><b>AI and security</b><small>Cloned voices, flawless phishing, chatbots that can be tricked, and AI on defense</small></a></div></section><div class="done-row"><button id="done-btn" data-slug="03-phishing" type="button">I've finished this page ✓</button></div><div class="pager"><a class="" href="02-password.html"><small>← Previous</small>Passwords and MFA</a><a class="next" href="04-internet.html"><small>Next →</small>How the Internet Works</a></div></main></div>
 <script>
 (function(){
-  var KEY='lcs-done';
-  var BN=function(s){return String(s).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})};
+  var KEY='lcs-done',LANG='lcs-lang',DIG='0123456789',T={on:'✓ Finished (press again to unmark)',off:"I've finished this page ✓",prog:'chapters done',all:'All chapters done! Now explore the deep dives',score:['out of', 'correct.', 'Excellent! Full marks.', 'Nice work. Read the explanations for the ones you missed.', 'No worries. Skim the chapter again and have another go.'],count:'{n} terms',bn:false};
+  var N=function(s){return String(s).replace(/\d/g,function(d){return DIG[d]})};
   function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
   function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  document.querySelectorAll('a.lang').forEach(function(a){a.addEventListener('click',function(){
+    try{localStorage.setItem(LANG,a.dataset.lang)}catch(e){}})});
   function paint(){
     var done=load();
     document.querySelectorAll('[data-page]').forEach(function(a){
       a.classList.toggle('done',done.indexOf(a.dataset.page)>=0)});
     var b=document.getElementById('done-btn');
-    if(b){var on=done.indexOf(b.dataset.slug)>=0;
-      b.textContent=on?'✓ পড়া শেষ (আবার না-পড়া করতে চাপো)':'এই পাতা পড়া শেষ ✓';
-      b.classList.toggle('on',on)}
+    if(b){var on=done.indexOf(b.dataset.slug)>=0;b.textContent=on?T.on:T.off;b.classList.toggle('on',on)}
     var bar=document.getElementById('prog-bar');
     if(bar){var total=+bar.dataset.total,n=done.filter(function(s){return /^\d\d-/.test(s)}).length;
       bar.style.width=Math.round(100*n/total)+'%';
-      document.getElementById('prog-text').textContent=BN(n+' / '+total)+' অধ্যায় শেষ';
+      document.getElementById('prog-text').textContent=N(n+' / '+total)+' '+T.prog;
       var next=document.querySelector('[data-chapter]:not(.done)');
       var go=document.getElementById('continue');
       if(go&&next){go.href=next.getAttribute('href');go.querySelector('span').textContent=next.dataset.title;}
-      if(go&&!next){go.querySelector('span').textContent='সব অধ্যায় শেষ! এবার শাখাগুলো ঘুরে দেখো';go.href='#deep';}
+      if(go&&!next){go.querySelector('span').textContent=T.all;go.href='#deep';}
     }
   }
   var b=document.getElementById('done-btn');
   if(b)b.onclick=function(){var d=load(),i=d.indexOf(b.dataset.slug);
     if(i>=0)d.splice(i,1);else d.push(b.dataset.slug);save(d);paint();};
   paint();
-  // quizzes
   document.querySelectorAll('.quiz').forEach(function(sec){
     var qs=sec.querySelectorAll('.q'),score=sec.querySelector('.score');
     qs.forEach(function(q){
@@ -441,23 +529,21 @@
           btn.classList.add(right?'yes':'no');
           q.querySelectorAll('button').forEach(function(o){o.disabled=true;if(o.dataset.ok==='1')o.classList.add('yes')});
           var w=q.querySelector('.why');if(w)w.hidden=false;
-          var answered=sec.querySelectorAll('.q.answered').length;
-          if(score&&answered===qs.length){
-            var r=sec.querySelectorAll('.q.right').length;
+          if(score&&sec.querySelectorAll('.q.answered').length===qs.length){
+            var r=sec.querySelectorAll('.q.right').length,s=T.score;
             score.hidden=false;
-            score.textContent=BN(qs.length)+'টির মধ্যে '+BN(r)+'টি ঠিক। '+(r===qs.length?'দারুণ! পুরো নম্বর।':(r>=qs.length/2?'ভালো হয়েছে। ভুলগুলোর ব্যাখ্যা আরেকবার পড়ে নাও।':'চিন্তা নেই, অধ্যায়টা আরেকবার চোখ বুলিয়ে আবার চেষ্টা করো।'));
+            score.textContent=(T.bn?N(qs.length)+s[0]+' '+N(r)+s[1]:N(r)+' '+s[0]+' '+N(qs.length)+' '+s[1])+' '+(r===qs.length?s[2]:(r>=qs.length/2?s[3]:s[4]));
           }
         });
       });
     });
   });
-  // glossary search
   var gs=document.getElementById('gsearch');
   if(gs)gs.addEventListener('input',function(){
     var v=gs.value.trim().toLowerCase(),shown=0;
     document.querySelectorAll('.term').forEach(function(t){
       var on=!v||t.textContent.toLowerCase().indexOf(v)>=0;t.hidden=!on;if(on)shown++});
-    document.getElementById('gcount').textContent=BN(shown)+'টি শব্দ';
+    document.getElementById('gcount').textContent=T.count.replace('{n}',N(shown));
   });
   var side=document.querySelector('nav.side');
   document.querySelectorAll('nav.side a').forEach(function(a){a.addEventListener('click',function(){side&&side.classList.remove('open')})});

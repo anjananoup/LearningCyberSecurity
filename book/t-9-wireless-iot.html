@@ -1,373 +1,358 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ওয়্যারলেস আর IoT · নাজমা খালার সাইবার পাঠশালা</title><meta name="description" content="বাংলায় গল্পে গল্পে সাইবার নিরাপত্তা শেখো, একদম শুরু থেকে">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wireless and IoT · Maya's Cyber School</title><meta name="description" content="Learn cybersecurity from zero through a story: passwords, phishing, networks, cryptography, web, cloud, incident response and ethical hacking.">
+<link rel="alternate" hreflang="en" href="t-9-wireless-iot.html"><link rel="alternate" hreflang="bn" href="../bn/book/t-9-wireless-iot.html"><script>(function(){try{var p=localStorage.getItem('lcs-lang');var l=document.documentElement.lang;
+if(p&&p!==l){var a=document.querySelector('link[rel=alternate][hreflang="'+p+'"]');if(a)location.replace(a.getAttribute('href')+location.hash);}}catch(e){}})();</script>
 <link rel="stylesheet" href="style.css"></head>
-<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><a href="../index.html"><b>নাজমা খালার সাইবার পাঠশালা</b></a></div>
-<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="../index.html">নাজমা খালার <span>সাইবার</span> পাঠশালা</a><small>গল্পে গল্পে সাইবার নিরাপত্তা</small><ol><li><a data-page="index" href="index.html"><b></b><span>ভূমিকা</span></a></li>
-<li class="part">প্রথম ভাগ · ভিত্তি</li>
-<li><a data-page="01-security-ki" href="01-security-ki.html"><b>১</b><span>সাইবার নিরাপত্তা কী</span></a></li>
-<li><a data-page="02-password" href="02-password.html"><b>২</b><span>পাসওয়ার্ড আর MFA</span></a></li>
-<li><a data-page="03-phishing" href="03-phishing.html"><b>৩</b><span>ফিশিং আর প্রতারণা</span></a></li>
-<li class="part">দ্বিতীয় ভাগ · নেটওয়ার্ক</li>
-<li><a data-page="04-internet" href="04-internet.html"><b>৪</b><span>ইন্টারনেট কীভাবে চলে</span></a></li>
-<li><a data-page="05-network" href="05-network.html"><b>৫</b><span>নেটওয়ার্কের নিরাপত্তা</span></a></li>
-<li class="part">তৃতীয় ভাগ · ক্রিপ্টোগ্রাফি</li>
-<li><a data-page="06-crypto" href="06-crypto.html"><b>৬</b><span>ক্রিপ্টোগ্রাফি</span></a></li>
-<li><a data-page="07-https" href="07-https.html"><b>৭</b><span>HTTPS আর সার্টিফিকেট</span></a></li>
-<li class="part">চতুর্থ ভাগ · যন্ত্র আর অ্যাপ</li>
-<li><a data-page="08-device" href="08-device.html"><b>৮</b><span>যন্ত্রের নিরাপত্তা</span></a></li>
-<li><a data-page="09-malware" href="09-malware.html"><b>৯</b><span>ম্যালওয়্যার</span></a></li>
-<li><a data-page="10-web" href="10-web.html"><b>১০</b><span>ওয়েব অ্যাপের নিরাপত্তা</span></a></li>
-<li><a data-page="11-cloud" href="11-cloud.html"><b>১১</b><span>ক্লাউড আর ব্যাকআপ</span></a></li>
-<li class="part">পঞ্চম ভাগ · প্রতিরক্ষা</li>
-<li><a data-page="12-soc" href="12-soc.html"><b>১২</b><span>লগ, মনিটরিং আর SOC</span></a></li>
-<li><a data-page="13-incident" href="13-incident.html"><b>১৩</b><span>ইনসিডেন্ট রেসপন্স</span></a></li>
-<li><a data-page="14-risk-law" href="14-risk-law.html"><b>১৪</b><span>ঝুঁকি, নীতি আর আইন</span></a></li>
-<li class="part">ষষ্ঠ ভাগ · আক্রমণকারীর চোখে আর সামনের পথ</li>
-<li><a data-page="15-ethical-hacking" href="15-ethical-hacking.html"><b>১৫</b><span>এথিক্যাল হ্যাকিং</span></a></li>
-<li><a data-page="16-career" href="16-career.html"><b>১৬</b><span>ক্যারিয়ার</span></a></li>
-<li class="part deep">গভীরে যাও · বিস্তারিত শাখা</li>
-<li><a data-page="t-1-encoding" href="t-1-encoding.html"><b>◆</b><span>সংখ্যা আর এনকোডিং</span></a></li>
-<li><a data-page="t-2-linux" href="t-2-linux.html"><b>◆</b><span>Linux কমান্ড লাইন</span></a></li>
-<li><a data-page="t-3-hash" href="t-3-hash.html"><b>◆</b><span>হ্যাশ আর পাসওয়ার্ড</span></a></li>
-<li><a data-page="t-4-rsa" href="t-4-rsa.html"><b>◆</b><span>পাবলিক কী-র অঙ্ক</span></a></li>
-<li><a data-page="t-5-wireshark" href="t-5-wireshark.html"><b>◆</b><span>প্যাকেট ধরে দেখা</span></a></li>
-<li><a data-page="t-6-sqli" href="t-6-sqli.html"><b>◆</b><span>SQL ইনজেকশন</span></a></li>
-<li><a data-page="t-7-xss" href="t-7-xss.html"><b>◆</b><span>XSS আর ব্রাউজার</span></a></li>
-<li><a data-page="t-8-mobile" href="t-8-mobile.html"><b>◆</b><span>মোবাইল নিরাপত্তা</span></a></li>
-<li><a data-page="t-9-wireless-iot" href="t-9-wireless-iot.html" aria-current="page"><b>◆</b><span>ওয়্যারলেস আর IoT</span></a></li>
-<li><a data-page="t-10-forensics" href="t-10-forensics.html"><b>◆</b><span>ডিজিটাল ফরেনসিক</span></a></li>
-<li><a data-page="t-11-threat-model" href="t-11-threat-model.html"><b>◆</b><span>থ্রেট মডেলিং</span></a></li>
-<li><a data-page="t-12-privacy" href="t-12-privacy.html"><b>◆</b><span>গোপনীয়তা ও পদচিহ্ন</span></a></li>
-<li><a data-page="t-13-ai-security" href="t-13-ai-security.html"><b>◆</b><span>AI আর নিরাপত্তা</span></a></li>
-<li><a data-page="t-14-secure-code" href="t-14-secure-code.html"><b>◆</b><span>নিরাপদ কোড</span></a></li></ol>
-<p class="side-links"><a href="../index.html">⌂ মূল পাতা</a><a href="glossary.html">📚 শব্দের মানে</a><a href="quiz.html">✏️ সব কুইজ এক জায়গায়</a><a href="https://github.com/anjananoup/LearningCyberSecurity">GitHub</a></p></nav>
-<main><div class="kicker">গভীরে যাও · শাখা ৯</div><h1>ওয়্যারলেস আর IoT</h1><p class="subtitle">Wi-Fi-র হ্যান্ডশেক, নকল হটস্পট, ব্লুটুথ আর ঘরের স্মার্ট যন্ত্রের দুর্বলতা</p><p class="backlinks">যুক্ত অধ্যায়: <a href="05-network.html">অধ্যায় ৫: নেটওয়ার্কের নিরাপত্তা</a></p><div class="box sum">
-<p><span class="t">এই পাতা কাদের জন্য</span></p>
-<p>পঞ্চম অধ্যায় পড়া থাকা জরুরি (রাউটার হার্ডেনিং, WPA2/WPA3, গেস্ট নেটওয়ার্ক, ম্যান-ইন-দ্য-মিডল)। শিখবে: Wi-Fi-তে যুক্ত হওয়ার মুহূর্তে আসলে কী ঘটে আর পাসওয়ার্ড কেন লম্বা হতে হয়, নকল হটস্পট কীভাবে ফাঁদ পাতে, WPS-এর আট অঙ্কের পিন কেন মাত্র এগারো হাজার চেষ্টায় ভাঙা যায়, ব্লুটুথের নিরাপদ অভ্যাস, আর CCTV-র মতো স্মার্ট যন্ত্র কীভাবে ২০১৬ সালে ইন্টারনেটের বড় অংশ অচল করে দিয়েছিল। শেষে ঘরের স্মার্ট যন্ত্র সুরক্ষার চেকলিস্ট। পড়তে লাগবে ২৫ মিনিট।</p>
+<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="List of chapters">☰ Chapters</button><a href="../index.html"><b>Maya's Cyber School</b></a><a class="lang" data-lang="bn" hreflang="bn" href="../bn/book/t-9-wireless-iot.html" aria-label="Read this page in Bangla">🌐 বাংলা</a></div>
+<div class="layout"><nav class="side" aria-label="Chapters"><a class="brand" href="../index.html">Maya's <span>Cyber</span> School</a><small>Cybersecurity through a story</small><div class="lang-row"><a class="lang" data-lang="bn" hreflang="bn" href="../bn/book/t-9-wireless-iot.html" aria-label="Read this page in Bangla">🌐 বাংলা</a></div><ol><li><a data-page="index" href="index.html"><b></b><span>Introduction</span></a></li>
+<li class="part">Part 1 · Foundations</li>
+<li><a data-page="01-what-is-security" href="01-what-is-security.html"><b>1</b><span>What is security</span></a></li>
+<li><a data-page="02-password" href="02-password.html"><b>2</b><span>Passwords and MFA</span></a></li>
+<li><a data-page="03-phishing" href="03-phishing.html"><b>3</b><span>Phishing and scams</span></a></li>
+<li class="part">Part 2 · Networks</li>
+<li><a data-page="04-internet" href="04-internet.html"><b>4</b><span>How the Internet Works</span></a></li>
+<li><a data-page="05-network" href="05-network.html"><b>5</b><span>Network Security</span></a></li>
+<li class="part">Part 3 · Cryptography</li>
+<li><a data-page="06-crypto" href="06-crypto.html"><b>6</b><span>Cryptography</span></a></li>
+<li><a data-page="07-https" href="07-https.html"><b>7</b><span>HTTPS and certificates</span></a></li>
+<li class="part">Part 4 · Devices and apps</li>
+<li><a data-page="08-device" href="08-device.html"><b>8</b><span>Device security</span></a></li>
+<li><a data-page="09-malware" href="09-malware.html"><b>9</b><span>Malware</span></a></li>
+<li><a data-page="10-web" href="10-web.html"><b>10</b><span>Web app security</span></a></li>
+<li><a data-page="11-cloud" href="11-cloud.html"><b>11</b><span>Cloud and backups</span></a></li>
+<li class="part">Part 5 · Defense</li>
+<li><a data-page="12-soc" href="12-soc.html"><b>12</b><span>Logs, monitoring, SOC</span></a></li>
+<li><a data-page="13-incident" href="13-incident.html"><b>13</b><span>Incident response</span></a></li>
+<li><a data-page="14-risk-law" href="14-risk-law.html"><b>14</b><span>Risk, rules and law</span></a></li>
+<li class="part">Part 6 · Through the attacker's eyes, and what's next</li>
+<li><a data-page="15-ethical-hacking" href="15-ethical-hacking.html"><b>15</b><span>Ethical hacking</span></a></li>
+<li><a data-page="16-career" href="16-career.html"><b>16</b><span>Careers</span></a></li>
+<li class="part deep">Go deeper · deep dives</li>
+<li><a data-page="t-1-encoding" href="t-1-encoding.html"><b>◆</b><span>Numbers and Encoding</span></a></li>
+<li><a data-page="t-2-linux" href="t-2-linux.html"><b>◆</b><span>Linux command line</span></a></li>
+<li><a data-page="t-3-hash" href="t-3-hash.html"><b>◆</b><span>Hashing and passwords</span></a></li>
+<li><a data-page="t-4-rsa" href="t-4-rsa.html"><b>◆</b><span>Public-key math</span></a></li>
+<li><a data-page="t-5-wireshark" href="t-5-wireshark.html"><b>◆</b><span>Looking inside packets</span></a></li>
+<li><a data-page="t-6-sqli" href="t-6-sqli.html"><b>◆</b><span>SQL injection</span></a></li>
+<li><a data-page="t-7-xss" href="t-7-xss.html"><b>◆</b><span>XSS and the browser</span></a></li>
+<li><a data-page="t-8-mobile" href="t-8-mobile.html"><b>◆</b><span>Mobile security</span></a></li>
+<li><a data-page="t-9-wireless-iot" href="t-9-wireless-iot.html" aria-current="page"><b>◆</b><span>Wireless and IoT</span></a></li>
+<li><a data-page="t-10-forensics" href="t-10-forensics.html"><b>◆</b><span>Digital forensics</span></a></li>
+<li><a data-page="t-11-threat-model" href="t-11-threat-model.html"><b>◆</b><span>Threat modeling</span></a></li>
+<li><a data-page="t-12-privacy" href="t-12-privacy.html"><b>◆</b><span>Privacy and footprints</span></a></li>
+<li><a data-page="t-13-ai-security" href="t-13-ai-security.html"><b>◆</b><span>AI and security</span></a></li>
+<li><a data-page="t-14-secure-code" href="t-14-secure-code.html"><b>◆</b><span>Secure code</span></a></li></ol>
+<p class="side-links"><a href="../index.html">⌂ Home</a><a href="glossary.html">📚 Glossary</a><a href="quiz.html">✏️ All quizzes</a><a href="https://github.com/anjananoup/LearningCyberSecurity">GitHub</a></p></nav>
+<main><div class="kicker">Go deeper · deep dive 9</div><h1>Wireless and IoT</h1><p class="subtitle">The Wi-Fi handshake, fake hotspots, Bluetooth and the weak spots of smart home devices</p><p class="backlinks">Related chapters: <a href="05-network.html">Chapter 5: Network Security</a></p><div class="box sum">
+<p><span class="t">Who this page is for</span></p>
+<p>Read <a href="05-network.html">Chapter 5</a> first (router hardening, WPA2/WPA3, guest networks). You'll learn what happens when you join Wi-Fi and why the password must be long, how fake hotspots work, why WPS's eight-digit PIN falls in 11,000 tries, safe Bluetooth habits, how cameras knocked parts of the internet offline in 2016, and what the US Cyber Trust Mark is. Reading time: about 25 minutes.</p>
 </div>
-<p>গত মাসে মিরপুরের দুটো দোকানে রাতে চুরি হওয়ার পর নাজমা খালা দোকানে চারটা CCTV ক্যামেরা বসিয়েছেন। একজন টেকনিশিয়ান এসে কোণে একটা রেকর্ডার যন্ত্র বসিয়ে দিয়ে গেছেন, আর খালার ফোনে একটা অ্যাপ। এখন খালা রাতে বাসায় শুয়ে শুয়ে ফোনে দোকান দেখেন।</p>
-<p>"দারুণ না?" খালা মিতুকে ফোনটা দেখালেন। "টেকনিশিয়ান বলল, রাউটারে কী একটা 'পোর্ট খুলে' দিয়েছে, তাই দুনিয়ার যেকোনো জায়গা থেকে দেখা যায়।"</p>
-<p>মিতু ভুরু কোঁচকাল। "দুনিয়ার যেকোনো জায়গা থেকে <strong>তুমি</strong> দেখতে পারো, নাকি দুনিয়ার <strong>যে কেউ</strong>? রেকর্ডারের পাসওয়ার্ড কী?"</p>
-<p>খালা একটু থেমে বললেন, "টেকনিশিয়ান বলল সহজ রাখতে, তাই <code>123456</code>।"</p>
-<p>পাশ থেকে রাফি হেসে উঠল। মিতু হাসল না। "চলো খালা, আজ ঘরের সব তারবিহীন আর 'স্মার্ট' যন্ত্র নিয়ে কথা বলি। এরাই এখন সবচেয়ে অবহেলিত দরজা।"</p>
-<h2 id="wi-fi-">১. Wi-Fi-তে যোগ দেওয়ার মুহূর্তে কী ঘটে</h2>
-<p>পঞ্চম অধ্যায়ে দেখেছ, Wi-Fi-র প্যাকেট বাতাসে ভাসে, তাই এনক্রিপ্ট করা থাকে। কিন্তু একটা প্রশ্ন রয়ে গেছে: তুমি যখন ফোনে Wi-Fi পাসওয়ার্ড লেখো, পাসওয়ার্ডটা কি বাতাসে উড়ে রাউটারের কাছে যায়? তাহলে তো যে কেউ আকাশ থেকে ধরে ফেলবে।</p>
-<p>"না, পাসওয়ার্ড কখনো বাতাসে যায় না," মিতু বোঝাল। WPA2-Personal-এ ফোন আর রাউটার চারটা ছোট বার্তা বিনিময় করে, যাকে বলে <strong>ফোর-ওয়ে হ্যান্ডশেক</strong> <em>(4-way Handshake)</em>। মোটা দাগে ব্যাপারটা এরকম: দুজনেই পাসওয়ার্ডটা আগে থেকে জানে। দুজনেই একটা করে নতুন এলোমেলো সংখ্যা বানিয়ে খোলাখুলি একে অপরকে পাঠায়। তারপর প্রত্যেকে নিজের কাছে পাসওয়ার্ড আর ওই দুটো সংখ্যা মিশিয়ে একটা নতুন চাবি বানায়। পাসওয়ার্ড যদি সত্যিই এক হয়, দুজনের চাবিও এক হবে। সেটা প্রমাণ করতে প্রত্যেকে ওই চাবি দিয়ে একটা ছোট "সিল" বানিয়ে পাঠায়, যা মেলে কিনা অন্যজন যাচাই করে।</p>
+<p>Two weeks ago, packages started disappearing from porches on the Rahmans' street. Dad, who works nights at the hospital, ordered a cheap Wi-Fi camera online and mounted it above the front door. He watched a video tutorial, changed something in the router, and now he can check the porch from his phone during his break at 3 a.m.</p>
+<p>"Pretty great, right?" Dad showed Maya the app. "The video said to 'forward a port,' so I can see it from anywhere in the world."</p>
+<p>Maya frowned. "From anywhere in the world <em>you</em> can see it? Or <em>anyone</em> can? What's the camera's password?"</p>
+<p>Dad paused. "It was on the sticker. <code>admin123</code>. I kept it so I wouldn't forget."</p>
+<p>Ayaan laughed from the couch. Maya didn't. That weekend Sami came over. "Let's talk about everything in this house that's wireless or 'smart,'" she said. "These are the most neglected doors in any home."</p>
+<h2 id="1-what-happens-when-you-join-wi-fi">1. What happens when you join Wi-Fi</h2>
+<p>Wi-Fi traffic floats through the air, so it's encrypted. But when you type the Wi-Fi password on your phone, does the password itself fly to the router? Then anyone could catch it.</p>
+<p>"No, the password never travels through the air," Sami explained. In WPA2-Personal, the phone and router swap four short messages, called the <strong>4-way handshake</strong>. Roughly: both already know the password. Each one makes up a fresh random number and sends it openly to the other. Then each mixes the password with those two numbers to build a new key on its own side. If the passwords really match, both keys come out the same. To prove it, each one uses that key to make a small "seal" and sends it, and the other checks that it matches.</p>
 <figure>
-<svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
+<svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, system-ui, sans-serif" font-size="13">
 <defs><marker id="h9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4e89"/></marker><marker id="h10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0561f"/></marker></defs>
 <rect x="30" y="15" width="140" height="44" rx="8" fill="#fff6e8" stroke="#c0561f" stroke-width="1.5"/>
-<text x="100" y="35" text-anchor="middle" fill="#1f2d2b" font-weight="700">ফোন</text>
-<text x="100" y="52" text-anchor="middle" fill="#5b6b67" font-size="11">পাসওয়ার্ড জানে</text>
+<text x="100" y="35" text-anchor="middle" fill="#1f2d2b" font-weight="700">Phone</text>
+<text x="100" y="52" text-anchor="middle" fill="#5b6b67" font-size="11">knows the password</text>
 <rect x="430" y="15" width="140" height="44" rx="8" fill="#e8eef7" stroke="#1d4e89" stroke-width="1.5"/>
-<text x="500" y="35" text-anchor="middle" fill="#1f2d2b" font-weight="700">রাউটার</text>
-<text x="500" y="52" text-anchor="middle" fill="#5b6b67" font-size="11">পাসওয়ার্ড জানে</text>
+<text x="500" y="35" text-anchor="middle" fill="#1f2d2b" font-weight="700">Router</text>
+<text x="500" y="52" text-anchor="middle" fill="#5b6b67" font-size="11">knows the password</text>
 <g stroke="#5b6b67" stroke-width="1.2"><line x1="100" y1="59" x2="100" y2="200"/><line x1="500" y1="59" x2="500" y2="200"/></g>
 <line x1="500" y1="78" x2="102" y2="98" stroke="#1d4e89" stroke-width="2" marker-end="url(#h9)"/>
 <line x1="100" y1="112" x2="498" y2="132" stroke="#c0561f" stroke-width="2" marker-end="url(#h10)"/>
 <line x1="500" y1="146" x2="102" y2="166" stroke="#1d4e89" stroke-width="2" marker-end="url(#h9)"/>
 <line x1="100" y1="176" x2="498" y2="196" stroke="#c0561f" stroke-width="2" marker-end="url(#h10)"/>
-<g font-size="12" text-anchor="middle" fill="#1f2d2b"><text x="300" y="82">১. রাউটারের এলোমেলো সংখ্যা</text><text x="300" y="116">২. ফোনের এলোমেলো সংখ্যা + সিল</text><text x="300" y="150">৩. রাউটারের সিল + দলের চাবি</text><text x="300" y="184">৪. "পেয়েছি, ঠিক আছে"</text></g>
+<g font-size="12" text-anchor="middle" fill="#1f2d2b"><text x="300" y="82">1. Router's random number</text><text x="300" y="116">2. Phone's random number + seal</text><text x="300" y="150">3. Router's seal + group key</text><text x="300" y="184">4. "Got it, all good"</text></g>
 <rect x="60" y="214" width="480" height="38" rx="6" fill="#eef6f0" stroke="#2e8b57"/>
-<text x="300" y="230" text-anchor="middle" font-size="12" fill="#1f2d2b">দুজনেই নিজে বানায়: নতুন চাবি = পাসওয়ার্ড + সংখ্যা ১ + সংখ্যা ২</text>
-<text x="300" y="246" text-anchor="middle" font-size="12" fill="#2e8b57" font-weight="700">পাসওয়ার্ড নিজে কখনো বাতাসে যায় না</text>
+<text x="300" y="230" text-anchor="middle" font-size="12" fill="#1f2d2b">Each side builds: new key = password + number 1 + number 2</text>
+<text x="300" y="246" text-anchor="middle" font-size="12" fill="#2e8b57" font-weight="700">The password itself never goes through the air</text>
 </svg>
-<figcaption>WPA2-Personal-এর ফোর-ওয়ে হ্যান্ডশেক, সহজ করে। আসল হিসাবে নেটওয়ার্কের নাম আর দুই যন্ত্রের হার্ডওয়্যার ঠিকানাও মেশানো হয়, তবে মূল ভাবনা এটাই: দুজনেই একই গোপন কথা জানে বলে আলাদাভাবে একই চাবি বানাতে পারে।</figcaption>
+<figcaption>The WPA2-Personal 4-way handshake, simplified. The real math also mixes in the network name and both devices' hardware addresses, but the core idea is this: because both know the same secret, they can each build the same key separately.</figcaption>
 </figure>
 
-<h3 id="_1">তাহলে দুর্বলতা কোথায়?</h3>
-<p>শিউলি বুদ্ধিমানের মতো প্রশ্ন করল। "এলোমেলো সংখ্যা দুটো তো খোলাখুলি গেছে, আর সিলটাও। কেউ এগুলো রেকর্ড করে রাখলে?"</p>
-<p>"ঠিক ওখানেই WPA2-Personal-এর দুর্বলতা।" রেকর্ড করা হ্যান্ডশেক নিয়ে কেউ নিজের কম্পিউটারে বসে পাসওয়ার্ড আন্দাজ করতে পারে: "পাসওয়ার্ড যদি <code>sharighor123</code> হয়, তাহলে সিল কেমন হতো?" হিসাব করে মিলিয়ে দেখো। না মিললে পরের আন্দাজ। রাউটার এসবের কিছুই টের পায় না, কারণ সব হচ্ছে আক্রমণকারীর নিজের কম্পিউটারে। একে বলে <strong>অফলাইন আন্দাজ</strong> <em>(Offline Guessing)</em>, দ্বিতীয় অধ্যায়ের পাসওয়ার্ড ভাঙার সেই কৌশল।</p>
-<p>তাই WPA2-তে পাসওয়ার্ড ছোট বা অভিধানের শব্দ হলে বিপদ। চার-পাঁচটা এলোমেলো শব্দের লম্বা পাসফ্রেজ হলে সেই আন্দাজ জীবদ্দশায় শেষ হবে না।</p>
-<p><strong>WPA3</strong>-এর নতুন পরিচয়-পদ্ধতি <strong>SAE</strong> <em>(Simultaneous Authentication of Equals)</em> ঠিক এই জায়গাটা মেরামত করেছে। এখানে হ্যান্ডশেক রেকর্ড করে বাসায় বসে আন্দাজ মেলানো যায় না। প্রতিটা আন্দাজ যাচাই করতে আসল রাউটারের সঙ্গে নতুন করে কথা বলতে হয়, যা ধীর আর সহজেই চোখে পড়ে। Wi-Fi Alliance ২০১৮ সালে WPA3 চালু করার সময় এই সুবিধার কথাই বলেছিল: পাসওয়ার্ড খুব জটিল না হলেও তৃতীয় কারও আন্দাজের বিরুদ্ধে বেশি সুরক্ষা। তবু লম্বা পাসফ্রেজ রাখাই ভালো অভ্যাস।</p>
+<h3 id="so-wheres-the-weakness">So where's the weakness?</h3>
+<p>Jess asked a sharp question. "The two random numbers went openly, and so did the seal. What if someone records them?"</p>
+<p>"That's exactly WPA2-Personal's weak spot." With a recorded handshake, someone can sit at their own computer and guess passwords: "If the password were <code>mapleridge123</code>, what would the seal look like?" Do the math, compare. No match? Next guess. The router never notices, because it all happens on the attacker's own machine. This is <strong>offline guessing</strong>, the same password-cracking trick from <a href="02-password.html">Chapter 2</a>.</p>
+<p>So with WPA2, a short password or a dictionary word is dangerous. A long passphrase of four or five random words would take longer than a lifetime to guess.</p>
+<p><strong>WPA3</strong>'s new sign-in method, <strong>SAE</strong> <em>(Simultaneous Authentication of Equals)</em>, fixes exactly this. You can't record the handshake and guess at home: each guess means talking to the real router again, which is slow and easy to notice. The Wi-Fi Alliance introduced WPA3 in 2018 with this as its headline benefit. A long passphrase is still the right habit.</p>
 <div class="box math">
-<p><span class="t">আপডেট কেন জরুরি: KRACK-এর শিক্ষা</span></p>
-<p>২০১৭ সালে গবেষক Mathy Vanhoef দেখালেন, WPA2-এর হ্যান্ডশেকের নিয়মেই একটা ফাঁক আছে, যা দিয়ে কাছাকাছি থাকা আক্রমণকারী কিছু ক্ষেত্রে এনক্রিপশন দুর্বল করে দিতে পারে। এর নাম দেওয়া হলো <strong>KRACK</strong> <em>(Key Reinstallation Attack)</em>। পাসওয়ার্ড বদলে এর সমাধান হয় না। সমাধান এসেছিল ফোন, ল্যাপটপ আর রাউটারের <strong>সফটওয়্যার আপডেটে</strong>। শিক্ষাটা সোজা: সবচেয়ে ভালো তালাতেও ত্রুটি বেরোতে পারে, আর তখন আপডেটই একমাত্র ওষুধ। আপডেটের বিস্তারিত গল্প অধ্যায় ৮-এ।</p>
+<p><span class="t">Key idea: why updates matter, the lesson of KRACK</span></p>
+<p>In 2017, researcher Mathy Vanhoef showed that the WPA2 handshake rules themselves had a flaw that let a nearby attacker weaken the encryption in some cases. It was named <strong>KRACK</strong> <em>(Key Reinstallation Attack)</em>. Changing your password didn't fix it. The fix came in <strong>software updates</strong> for phones, laptops and routers. The lesson is simple: even the best lock can turn out to have a flaw, and then updates are the only cure. The full story of updates is in <a href="08-device.html">Chapter 8</a>.</p>
 </div>
-<h2 id="_2">২. নকল হটস্পট আর আপনাআপনি যুক্ত হওয়া</h2>
-<p>কামালের ফোনের Wi-Fi তালিকা খুলে মিতু দেখাল: ফোনটা গত এক বছরে চল্লিশটার বেশি নেটওয়ার্কের নাম মনে রেখেছে। "Free_WiFi", "Bus_Counter", "Cafe_Guest", কোনো কোনোটায় পাসওয়ার্ডই নেই।</p>
-<p>"সমস্যা কী? একবার যুক্ত হয়েছি, আবার গেলে আপনাআপনি যুক্ত হবে। সুবিধা তো।"</p>
-<p>"সুবিধাটাই ফাঁদ।" ফোন নেটওয়ার্ক চেনে মূলত <strong>নাম</strong> দিয়ে। কেউ যদি মার্কেটের মাঝখানে নিজের যন্ত্র দিয়ে "Free_WiFi" নামে একটা খোলা হটস্পট চালু করে, তাহলে আশপাশের যত ফোন আগে কখনো ওই নামের খোলা নেটওয়ার্কে গেছে, অনেকগুলো চুপচাপ এতে যুক্ত হয়ে যেতে পারে। পঞ্চম অধ্যায়ের <strong>ইভিল টুইন</strong>, কিন্তু এবার তুমি কিছু না চাপতেই।</p>
-<p>পাসওয়ার্ডওয়ালা নেটওয়ার্কের নকল বানানো তুলনায় কঠিন, কারণ নকল হটস্পটকে হ্যান্ডশেক শেষ করতে আসল পাসওয়ার্ড জানতে হয়। কিন্তু ক্যাফের দেয়ালে যে পাসওয়ার্ড টাঙানো, সেটা তো আক্রমণকারীও জানে। তাই দেয়ালে টাঙানো পাসওয়ার্ড মানে কার্যত খোলা নেটওয়ার্ক।</p>
+<h2 id="2-fake-hotspots-and-automatic-joining">2. Fake hotspots and automatic joining</h2>
+<p>Sami opened the Wi-Fi list on Maya's phone. It had remembered more than thirty networks in a year: "Airport_Free_WiFi", "CoffeeHouse_Guest", "Mall-WiFi", some with no password at all.</p>
+<p>"So what? If I've joined once, it connects automatically next time. That's convenient."</p>
+<p>"The convenience is the trap." Phones recognize networks mainly by <strong>name</strong>. If someone in a food court turns on a hotspot called "Mall-WiFi" with no password, many phones that have ever joined an open network with that name may connect to it silently. That's the <strong>evil twin</strong> from Chapter 5, except now you didn't even tap anything.</p>
+<p>Faking a password-protected network is harder, because the fake hotspot has to know the real password to finish the handshake. But if the coffee shop's password is written on the chalkboard, the attacker knows it too. A password posted on the wall makes it practically an open network.</p>
 <div class="box lab">
-<p><span class="t">হাতে-কলমে: নিজের ফোনের মনে রাখা নেটওয়ার্ক পরিষ্কার করো</span></p>
+<p><span class="t">Hands-on: clean up your phone's remembered networks</span></p>
 <ol>
-<li>
-<p>ফোনের Wi-Fi সেটিংসে "Saved networks" বা "Known networks" খোলো (ফোনভেদে নাম আলাদা)।</p>
-</li>
-<li>
-<p>যেসব নেটওয়ার্কে আর যাও না, বিশেষ করে পাসওয়ার্ডহীন খোলা নেটওয়ার্ক, সেগুলো <strong>Forget</strong> করো।</p>
-</li>
-<li>
-<p>যেসব রাখবে, সেগুলোর ভেতরে "Auto-connect" বা "Auto-join" বন্ধ করার বিকল্প থাকলে খোলা নেটওয়ার্কের জন্য বন্ধ রাখো।</p>
-</li>
-<li>
-<p>বাইরে থাকলে Wi-Fi দরকার না হলে বন্ধ রাখো, মোবাইল ডেটা ব্যবহার করো।</p>
-</li>
+<li>In your phone's Wi-Fi settings, open "Saved networks" or "Known networks" (the name differs by phone).</li>
+<li><strong>Forget</strong> networks you no longer use, especially open networks with no password.</li>
+<li>For networks you keep, turn off "Auto-connect" or "Auto-join" on any open ones, if your phone offers it.</li>
+<li>When you're out and don't need Wi-Fi, use mobile data instead.</li>
 </ol>
 </div>
-<h2 id="wps">৩. WPS: সহজের দাম</h2>
-<p>খালার রাউটারের পেছনে "WPS" লেখা একটা বোতাম। <strong>WPS</strong> <em>(Wi-Fi Protected Setup)</em> বানানো হয়েছিল মানুষের সুবিধার জন্য: লম্বা পাসওয়ার্ড টাইপ না করে বোতাম চেপে বা রাউটারের গায়ের আট অঙ্কের পিন দিয়ে যুক্ত হওয়া।</p>
-<p>আট অঙ্কের পিন মানে ১০⁸, অর্থাৎ দশ কোটি সম্ভাবনা। শুনে মনে হয় নিরাপদ। কিন্তু ২০১১ সালে গবেষকেরা নকশার দুটো ত্রুটি দেখালেন:</p>
+<h2 id="3-wps-the-price-of-convenience">3. WPS: the price of convenience</h2>
+<p>The back of the Rahmans' router has a button labeled "WPS." <strong>WPS</strong> <em>(Wi-Fi Protected Setup)</em> was made for convenience: instead of typing a long password, press a button or enter the eight-digit PIN printed on the router.</p>
+<p>Eight digits means 10⁸, or one hundred million possibilities. Sounds safe. But in 2011, researchers showed two design flaws:</p>
 <ul>
-<li>পিন ভুল হলে রাউটার যে উত্তর দেয়, তা থেকে বোঝা যায় <strong>প্রথম চার অঙ্ক ঠিক কিনা</strong>। তাই দুই অর্ধেক আলাদা আলাদা আন্দাজ করা যায়।</li>
-<li><strong>শেষ অঙ্কটা আসলে চেকসাম</strong>, বাকি অঙ্কগুলো থেকে হিসাব করে বের করা যায়। তাই দ্বিতীয় অর্ধেকে আন্দাজ করতে হয় মাত্র তিন অঙ্ক।</li>
+<li>When a PIN is wrong, the router's reply reveals <strong>whether the first four digits were right</strong>. So the two halves can be guessed separately.</li>
+<li><strong>The last digit is a checksum</strong> calculated from the others. So the second half only needs three digits guessed.</li>
 </ul>
-<p>ফলাফল: প্রথম অর্ধেকে ১০⁴ = ১০,০০০ আর দ্বিতীয় অর্ধেকে ১০³ = ১,০০০, মোট মাত্র <strong>১১,০০০</strong> চেষ্টা। দশ কোটি থেকে এগারো হাজার! আর অনেক রাউটার তখন বারবার ভুল চেষ্টা আটকানোর ব্যবস্থাও রাখত না। যুক্তরাষ্ট্রের CERT-এর পরামর্শ ছিল সোজা: WPS-এর পিন-পদ্ধতি বন্ধ করো।</p>
+<p>Result: 10⁴ = 10,000 for the first half plus 10³ = 1,000 for the second, only <strong>11,000</strong> tries in total. From one hundred million down to eleven thousand! And many routers back then didn't even slow down repeated wrong guesses. US-CERT's advice was blunt: turn off WPS PIN mode.</p>
 <div class="box think">
-<p><span class="t">নিজে ভাবো</span></p>
-<p>ধরো একটা রাউটার প্রতি মিনিটে বড়জোর ১০টা ভুল পিন-চেষ্টা নিতে পারে। (ক) পুরো দশ কোটি সম্ভাবনা আন্দাজ করতে সবচেয়ে খারাপ ক্ষেত্রে কত সময় লাগত? (খ) ১১,০০০ চেষ্টায় কত সময়?</p>
+<p><span class="t">Think it through</span></p>
+<p>Say a router accepts at most 10 wrong PIN tries per minute. (a) In the worst case, how long would guessing all one hundred million possibilities take? (b) How long for 11,000 tries?</p>
 <details>
-<summary>উত্তর দেখো</summary>
-<p>(ক) ১০,০০,০০,০০০ ÷ ১০ = এক কোটি মিনিট। এক দিনে ১,৪৪০ মিনিট, তাই প্রায় ৬,৯৪৪ দিন, মানে উনিশ বছরের বেশি।</p>
-<p>(খ) ১১,০০০ ÷ ১০ = ১,১০০ মিনিট, মানে মোটামুটি <strong>সাড়ে আঠারো ঘণ্টা</strong>। এক রাত আর একটা দিনের মধ্যে। (সংখ্যাগুলো হিসাবের উদাহরণ, আসল গতি রাউটারভেদে আলাদা।) নকশার একটা ছোট ভুল নিরাপত্তাকে হাজার গুণ দুর্বল করে দিতে পারে।</p>
+<summary>Show answer</summary>
+<p>(a) 100,000,000 ÷ 10 = 10,000,000 minutes. A day has 1,440 minutes, so that's about 6,944 days, more than nineteen years.</p>
+<p>(b) 11,000 ÷ 10 = 1,100 minutes, about <strong>18 and a half hours</strong>. Less than a day. (These are example numbers; real speeds vary by router.) One small design mistake can make security thousands of times weaker.</p>
 </details>
 </div>
-<p>পুশ-বাটন পদ্ধতিতে বোতামটা হাতে চাপতে হয়, তাই দূর থেকে অপব্যবহার কঠিন। তবু দোকানে খদ্দের আর অচেনা লোক আসা-যাওয়া করে। কাজ না থাকলে পুরো WPS বন্ধ রাখাই নিরাপদ। খালার রাউটারে মিতু পঞ্চম অধ্যায়েই সেটা করেছিল।</p>
-<h2 id="_3">৪. ব্লুটুথ: কাছের দরজা</h2>
-<p>রাফির কানে ওয়্যারলেস ইয়ারবাড, হাতে স্মার্টওয়াচ। "ব্লুটুথ তো মাত্র কয়েক মিটার যায়, ওতে আবার কী বিপদ?"</p>
-<p>"কয়েক মিটার মানে বাসে তোমার পাশের সিট, মার্কেটের ভিড়, ক্লাসরুম।" <strong>ব্লুটুথ</strong> <em>(Bluetooth)</em> কম দূরত্বের রেডিও সংযোগ। দুটো যন্ত্রকে প্রথমবার যুক্ত করার নাম <strong>পেয়ারিং</strong> <em>(Pairing)</em>। এর ঝুঁকিগুলো মোটা দাগে:</p>
+<p>The push-button mode needs someone to physically press the button, so remote abuse is harder. Still, if you don't use WPS, turning it off completely is safest. Sami had already done that on the Rahmans' router back in Chapter 5.</p>
+<h2 id="4-bluetooth-the-nearby-door">4. Bluetooth: the nearby door</h2>
+<p>Ayaan had wireless earbuds in and a game controller in his hand. "Bluetooth only reaches a few meters. What's the danger?"</p>
+<p>"A few meters is the seat next to you on the bus, a crowded hallway, a classroom." <strong>Bluetooth</strong> is short-range radio. Connecting two devices for the first time is called <strong>pairing</strong>. The main risks:</p>
 <table>
 <thead>
 <tr>
-<th>ঝুঁকি</th>
-<th>কী হয়</th>
-<th>কী করবে</th>
+<th>Risk</th>
+<th>What happens</th>
+<th>What to do</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>অচেনা পেয়ারিং অনুরোধ</td>
-<td>কেউ নিজের যন্ত্র যুক্ত করার অনুমতি চায়, অসাবধানে "হ্যাঁ" চাপলে সে যন্ত্রে ঢোকার পথ পায়</td>
-<td>চেনা যন্ত্র ছাড়া কখনো "Pair" নয়</td>
+<td>Unknown pairing request</td>
+<td>Someone asks to connect their device; tapping "yes" by accident gives them a way in</td>
+<td>Never tap "Pair" for a device you don't recognize</td>
 </tr>
 <tr>
-<td>সবার কাছে দৃশ্যমান থাকা</td>
-<td>যন্ত্র আশপাশের সবাইকে নিজের নাম জানায়</td>
-<td>পেয়ারিংয়ের সময় ছাড়া দৃশ্যমান রাখবে না</td>
+<td>Being discoverable</td>
+<td>Your device announces its name to everyone nearby</td>
+<td>Only stay discoverable while pairing</td>
 </tr>
 <tr>
-<td>পুরোনো সফটওয়্যারের ত্রুটি</td>
-<td>অতীতে ব্লুটুথের সফটওয়্যারে এমন ত্রুটিও পাওয়া গেছে যা দিয়ে কাছ থেকে যন্ত্রে ঢোকা যেত</td>
-<td>ফোন আর ল্যাপটপ আপডেট রাখো</td>
+<td>Old software flaws</td>
+<td>Bluetooth software has had flaws that allowed break-ins from close range</td>
+<td>Keep phones and laptops updated</td>
 </tr>
 <tr>
-<td>অযাচিত ফাইল</td>
-<td>"সবার জন্য খোলা" রাখলে কাছের অচেনা কেউ ছবি বা ফাইল পাঠাতে পারে</td>
-<td>কাছাকাছি ফাইল পাঠানোর ব্যবস্থা "শুধু পরিচিতজন" বা বন্ধ রাখো</td>
+<td>Unwanted files</td>
+<td>With nearby sharing open to "everyone," strangers can push photos or files</td>
+<td>Set AirDrop or Quick Share to "Contacts only" or off</td>
 </tr>
 <tr>
-<td>হারানো পুরোনো যন্ত্র</td>
-<td>বিক্রি বা হারানো ইয়ারবাড বা গাড়ির সঙ্গে ফোন এখনো জোড়া</td>
-<td>পুরোনো জোড়া যন্ত্রগুলো তালিকা থেকে মুছে দাও</td>
+<td>Unknown tracker</td>
+<td>A small Bluetooth tracker is hidden in your bag or car</td>
+<td>Pay attention when your phone warns about an unknown tracker moving with you</td>
 </tr>
 </tbody>
 </table>
-<p>সহজ নিয়ম: <strong>কাজ না থাকলে ব্লুটুথ বন্ধ।</strong> ব্যাটারিও বাঁচে।</p>
-<h2 id="iot">৫. IoT: ঘরের স্মার্ট যন্ত্রগুলো</h2>
-<p>CCTV-র রেকর্ডার, স্মার্ট টিভি, ফোন দিয়ে চালানো বাতি বা প্লাগ, ইন্টারনেটে যুক্ত বেবি-মনিটর, এমনকি কিছু ফ্রিজ আর এসি। যে সাধারণ যন্ত্র ইন্টারনেটে যুক্ত থাকে, তাকে বলে <strong>ইন্টারনেট অব থিংস</strong> <em>(Internet of Things, IoT)</em>।</p>
-<p>এরা আসলে ছোট ছোট কম্পিউটার, শুধু পর্দা-কিবোর্ড নেই। আর এখানেই সমস্যা:</p>
+<p>Simple rule: <strong>if you're not using Bluetooth, turn it off.</strong> It saves battery too. For more on trackers and phone privacy, see <a href="t-8-mobile.html">Deep dive: mobile security</a>.</p>
+<h2 id="5-iot-the-smart-devices-at-home">5. IoT: the smart devices at home</h2>
+<p>Cameras, smart TVs, light bulbs and plugs you control from your phone, video doorbells, smart speakers, baby monitors, even some fridges and thermostats. Ordinary things connected to the internet are called the <strong>Internet of Things (IoT)</strong>.</p>
+<p>They are really small computers without a screen or keyboard. That's the problem:</p>
 <ul>
-<li><strong>কারখানার পাসওয়ার্ড</strong>: অনেক যন্ত্র আসে admin/admin বা এমন সহজ পাসওয়ার্ড নিয়ে, আর বেশির ভাগ মানুষ কখনো বদলায় না।</li>
-<li><strong>আপডেট কম</strong>: সস্তা যন্ত্রে নির্মাতা প্রায়ই কয়েক বছর পর আর আপডেট দেয় না, বা আপডেট বসানোর ঝামেলা কেউ করে না।</li>
-<li><strong>অদরকারি খোলা দরজা</strong>: পুরোনো ধাঁচের দূর থেকে ঢোকার ব্যবস্থা (যেমন Telnet) চালু রেখেই বাজারে আসে অনেক যন্ত্র।</li>
-<li><strong>চোখের আড়ালে</strong>: ল্যাপটপ ধীর হলে আমরা টের পাই, কিন্তু CCTV রেকর্ডার গোপনে অন্য কাজ করলে কেউ দেখে না।</li>
+<li><strong>Factory passwords:</strong> many devices ship with <code>admin</code>/<code>admin</code> or a password printed on a sticker, and most people never change it.</li>
+<li><strong>Few updates:</strong> cheap devices often stop getting updates after a few years, or nobody bothers to install them.</li>
+<li><strong>Unneeded open doors:</strong> many ship with old-style remote access (like Telnet) switched on.</li>
+<li><strong>Out of sight:</strong> when a laptop slows down, you notice. When a camera quietly does other work, nobody does.</li>
 </ul>
-<h3 id="cctv-">খালার CCTV-র সমস্যা</h3>
-<p>টেকনিশিয়ান যেটা করেছিলেন, তার নাম <strong>পোর্ট ফরওয়ার্ডিং</strong> <em>(Port Forwarding)</em>। রাউটারকে বলা হয়েছে, "বাইরে থেকে এই পোর্টে যে-ই আসুক, সোজা রেকর্ডারের কাছে পাঠিয়ে দাও।" মানে NAT-এর দারোয়ানকে বলে রাখা হয়েছে, এই কাউন্টারে কাউকে আটকাবে না।</p>
+<h3 id="the-problem-with-dads-camera">The problem with Dad's camera</h3>
+<p>What the video told Dad to do is called <strong>port forwarding</strong>. He told the router: "Anyone who knocks on this port from outside, send them straight to the camera." In other words, he told the NAT doorman from <a href="04-internet.html">Chapter 4</a> to stop checking anyone at this one door.</p>
 <figure>
-<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
+<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, system-ui, sans-serif" font-size="13">
 <defs><marker id="p9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0561f"/></marker><marker id="q9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2e8b57"/></marker></defs>
 <rect x="15" y="30" width="130" height="50" rx="8" fill="#fbe9e1" stroke="#c0561f" stroke-width="1.5"/>
-<text x="80" y="52" text-anchor="middle" fill="#1f2d2b">ইন্টারনেটের</text>
-<text x="80" y="70" text-anchor="middle" fill="#1f2d2b">যে কেউ</text>
+<text x="80" y="52" text-anchor="middle" fill="#1f2d2b">Anyone on</text>
+<text x="80" y="70" text-anchor="middle" fill="#1f2d2b">the internet</text>
 <rect x="235" y="60" width="130" height="80" rx="8" fill="#e8eef7" stroke="#1d4e89" stroke-width="1.5"/>
-<text x="300" y="92" text-anchor="middle" fill="#1f2d2b" font-weight="700">দোকানের রাউটার</text>
-<text x="300" y="114" text-anchor="middle" fill="#c0561f" font-size="12">খোলা ফোকর</text>
+<text x="300" y="92" text-anchor="middle" fill="#1f2d2b" font-weight="700">Home router</text>
+<text x="300" y="114" text-anchor="middle" fill="#c0561f" font-size="12">open hole</text>
 <rect x="455" y="60" width="130" height="80" rx="8" fill="#f3effa" stroke="#7b5cc4" stroke-width="1.5"/>
-<text x="520" y="92" text-anchor="middle" fill="#1f2d2b" font-weight="700">CCTV রেকর্ডার</text>
-<text x="520" y="114" text-anchor="middle" fill="#5b6b67" font-size="12">পাসওয়ার্ড 123456</text>
+<text x="520" y="92" text-anchor="middle" fill="#1f2d2b" font-weight="700">Porch camera</text>
+<text x="520" y="114" text-anchor="middle" fill="#5b6b67" font-size="12">password admin123</text>
 <line x1="145" y1="60" x2="233" y2="92" stroke="#c0561f" stroke-width="2" marker-end="url(#p9)"/>
 <line x1="365" y1="100" x2="453" y2="100" stroke="#c0561f" stroke-width="2" marker-end="url(#p9)"/>
 <rect x="15" y="150" width="130" height="50" rx="8" fill="#eef6f0" stroke="#2e8b57" stroke-width="1.5"/>
-<text x="80" y="172" text-anchor="middle" fill="#1f2d2b">খালার ফোন</text>
-<text x="80" y="190" text-anchor="middle" fill="#5b6b67" font-size="12">অ্যাপ দিয়ে</text>
+<text x="80" y="172" text-anchor="middle" fill="#1f2d2b">Dad's phone</text>
+<text x="80" y="190" text-anchor="middle" fill="#5b6b67" font-size="12">at the hospital</text>
 <line x1="145" y1="170" x2="233" y2="125" stroke="#2e8b57" stroke-width="2" marker-end="url(#q9)"/>
-<text x="190" y="215" text-anchor="middle" fill="#5b6b67" font-size="11">দুজনেই একই ফোকর দিয়ে ঢোকে</text>
+<text x="190" y="215" text-anchor="middle" fill="#5b6b67" font-size="11">Both come in through the same hole</text>
 </svg>
-<figcaption>পোর্ট ফরওয়ার্ডিং দিয়ে রেকর্ডার ইন্টারনেটে খুলে দেওয়া হয়েছে। খালা অ্যাপ দিয়ে ঢোকেন, কিন্তু একই ফোকর দিয়ে পৃথিবীর যে কেউ রেকর্ডারের লগইন পাতা পর্যন্ত পৌঁছাতে পারে। তখন ভরসা শুধু `123456`।</figcaption>
+<figcaption>Port forwarding opened the camera to the internet. Dad gets in with his app, but anyone in the world can reach the camera's login page through the same hole. Then the only thing standing guard is `admin123`.</figcaption>
 </figure>
 
-<p>ইন্টারনেটে প্রতিনিয়ত স্বয়ংক্রিয় প্রোগ্রাম ঘুরে বেড়ায়, যারা কোটি কোটি ঠিকানায় টোকা দিয়ে খোঁজে কোথায় এমন খোলা ফোকর আছে, তারপর জানা সহজ পাসওয়ার্ডগুলো একে একে চেষ্টা করে। খালার রেকর্ডার কেউ আলাদা করে খুঁজছে না। সে শুধু খোলা দরজাগুলোর একটা, আর <code>123456</code> তালিকার প্রথম দিকেই থাকে।</p>
-<p>মিতু সেদিন যা করল:</p>
+<p>Automated programs knock on millions of internet addresses nonstop, looking for open holes like this and trying well-known easy passwords. Nobody is hunting for Dad's camera in particular. It's just one more open door, and <code>admin123</code> is near the top of every list.</p>
+<p>What Sami did that afternoon:</p>
 <ol>
-<li>
-<p>রাউটারের পোর্ট ফরওয়ার্ডিংয়ের নিয়মটা মুছে দিল, আর UPnP বন্ধ আছে কিনা আবার দেখল (UPnP চালু থাকলে যন্ত্র নিজেই এমন ফোকর খুলে নিতে পারে)।</p>
-</li>
-<li>
-<p>রেকর্ডারের পাসওয়ার্ড বদলে লম্বা পাসফ্রেজ দিল, পাসওয়ার্ড ম্যানেজারে রাখল।</p>
-</li>
-<li>
-<p>নির্মাতার সাইট থেকে রেকর্ডারের ফার্মওয়্যার আপডেট করল।</p>
-</li>
-<li>
-<p>বাইরে থেকে দেখার জন্য নির্মাতার নিজস্ব অ্যাপ আর তাদের অফিসিয়াল সংযোগ-ব্যবস্থা চালু করল, যেখানে আলাদা অ্যাকাউন্ট আর দুই ধাপের যাচাই (2FA) আছে। এমন ব্যবস্থা না থাকলে বিকল্প হলো পঞ্চম অধ্যায়ের মতো VPN দিয়ে আগে দোকানের নেটওয়ার্কে ঢোকা।</p>
-</li>
-<li>
-<p>রেকর্ডারকে আলাদা "যন্ত্রের নেটওয়ার্কে" সরাল, যাতে কোনোদিন সেটা দখল হলেও খালার ল্যাপটপ পর্যন্ত পৌঁছাতে না পারে।</p>
-</li>
+<li>Deleted the port-forwarding rule on the router, and checked again that <strong>UPnP</strong> was off (with UPnP on, devices can open holes like this by themselves).</li>
+<li>Changed the camera's password to a long passphrase and saved it in the family's password manager.</li>
+<li>Updated the camera's firmware from the manufacturer's official site.</li>
+<li>For viewing from the hospital, set up the manufacturer's own app and its official cloud connection, with a separate account and two-step verification. If a device doesn't offer that, the alternative is a VPN into the home network first, as in Chapter 5.</li>
+<li>Moved the camera to the <strong>IoT network</strong> set up in Chapter 5, so that even if it were ever taken over, it couldn't reach Mom's work laptop.</li>
 </ol>
 <div class="box warn">
-<p><span class="t">ক্যামেরা নিজেও গোপনীয়তার প্রশ্ন</span></p>
-<p>মিতু আরেকটা জিনিস দেখল: চার নম্বর ক্যামেরার কোণ থেকে ট্রায়াল রুমের পর্দার ফাঁক দেখা যায়। খালা সঙ্গে সঙ্গে ক্যামেরাটা ঘুরিয়ে দিলেন। ট্রায়াল রুম, শৌচাগার বা কর্মীদের পোশাক বদলের জায়গা কখনো ক্যামেরার আওতায় থাকবে না। ক্যামেরার ফুটেজ ফাঁস হলে ক্ষতি শুধু দোকানের নয়, খদ্দেরের সম্মানের। ফুটেজ কতদিন রাখা হবে আর কে দেখতে পারবে, সেটাও ঠিক করে রাখো (<a href="14-risk-law.html">অধ্যায় ১৪</a>, <a href="t-12-privacy.html">শাখা: ব্যক্তিগত গোপনীয়তা</a>)।</p>
+<p><span class="t">Careful: a camera is a privacy question too</span></p>
+<p>Sami noticed one more thing: from its angle, the porch camera could see straight into the neighbors' side window. Dad tilted it down right away. Point cameras at your own property, never into other people's windows or yards, and never put indoor cameras in bedrooms or bathrooms, including when you have guests. Recording audio can fall under wiretapping laws that differ from state to state, which is one reason many people turn the microphone off on outdoor cameras. Decide how long footage is kept and who can see it (<a href="14-risk-law.html">Chapter 14</a>, <a href="t-12-privacy.html">Deep dive: privacy</a>).</p>
 </div>
-<h2 id="mirai">৬. Mirai: যখন ক্যামেরারা ইন্টারনেট অচল করল</h2>
-<p>"একটা ক্যামেরা দখল হলে কী এমন ক্ষতি?" রাফির প্রশ্ন। "বড়জোর কেউ দোকানের ভিডিও দেখবে।"</p>
-<p>মিতু ২০১৬ সালের গল্পটা বলল।</p>
-<p>সেই বছর <strong>Mirai</strong> নামের একটা ম্যালওয়্যার ইন্টারনেট জুড়ে ঘুরে বেড়াতে শুরু করল। এর কৌশল ছিল আশ্চর্য রকম সরল। কোনো জটিল দুর্বলতা নয়: সে ইন্টারনেটে অবিরাম খুঁজত Telnet খোলা রাখা যন্ত্র, মূলত CCTV ক্যামেরা, ভিডিও রেকর্ডার আর রাউটার, তারপর কারখানার পাসওয়ার্ডের একটা ছোট তালিকা (যুক্তরাষ্ট্রের CISA-র হিসাবে ৬২ জোড়া নাম-পাসওয়ার্ড, যেমন admin/admin, root/root) দিয়ে ঢোকার চেষ্টা করত। লাখ লাখ যন্ত্রের মালিক কখনো পাসওয়ার্ড বদলাননি, তাই লাখ লাখ যন্ত্র দখল হলো। এরা মিলে হলো এক বিশাল <strong>বটনেট</strong>, পঞ্চম অধ্যায়ের সেই দখল করা যন্ত্রের সেনাবাহিনী।</p>
-<p>তারপর শুরু হলো DDoS:</p>
+<h2 id="6-mirai-when-cameras-took-down-the-internet">6. Mirai: when cameras took down the internet</h2>
+<p>"So someone takes over a camera. Big deal," Ayaan said. "Worst case, someone watches our porch."</p>
+<p>Sami told him the 2016 story.</p>
+<p>That year, a piece of malware called <strong>Mirai</strong> started roaming the internet. Its trick was surprisingly simple. No fancy new vulnerability: it constantly searched for devices with Telnet open, mostly cameras, video recorders and home routers, then tried a short list of factory usernames and passwords (CISA's alert lists 62 pairs, like <code>admin</code>/<code>admin</code> and <code>root</code>/<code>root</code>). Huge numbers of owners had never changed them, so huge numbers of devices were taken over. Together they formed a giant <strong>botnet</strong>, the army of hijacked devices from Chapter 5.</p>
+<p>Then came the DDoS attacks:</p>
 <table>
 <thead>
 <tr>
-<th>সময় (২০১৬)</th>
-<th>লক্ষ্য</th>
-<th>কী ঘটল</th>
+<th>When (2016)</th>
+<th>Target</th>
+<th>What happened</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>২০ সেপ্টেম্বর</td>
-<td>নিরাপত্তা-সাংবাদিক Brian Krebs-এর ওয়েবসাইট KrebsOnSecurity</td>
-<td>সেকেন্ডে ৬২০ গিগাবিটের বেশি তথ্যের বন্যা, তখন পর্যন্ত জানা সবচেয়ে বড় আক্রমণগুলোর একটা</td>
+<td>September 20</td>
+<td>KrebsOnSecurity, security journalist Brian Krebs's website</td>
+<td>More than 620 gigabits per second of junk traffic, one of the largest attacks known at the time</td>
 </tr>
 <tr>
-<td>সেপ্টেম্বরের শেষ দিকে</td>
-<td>ফরাসি হোস্টিং কোম্পানি OVH</td>
-<td>সেকেন্ডে অন্তত ১.১ টেরাবিট, নতুন রেকর্ড</td>
+<td>Late September</td>
+<td>French hosting company OVH</td>
+<td>At least 1.1 terabits per second, a new record</td>
 </tr>
 <tr>
-<td>২১ অক্টোবর</td>
-<td>Dyn, অনেক বড় বড় সাইটের DNS সেবাদাতা</td>
-<td>Dyn অচল হওয়ায় Twitter, GitHub-সহ অনেক জনপ্রিয় সাইট বহু ব্যবহারকারীর কাছে খুলছিল না</td>
+<td>October 21</td>
+<td>Dyn, a DNS provider for many big websites</td>
+<td>With Dyn down, Twitter, GitHub and many popular sites wouldn't load for lots of users</td>
 </tr>
 </tbody>
 </table>
-<p>শেষ ঘটনাটা চতুর্থ অধ্যায়ের সঙ্গে মিলিয়ে দেখো: সাইটগুলো নিজেরা ঠিকই ছিল, কিন্তু ঠিকানা বই অচল হওয়ায় কেউ তাদের ঠিকানা খুঁজে পাচ্ছিল না। সেপ্টেম্বরের শেষে Mirai-এর কোড ইন্টারনেটে প্রকাশ হয়ে যায়, তারপর অনেকে এর নকল আর নতুন সংস্করণ বানায়।</p>
+<p>Connect that last one to Chapter 4: the sites themselves were fine, but with the address book down, nobody could find them. In late September, Mirai's source code was posted online, and many people built copies and new versions.</p>
 <div class="box math">
-<p><span class="t">Mirai-এর শিক্ষা</span></p>
+<p><span class="t">Key idea: the lessons of Mirai</span></p>
 <ul>
-<li>খালার ক্যামেরা দখল হলে ক্ষতি শুধু খালার নয়। সেটা অন্য কারও সাইট বসিয়ে দেওয়ার অস্ত্র হয়ে যায়।</li>
-<li>সবচেয়ে বড় আক্রমণগুলোর একটা চলেছিল সবচেয়ে সাধারণ ভুলে: <strong>কারখানার পাসওয়ার্ড না বদলানো।</strong></li>
-<li>CISA-র পরামর্শ ছিল: সব কারখানার পাসওয়ার্ড বদলাও, আপডেট বসাও, দরকার না হলে রাউটারে UPnP বন্ধ রাখো। Mirai যন্ত্রের মেমরিতে থাকত, তাই রিস্টার্ট দিলে মুছে যেত, কিন্তু পাসওয়ার্ড না বদলালে অল্প সময়েই আবার দখল হয়ে যেত।</li>
+<li>If Dad's camera gets taken over, the damage isn't only to the Rahmans. It becomes a weapon for knocking someone else's site offline.</li>
+<li>One of the biggest attacks ever ran on the most ordinary mistake: <strong>never changing the factory password.</strong></li>
+<li>CISA's advice: change all default passwords, install updates, and turn off UPnP on the router unless you need it. Mirai lived in a device's memory, so a reboot erased it, but without a password change the device was often taken over again soon.</li>
 </ul>
 </div>
-<h2 id="iot_1">৭. ঘরের IoT সুরক্ষার চেকলিস্ট</h2>
+<h2 id="7-buying-smarter-labels-and-standards">7. Buying smarter: labels and standards</h2>
+<p>Dad asked the obvious question. "How was I supposed to know this camera was a bad one when I bought it?"</p>
+<p>Until recently, you mostly couldn't. Governments are starting to change that:</p>
+<ul>
+<li><strong>The US Cyber Trust Mark.</strong> The FCC, the US agency that regulates communications devices, created a voluntary label for consumer smart devices, a bit like the Energy Star label for appliances. Products that qualify would show a shield logo and a QR code linking to security details, such as how long the maker promises to provide updates. The program was announced in January 2025, but the rollout has been slow. In April 2026 the FCC picked a new organization to help run it, and as of late 2026 it was still finishing the technical requirements, so labeled products were not yet widely in stores. Check <a href="https://www.fcc.gov/CyberTrustMark">fcc.gov/CyberTrustMark</a> for the current status.</li>
+<li><strong>Matter.</strong> Matter is a smart home standard launched in 2022 by the Connectivity Standards Alliance, so that devices from different brands can work together. It includes security basics like verifying that a device is genuine before it joins your home. It's a good sign on the box, but it doesn't replace updates or good passwords.</li>
+<li><strong>Laws elsewhere.</strong> Since 29 April 2024, the UK has required consumer connected devices to have either a unique password per device or one the user sets, so universal default passwords like <code>admin123</code> are banned there.</li>
+</ul>
+<p>Until labels are common, ask before you buy: how many years of updates does the maker promise, and does the app support two-step verification?</p>
+<h2 id="8-a-smart-home-security-checklist">8. A smart home security checklist</h2>
 <table>
 <thead>
 <tr>
-<th>কী করবে</th>
-<th>কেন</th>
+<th>What to do</th>
+<th>Why</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>তালিকা বানাও</strong></td>
-<td>কোন কোন যন্ত্র ইন্টারনেটে যুক্ত, না জানলে রক্ষা করবে কীভাবে</td>
+<td><strong>Make a list</strong></td>
+<td>You can't protect devices you don't know are connected</td>
 </tr>
 <tr>
-<td><strong>কারখানার পাসওয়ার্ড বদলাও</strong></td>
-<td>Mirai-এর মতো আক্রমণের প্রথম আর সবচেয়ে সস্তা প্রতিরোধ</td>
+<td><strong>Change factory passwords</strong></td>
+<td>The first and cheapest defense against attacks like Mirai</td>
 </tr>
 <tr>
-<td><strong>আপডেট দেখো</strong></td>
-<td>অ্যাপে বা যন্ত্রের সেটিংসে স্বয়ংক্রিয় আপডেট থাকলে চালু রাখো</td>
+<td><strong>Check for updates</strong></td>
+<td>Turn on automatic updates in the app or device settings if available</td>
 </tr>
 <tr>
-<td><strong>অদরকারি সুবিধা বন্ধ</strong></td>
-<td>দূর থেকে ঢোকার ব্যবস্থা, UPnP, ব্যবহার না হওয়া অ্যাপ-সংযোগ</td>
+<td><strong>Turn off what you don't use</strong></td>
+<td>Remote access features, UPnP, unused app connections</td>
 </tr>
 <tr>
-<td><strong>পোর্ট ফরওয়ার্ডিং এড়াও</strong></td>
-<td>বাইরে থেকে দেখতে নির্মাতার অফিসিয়াল অ্যাপ (2FA সহ) বা VPN</td>
+<td><strong>Avoid port forwarding</strong></td>
+<td>For remote viewing, use the maker's official app (with 2FA) or a VPN</td>
 </tr>
 <tr>
-<td><strong>আলাদা নেটওয়ার্কে রাখো</strong></td>
-<td>গেস্ট বা যন্ত্রের নেটওয়ার্কে, ল্যাপটপ আর ফোন থেকে দূরে</td>
+<td><strong>Use a separate network</strong></td>
+<td>Put devices on the guest or IoT network, away from laptops and phones</td>
 </tr>
 <tr>
-<td><strong>কেনার আগে খোঁজ নাও</strong></td>
-<td>নির্মাতা কত বছর আপডেট দেয়, নিরাপত্তার সমস্যা হলে সাড়া দেয় কিনা</td>
+<td><strong>Research before buying</strong></td>
+<td>How long updates last, whether the maker responds to security reports, labels like the Cyber Trust Mark</td>
 </tr>
 <tr>
-<td><strong>বিদায়ের আগে মুছে দাও</strong></td>
-<td>যন্ত্র বিক্রি বা ফেলে দেওয়ার আগে ফ্যাক্টরি রিসেট, অ্যাপ থেকে সরাও</td>
+<td><strong>Wipe before you say goodbye</strong></td>
+<td>Factory reset before selling or recycling</td>
 </tr>
 </tbody>
 </table>
 <div class="box lab">
-<p><span class="t">হাতে-কলমে: নিজের বাসার স্মার্ট যন্ত্রের তালিকা</span></p>
-<p>শুধু নিজের বাসার রাউটারে:</p>
+<p><span class="t">Hands-on: an inventory of your home's smart devices</span></p>
+<p>Only on your own home's router, with permission from whoever runs it:</p>
 <ol>
-<li>
-<p>রাউটারের admin পাতায় যুক্ত যন্ত্রের তালিকা খোলো (পঞ্চম অধ্যায়ের ল্যাব)। খাতায় একটা টেবিল বানাও: যন্ত্রের নাম, কার, পাসওয়ার্ড বদলানো হয়েছে কিনা, শেষ কবে আপডেট।</p>
-</li>
-<li>
-<p>চিনতে না পারা নাম থাকলে একে একে যন্ত্র বন্ধ করে দেখো কোনটা তালিকা থেকে সরে যায়। তবুও না চিনলে Wi-Fi পাসওয়ার্ড বদলাও।</p>
-</li>
-<li>
-<p>রাউটারের "Port Forwarding", "Virtual Server" বা "NAT" অংশে দেখো কোনো নিয়ম আছে কিনা। প্রতিটা নিয়মের জন্য প্রশ্ন করো: কে বসিয়েছে, এখনো দরকার আছে কি?</p>
-</li>
-<li>
-<p>UPnP-র তালিকা থাকলে (প্রায়ই "UPnP" পাতায়) দেখো কোন যন্ত্র নিজে নিজে দরজা খুলে রেখেছে।</p>
-</li>
+<li>Open the list of connected devices on your router's admin page (the Chapter 5 lab). Make a table: device name, whose it is, password changed or not, last update.</li>
+<li>If there's a name you can't identify, turn devices off one at a time and see which disappears. If you still can't identify it, change the Wi-Fi password.</li>
+<li>Look in the router's "Port Forwarding," "Virtual Server" or "NAT" section for any rules. For each rule ask: who set this up, and is it still needed?</li>
+<li>If the router shows a UPnP list (often on a "UPnP" page), see which devices opened doors by themselves.</li>
 </ol>
 </div>
 <div class="box warn">
-<p><span class="t">আইন ও নৈতিকতা</span></p>
-<p>ইন্টারনেটে খোলা পড়ে থাকা অন্যের ক্যামেরা বা যন্ত্র খুঁজে বের করে তাতে লগইনের চেষ্টা করা, এমনকি admin/admin দিয়ে "শুধু দেখার জন্য" ঢোকাও, অনুমতি ছাড়া অন্যের সিস্টেমে প্রবেশ, যা বাংলাদেশসহ প্রায় সব দেশে অপরাধ। আর অন্যের ক্যামেরার ফুটেজ দেখা মানুষের গোপনীয়তায় সরাসরি হস্তক্ষেপ। শেখা আর পরীক্ষা চলবে শুধু নিজের যন্ত্রে, বা অনুমতি নিয়ে (<a href="15-ethical-hacking.html">অধ্যায় ১৫</a>)। কোনো যন্ত্রে দুর্বলতা পেলে নির্মাতাকে দায়িত্বশীলভাবে জানাও।</p>
+<p><span class="t">Law and ethics</span></p>
+<p>Searching the internet for other people's exposed cameras or devices and trying to log in, even with <code>admin</code>/<code>admin</code> "just to look," is unauthorized access to someone else's system. In the US that's a crime under the Computer Fraud and Abuse Act and state laws, and it's a crime in almost every other country. Watching someone else's camera footage is also a direct invasion of their privacy. The three people behind Mirai were 20 and 21 years old when they pleaded guilty in US federal court in December 2017. Learn and test only on your own devices, or with permission (<a href="15-ethical-hacking.html">Chapter 15</a>). If you find a flaw in a device, report it responsibly to the manufacturer.</p>
 </div>
-<section class="quiz"><h2 id="quiz">ছোট্ট কুইজ: নিজেকে যাচাই করো</h2><p class="quiz-note">উত্তরে চাপ দাও। সঙ্গে সঙ্গে দেখবে ঠিক হলো কিনা, আর কেন।</p><div class="q"><p class="qt"><b>১.</b> WPA2-Personal-এ ফোন Wi-Fi-তে যুক্ত হওয়ার সময় পাসওয়ার্ডের কী হয়?</p><div class="opts"><button type="button" data-ok="0">পাসওয়ার্ড খোলা অবস্থায় রাউটারে যায়</button><button type="button" data-ok="0">পাসওয়ার্ড Base64 করে পাঠানো হয়</button><button type="button" data-ok="1">পাসওয়ার্ড বাতাসে যায় না, দুই যন্ত্র পাসওয়ার্ড আর এলোমেলো সংখ্যা মিশিয়ে আলাদাভাবে একই চাবি বানায়</button><button type="button" data-ok="0">পাসওয়ার্ড শুধু প্রথমবার যায়, পরে আর লাগে না</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> ফোর-ওয়ে হ্যান্ডশেকে খোলাখুলি যায় শুধু এলোমেলো সংখ্যা আর প্রমাণের সিল। তবে এগুলো রেকর্ড করে দুর্বল পাসওয়ার্ড অফলাইনে আন্দাজ করা যায়, তাই লম্বা পাসফ্রেজ বা WPA3 দরকার।</p></div><div class="q"><p class="qt"><b>২.</b> আট অঙ্কের WPS পিন মাত্র ১১,০০০ চেষ্টায় ভাঙা যায় কেন?</p><div class="opts"><button type="button" data-ok="0">কারণ পিনে শুধু ০ আর ১ ব্যবহার হয়</button><button type="button" data-ok="1">কারণ দুই অর্ধেক আলাদাভাবে যাচাই হয়, আর শেষ অঙ্কটা চেকসাম</button><button type="button" data-ok="0">কারণ সব রাউটারের পিন একই</button><button type="button" data-ok="0">কারণ পিন বাতাসে খোলা অবস্থায় যায়</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> প্রথম চার অঙ্কে ১০,০০০ আর দ্বিতীয় অর্ধেকের তিন অঙ্কে ১,০০০ সম্ভাবনা, মোট ১১,০০০। সমাধান হলো WPS বন্ধ রাখা।</p></div><div class="q"><p class="qt"><b>৩.</b> ২০১৬ সালের Mirai বটনেট মূলত কীভাবে লাখ লাখ যন্ত্র দখল করেছিল?</p><div class="opts"><button type="button" data-ok="0">নতুন আবিষ্কৃত জটিল দুর্বলতা দিয়ে</button><button type="button" data-ok="0">মানুষকে ফিশিং ইমেইল পাঠিয়ে</button><button type="button" data-ok="0">যন্ত্রের কারখানায় ঢুকে</button><button type="button" data-ok="1">ইন্টারনেটে খোলা Telnet-ওয়ালা ক্যামেরা আর রাউটারে কারখানার সহজ পাসওয়ার্ড চেষ্টা করে</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> Mirai কারখানার ৬২ জোড়া নাম-পাসওয়ার্ডের তালিকা দিয়ে ঢোকার চেষ্টা করত। পাসওয়ার্ড না বদলানো যন্ত্রগুলোই এর শিকার হয়েছিল।</p></div><p class="score" hidden></p></section>
+<section class="quiz"><h2 id="quiz">Quick quiz: check yourself</h2><p class="quiz-note">Tap an answer. You'll see right away whether it's right, and why.</p><div class="q"><p class="qt"><b>1.</b> In WPA2-Personal, what happens to the password when a phone joins Wi-Fi?</p><div class="opts"><button type="button" data-ok="0">The password is sent to the router in plain text</button><button type="button" data-ok="0">The password is sent encoded in Base64</button><button type="button" data-ok="1">The password never goes through the air; both devices mix it with random numbers to build the same key separately</button><button type="button" data-ok="0">The password is sent only the first time, then never again</button></div><p class="why" hidden><b>Why:</b> In the 4-way handshake, only the random numbers and proof seals travel openly. But those can be recorded and used to guess a weak password offline, so you need a long passphrase or WPA3.</p></div><div class="q"><p class="qt"><b>2.</b> Why can an eight-digit WPS PIN be cracked in only 11,000 tries?</p><div class="opts"><button type="button" data-ok="0">Because the PIN only uses the digits 0 and 1</button><button type="button" data-ok="1">Because the two halves are checked separately and the last digit is a checksum</button><button type="button" data-ok="0">Because every router has the same PIN</button><button type="button" data-ok="0">Because the PIN travels through the air unencrypted</button></div><p class="why" hidden><b>Why:</b> The first four digits have 10,000 possibilities and the three remaining digits of the second half have 1,000, for 11,000 total. The fix is to turn WPS off.</p></div><div class="q"><p class="qt"><b>3.</b> How did the 2016 Mirai botnet take over huge numbers of devices?</p><div class="opts"><button type="button" data-ok="0">With a newly discovered, complex vulnerability</button><button type="button" data-ok="0">By sending people phishing emails</button><button type="button" data-ok="0">By breaking into the factories that made the devices</button><button type="button" data-ok="1">By trying easy factory passwords on cameras and routers with Telnet open to the internet</button></div><p class="why" hidden><b>Why:</b> Mirai tried a list of 62 factory username and password pairs. Devices whose owners never changed the password became its victims.</p></div><p class="score" hidden></p></section>
 <div class="box sum">
-<p><span class="t">এই শাখার সারকথা</span></p>
+<p><span class="t">Topic summary</span></p>
 <ul>
-<li>WPA2-Personal-এর <strong>ফোর-ওয়ে হ্যান্ডশেকে</strong> পাসওয়ার্ড বাতাসে যায় না, কিন্তু রেকর্ড করা হ্যান্ডশেক থেকে দুর্বল পাসওয়ার্ড <strong>অফলাইনে আন্দাজ</strong> করা যায়। তাই লম্বা পাসফ্রেজ। <strong>WPA3-এর SAE</strong> এই অফলাইন আন্দাজ ঠেকায়।</li>
-<li><strong>KRACK</strong> (২০১৭) দেখিয়েছে, ভালো তালাতেও ত্রুটি বেরোয়, আর তখন সমাধান <strong>আপডেট</strong>।</li>
-<li>ফোন নেটওয়ার্ক চেনে নাম দিয়ে। পুরোনো খোলা নেটওয়ার্ক <strong>Forget</strong> করো, আপনাআপনি যুক্ত হওয়া বন্ধ রাখো। দেয়ালে টাঙানো পাসওয়ার্ড মানে কার্যত খোলা নেটওয়ার্ক।</li>
-<li><strong>WPS</strong> পিন দশ কোটি নয়, মাত্র <strong>১১,০০০</strong> চেষ্টার। WPS বন্ধ রাখো।</li>
-<li><strong>ব্লুটুথ</strong>: কাজ না থাকলে বন্ধ, অচেনা পেয়ারিং নয়, দৃশ্যমান নয়, আপডেট রাখো।</li>
-<li><strong>IoT</strong> যন্ত্রের বড় দুর্বলতা কারখানার পাসওয়ার্ড, কম আপডেট আর <strong>পোর্ট ফরওয়ার্ডিং</strong> দিয়ে খোলা ফোকর। ক্যামেরা কখনো ট্রায়াল রুমের দিকে নয়।</li>
-<li><strong>Mirai</strong> (২০১৬) কারখানার পাসওয়ার্ড দিয়ে ক্যামেরা-রাউটার দখল করে KrebsOnSecurity, OVH আর DNS সেবাদাতা Dyn-এ বিশাল DDoS চালিয়েছিল। তোমার অবহেলিত যন্ত্র অন্যের ক্ষতির অস্ত্র হতে পারে।</li>
+<li>In WPA2-Personal's <strong>4-way handshake</strong> the password never travels through the air, but a recorded handshake lets someone <strong>guess a weak password offline</strong>. Use a long passphrase. <strong>WPA3's SAE</strong> blocks offline guessing.</li>
+<li><strong>KRACK</strong> (2017) showed that good locks can have flaws, and the fix is <strong>updates</strong>.</li>
+<li>Phones recognize networks by name. <strong>Forget</strong> old open networks and turn off auto-join. A password on the wall is practically an open network.</li>
+<li>A <strong>WPS</strong> PIN takes not one hundred million but only <strong>11,000</strong> tries. Turn WPS off.</li>
+<li><strong>Bluetooth</strong>: off when not in use, no unknown pairings, not discoverable, keep updated, heed unknown-tracker alerts.</li>
+<li><strong>IoT</strong> devices' big weaknesses are factory passwords, few updates and holes opened by <strong>port forwarding</strong> or UPnP. Point cameras only at your own property.</li>
+<li><strong>Mirai</strong> (2016) hijacked cameras and routers with factory passwords and launched huge DDoS attacks on KrebsOnSecurity, OVH and the DNS provider Dyn. Your neglected device can become a weapon against others.</li>
+<li>The <strong>US Cyber Trust Mark</strong> is a voluntary FCC security label still being rolled out; <strong>Matter</strong> is a smart home standard with built-in device checks. Until labels are common, ask about update support before you buy.</li>
 </ul>
-</div><div class="done-row"><button id="done-btn" data-slug="t-9-wireless-iot" type="button">এই পাতা পড়া শেষ ✓</button></div><div class="pager"><a class="" href="t-8-mobile.html"><small>← আগে</small>মোবাইল নিরাপত্তা</a><a class="next" href="t-10-forensics.html"><small>পরে →</small>ডিজিটাল ফরেনসিক</a></div></main></div>
+</div><div class="done-row"><button id="done-btn" data-slug="t-9-wireless-iot" type="button">I've finished this page ✓</button></div><div class="pager"><a class="" href="t-8-mobile.html"><small>← Previous</small>Mobile security</a><a class="next" href="t-10-forensics.html"><small>Next →</small>Digital forensics</a></div></main></div>
 <script>
 (function(){
-  var KEY='lcs-done';
-  var BN=function(s){return String(s).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})};
+  var KEY='lcs-done',LANG='lcs-lang',DIG='0123456789',T={on:'✓ Finished (press again to unmark)',off:"I've finished this page ✓",prog:'chapters done',all:'All chapters done! Now explore the deep dives',score:['out of', 'correct.', 'Excellent! Full marks.', 'Nice work. Read the explanations for the ones you missed.', 'No worries. Skim the chapter again and have another go.'],count:'{n} terms',bn:false};
+  var N=function(s){return String(s).replace(/\d/g,function(d){return DIG[d]})};
   function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
   function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  document.querySelectorAll('a.lang').forEach(function(a){a.addEventListener('click',function(){
+    try{localStorage.setItem(LANG,a.dataset.lang)}catch(e){}})});
   function paint(){
     var done=load();
     document.querySelectorAll('[data-page]').forEach(function(a){
       a.classList.toggle('done',done.indexOf(a.dataset.page)>=0)});
     var b=document.getElementById('done-btn');
-    if(b){var on=done.indexOf(b.dataset.slug)>=0;
-      b.textContent=on?'✓ পড়া শেষ (আবার না-পড়া করতে চাপো)':'এই পাতা পড়া শেষ ✓';
-      b.classList.toggle('on',on)}
+    if(b){var on=done.indexOf(b.dataset.slug)>=0;b.textContent=on?T.on:T.off;b.classList.toggle('on',on)}
     var bar=document.getElementById('prog-bar');
     if(bar){var total=+bar.dataset.total,n=done.filter(function(s){return /^\d\d-/.test(s)}).length;
       bar.style.width=Math.round(100*n/total)+'%';
-      document.getElementById('prog-text').textContent=BN(n+' / '+total)+' অধ্যায় শেষ';
+      document.getElementById('prog-text').textContent=N(n+' / '+total)+' '+T.prog;
       var next=document.querySelector('[data-chapter]:not(.done)');
       var go=document.getElementById('continue');
       if(go&&next){go.href=next.getAttribute('href');go.querySelector('span').textContent=next.dataset.title;}
-      if(go&&!next){go.querySelector('span').textContent='সব অধ্যায় শেষ! এবার শাখাগুলো ঘুরে দেখো';go.href='#deep';}
+      if(go&&!next){go.querySelector('span').textContent=T.all;go.href='#deep';}
     }
   }
   var b=document.getElementById('done-btn');
   if(b)b.onclick=function(){var d=load(),i=d.indexOf(b.dataset.slug);
     if(i>=0)d.splice(i,1);else d.push(b.dataset.slug);save(d);paint();};
   paint();
-  // quizzes
   document.querySelectorAll('.quiz').forEach(function(sec){
     var qs=sec.querySelectorAll('.q'),score=sec.querySelector('.score');
     qs.forEach(function(q){
@@ -380,23 +365,21 @@
           btn.classList.add(right?'yes':'no');
           q.querySelectorAll('button').forEach(function(o){o.disabled=true;if(o.dataset.ok==='1')o.classList.add('yes')});
           var w=q.querySelector('.why');if(w)w.hidden=false;
-          var answered=sec.querySelectorAll('.q.answered').length;
-          if(score&&answered===qs.length){
-            var r=sec.querySelectorAll('.q.right').length;
+          if(score&&sec.querySelectorAll('.q.answered').length===qs.length){
+            var r=sec.querySelectorAll('.q.right').length,s=T.score;
             score.hidden=false;
-            score.textContent=BN(qs.length)+'টির মধ্যে '+BN(r)+'টি ঠিক। '+(r===qs.length?'দারুণ! পুরো নম্বর।':(r>=qs.length/2?'ভালো হয়েছে। ভুলগুলোর ব্যাখ্যা আরেকবার পড়ে নাও।':'চিন্তা নেই, অধ্যায়টা আরেকবার চোখ বুলিয়ে আবার চেষ্টা করো।'));
+            score.textContent=(T.bn?N(qs.length)+s[0]+' '+N(r)+s[1]:N(r)+' '+s[0]+' '+N(qs.length)+' '+s[1])+' '+(r===qs.length?s[2]:(r>=qs.length/2?s[3]:s[4]));
           }
         });
       });
     });
   });
-  // glossary search
   var gs=document.getElementById('gsearch');
   if(gs)gs.addEventListener('input',function(){
     var v=gs.value.trim().toLowerCase(),shown=0;
     document.querySelectorAll('.term').forEach(function(t){
       var on=!v||t.textContent.toLowerCase().indexOf(v)>=0;t.hidden=!on;if(on)shown++});
-    document.getElementById('gcount').textContent=BN(shown)+'টি শব্দ';
+    document.getElementById('gcount').textContent=T.count.replace('{n}',N(shown));
   });
   var side=document.querySelector('nav.side');
   document.querySelectorAll('nav.side a').forEach(function(a){a.addEventListener('click',function(){side&&side.classList.remove('open')})});

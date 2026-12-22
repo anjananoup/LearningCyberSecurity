@@ -1,42 +1,56 @@
-# Learning Cyber Security · নাজমা খালার সাইবার পাঠশালা
+# Learning Cyber Security · Maya's Cyber School
 
-**নিজের ভাষায় সাইবার নিরাপত্তা শেখো।** বাংলায় একদম শুরু থেকে সাইবার নিরাপত্তা শেখার একটা বিনামূল্যের ওয়েবসাইট। আগে প্রোগ্রামিং বা নেটওয়ার্কিং জানা লাগবে না।
+**Learn cybersecurity from zero, through a story.** A free website in **English** and **বাংলা (Bangla)**. No programming or networking background needed.
 
-| | কী আছে |
+Read it here: https://anjananoup.github.io/LearningCyberSecurity/ (English) · https://anjananoup.github.io/LearningCyberSecurity/bn/ (বাংলা)
+
+Every page has a 🌐 language button that opens the same page in the other language. The site remembers the reader's choice; the first visit opens in English.
+
+| | What's inside |
 |---|---|
-| 📖 **১৬টি মূল অধ্যায়** | হ্যাক হওয়া ফেসবুক পেজ থেকে শুরু করে পাসওয়ার্ড, নেটওয়ার্ক, ক্রিপ্টোগ্রাফি, ওয়েব, ক্লাউড, ইনসিডেন্ট রেসপন্স, এথিক্যাল হ্যাকিং আর ক্যারিয়ার |
-| ◆ **১৪টি বিস্তারিত শাখা** | এনকোডিং, Linux, হ্যাশ, RSA-র অঙ্ক, Wireshark, SQL ইনজেকশন, XSS, মোবাইল নিরাপত্তা, ওয়্যারলেস ও IoT, ফরেনসিক, থ্রেট মডেলিং, গোপনীয়তা, AI আর নিরাপত্তা, নিরাপদ কোড |
-| ✏️ **১২২টি কুইজের প্রশ্ন** | প্রতিটা অধ্যায় আর শাখার শেষে, চাপ দিলেই ব্যাখ্যাসহ ফল। সব কুইজ এক পাতাতেও আছে |
-| 📚 **শব্দের মানে** | ১৪১টি পরিভাষার সহজ বাংলা ব্যাখ্যা, খোঁজার সুবিধাসহ |
-| ✓ **অগ্রগতি** | প্রতিটা পাতা "পড়া শেষ" চিহ্নিত করা যায়, মূল পাতায় কোথায় আছ দেখায় (শুধু তোমার ব্রাউজারে জমা থাকে) |
+| 📖 **16 core chapters** | From a hijacked Instagram account to passwords, phishing, networks, cryptography, the web, the cloud, incident response, ethical hacking and careers |
+| ◆ **14 deep dives** | Encoding, Linux, hashing, the math of RSA, Wireshark, SQL injection, XSS, mobile security, wireless and IoT, forensics, threat modeling, privacy, AI security, secure coding |
+| ✏️ **122 quiz questions** | At the end of every chapter and deep dive, with an explanation for each answer. All quizzes are also on one page |
+| 📚 **Glossary** | 200 terms in plain language, searchable |
+| ✓ **Progress** | Mark each page as finished; the home page shows where you are (saved only in your browser, shared across both languages) |
 
-## গল্প
+## The story
 
-মিরপুরের "নাজমার শাড়িঘর" চলে একটা ফেসবুক পেজ, একটা ছোট ওয়েবসাইট আর একটা বিকাশ মার্চেন্ট অ্যাকাউন্টে। এক ঈদের সপ্তাহে ভুয়া "Meta Support" মেসেজে ক্লিক করে নাজমা খালা পেজটাই হারিয়ে ফেলেন। তাঁর বোনের মেয়ে মিতু, যে একটা ব্যাংকের SOC-তে সিকিউরিটি অ্যানালিস্ট, পেজ উদ্ধার করে, তারপর খালা, শিউলি, কামাল আর রাফিকে একে একে সাইবার নিরাপত্তা শেখায়।
+Maya Rahman is 16 and lives in Maple Ridge, a fictional suburb of Columbus, Ohio. She runs the Instagram account and the fundraiser website for her high-school robotics team. When the team's account is hijacked two days before its fundraiser launch, her cousin Sami, a security analyst at a bank's SOC, helps her get it back. Chapter by chapter, Sami teaches Maya, her family (Mom, a freelance bookkeeper; Dad, a night-shift nurse; her brother Ayaan, 12) and her team how attacks work and how to stop them.
 
-প্রতিটা অধ্যায়ে আছে গল্প, সহজ উপমা, ছবি, "নিজে ভাবো" প্রশ্ন (উত্তর লুকানো থাকে), নিজের যন্ত্রে নিরাপদে করার মতো "হাতে-কলমে" কাজ, কুইজ আর শেষে সারকথা।
+Each chapter has the story, simple analogies, figures, "think about it" questions (answers hidden), safe hands-on exercises for your own devices, a quiz and a summary. The US setting means US laws, help lines and reporting routes. On eight pages a green box covers readers outside the US: in Bangla it is "বাংলাদেশে থাকলে", with Bangladesh laws, help lines and reporting routes; in English it is "Outside the US", with general pointers.
 
-| ভাগ | অধ্যায় |
+| Part | Chapters |
 |---|---|
-| ভিত্তি | ১. সাইবার নিরাপত্তা আবার কী জিনিস? · ২. পাসওয়ার্ড আর পরিচয় · ৩. সোশ্যাল ইঞ্জিনিয়ারিং আর ফিশিং |
-| নেটওয়ার্ক | ৪. ইন্টারনেট কীভাবে চলে · ৫. নেটওয়ার্কের নিরাপত্তা |
-| ক্রিপ্টোগ্রাফি | ৬. গোপন লেখার বিজ্ঞান · ৭. HTTPS, TLS আর সার্টিফিকেট |
-| যন্ত্র আর অ্যাপ | ৮. কম্পিউটার আর মোবাইলের নিরাপত্তা · ৯. ম্যালওয়্যার · ১০. ওয়েব অ্যাপের নিরাপত্তা · ১১. ক্লাউড, API আর ব্যাকআপ |
-| প্রতিরক্ষা | ১২. লগ, মনিটরিং আর SOC · ১৩. ইনসিডেন্ট রেসপন্স · ১৪. ঝুঁকি, নীতি আর আইন |
-| আক্রমণকারীর চোখে | ১৫. এথিক্যাল হ্যাকিং আর পেনটেস্টিং · ১৬. সাইবার নিরাপত্তায় ক্যারিয়ার |
+| Foundations | 1. What is security · 2. Passwords and MFA · 3. Phishing and scams |
+| Networks | 4. How the Internet works · 5. Network security |
+| Cryptography | 6. Cryptography · 7. HTTPS and certificates |
+| Devices and apps | 8. Device security · 9. Malware · 10. Web app security · 11. Cloud, APIs and backups |
+| Defense | 12. Logs, monitoring and the SOC · 13. Incident response · 14. Risk, rules and law |
+| Through the attacker's eyes | 15. Ethical hacking · 16. Careers |
 
-## যেভাবে পড়বে
+## Reading offline
 
-GitHub Pages চালু থাকলে ওয়েবসাইটে পড়ো। নয়তো Code → Download ZIP বেছে ফাইলগুলো বের করো আর `index.html` ব্রাউজারে খোলো, ইন্টারনেট ছাড়াও চলবে (শুধু বাংলা ফন্টের জন্য ইন্টারনেট লাগে, না থাকলে কম্পিউটারের নিজের বাংলা ফন্ট দেখাবে)।
+Choose Code → Download ZIP, unzip it and open `index.html` in a browser. It works without internet; only the web fonts need a connection.
 
-## আইন ও নৈতিকতা
+## Law and ethics
 
-এই বইয়ে আক্রমণের কৌশল শেখানো হয়েছে শুধু ঠেকানো শেখার জন্য। অনুমতি ছাড়া অন্যের অ্যাকাউন্ট, কম্পিউটার বা নেটওয়ার্কে ঢোকা অপরাধ। অনুশীলন করো নিজের যন্ত্রে বা অনুশীলনের জন্য বানানো প্ল্যাটফর্মে। আইন, হেল্পলাইন আর সার্টিফিকেশনের তথ্য সময়ের সঙ্গে বদলায়, কাজে লাগানোর আগে অফিশিয়াল সূত্রে মিলিয়ে নিও।
+This book teaches attack techniques only so you can learn to stop them. Getting into someone else's account, computer or network without permission is a crime. Practice on your own devices or on platforms built for practice. Laws, help lines and certifications change over time, so check official sources before relying on them.
 
-## সাইট সম্পাদনা
+## Editing the site
 
-- অধ্যায়: `book/src/NN-নাম.md`
-- শাখা: `book/src/topics/N-নাম.md` (ওপরের `from:` লাইনে যুক্ত অধ্যায়ের নম্বর)
-- শব্দের মানে: `book/src/glossary.md` (প্রতিটা শব্দ `### বাংলা | English | অধ্যায়ের নম্বর`)
-- কুইজ: যেকোনো পাতায় `<quiz>` ব্লক। প্রতিটা প্রশ্ন `প্রশ্ন:` দিয়ে শুরু, ভুল উত্তর `-`, সঠিক উত্তর `+`, শেষে `ব্যাখ্যা:`
-- বদলানোর পর `pip install markdown`, তারপর `python book/build.py` চালাও। এতে সব পাতা, শব্দের মানে, সব কুইজের পাতা আর মূল পাতা (`index.html`) আবার তৈরি হবে। `python book/check.py .` ভাঙা লিংক আর অসম্পূর্ণ ট্যাগ খুঁজে দেয়।
+Sources are in two folders with the same file names: `book/src/en/` (English) and `book/src/bn/` (Bangla). Change both when you change one.
+
+- Chapters: `NN-slug.md`; deep dives: `topics/N-slug.md` (the `from:` line lists related chapter numbers)
+- Glossary: `glossary.md`, one term per block: `### Term | English term | chapter numbers`
+- Quizzes: a `<quiz>` block on any page. Each question starts with `Q:` (Bangla: `প্রশ্ন:`), wrong answers start with `-`, the one right answer with `+`, and the explanation with `Why:` (Bangla: `ব্যাখ্যা:`)
+- Boxes: `<div class="box think|warn|lab|sum|local" markdown="1">`
+
+Then run:
+
+```
+pip install markdown
+python book/validate.py      # checks both languages match page for page
+python book/build.py         # builds index.html, book/, bn/index.html and bn/book/
+python book/check.py .       # finds broken links and unbalanced tags
+```

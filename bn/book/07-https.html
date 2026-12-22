@@ -1,0 +1,431 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTTPS, TLS আর সার্টিফিকেট · মায়ার সাইবার পাঠশালা</title><meta name="description" content="গল্পে গল্পে একদম শুরু থেকে সাইবার নিরাপত্তা শেখো: পাসওয়ার্ড, ফিশিং, নেটওয়ার্ক, ক্রিপ্টোগ্রাফি, ওয়েব, ক্লাউড, ইনসিডেন্ট রেসপন্স আর এথিক্যাল হ্যাকিং।">
+<link rel="alternate" hreflang="bn" href="07-https.html"><link rel="alternate" hreflang="en" href="../../book/07-https.html"><script>(function(){try{var p=localStorage.getItem('lcs-lang');var l=document.documentElement.lang;
+if(p&&p!==l){var a=document.querySelector('link[rel=alternate][hreflang="'+p+'"]');if(a)location.replace(a.getAttribute('href')+location.hash);}}catch(e){}})();</script>
+<link rel="stylesheet" href="../../book/style.css"></head>
+<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><a href="../index.html"><b>মায়ার সাইবার পাঠশালা</b></a><a class="lang" data-lang="en" hreflang="en" href="../../book/07-https.html" aria-label="Read this page in English">🌐 English</a></div>
+<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="../index.html">মায়ার <span>সাইবার</span> পাঠশালা</a><small>গল্পে গল্পে সাইবার নিরাপত্তা</small><div class="lang-row"><a class="lang" data-lang="en" hreflang="en" href="../../book/07-https.html" aria-label="Read this page in English">🌐 English</a></div><ol><li><a data-page="index" href="index.html"><b></b><span>ভূমিকা</span></a></li>
+<li class="part">প্রথম ভাগ · ভিত্তি</li>
+<li><a data-page="01-what-is-security" href="01-what-is-security.html"><b>১</b><span>সাইবার নিরাপত্তা কী</span></a></li>
+<li><a data-page="02-password" href="02-password.html"><b>২</b><span>পাসওয়ার্ড আর MFA</span></a></li>
+<li><a data-page="03-phishing" href="03-phishing.html"><b>৩</b><span>ফিশিং আর প্রতারণা</span></a></li>
+<li class="part">দ্বিতীয় ভাগ · নেটওয়ার্ক</li>
+<li><a data-page="04-internet" href="04-internet.html"><b>৪</b><span>ইন্টারনেট কীভাবে চলে</span></a></li>
+<li><a data-page="05-network" href="05-network.html"><b>৫</b><span>নেটওয়ার্কের নিরাপত্তা</span></a></li>
+<li class="part">তৃতীয় ভাগ · ক্রিপ্টোগ্রাফি</li>
+<li><a data-page="06-crypto" href="06-crypto.html"><b>৬</b><span>ক্রিপ্টোগ্রাফি</span></a></li>
+<li><a data-page="07-https" href="07-https.html" aria-current="page"><b>৭</b><span>HTTPS আর সার্টিফিকেট</span></a></li>
+<li class="part">চতুর্থ ভাগ · যন্ত্র আর অ্যাপ</li>
+<li><a data-page="08-device" href="08-device.html"><b>৮</b><span>যন্ত্রের নিরাপত্তা</span></a></li>
+<li><a data-page="09-malware" href="09-malware.html"><b>৯</b><span>ম্যালওয়্যার</span></a></li>
+<li><a data-page="10-web" href="10-web.html"><b>১০</b><span>ওয়েব অ্যাপের নিরাপত্তা</span></a></li>
+<li><a data-page="11-cloud" href="11-cloud.html"><b>১১</b><span>ক্লাউড আর ব্যাকআপ</span></a></li>
+<li class="part">পঞ্চম ভাগ · প্রতিরক্ষা</li>
+<li><a data-page="12-soc" href="12-soc.html"><b>১২</b><span>লগ, মনিটরিং আর SOC</span></a></li>
+<li><a data-page="13-incident" href="13-incident.html"><b>১৩</b><span>ইনসিডেন্ট রেসপন্স</span></a></li>
+<li><a data-page="14-risk-law" href="14-risk-law.html"><b>১৪</b><span>ঝুঁকি, নিয়ম আর আইন</span></a></li>
+<li class="part">ষষ্ঠ ভাগ · আক্রমণকারীর চোখে আর সামনের পথ</li>
+<li><a data-page="15-ethical-hacking" href="15-ethical-hacking.html"><b>১৫</b><span>এথিক্যাল হ্যাকিং</span></a></li>
+<li><a data-page="16-career" href="16-career.html"><b>১৬</b><span>ক্যারিয়ার</span></a></li>
+<li class="part deep">গভীরে যাও · বিস্তারিত শাখা</li>
+<li><a data-page="t-1-encoding" href="t-1-encoding.html"><b>◆</b><span>সংখ্যা আর এনকোডিং</span></a></li>
+<li><a data-page="t-2-linux" href="t-2-linux.html"><b>◆</b><span>Linux কমান্ড লাইন</span></a></li>
+<li><a data-page="t-3-hash" href="t-3-hash.html"><b>◆</b><span>হ্যাশ আর পাসওয়ার্ড</span></a></li>
+<li><a data-page="t-4-rsa" href="t-4-rsa.html"><b>◆</b><span>পাবলিক কী-র অঙ্ক</span></a></li>
+<li><a data-page="t-5-wireshark" href="t-5-wireshark.html"><b>◆</b><span>প্যাকেট খুলে দেখা</span></a></li>
+<li><a data-page="t-6-sqli" href="t-6-sqli.html"><b>◆</b><span>SQL ইনজেকশন</span></a></li>
+<li><a data-page="t-7-xss" href="t-7-xss.html"><b>◆</b><span>XSS আর ব্রাউজার</span></a></li>
+<li><a data-page="t-8-mobile" href="t-8-mobile.html"><b>◆</b><span>মোবাইল নিরাপত্তা</span></a></li>
+<li><a data-page="t-9-wireless-iot" href="t-9-wireless-iot.html"><b>◆</b><span>ওয়্যারলেস আর IoT</span></a></li>
+<li><a data-page="t-10-forensics" href="t-10-forensics.html"><b>◆</b><span>ডিজিটাল ফরেনসিক</span></a></li>
+<li><a data-page="t-11-threat-model" href="t-11-threat-model.html"><b>◆</b><span>থ্রেট মডেলিং</span></a></li>
+<li><a data-page="t-12-privacy" href="t-12-privacy.html"><b>◆</b><span>গোপনীয়তা ও পদচিহ্ন</span></a></li>
+<li><a data-page="t-13-ai-security" href="t-13-ai-security.html"><b>◆</b><span>AI আর নিরাপত্তা</span></a></li>
+<li><a data-page="t-14-secure-code" href="t-14-secure-code.html"><b>◆</b><span>নিরাপদ কোড</span></a></li></ol>
+<p class="side-links"><a href="../index.html">⌂ মূল পাতা</a><a href="glossary.html">📚 শব্দের মানে</a><a href="quiz.html">✏️ সব কুইজ এক জায়গায়</a><a href="https://github.com/anjananoup/LearningCyberSecurity">GitHub</a></p></nav>
+<main><div class="kicker">অধ্যায় ৭</div><h1>HTTPS, TLS আর সার্টিফিকেট</h1><p class="subtitle">তালার চিহ্ন কী বলে, আর কী বলে না</p><p>মায়া ল্যাপটপটা সামির দিকে ঘুরিয়ে দিল। পর্দায় একটা ওয়েবসাইট: ওপরে মেপল রিজ রোবোটিক্সের লোগো, নিচে রিজিওনালসের দলের ছবি, আর বড় কমলা অক্ষরে: "আর্লি-বার্ড হুডি সেল! ৫০% ছাড়। Venmo-তে টাকা পাঠিয়ে নিজেরটা বুক করো।"</p>
+<p>ঠিকানার ঘরে লেখা <code>mapleridgebots-shop.example</code>। দলের আসল স্টোর <code>mapleridgebots.example</code>। (দুটো ঠিকানাই বানানো। <code>.example</code> শুধু উদাহরণের জন্য রাখা নাম, <a href="03-phishing.html">অধ্যায় ৩</a>-এ দেখেছ।)</p>
+<p>"যে অভিভাবক মিস কার্টারকে টেক্সট করেছেন, উনি প্রতি বছর আমাদের কাছ থেকে শার্ট কেনেন," মায়া বলল। "উনি বলছেন তালার চিহ্ন ছিল, তাই বিশ্বাস করেছেন। তুমিই তো বলেছিলে HTTPS মানে নিরাপদ!"</p>
+<p>সামি কিছু বলার আগেই মায়া আসল ঠিকানাটা টাইপ করল। স্টোরের বদলে পুরো পর্দা লাল হয়ে গেল: <strong>Your connection is not private</strong>। নিচে ছোট ধূসর অক্ষরে: <code>NET::ERR_CERT_DATE_INVALID</code>।</p>
+<p>কয়েক সেকেন্ড কেউ কিছু বলল না।</p>
+<p>তারপর সোফার হাতলে বসা জেস আস্তে বলল, "মানে চোরের দোকানে তালা আছে, আর আমাদের আসল দোকানে বিশাল লাল সতর্কবার্তা?"</p>
+<p>"আজকের অধ্যায় ঠিক এটা নিয়েই," সামি বলল। "তবে আগে জরুরি কাজ।"</p>
+<h2 id="_1">আগে বিপদ সামলাও</h2>
+<p>সামি কাজগুলো ভাগ করে দিল, তারপর পড়াতে বসল।</p>
+<ul>
+<li><strong>যে অভিভাবক টাকা পাঠিয়েছেন:</strong> এখনই Venmo অ্যাপ খুলে পেমেন্টটা খুঁজে অ্যাপের সাহায্য আর রিপোর্ট করার অপশন দিয়ে জানাবেন, তারিখ, অঙ্ক আর কোন অ্যাকাউন্টে গেছে সেই তথ্যসহ। কার্ডে দিয়ে থাকলে কার্ডের পেছনে ছাপা নম্বরে ফোন করবেন। দেরি করা চলবে না, কারণ অচেনা কাউকে পাঠানো টাকা ফেরত পাওয়া প্রায়ই কঠিন। এরপর কেউ ফোন বা মেসেজ করে "কোডটা বলুন, টাকা ফেরত দিচ্ছি" বললে সেটা দ্বিতীয় দফার প্রতারণা (<a href="03-phishing.html">অধ্যায় ৩</a>)। কোথায় প্রতারণার অভিযোগ জানাতে হয়, তাও অধ্যায় ৩-এ আছে।</li>
+<li><strong>মায়া, সবাইকে সতর্ক করো:</strong> @mapleridgebots-এ একটা পিন করা পোস্ট আর অভিভাবকদের তালিকায় ইমেইল: "আমাদের একমাত্র স্টোর mapleridgebots.example। অন্য কোনো ওয়েবসাইটে, বা সেখানে দেওয়া নেই এমন কোনো Venmo অ্যাকাউন্টে কখনো টাকা পাঠাবেন না।"</li>
+<li><strong>ভুয়া সাইট রিপোর্ট করো:</strong> Google Safe Browsing-এর ফিশিং রিপোর্ট ফর্মে সাইটটা জানাও (ব্রাউজারগুলো এই তালিকা দেখে সতর্কবার্তা দেখায়), ভুয়া Venmo অ্যাকাউন্টটা Venmo-র ভেতরেই রিপোর্ট করো, আর সাইটটা যে কোম্পানিতে হোস্ট করা, তাদের অভিযোগের ঠিকানায় জানাও। ডোমেইন লুকআপ (WHOIS বা RDAP) করলে কোন রেজিস্ট্রার আর হোস্টকে জানাতে হবে, তা দেখা যায়।</li>
+</ul>
+<h2 id="_2">তালার চিহ্ন আসলে কী বলে</h2>
+<p>"মনে আছে ইমেইলকে পোস্টকার্ড বলেছিলাম?" সামি বলল। "সাধারণ ওয়েবসাইট, মানে <code>http://</code> দিয়ে শুরু, সেটাও পোস্টকার্ড। তুমি যা টাইপ করো, নাম, ঠিকানা, পাসওয়ার্ড, সব খোলা অবস্থায় যায়। <a href="05-network.html">অধ্যায় ৫</a>-এর কফি শপের Wi-Fi-তে একই নেটওয়ার্কে বসা কেউ সেটা পড়ে ফেলতে পারে।"</p>
+<p>"আর <code>https://</code>?"</p>
+<p>"শেষের S মানে <em>Secure</em>। <strong>HTTPS</strong> হলো সেই একই HTTP, কিন্তু চলছে একটা তালাবন্ধ সুড়ঙ্গের ভেতর দিয়ে। সুড়ঙ্গটার নাম <strong>TLS</strong> <em>(Transport Layer Security)</em>। আগের অধ্যায়ের সব যন্ত্র এখানে একসঙ্গে কাজ করে: ডিফি-হেলম্যান, AES, ডিজিটাল সিগনেচার।"</p>
+<div class="box math">
+<p><span class="t">মূল ধারণা: HTTPS তিনটা জিনিস নিশ্চিত করে</span></p>
+<ol>
+<li><strong>গোপনীয়তা:</strong> তোমার ব্রাউজার আর সার্ভারের মাঝে যা যায়, পথে কেউ পড়তে পারে না।</li>
+<li><strong>অখণ্ডতা:</strong> পথে কেউ একটা অক্ষরও বদলালে ধরা পড়ে।</li>
+<li><strong>সার্ভারের পরিচয়:</strong> তুমি যে সার্ভারের সঙ্গে কথা বলছ, সে প্রমাণ করেছে যে ঠিকানার ঘরের <strong>ডোমেইন নামটা</strong> তার নিয়ন্ত্রণে।</li>
+</ol>
+</div>
+<p>জেস তিন নম্বরটা আবার পড়ল। "ডোমেইন নাম... মানে চোরের সাইট প্রমাণ করেছে <code>mapleridgebots-shop.example</code> তার নিয়ন্ত্রণে। সেটা তো সত্যিই!"</p>
+<p>"হুবহু। তালা বলে, 'তুমি সত্যিই <code>mapleridgebots-shop.example</code>-এর সঙ্গে কথা বলছ, আর কেউ আড়ি পাতছে না।' তালা বলে না যে নামটা তোমাদের দলের, বা মালিক সৎ। চোর নিজের নামে একটা ডোমেইন কিনে বিনামূল্যে সার্টিফিকেট নিয়েছে, পুরোটাই বৈধ ধাপে। ফলে অভিভাবকের পেমেন্টের তথ্য চোরের কাছে খুব নিরাপদে, পুরো এনক্রিপ্টেড অবস্থায় পৌঁছেছে।"</p>
+<table>
+<thead>
+<tr>
+<th>তালা যা বলে</th>
+<th>তালা যা বলে না</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>পথে তথ্য এনক্রিপ্টেড</td>
+<td>সাইটের মালিক সৎ</td>
+</tr>
+<tr>
+<td>পথে কেউ কিছু বদলায়নি</td>
+<td>ডোমেইনটা তুমি যে দোকান ভাবছ, তার</td>
+</tr>
+<tr>
+<td>সার্ভার এই ডোমেইনের নিয়ন্ত্রণ প্রমাণ করেছে</td>
+<td>সাইটে প্রতারণা বা ম্যালওয়্যার নেই</td>
+</tr>
+<tr>
+<td></td>
+<td>অফারটা সত্যি</td>
+</tr>
+</tbody>
+</table>
+<div class="box warn">
+<p><span class="t">সাবধান</span></p>
+<p>শুধু তালা দেখে কোনো সাইট বিশ্বাস কোরো না। আজকাল বেশিরভাগ ফিশিং সাইটও HTTPS ব্যবহার করে। অনেকে তালাকে "বিশ্বাসযোগ্য" ভেবে ভুল করত বলে Google ২০২৩ সালে Chrome ১১৭ থেকে ঠিকানার ঘরের তালার বদলে একটা নিরপেক্ষ, সেটিংসের মতো আইকন বসায়। HTTPS ছাড়া সাইটে এখনো "Not secure" লেখা আসে, আর Google ঘোষণা দিয়েছিল যে Chrome ১৫৪ (অক্টোবর ২০২৬) থেকে HTTPS ছাড়া কোনো পাবলিক সাইটে প্রথমবার ঢোকার আগে Chrome ডিফল্টভাবে সতর্ক করবে।</p>
+<p>আসল পরীক্ষা হলো <strong>ঠিকানাটা অক্ষরে অক্ষরে পড়া</strong> (<a href="03-phishing.html">অধ্যায় ৩</a>), আর সন্দেহ হলে দোকানের চেনা পাতা বা চেনা ফোন নম্বর থেকে যাচাই করা।</p>
+</div>
+<p>"তাহলে তালার লাভটা কী?" মায়া একটু বিরক্ত হয়ে বলল।</p>
+<p>"তালা না থাকা অনেক বেশি খারাপ। HTTPS ছাড়া সাইটে প্রতিটা অর্ডার ফর্ম, প্রতিটা ঠিকানা, আর তোর WordPress অ্যাডমিন পাসওয়ার্ড যাবে পোস্টকার্ডে। পাবলিক Wi-Fi-তে বসা কেউ তোর অ্যাডমিন লগইন তুলে নিতে পারে। তালা সততার সনদ না, কিন্তু ন্যূনতম ভদ্রতা। আর আজ রাতেই তোদের তালা আবার ঠিক করব।"</p>
+<h2 id="tls">সুড়ঙ্গ কীভাবে তৈরি হয়: TLS হ্যান্ডশেক</h2>
+<p>তুমি <code>https://</code> দিয়ে কোনো সাইট খুললে, পাতা আসার আগেই তোমার ব্রাউজার আর সার্ভার একটা দ্রুত পরিচয়পর্ব সেরে নেয়। একে বলে <strong>TLS হ্যান্ডশেক</strong> <em>(TLS Handshake)</em>। আধুনিক সংস্করণ TLS 1.3-এ মোটামুটি এরকম:</p>
+<figure>
+<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
+<rect x="20" y="10" width="140" height="36" rx="8" fill="#e8eef7" stroke="#1d4e89"/><text x="90" y="33" text-anchor="middle" fill="#1d4e89" font-weight="700">ক্রেতার ব্রাউজার</text>
+<rect x="440" y="10" width="140" height="36" rx="8" fill="#fff6e8" stroke="#c0561f"/><text x="510" y="33" text-anchor="middle" fill="#c0561f" font-weight="700">স্টোরের সার্ভার</text>
+<g stroke="#5b6b67" stroke-dasharray="4 4"><line x1="90" y1="46" x2="90" y2="390"/><line x1="510" y1="46" x2="510" y2="390"/></g>
+<g stroke="#1f2d2b" stroke-width="1.6" fill="none"><line x1="92" y1="85" x2="504" y2="85"/><path d="M498 80 L506 85 L498 90"/><line x1="508" y1="150" x2="96" y2="150"/><path d="M102 145 L94 150 L102 155"/><line x1="92" y1="285" x2="504" y2="285"/><path d="M498 280 L506 285 L498 290"/><line x1="508" y1="345" x2="96" y2="345"/><path d="M102 340 L94 345 L102 350"/></g>
+<text x="300" y="72" text-anchor="middle" fill="#1f2d2b">১. ClientHello: "হ্যালো! TLS 1.3 পারি, এই তালাগুলো চিনি,</text>
+<text x="300" y="104" text-anchor="middle" fill="#1f2d2b">আর এই নাও আমার মেশানো রং (key share)"</text>
+<text x="300" y="137" text-anchor="middle" fill="#1f2d2b">২. ServerHello + সার্ভারের মেশানো রং</text>
+<text x="300" y="170" text-anchor="middle" fill="#1f2d2b">+ সার্টিফিকেট + প্রাইভেট কী দিয়ে করা সই</text>
+<rect x="115" y="190" width="370" height="56" rx="8" fill="#f3effa" stroke="#7b5cc4"/>
+<text x="300" y="213" text-anchor="middle" fill="#7b5cc4" font-weight="700">৩. দুই পক্ষ নিজে নিজে একই সেশন কী বানায়</text>
+<text x="300" y="234" text-anchor="middle" fill="#5b6b67" font-size="12">(ডিফি-হেলম্যান; চাবি কখনো তারে যায় না)</text>
+<text x="300" y="272" text-anchor="middle" fill="#1f2d2b">৪. ব্রাউজার সার্টিফিকেট আর সই যাচাই করে, তারপর:</text>
+<text x="300" y="304" text-anchor="middle" fill="#2e8b57" font-weight="700">GET /shop (AES দিয়ে তালাবন্ধ)</text>
+<text x="300" y="365" text-anchor="middle" fill="#2e8b57" font-weight="700">স্টোরের পাতা (তালাবন্ধ)</text>
+<text x="300" y="388" text-anchor="middle" fill="#5b6b67" font-size="12">এরপর সব কথা সেশন কী দিয়ে তালাবন্ধ</text>
+</svg>
+<figcaption>TLS 1.3 হ্যান্ডশেক, সহজ করে। এক দফা আসা-যাওয়াতেই চাবি তৈরি, পরিচয় যাচাই, আর তারপর এনক্রিপ্টেড কথা শুরু।</figcaption>
+</figure>
+
+<p>ধাপগুলো আগের অধ্যায়ের সঙ্গে মিলিয়ে দেখো:</p>
+<ol>
+<li>
+<p><strong>ClientHello:</strong> ব্রাউজার জানায় সে কোন TLS সংস্করণ আর কোন এনক্রিপশন পদ্ধতি পারে, আর পাঠায় তার ডিফি-হেলম্যান অংশ, রং-উপমার "হলুদ + গোপন লাল"।</p>
+</li>
+<li>
+<p><strong>ServerHello:</strong> সার্ভার একটা পদ্ধতি বেছে নিয়ে নিজের ডিফি-হেলম্যান অংশ পাঠায়। সঙ্গে আসে তার <strong>সার্টিফিকেট</strong> (একটু পরেই বিস্তারিত), আর হ্যান্ডশেকের কথাবার্তার ওপর নিজের প্রাইভেট কী দিয়ে করা একটা <strong>ডিজিটাল সই</strong>। এই সই প্রমাণ করে যে সার্টিফিকেটটা চুরি করা কপি না: জোড়া প্রাইভেট কীটা সত্যিই এই সার্ভারে আছে।</p>
+</li>
+<li>
+<p><strong>সেশন কী:</strong> দুই পক্ষ নিজের গোপন অংশ মিশিয়ে একই চাবিতে পৌঁছায়। এই চাবি কখনো তারে যায় না।</p>
+</li>
+<li>
+<p><strong>আসল কথা:</strong> এরপর আসল HTTP অনুরোধ আর উত্তর, সব ওই সেশন কী দিয়ে AES-এর মতো দ্রুত সিমেট্রিক এনক্রিপশনে।</p>
+</li>
+</ol>
+<p>পুরো ব্যাপারটায় লাগে মিলিসেকেন্ড। প্রতিটা নতুন সংযোগে নতুন সেশন কী তৈরি হয়, তাই কেউ আজকের এনক্রিপ্টেড তথ্য রেকর্ড করে রাখলেও, বছর পরে সার্ভারের প্রাইভেট কী চুরি করে সেই রেকর্ড খুলতে পারবে না। এই গুণের নাম <strong>ফরোয়ার্ড সিক্রেসি</strong> <em>(Forward Secrecy)</em>।</p>
+<p>ধাপ ১ আর ২-এ একটা নতুন সংযোজন আছে। ২০২৪ সালের শেষ দিকে Chrome ১৩১ থেকে Chrome-এর key share-এ পুরোনো উপবৃত্তীয় বক্ররেখার পদ্ধতি (X25519) মেশানো হয় <strong>ML-KEM</strong>-এর সঙ্গে, <a href="06-crypto.html">অধ্যায় ৬</a>-এর পোস্ট-কোয়ান্টাম মান FIPS 203। অনেক বড় সাইটও এটা সমর্থন করে। ভবিষ্যতের কোয়ান্টাম কম্পিউটার একটা অংশ ভাঙলেও অন্য অংশ চাবি পাহারা দেয়।</p>
+<div class="box math">
+<p><span class="t">মূল ধারণা: SSL আর TLS, নামের ছোট ইতিহাস</span></p>
+<p>TLS-এর পূর্বসূরির নাম ছিল <strong>SSL</strong> <em>(Secure Sockets Layer)</em>। SSL-এর সব সংস্করণ আর TLS 1.0, 1.1 এখন দুর্বল বলে বাতিল (TLS 1.0 আর 1.1 আনুষ্ঠানিকভাবে বাতিল হয় ২০২১ সালে, RFC 8996)। আজ চলে <strong>TLS 1.2</strong> আর <strong>TLS 1.3</strong> (২০১৮, RFC 8446)। তবু অভ্যাসে মানুষ এখনো "SSL সার্টিফিকেট" বলে। হোস্টিং প্যানেলে "SSL" লেখা থাকলে আসলে TLS-এর কথাই বলছে।</p>
+</div>
+<h2 id="_3">সার্টিফিকেট: ওয়েবসাইটের পরিচয়পত্র</h2>
+<p>আয়ান হাতে নাস্তা নিয়ে ঘরে ঢুকল। "সার্ভার তো নিজের পাবলিক কী পাঠাল। কিন্তু চোরও তো নিজের পাবলিক কী পাঠিয়ে বলতে পারে 'আমিই mapleridgebots.example'। ব্রাউজার বুঝবে কীভাবে?"</p>
+<p>সামি হাসল। "পুরো ব্যবস্থার সবচেয়ে জরুরি প্রশ্নটা করেছিস। উত্তর: একজন বিশ্বস্ত তৃতীয় পক্ষ সই করে বলে দেয়, 'এই পাবলিক কী এই ডোমেইনের।' সেই সই করা কাগজটাই <strong>ডিজিটাল সার্টিফিকেট</strong> <em>(Digital Certificate)</em>।"</p>
+<blockquote>
+<p>সামির উপমা: তোমার স্কুল আইডিতে তোমার ছবি আর নাম, আর সেটা দিয়েছে মেপল রিজ হাই স্কুল। অন্য স্কুলের মাঠে খেলা দেখতে গেলে নিরাপত্তারক্ষী তোমাকে চেনে না, কিন্তু স্কুলকে বিশ্বাস করে, তাই তোমার কার্ডকেও। ওয়েবসাইটের সার্টিফিকেটে ছবির জায়গায় পাবলিক কী, নামের জায়গায় ডোমেইন, আর স্কুলের জায়গায় একটা <strong>সার্টিফিকেট অথরিটি</strong> <em>(Certificate Authority, CA)</em>।</p>
+</blockquote>
+<p>সার্টিফিকেটের ভেতরে যা থাকে:</p>
+<table>
+<thead>
+<tr>
+<th>ঘর</th>
+<th>মানে</th>
+<th>স্কুল আইডির সঙ্গে তুলনা</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Subject / SAN</td>
+<td>কোন ডোমেইনের জন্য (<code>mapleridgebots.example</code>, <code>www.mapleridgebots.example</code>)</td>
+<td>তোমার নাম</td>
+</tr>
+<tr>
+<td>Public key</td>
+<td>সাইটের পাবলিক কী</td>
+<td>তোমার ছবি</td>
+</tr>
+<tr>
+<td>Issuer</td>
+<td>কোন CA জারি করেছে</td>
+<td>স্কুল</td>
+</tr>
+<tr>
+<td>Valid from / to</td>
+<td>কবে থেকে কবে পর্যন্ত বৈধ</td>
+<td>মেয়াদ</td>
+</tr>
+<tr>
+<td>Signature</td>
+<td>CA-র প্রাইভেট কী দিয়ে করা সই</td>
+<td>স্কুলের সিল আর হলোগ্রাম</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ca">CA কতটা যাচাই করে?</h3>
+<p>সার্টিফিকেট মোটামুটি তিন স্তরের:</p>
+<ul>
+<li><strong>DV</strong> <em>(Domain Validation)</em>: CA শুধু দেখে যে আবেদনকারী ডোমেইনটা নিয়ন্ত্রণ করে, যেমন সাইটে একটা নির্দিষ্ট ফাইল বা ডোমেইনের DNS-এ একটা রেকর্ড রাখতে বলে। মানুষ বা প্রতিষ্ঠান কে, দেখে না। বেশিরভাগ সাইটের সার্টিফিকেট DV, চোরেরও।</li>
+<li><strong>OV</strong> <em>(Organization Validation)</em>: প্রতিষ্ঠানটা সত্যিই আছে কিনা, কিছু কাগজপত্র দেখা হয়।</li>
+<li><strong>EV</strong> <em>(Extended Validation)</em>: আরও কড়া যাচাই। আগে ব্রাউজার এদের জন্য ঠিকানার ঘরে সবুজ রঙে কোম্পানির নাম দেখাত, এখন আর আলাদা করে দেখায় না।</li>
+</ul>
+<p>তাই চোরের সার্টিফিকেট একদম আসল আর বৈধ। সে প্রমাণ করেছে <code>mapleridgebots-shop.example</code> তার নিয়ন্ত্রণে। এর বেশি কিছু না।</p>
+<h2 id="_4">বিশ্বাসের শিকল</h2>
+<p>"ব্রাউজার কোন CA-কে বিশ্বাস করবে, জানে কীভাবে?" জেস জিজ্ঞেস করল।</p>
+<p>তোমার ফোন, ল্যাপটপ বা ব্রাউজারের ভেতরে আগে থেকেই সীমিত সংখ্যক অতি-বিশ্বস্ত CA-র <strong>রুট সার্টিফিকেট</strong> <em>(Root Certificate)</em>-এর একটা তালিকা থাকে। এই তালিকাকে বলে <strong>ট্রাস্ট স্টোর</strong> <em>(Trust Store)</em>। ব্রাউজার আর অপারেটিং সিস্টেম কোম্পানিগুলো কড়া নিয়ম আর নিয়মিত অডিট দেখে তবেই কোনো CA-কে এখানে রাখে, নিয়ম ভাঙলে বাদও দেয়।</p>
+<p>রুট CA সাধারণত সরাসরি ওয়েবসাইটের সার্টিফিকেটে সই করে না। তার প্রাইভেট কী এতই দামি যে বেশিরভাগ সময় ইন্টারনেট থেকে বিচ্ছিন্ন, সুরক্ষিত জায়গায় থাকে। রুট সই করে একটা <strong>ইন্টারমিডিয়েট CA</strong> <em>(Intermediate CA)</em>-র সার্টিফিকেটে, আর ইন্টারমিডিয়েট সই করে ওয়েবসাইটের সার্টিফিকেটে। এভাবে তৈরি হয় <strong>বিশ্বাসের শিকল</strong> <em>(Chain of Trust)</em>।</p>
+<figure>
+<svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
+<rect x="20" y="20" width="200" height="260" rx="10" fill="#f3effa" stroke="#7b5cc4" stroke-dasharray="5 4"/>
+<text x="120" y="42" text-anchor="middle" fill="#7b5cc4" font-weight="700">ব্রাউজারের ট্রাস্ট স্টোর</text>
+<text x="120" y="60" text-anchor="middle" fill="#5b6b67" font-size="12">আগে থেকেই ইনস্টল করা</text>
+<rect x="45" y="80" width="150" height="56" rx="8" fill="#fff" stroke="#7b5cc4"/><text x="120" y="104" text-anchor="middle" fill="#1f2d2b" font-weight="700">রুট CA</text><text x="120" y="124" text-anchor="middle" fill="#5b6b67" font-size="12">নিজেই নিজের সই</text>
+<rect x="45" y="160" width="150" height="40" rx="8" fill="#fff" stroke="#c9bfe6"/><text x="120" y="185" text-anchor="middle" fill="#5b6b67" font-size="12">অন্য রুট CA</text>
+<rect x="45" y="215" width="150" height="40" rx="8" fill="#fff" stroke="#c9bfe6"/><text x="120" y="240" text-anchor="middle" fill="#5b6b67" font-size="12">অন্য রুট CA</text>
+<rect x="320" y="80" width="200" height="56" rx="8" fill="#e8eef7" stroke="#1d4e89"/><text x="420" y="104" text-anchor="middle" fill="#1f2d2b" font-weight="700">ইন্টারমিডিয়েট CA</text><text x="420" y="124" text-anchor="middle" fill="#5b6b67" font-size="12">রুটের সই করা</text>
+<rect x="320" y="200" width="200" height="56" rx="8" fill="#fff6e8" stroke="#c0561f"/><text x="420" y="224" text-anchor="middle" fill="#1f2d2b" font-weight="700">mapleridgebots.example</text><text x="420" y="244" text-anchor="middle" fill="#5b6b67" font-size="12">ইন্টারমিডিয়েটের সই করা</text>
+<g stroke="#1f2d2b" stroke-width="1.6" fill="none"><line x1="195" y1="108" x2="314" y2="108"/><path d="M308 103 L316 108 L308 113"/><line x1="420" y1="136" x2="420" y2="194"/><path d="M415 188 L420 196 L425 188"/></g>
+<text x="255" y="98" text-anchor="middle" fill="#2e8b57" font-size="12">সই</text>
+<text x="432" y="170" fill="#2e8b57" font-size="12">সই</text>
+<text x="300" y="292" text-anchor="middle" fill="#5b6b67" font-size="12">ব্রাউজার নিচ থেকে ওপরে সই মেলায়, শেষে তালিকার একটা রুটে পৌঁছাতে হয়</text>
+</svg>
+<figcaption>বিশ্বাসের শিকল। সাইট নিজের সার্টিফিকেট আর ইন্টারমিডিয়েট পাঠায়, রুট আগে থেকেই ব্রাউজারে থাকে।</figcaption>
+</figure>
+
+<p>ব্রাউজার যাচাই করে: সাইটের সার্টিফিকেটে ইন্টারমিডিয়েটের সই খাঁটি তো? ইন্টারমিডিয়েটে রুটের সই খাঁটি তো? রুটটা কি আমার তালিকায় আছে? সব মেয়াদের মধ্যে তো? সার্টিফিকেটের ডোমেইন কি ঠিকানার ঘরের সঙ্গে মেলে? সব মিললে সংযোগ চালু। একটাও না মিললে লাল সতর্কবার্তা।</p>
+<div class="box lab">
+<p><span class="t">হাতে-কলমে: নিজে সার্টিফিকেট দেখো</span></p>
+<p>যেকোনো চেনা HTTPS সাইট খোলো (যেমন letsencrypt.org)।</p>
+<ul>
+<li><strong>Chrome:</strong> ঠিকানার বাঁ পাশের আইকনে ক্লিক → "Connection is secure" → "Certificate is valid"।</li>
+<li><strong>Firefox:</strong> ঠিকানার বাঁ পাশের আইকনে ক্লিক → "Connection secure" → "More information" → "View Certificate"।</li>
+<li><strong>Safari (Mac):</strong> তালায় ক্লিক → "Show Certificate"।</li>
+</ul>
+<p>খুঁজে বের করো: (১) কোন ডোমেইনের জন্য, (২) কে জারি করেছে, (৩) কবে মেয়াদ শেষ, আর মোট কত দিনের মেয়াদ ছিল, (৪) শিকলে কয়টা ধাপ। তারপর আরেকটা সাইটে একই কাজ করে তুলনা করো।</p>
+</div>
+<h2 id="_5">লাল সতর্কবার্তা দেখলে</h2>
+<p>কোনো একদিন একটা সাইট পুরো পর্দা জুড়ে দেখাবে <strong>"Your connection is not private"</strong>। নিচে একটা কোড, যেমন:</p>
+<table>
+<thead>
+<tr>
+<th>কোড (Chrome)</th>
+<th>মানে</th>
+<th>সাধারণ কারণ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NET::ERR_CERT_DATE_INVALID</code></td>
+<td>মেয়াদ শেষ, বা এখনো শুরু হয়নি</td>
+<td>সাইট নবায়ন করতে ভুলে গেছে, বা তোমার কম্পিউটারের ঘড়ি ভুল</td>
+</tr>
+<tr>
+<td><code>NET::ERR_CERT_COMMON_NAME_INVALID</code></td>
+<td>সার্টিফিকেট অন্য নামের</td>
+<td>সার্ভার ভুলভাবে সেট করা, বা কেউ মাঝপথে ঢুকেছে</td>
+</tr>
+<tr>
+<td><code>NET::ERR_CERT_AUTHORITY_INVALID</code></td>
+<td>এমন কেউ সই করেছে যাকে ব্রাউজার বিশ্বাস করে না</td>
+<td>নিজে বানানো (self-signed) সার্টিফিকেট, বা মাঝপথে আক্রমণ</td>
+</tr>
+</tbody>
+</table>
+<div class="box warn">
+<p><span class="t">সাবধান</span></p>
+<p>"Advanced → Proceed anyway" চেপে ঢুকে পড়ার অভ্যাস কোরো না, বিশেষ করে পাবলিক Wi-Fi-তে, বা যেখানে পাসওয়ার্ড বা পেমেন্টের তথ্য দেবে। <a href="05-network.html">অধ্যায় ৫</a>-এর ম্যান-ইন-দ্য-মিডল আক্রমণে ঠিক এই সতর্কবার্তাই আসতে পারে। ব্যাংক বা পেমেন্টের সাইটে এটা দেখলে থামো, অন্য নেটওয়ার্ক থেকে (যেমন মোবাইল ডেটা) চেষ্টা করো, আর ঠিকানাটা আবার দেখো।</p>
+<p>আর কেউ যদি বলে "এই সার্টিফিকেটটা ইনস্টল করে নাও, সাইট চলবে", খুব সাবধান। ট্রাস্ট স্টোরে অচেনা রুট বসানো মানে অচেনা লোককে তোমার সব HTTPS সংযোগ খোলার ক্ষমতা দিয়ে দেওয়া। (স্কুল বা কোম্পানি অনেক সময় <em>নিজেদের</em> পরিচালিত যন্ত্রে নিজস্ব রুট বসায়, নিজেদের নেটওয়ার্কে আসা-যাওয়া তথ্য ছাঁকতে। তাই স্কুলের দেওয়া ল্যাপটপে ব্যক্তিগত কাজ না করাই ভালো।)</p>
+</div>
+<h2 id="_6">আসল সাইটের সার্টিফিকেটের মেয়াদ শেষ হলো কেন</h2>
+<p>"আচ্ছা," মায়া বলল। "তাহলে আমাদের সাইট লাল কেন?"</p>
+<p>সামি সতর্কবার্তায় ক্লিক করে সার্টিফিকেটের বিস্তারিত খুলল। মেয়াদ শেষ হয়েছে গত রাতে।</p>
+<p>"কয়েক বছর আগেও সার্টিফিকেট কিনতে টাকা লাগত, বসানোও ছিল ঝামেলার, তাই অনেক ছোট সাইট HTTPS ছাড়াই চলত। এখন <strong>Let's Encrypt</strong> নামে একটা অলাভজনক CA বিনামূল্যে DV সার্টিফিকেট দেয়, পুরোটাই স্বয়ংক্রিয়। <strong>ACME</strong> নামে একটা প্রোটোকলে সার্ভারের একটা ছোট প্রোগ্রাম নিজেই আবেদন করে, ডোমেইনের নিয়ন্ত্রণ প্রমাণ করে, সার্টিফিকেট বসায়, আর মেয়াদ শেষের আগে নিজেই নবায়ন করে। তোদের হোস্টিংসহ অনেক হোস্টিং কোম্পানি তোমার হয়ে এটা চালায়।"</p>
+<p>"তাহলে নবায়ন হলো না কেন?"</p>
+<p>সামি হোস্টিং প্যানেল দেখল। গত মাসে দলের নতুন ইমেইল চালু করতে মায়া ডোমেইনের DNS রেকর্ড বদলেছিল, আর তারপর থেকে হোস্টের নবায়ন-যাচাই আর প্রমাণ করতে পারছিল না যে ডোমেইনটা দলের নিয়ন্ত্রণে। হোস্ট তিনটা সতর্ক-ইমেইল পাঠিয়েছিল। তিনটাই গেছে দলের এমন একটা পুরোনো ঠিকানায়, যা এক বছর কেউ খোলেনি।</p>
+<p>"আর চোর এই একই বিনামূল্যের ব্যবস্থা দিয়ে সার্টিফিকেট নিয়েছে," জেস বলল।</p>
+<p>"নিয়েছে, যেমন প্রতারকও ঝকঝকে দোকানঘর ভাড়া নিতে পারে। কিন্তু বিনামূল্যের স্বয়ংক্রিয় HTTPS-এর কারণে আজ লাখো সৎ সাইট খদ্দেরের তথ্য পোস্টকার্ডে না পাঠিয়ে সিল করা খামে পাঠায়। সার্টিফিকেটের দাম যখন ছিল, তখনো প্রতারকেরা জোগাড় করত। সমাধান সার্টিফিকেট পাওয়া কঠিন করা না, মানুষকে শেখানো যে তালা মানে সততা না।"</p>
+<div class="box math">
+<p><span class="t">মূল ধারণা: সার্টিফিকেটের মেয়াদ ছোট হচ্ছে</span></p>
+<p>২০২৫ সালের এপ্রিলে CA/Browser Forum, যেখানে সার্টিফিকেট অথরিটি আর ব্রাউজার কোম্পানিগুলো নিয়ম ঠিক করে, পাবলিক TLS সার্টিফিকেটের সর্বোচ্চ মেয়াদ কমানোর একটা সময়সূচি অনুমোদন করে (<a href="https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/">ব্যালট</a>):</p>
+<table>
+<thead>
+<tr>
+<th>জারির সময়</th>
+<th>সর্বোচ্চ মেয়াদ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>১৫ মার্চ ২০২৬-এর আগে</td>
+<td>৩৯৮ দিন</td>
+</tr>
+<tr>
+<td>১৫ মার্চ ২০২৬ থেকে</td>
+<td>২০০ দিন</td>
+</tr>
+<tr>
+<td>১৫ মার্চ ২০২৭ থেকে</td>
+<td>১০০ দিন</td>
+</tr>
+<tr>
+<td>১৫ মার্চ ২০২৯ থেকে</td>
+<td>৪৭ দিন</td>
+</tr>
+</tbody>
+</table>
+<p>Let's Encrypt আগে থেকেই ছোট: ডিফল্ট ৯০ দিন, চাইলে ৬ দিনের সার্টিফিকেট, ১০ ফেব্রুয়ারি ২০২৭ থেকে ডিফল্ট ৬৪ দিন করার পরিকল্পনা, আর ফেব্রুয়ারি ২০২৮-এর মধ্যে সর্বোচ্চ ৪৫ দিন (<a href="https://letsencrypt.org/docs/cert-lifetimes/">Let's Encrypt</a>)।</p>
+<p>শিক্ষা: <strong>হাতে নবায়নের দিন শেষ।</strong> স্বয়ংক্রিয় নবায়ন চালু রাখো, মেয়াদ শেষের সতর্ক-ইমেইল যেন এমন ইনবক্সে যায় যা কেউ পড়ে, আর নিজের একটা বাড়তি সতর্কব্যবস্থা রাখো।</p>
+</div>
+<p>মেয়াদ ছোট করা কেন? কোনো সার্ভারের প্রাইভেট কী চুরি গেলে CA সার্টিফিকেটটা <strong>বাতিল</strong> <em>(Revoke)</em> করতে পারে, আর ব্রাউজার প্রকাশিত তালিকা থেকে বাতিলের খবর পায়। Let's Encrypt এখন শুধু এই বাতিল-তালিকা (Certificate Revocation List, CRL) প্রকাশ করে; ২০২৫ সালের আগস্টে তারা পুরোনো OCSP যাচাই সেবা বন্ধ করে দিয়েছে। তবে বাতিল-যাচাই বরাবরই অসম্পূর্ণ, তাই ছোট মেয়াদ হলো নিরাপত্তার জাল: চুরি যাওয়া বা ভুল সার্টিফিকেট নিজে থেকেই দ্রুত মেয়াদোত্তীর্ণ হয়।</p>
+<h3 id="_7">সার্টিফিকেট ট্রান্সপারেন্সি: সবার দেখার খাতা</h3>
+<p>সামি আরেকটা কৌশল দেখাল। পাবলিক CA যত সার্টিফিকেট জারি করে, সব লিখতে হয় সবার দেখার মতো, শুধু-যোগ-করা-যায় এমন খাতায়, যার নাম <strong>সার্টিফিকেট ট্রান্সপারেন্সি</strong> <em>(Certificate Transparency, CT)</em> লগ। Chrome আর Safari-র মতো প্রধান ব্রাউজার খাতায় না থাকা সার্টিফিকেট মানে না। যে কেউ এই খাতা খুঁজতে পারে, যেমন crt.sh-এর মতো একটা পাবলিক খোঁজার সাইটে।</p>
+<p>সামি "mapleridgebots" লিখে খুঁজতেই বেরিয়ে এল: <code>mapleridgebots-shop.example</code>-এর জন্য একটা সার্টিফিকেট, তিন দিন আগে জারি (গল্পের ঘটনা)। "বড় প্রতিষ্ঠানগুলো নিজেদের নামের মতো দেখতে নতুন সার্টিফিকেটের ওপর এভাবে নজর রাখে," সামি বলল। "ভুয়া সাইট যেদিন সার্টিফিকেট পায়, সেদিনই ধরা যায়, কখনো চালু হওয়ারও আগে। কিছু বিনামূল্যের সেবা মিলে যাওয়া সার্টিফিকেট এলে ইমেইলে জানায়।"</p>
+<h2 id="hsts">HSTS: প্রথম ধাপের ফাঁক বন্ধ করা</h2>
+<p>HTTPS চালু থাকলেও একটা ফাঁক থাকে। কোনো অভিভাবক শুধু <code>mapleridgebots.example</code> টাইপ করলে ব্রাউজার প্রথমে অনেক সময় সাধারণ <code>http://</code> দিয়ে চেষ্টা করে, আর সার্ভার বলে "https-এ যাও"। ওই প্রথম তালাহীন মুহূর্তে পাবলিক Wi-Fi-র কোনো আক্রমণকারী মাঝখানে বসে অভিভাবককে http-তেই আটকে রাখতে পারে, আর নিজে আসল সাইটের সঙ্গে https-এ কথা বলে। এই কৌশলের নাম <strong>SSL স্ট্রিপিং</strong> <em>(SSL Stripping)</em>। অভিভাবক হয়তো "Not secure" লেখাটা খেয়ালই করবেন না।</p>
+<p>সমাধান <strong>HSTS</strong> <em>(HTTP Strict Transport Security)</em>। সার্ভার প্রথমবার HTTPS-এ উত্তর দেওয়ার সময় একটা নির্দেশ পাঠায়:</p>
+<pre><code class="language-text">Strict-Transport-Security: max-age=31536000; includeSubDomains
+</code></pre>
+<p>মানে: "আগামী ৩,১৫,৩৬,০০০ সেকেন্ড (এক বছর) এখানে আর কখনো http দিয়ে আসবে না, সব সময় https।" ব্রাউজার মনে রাখে। এরপর কেউ http টাইপ করলেও ব্রাউজার নিজেই https করে নেয়, আর সার্টিফিকেটে সমস্যা হলে "Proceed anyway" বোতামও দেখায় না।</p>
+<p>একদম প্রথম ভিজিটের ফাঁকও বন্ধ করা যায়: ব্রাউজারগুলোর একটা যৌথ <strong>HSTS প্রিলোড তালিকা</strong> <em>(HSTS Preload List)</em> আছে। সেখানে থাকা সাইটকে ব্রাউজার প্রথম ভিজিটের আগেই শুধু-https বলে জানে।</p>
+<div class="box warn">
+<p><span class="t">সাবধান</span></p>
+<p>HSTS একবার চালু করলে ব্রাউজার <code>max-age</code> শেষ না হওয়া পর্যন্ত মনে রাখে। HTTPS সব জায়গায়, সব সাবডোমেইনেও ঠিকমতো চলছে, নিশ্চিত না হয়ে লম্বা মেয়াদ দিয়ো না। শুরুতে <code>max-age=300</code> (পাঁচ মিনিট), সব ঠিক থাকলে ধাপে ধাপে বাড়াও। প্রিলোড তালিকায় নাম তোলা আরও বড় সিদ্ধান্ত, কারণ সেখান থেকে সরানো ধীর।</p>
+</div>
+<h2 id="-">মিক্সড কনটেন্ট: আধা-তালাবন্ধ দরজা</h2>
+<p>সার্টিফিকেট ঠিক হওয়ার পরও একটা পাতায় সতর্কতা দেখা গেল, আর স্পনসরদের লোগো আসছিল না। পাতাটা <code>https://</code> দিয়ে খুললেও একটা পুরোনো স্পনসর উইজেট আর তার ছবিগুলোর ঠিকানা লেখা ছিল <code>http://</code> দিয়ে। একে বলে <strong>মিক্সড কনটেন্ট</strong> <em>(Mixed Content)</em>।</p>
+<blockquote>
+<p>সামির উপমা: সামনের দরজায় দারুণ তালা দিলে, কিন্তু পেছনের জানালা খোলা রাখলে। পাতাটা তালাবন্ধ সুড়ঙ্গে এল, কিন্তু একটা স্ক্রিপ্ট এল খোলা রাস্তা দিয়ে। পথে কেউ সেই স্ক্রিপ্ট বদলে দিলে পুরো পাতাই তার দখলে।</p>
+</blockquote>
+<p>তাই আধুনিক ব্রাউজার HTTPS পাতার ভেতরে <code>http://</code> স্ক্রিপ্ট সরাসরি আটকে দেয়, আর ছবি, অডিও, ভিডিও https-এ আনার চেষ্টা করে, না পারলে আটকায়। সমাধান: সাইটের ভেতরের সব লিংক <code>https://</code> করা।</p>
+<h2 id="_8">ফান্ডরেইজারের সাইট ঠিক করা: ধাপে ধাপে</h2>
+<p>সন্ধ্যায় মায়া আর সামি দলের WordPress সাইট নিয়ে বসল। হোস্টিং কন্ট্রোল প্যানেলে "SSL/TLS" নামে একটা অংশ ছিল, সেখানে Let's Encrypt বা "AutoSSL" চালুর বোতাম। বেশিরভাগ হোস্টিংয়ে এরকম কিছু থাকে। নিজের সার্ভার হলে EFF-এর <strong>Certbot</strong> টুল দিয়ে একই কাজ হয়।</p>
+<div class="box lab">
+<p><span class="t">হাতে-কলমে: নিজের WordPress সাইটে HTTPS</span></p>
+<p>শুধু নিজের সাইটে, বা যেখানে তোমার অ্যাডমিন অনুমতি আছে।</p>
+<ol>
+<li><strong>আগে ব্যাকআপ:</strong> পুরো সাইট আর ডেটাবেস (<a href="11-cloud.html">অধ্যায় ১১</a>-এ বিস্তারিত)।</li>
+<li><strong>সার্টিফিকেট:</strong> হোস্টিং প্যানেলে Let's Encrypt বা স্বয়ংক্রিয় SSL চালু করো। <code>https://your-domain</code> খুলে সার্টিফিকেট দেখো, <code>www</code> সহ আর ছাড়া দুভাবেই।</li>
+<li><strong>WordPress সেটিংস:</strong> Settings → General-এ "WordPress Address (URL)" আর "Site Address (URL)" দুটোই <code>https://</code> দিয়ে লেখো। (আবার লগইন করতে হতে পারে।)</li>
+<li><strong>পুনর্নির্দেশ:</strong> সব <code>http://</code> অনুরোধ স্থায়ীভাবে (301 রিডাইরেক্ট) <code>https://</code>-এ পাঠাও। অনেক হোস্টে "Force HTTPS" সুইচ থাকে।</li>
+<li><strong>মিক্সড কনটেন্ট সারাও:</strong> পোস্ট, উইজেট আর থিমে <code>http://</code> দিয়ে লেখা পুরোনো ছবি বা স্ক্রিপ্টের লিংক বদলাও। ডেটাবেসে একসঙ্গে খুঁজে-বদলানোর টুল আছে, কিন্তু আগে ব্যাকআপ নিশ্চিত করো।</li>
+<li><strong>HSTS:</strong> কয়েক দিন সব ঠিক চললে ছোট <code>max-age</code> দিয়ে শুরু করো।</li>
+<li><strong>নবায়ন:</strong> স্বয়ংক্রিয় নবায়ন চালু কিনা দেখো, হোস্টের কাছে দেওয়া যোগাযোগের ইমেইলটা যেন কেউ পড়ে, আর মেয়াদ শেষের তারিখ একটা শেয়ার করা ক্যালেন্ডারে লিখে রাখো, যাতে নবায়ন ব্যর্থ হলে চমকে যেতে না হয়।</li>
+</ol>
+</div>
+<p>রাত নটার মধ্যে লাল সতর্কবার্তা উধাও। নিশ্চিত হতে মায়া নিজের ফোনে কয়েকবার সাইটটা খুলল। "তাহলে অভিভাবকদের কী বলব? 'তালা দেখে বিশ্বাস কোরো না, আবার তালা ছাড়া কেনাকাটাও কোরো না'?"</p>
+<p>"একদম ঠিক," সামি বলল। "<strong>তালা না থাকলে সাবধান। তালা থাকলেও প্রমাণ না।</strong> আসল প্রশ্ন: ঠিকানাটা কি হুবহু আমাদের? Instagram-এর বায়োতে, শার্টের ট্যাগে, অর্ডারের ইমেইলে সঠিক ঠিকানা লিখে দে। আর বারবার বল: দল কখনো অন্য কোনো সাইটে বিক্রি করে না।"</p>
+<div class="box think">
+<p><span class="t">নিজে ভাবো</span></p>
+<p>মায়া একটা কফি শপের ফ্রি Wi-Fi-তে বসে <code>https://</code> দিয়ে দলের WordPress অ্যাডমিন পাতায় লগইন করল। Wi-Fi-র মালিক কী দেখতে পারবে, আর কী পারবে না?</p>
+<details>
+<summary>উত্তর দেখো</summary>
+<p><strong>দেখতে পারবে:</strong> মায়ার যন্ত্র কোন সার্ভারের IP ঠিকানায় যোগাযোগ করছে, আর সাধারণত কোন ডোমেইনে (DNS লুকআপ আর TLS হ্যান্ডশেকের শুরুর অংশ থেকে, যদি না সেগুলোও DNS over HTTPS আর Encrypted Client Hello দিয়ে এনক্রিপ্টেড থাকে)। কখন, কতক্ষণ, মোটামুটি কত তথ্য গেল।</p>
+<p><strong>দেখতে পারবে না:</strong> কোন পাতা খুলেছে (পুরো URL), পাসওয়ার্ড, অর্ডারের তথ্য, পাতার ভেতরের কিছুই। সব TLS সুড়ঙ্গের ভেতরে।</p>
+<p>তবে মালিক যদি লাল সতর্কবার্তা আনা ভুয়া সার্টিফিকেট দিয়ে মাঝখানে বসার চেষ্টা করে, আর মায়া "Proceed anyway" চাপে, তাহলে সব শেষ।</p>
+</details>
+</div>
+<section class="quiz"><h2 id="quiz">ছোট্ট কুইজ: নিজেকে যাচাই করো</h2><p class="quiz-note">উত্তরে চাপ দাও। সঙ্গে সঙ্গে দেখবে ঠিক হলো কিনা, আর কেন।</p><div class="q"><p class="qt"><b>১.</b> কোনো সাইটে তালা বা HTTPS থাকলে নিশ্চিতভাবে কোনটা বলা যায়?</p><div class="opts"><button type="button" data-ok="0">সাইটের মালিক সৎ, প্রতারণার ভয় নেই</button><button type="button" data-ok="0">সাইটটা সরকার অনুমোদিত</button><button type="button" data-ok="1">ব্রাউজার আর সার্ভারের মাঝের তথ্য পথে এনক্রিপ্টেড, আর সার্ভার ওই ডোমেইনের নিয়ন্ত্রণ প্রমাণ করেছে</button><button type="button" data-ok="0">সাইটে কোনো ম্যালওয়্যার নেই</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> HTTPS শুধু পথ সুরক্ষিত করে আর ডোমেইন নিশ্চিত করে। ফিশিং সাইটেরও একদম বৈধ সার্টিফিকেট থাকতে পারে।</p></div><div class="q"><p class="qt"><b>২.</b> TLS হ্যান্ডশেকে সার্ভার নিজের প্রাইভেট কী দিয়ে সই করে কেন?</p><div class="opts"><button type="button" data-ok="0">যাতে পাতা দ্রুত লোড হয়</button><button type="button" data-ok="1">প্রমাণ করতে যে সার্টিফিকেটের পাবলিক কী-র জোড়া প্রাইভেট কী সত্যিই তার কাছে আছে</button><button type="button" data-ok="0">খদ্দেরের পাসওয়ার্ড হ্যাশ করতে</button><button type="button" data-ok="0">সার্টিফিকেটের মেয়াদ বাড়াতে</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> সার্টিফিকেট যে কেউ কপি করতে পারে, কিন্তু জোড়া প্রাইভেট কী ছাড়া হ্যান্ডশেকের ওপর বৈধ সই বানানো যায় না। সইটাই মালিকানার প্রমাণ।</p></div><div class="q"><p class="qt"><b>৩.</b> ব্রাউজার কোনো ওয়েবসাইটের সার্টিফিকেট কীসের ভিত্তিতে বিশ্বাস করে?</p><div class="opts"><button type="button" data-ok="0">সাইটের নিজের দাবির ভিত্তিতে</button><button type="button" data-ok="0">সাইটের লোগো আর ছবি দেখে</button><button type="button" data-ok="0">সার্টিফিকেট যত দামি, তত বিশ্বাস</button><button type="button" data-ok="1">সইয়ের শিকল বেয়ে ব্রাউজারের ট্রাস্ট স্টোরের একটা রুট CA-তে পৌঁছানো গেলে</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> সাইটের সার্টিফিকেটে ইন্টারমিডিয়েটের সই, ইন্টারমিডিয়েটে রুটের সই, আর রুট আগে থেকে ব্রাউজারের তালিকায় থাকলে তবেই শিকল পূর্ণ।</p></div><div class="q"><p class="qt"><b>৪.</b> HSTS চালু করলে কী হয়?</p><div class="opts"><button type="button" data-ok="1">ব্রাউজার মনে রাখে এই সাইটে সব সময় সরাসরি https দিয়ে যেতে হবে, ফলে প্রথম ধাপের http ফাঁক বন্ধ হয় আর SSL স্ট্রিপিং আটকায়</button><button type="button" data-ok="0">সার্টিফিকেট আর কখনো নবায়ন করতে হয় না</button><button type="button" data-ok="0">সাইটটাকে ফিশিং সাইট থেকে আলাদা বলে চিহ্নিত করে</button><button type="button" data-ok="0">পাসওয়ার্ড আরও শক্ত হয়</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> HSTS নির্দেশ পেলে ব্রাউজার নির্দিষ্ট সময় পর্যন্ত http অনুরোধ নিজেই https করে নেয়, আর সার্টিফিকেট সমস্যায় পাশ কাটিয়ে ঢোকার উপায়ও দেয় না।</p></div><div class="q"><p class="qt"><b>৫.</b> সার্টিফিকেটের মেয়াদ ছোট হতে থাকায় স্বয়ংক্রিয় নবায়ন জরুরি কেন?</p><div class="opts"><button type="button" data-ok="0">ছোট মেয়াদের সার্টিফিকেটে দুর্বল এনক্রিপশন থাকে</button><button type="button" data-ok="0">ছোট মেয়াদের সার্টিফিকেটে ব্রাউজার তালা দেখায় না</button><button type="button" data-ok="1">সার্টিফিকেট ঘন ঘন মেয়াদোত্তীর্ণ হয়, তাই হাতে নবায়ন একবার ভুললেই সব ভিজিটর লাল সতর্কবার্তা দেখে</button><button type="button" data-ok="0">স্বয়ংক্রিয় নবায়ন সাইটকে ফিশিং থেকে মুক্ত রাখে</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> সর্বোচ্চ মেয়াদ ৪৭ দিনের দিকে নামছে, তাই বছরে অনেকবার নবায়ন লাগে। স্বয়ংক্রিয় ব্যবস্থা আর নজরদারি ছাড়া দলের সাইটের মতো মেয়াদোত্তীর্ণ সার্টিফিকেট সাইট অচল করে দেবে।</p></div><p class="score" hidden></p></section>
+<div class="box sum">
+<p><span class="t">এই অধ্যায়ের সারকথা</span></p>
+<ul>
+<li><strong>HTTPS = HTTP + TLS।</strong> পথে গোপনীয়তা আর অখণ্ডতা দেয়, সঙ্গে <strong>ডোমেইনের</strong> প্রমাণ।</li>
+<li><strong>তালা মানে সততা না।</strong> ফিশিং সাইটও বিনামূল্যে বৈধ সার্টিফিকেট পায়। ঠিকানাটা অক্ষরে অক্ষরে পড়ো। তবে HTTPS ছাড়া সাইটে কখনো কিছু টাইপ কোরো না।</li>
+<li><strong>TLS হ্যান্ডশেক:</strong> ডিফি-হেলম্যানে সেশন কী (এখন প্রায়ই পোস্ট-কোয়ান্টাম ML-KEM মেশানো), সার্টিফিকেট আর প্রাইভেট কী-র সই দিয়ে পরিচয়, তারপর AES-এর মতো দ্রুত এনক্রিপশন। প্রতি সংযোগে নতুন চাবি, তাই <strong>ফরোয়ার্ড সিক্রেসি</strong>।</li>
+<li><strong>সার্টিফিকেট</strong> = ডোমেইন + পাবলিক কী + CA-র সই। DV শুধু ডোমেইনের নিয়ন্ত্রণ যাচাই করে।</li>
+<li><strong>বিশ্বাসের শিকল:</strong> সাইট → ইন্টারমিডিয়েট → ব্রাউজারের ট্রাস্ট স্টোরের রুট CA।</li>
+<li>লাল সতর্কবার্তায় "Proceed anyway" না। অচেনা রুট সার্টিফিকেট ইনস্টল না।</li>
+<li><strong>Let's Encrypt</strong> বিনামূল্যে আর স্বয়ংক্রিয়। মেয়াদ ছোট হচ্ছে (এখন ২০০ দিন, ২০২৯-এ ৪৭), তাই স্বয়ংক্রিয় নবায়ন আর মেয়াদের সতর্কব্যবস্থা জরুরি। <strong>CT লগ</strong> দেখে নকল-দেখতে সার্টিফিকেট ধরা যায়।</li>
+<li><strong>HSTS</strong> http ফাঁক বন্ধ করে; <strong>মিক্সড কনটেন্ট</strong> সারাতে সব লিংক https।</li>
+</ul>
+</div>
+<p class="cliff">সাইট ঠিক হওয়ার পর মায়া অভিভাবকদের ইমেইল করতে আম্মুর কাজের ল্যাপটপটা নিল, ওরটা চার্জে ছিল। মেশিনটা চালু হতেই লাগল প্রায় পাঁচ মিনিট। কোণে হলুদ চিহ্ন: "Updates are available", তারিখ দেখে বোঝা গেল মাসের পর মাস কেউ ছোঁয়নি। এখনো চলছে Windows-এর একটা পুরোনো সংস্করণ। "আম্মু, তুমি কোন অ্যাকাউন্টে লগইন করো?" আম্মু অবাক। "অ্যাকাউন্ট? একটাই তো। আমি চালাই, আব্বু ওতে ডিউটির সময়সূচি দেখে, আয়ান গেম খেলে। পাসওয়ার্ড সবাই জানে।" অ্যাকাউন্টের নামের নিচে মায়া একটা শব্দ পড়ল: Administrator।</p><section class="deep-box"><h2 id="deeper">আরও গভীরে যাও</h2><p>এই অধ্যায়ের ধারণাগুলো নিয়ে বিস্তারিত শাখা:</p><div class="deep-grid"><a class="deep-card" data-page="t-4-rsa" href="t-4-rsa.html"><b>পাবলিক কী-র অঙ্ক</b><small>ঘড়ির অঙ্ক দিয়ে RSA আর ডিফি-হেলম্যান, নিজের হাতে হিসাব করে</small></a><a class="deep-card" data-page="t-7-xss" href="t-7-xss.html"><b>XSS আর ব্রাউজার</b><small>একই-উৎস নীতি, কুকির তালা, তিন রকম XSS, আউটপুট এনকোডিং, CSP আর CSRF টোকেন</small></a></div></section><div class="done-row"><button id="done-btn" data-slug="07-https" type="button">এই পাতা পড়া শেষ ✓</button></div><div class="pager"><a class="" href="06-crypto.html"><small>← আগে</small>ক্রিপ্টোগ্রাফি</a><a class="next" href="08-device.html"><small>পরে →</small>যন্ত্রের নিরাপত্তা</a></div></main></div>
+<script>
+(function(){
+  var KEY='lcs-done',LANG='lcs-lang',DIG='০১২৩৪৫৬৭৮৯',T={on:'✓ পড়া শেষ (আবার না-পড়া করতে চাপো)',off:'এই পাতা পড়া শেষ ✓',prog:'অধ্যায় শেষ',all:'সব অধ্যায় শেষ! এবার শাখাগুলো ঘুরে দেখো',score:['টির মধ্যে', 'টি ঠিক।', 'দারুণ! পুরো নম্বর।', 'ভালো হয়েছে। ভুলগুলোর ব্যাখ্যা আরেকবার পড়ে নাও।', 'চিন্তা নেই, অধ্যায়টা আরেকবার চোখ বুলিয়ে আবার চেষ্টা করো।'],count:'{n}টি শব্দ',bn:true};
+  var N=function(s){return String(s).replace(/\d/g,function(d){return DIG[d]})};
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+  function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  document.querySelectorAll('a.lang').forEach(function(a){a.addEventListener('click',function(){
+    try{localStorage.setItem(LANG,a.dataset.lang)}catch(e){}})});
+  function paint(){
+    var done=load();
+    document.querySelectorAll('[data-page]').forEach(function(a){
+      a.classList.toggle('done',done.indexOf(a.dataset.page)>=0)});
+    var b=document.getElementById('done-btn');
+    if(b){var on=done.indexOf(b.dataset.slug)>=0;b.textContent=on?T.on:T.off;b.classList.toggle('on',on)}
+    var bar=document.getElementById('prog-bar');
+    if(bar){var total=+bar.dataset.total,n=done.filter(function(s){return /^\d\d-/.test(s)}).length;
+      bar.style.width=Math.round(100*n/total)+'%';
+      document.getElementById('prog-text').textContent=N(n+' / '+total)+' '+T.prog;
+      var next=document.querySelector('[data-chapter]:not(.done)');
+      var go=document.getElementById('continue');
+      if(go&&next){go.href=next.getAttribute('href');go.querySelector('span').textContent=next.dataset.title;}
+      if(go&&!next){go.querySelector('span').textContent=T.all;go.href='#deep';}
+    }
+  }
+  var b=document.getElementById('done-btn');
+  if(b)b.onclick=function(){var d=load(),i=d.indexOf(b.dataset.slug);
+    if(i>=0)d.splice(i,1);else d.push(b.dataset.slug);save(d);paint();};
+  paint();
+  document.querySelectorAll('.quiz').forEach(function(sec){
+    var qs=sec.querySelectorAll('.q'),score=sec.querySelector('.score');
+    qs.forEach(function(q){
+      q.querySelectorAll('button').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          if(q.classList.contains('answered'))return;
+          q.classList.add('answered');
+          var right=btn.dataset.ok==='1';
+          q.classList.add(right?'right':'wrong');
+          btn.classList.add(right?'yes':'no');
+          q.querySelectorAll('button').forEach(function(o){o.disabled=true;if(o.dataset.ok==='1')o.classList.add('yes')});
+          var w=q.querySelector('.why');if(w)w.hidden=false;
+          if(score&&sec.querySelectorAll('.q.answered').length===qs.length){
+            var r=sec.querySelectorAll('.q.right').length,s=T.score;
+            score.hidden=false;
+            score.textContent=(T.bn?N(qs.length)+s[0]+' '+N(r)+s[1]:N(r)+' '+s[0]+' '+N(qs.length)+' '+s[1])+' '+(r===qs.length?s[2]:(r>=qs.length/2?s[3]:s[4]));
+          }
+        });
+      });
+    });
+  });
+  var gs=document.getElementById('gsearch');
+  if(gs)gs.addEventListener('input',function(){
+    var v=gs.value.trim().toLowerCase(),shown=0;
+    document.querySelectorAll('.term').forEach(function(t){
+      var on=!v||t.textContent.toLowerCase().indexOf(v)>=0;t.hidden=!on;if(on)shown++});
+    document.getElementById('gcount').textContent=T.count.replace('{n}',N(shown));
+  });
+  var side=document.querySelector('nav.side');
+  document.querySelectorAll('nav.side a').forEach(function(a){a.addEventListener('click',function(){side&&side.classList.remove('open')})});
+})();
+</script>
+</body></html>

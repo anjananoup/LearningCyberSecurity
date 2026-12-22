@@ -1,0 +1,584 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What Is Cybersecurity, Anyway? · Maya's Cyber School</title><meta name="description" content="Learn cybersecurity from zero through a story: passwords, phishing, networks, cryptography, web, cloud, incident response and ethical hacking.">
+<link rel="alternate" hreflang="en" href="01-what-is-security.html"><link rel="alternate" hreflang="bn" href="../bn/book/01-what-is-security.html"><script>(function(){try{var p=localStorage.getItem('lcs-lang');var l=document.documentElement.lang;
+if(p&&p!==l){var a=document.querySelector('link[rel=alternate][hreflang="'+p+'"]');if(a)location.replace(a.getAttribute('href')+location.hash);}}catch(e){}})();</script>
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="List of chapters">☰ Chapters</button><a href="../index.html"><b>Maya's Cyber School</b></a><a class="lang" data-lang="bn" hreflang="bn" href="../bn/book/01-what-is-security.html" aria-label="Read this page in Bangla">🌐 বাংলা</a></div>
+<div class="layout"><nav class="side" aria-label="Chapters"><a class="brand" href="../index.html">Maya's <span>Cyber</span> School</a><small>Cybersecurity through a story</small><div class="lang-row"><a class="lang" data-lang="bn" hreflang="bn" href="../bn/book/01-what-is-security.html" aria-label="Read this page in Bangla">🌐 বাংলা</a></div><ol><li><a data-page="index" href="index.html"><b></b><span>Introduction</span></a></li>
+<li class="part">Part 1 · Foundations</li>
+<li><a data-page="01-what-is-security" href="01-what-is-security.html" aria-current="page"><b>1</b><span>What is security</span></a></li>
+<li><a data-page="02-password" href="02-password.html"><b>2</b><span>Passwords and MFA</span></a></li>
+<li><a data-page="03-phishing" href="03-phishing.html"><b>3</b><span>Phishing and scams</span></a></li>
+<li class="part">Part 2 · Networks</li>
+<li><a data-page="04-internet" href="04-internet.html"><b>4</b><span>How the Internet Works</span></a></li>
+<li><a data-page="05-network" href="05-network.html"><b>5</b><span>Network Security</span></a></li>
+<li class="part">Part 3 · Cryptography</li>
+<li><a data-page="06-crypto" href="06-crypto.html"><b>6</b><span>Cryptography</span></a></li>
+<li><a data-page="07-https" href="07-https.html"><b>7</b><span>HTTPS and certificates</span></a></li>
+<li class="part">Part 4 · Devices and apps</li>
+<li><a data-page="08-device" href="08-device.html"><b>8</b><span>Device security</span></a></li>
+<li><a data-page="09-malware" href="09-malware.html"><b>9</b><span>Malware</span></a></li>
+<li><a data-page="10-web" href="10-web.html"><b>10</b><span>Web app security</span></a></li>
+<li><a data-page="11-cloud" href="11-cloud.html"><b>11</b><span>Cloud and backups</span></a></li>
+<li class="part">Part 5 · Defense</li>
+<li><a data-page="12-soc" href="12-soc.html"><b>12</b><span>Logs, monitoring, SOC</span></a></li>
+<li><a data-page="13-incident" href="13-incident.html"><b>13</b><span>Incident response</span></a></li>
+<li><a data-page="14-risk-law" href="14-risk-law.html"><b>14</b><span>Risk, rules and law</span></a></li>
+<li class="part">Part 6 · Through the attacker's eyes, and what's next</li>
+<li><a data-page="15-ethical-hacking" href="15-ethical-hacking.html"><b>15</b><span>Ethical hacking</span></a></li>
+<li><a data-page="16-career" href="16-career.html"><b>16</b><span>Careers</span></a></li>
+<li class="part deep">Go deeper · deep dives</li>
+<li><a data-page="t-1-encoding" href="t-1-encoding.html"><b>◆</b><span>Numbers and Encoding</span></a></li>
+<li><a data-page="t-2-linux" href="t-2-linux.html"><b>◆</b><span>Linux command line</span></a></li>
+<li><a data-page="t-3-hash" href="t-3-hash.html"><b>◆</b><span>Hashing and passwords</span></a></li>
+<li><a data-page="t-4-rsa" href="t-4-rsa.html"><b>◆</b><span>Public-key math</span></a></li>
+<li><a data-page="t-5-wireshark" href="t-5-wireshark.html"><b>◆</b><span>Looking inside packets</span></a></li>
+<li><a data-page="t-6-sqli" href="t-6-sqli.html"><b>◆</b><span>SQL injection</span></a></li>
+<li><a data-page="t-7-xss" href="t-7-xss.html"><b>◆</b><span>XSS and the browser</span></a></li>
+<li><a data-page="t-8-mobile" href="t-8-mobile.html"><b>◆</b><span>Mobile security</span></a></li>
+<li><a data-page="t-9-wireless-iot" href="t-9-wireless-iot.html"><b>◆</b><span>Wireless and IoT</span></a></li>
+<li><a data-page="t-10-forensics" href="t-10-forensics.html"><b>◆</b><span>Digital forensics</span></a></li>
+<li><a data-page="t-11-threat-model" href="t-11-threat-model.html"><b>◆</b><span>Threat modeling</span></a></li>
+<li><a data-page="t-12-privacy" href="t-12-privacy.html"><b>◆</b><span>Privacy and footprints</span></a></li>
+<li><a data-page="t-13-ai-security" href="t-13-ai-security.html"><b>◆</b><span>AI and security</span></a></li>
+<li><a data-page="t-14-secure-code" href="t-14-secure-code.html"><b>◆</b><span>Secure code</span></a></li></ol>
+<p class="side-links"><a href="../index.html">⌂ Home</a><a href="glossary.html">📚 Glossary</a><a href="quiz.html">✏️ All quizzes</a><a href="https://github.com/anjananoup/LearningCyberSecurity">GitHub</a></p></nav>
+<main><div class="kicker">Chapter 1</div><h1>What Is Cybersecurity, Anyway?</h1><p class="subtitle">A stolen team account during fundraiser week, and the first lesson in security</p><p>Fundraiser week. In two days the <strong>Maple Ridge High School</strong> robotics team would open its season with a launch party, and the new team T-shirts would go on sale. The Rahman family's kitchen table in Maple Ridge, a suburb of Columbus, Ohio, had disappeared under a laptop and a stack of order forms.</p>
+<p><strong>Maya Rahman</strong>, 16, a junior, ran the team's Instagram, <strong>@mapleridgebots</strong>, and its fundraiser website, <code>mapleridgebots.example</code>, where parents and grandparents bought T-shirts and made donations. It was 11 p.m. on Thursday. Her mom, <strong>Nasreen</strong>, was in the spare-room office finishing a client's month-end books. Her dad, <strong>Karim</strong>, was on night shift at the hospital. Her little brother, <strong>Ayaan</strong>, 12, was supposed to be asleep and was very obviously playing a video game with the sound turned down.</p>
+<p>Maya was scheduling Saturday's posts when a message landed in the team's inbox.</p>
+<p>It came from an account called <strong>"Meta Support"</strong>. The profile picture was the familiar blue logo. The message said:</p>
+<blockquote>
+<p>"Notice: Your account has been reported for copyright infringement. If you do not appeal within 24 hours, your account will be permanently removed. Submit your appeal here."</p>
+</blockquote>
+<p>Maya's stomach dropped. Two days before launch? She tapped the link. A page opened that looked exactly like an Instagram login screen: logo, colors, "Confirm your identity to continue." She typed the team's username and password. The next page said, "Enter the 6-digit code we sent to your phone." A real text arrived with a real code. She typed that in too.</p>
+<p>The last page said: "Thank you. Your appeal has been submitted. We will review it within 48 hours."</p>
+<p>Maya closed the laptop and went to bed, relieved.</p>
+<h2 id="the-morning-after">The morning after</h2>
+<p>At 6:40 a.m. her phone buzzed. It was <strong>Jess Kim</strong>, her best friend and teammate.</p>
+<p>"Why is our account called <strong>MapleRidge Merch Official</strong>?? And why are we selling hoodies???"</p>
+<p>Maya opened Instagram. It asked her to log in. She typed the password. Wrong. She tried again. Wrong. On Jess's phone they found the account: same followers, same photos, new name. At the top sat a new post:</p>
+<blockquote>
+<p>"Pre-order the new 2026 season hoodie! Only $45, limited stock. Pay by Venmo to @mrbots-merch and write your kid's name in the note."</p>
+</blockquote>
+<p>Below it were dozens of comments from parents. "Ordered two!"</p>
+<p>By 7:30 the kitchen was full of phones. Mom had a text from a team parent asking whether the hoodie was real. <strong>Ms. Carter</strong>, the robotics coach, emailed: "Maya, is this us?" <strong>Leo Martinez</strong>, the teammate who edits the team videos, called to say he had already reshared the post to his own story. "It looked legit! It had our logo!"</p>
+<p>Ayaan stood in the doorway in his pajamas. "That's what happened to my game account last year."</p>
+<p>Three parents had already sent $45 each (all the story's numbers). Mom put down her coffee and picked up her phone. "I'm calling Sami."</p>
+<h2 id="sami-arrives-put-out-the-fire-first">Sami arrives: put out the fire first</h2>
+<p><strong>Samira "Sami" Haque</strong> is Maya's cousin. She is 27 and works as a security analyst in the <strong>SOC</strong> <em>(Security Operations Center)</em> of a regional bank in Columbus. In plain words, her job is to watch the bank's computers and networks day and night and to spot anyone causing trouble. It was Saturday, her day off. She was there in thirty minutes.</p>
+<p>She asked one question before she even sat down. "Story later. Maya, can you still get into the team's Gmail?"</p>
+<p>"Yes. Why?"</p>
+<p>"Because that Gmail is the key that gets the Instagram back. If the thief gets the email too, everything gets much harder. And if the password is the same in both places..." She didn't finish. She pulled the laptop toward her.</p>
+<p>Over the next two hours, Jess wrote down everything Sami did:</p>
+<ol>
+<li>
+<p><strong>Save the email first.</strong> The team Gmail got a new, long password used nowhere else. On Google's security page they checked for sign-ins from unknown devices, and confirmed that the recovery phone number and recovery email still belonged to Maya and Ms. Carter.</p>
+</li>
+<li>
+<p><strong>Use the official recovery route only.</strong> On Maya's own phone, the one she always used for the account, they opened Instagram's official help page for hacked accounts, <code>instagram.com/hacked</code>, and chose the option for a hacked account. The thief had changed the password but had not yet removed the team Gmail, so a login link arrived there. The account was back.</p>
+</li>
+<li>
+<p><strong>Throw the thief out.</strong> They changed the password again, logged the account out of every other device, checked that the email and phone on the account were the team's, removed anything the thief had added, restored the old name and bio, deleted the fake post and turned on two-step login.</p>
+</li>
+<li>
+<p><strong>Warn people.</strong> A pinned post and a story went up, and Ms. Carter emailed every team family from the school email: "Our team never sells anything through DMs and never asks you to pay a new Venmo account. Orders are only taken at mapleridgebots.example. If you paid @mrbots-merch, contact Venmo through the app and call your bank today."</p>
+</li>
+<li>
+<p><strong>Report it.</strong> They reported the fake "Meta Support" account and the scam Venmo account inside each app and saved screenshots of everything as evidence. Mom helped the three parents file a report with the Federal Trade Commission at <a href="https://reportfraud.ftc.gov">ReportFraud.ftc.gov</a>. There is a whole chapter on reporting scams later (<a href="03-phishing.html">Chapter 3</a>).</p>
+</li>
+</ol>
+<p>By noon the account was back. Mom, a freelance bookkeeper who compares everything to a household budget, made a decision. "Those three families get their $45 back from me, plus a free T-shirt. Money you can earn back. Trust is harder."</p>
+<div class="box warn">
+<p><span class="t">Careful: the "recovery hacker" is a second trap</span></p>
+<p>When people lose an account, they ask for help online. Within minutes, someone replies: "DM me, I can get your account back in one hour for $200." Almost all of these are another group of scammers. They take the money, often ask for more personal details, and give nothing back. Use only the platform's <strong>official</strong> recovery route. And know that official recovery does not always take two hours like in this story. Sometimes it takes days. That is exactly why preparing ahead of time matters, and preparing ahead is what this book is about.</p>
+</div>
+<p>That evening, over takeout, Mom asked, "Sami, it's a high school robotics team. Who would bother attacking <em>them</em>? And when people say 'cybersecurity', what do they actually mean?"</p>
+<p>Sami put down her fork. "Let's start from the beginning."</p>
+<h2 id="what-cybersecurity-actually-means">What cybersecurity actually means</h2>
+<p>"Aunty, why do you keep your clients' paper files in a locked cabinet?"</p>
+<p>"So nobody reads them who shouldn't."</p>
+<p>"Why do you check that every client's ledger balances at the end of the month?"</p>
+<p>"So nobody can change a number without me noticing."</p>
+<p>"And why do you answer the phone when a client calls in tax season?"</p>
+<p>"Because if I can't open their books when they need them, I'm useless to them!"</p>
+<p>Sami smiled. "Doing those same three jobs for computers, phones, networks and the information on them is cybersecurity."</p>
+<div class="box math">
+<p><span class="t">Key idea: cybersecurity</span></p>
+<p><strong>Cybersecurity</strong> is the knowledge and habits that protect computers, phones, networks, apps and the <strong>information</strong> inside them from being stolen, damaged, misused or made unavailable. It includes machines and software, and, most importantly, <strong>people</strong>: what they know, what they do and which rules they follow. It also includes the physical world, because a stolen laptop or an unlocked door can undo the best password.</p>
+</div>
+<p>"So it's not only a job for computer people," Mom said.</p>
+<p>"Not at all. Last night nobody broke a machine. The thief got Maya to open the lock for them. Half of security is technology. The other half is human habits."</p>
+<h2 id="the-three-pillars-confidentiality-integrity-availability">The three pillars: confidentiality, integrity, availability</h2>
+<p>Sami drew a triangle on the back of an order form. "Security people all over the world start with these three words. From their first letters, people call it the <strong>CIA triad</strong> <em>(CIA Triad)</em>. It has nothing to do with the spy agency."</p>
+<figure>
+<svg viewBox="0 0 600 330" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, system-ui, sans-serif" font-size="13">
+<polygon points="300,40 110,290 490,290" fill="#e8eef7" stroke="#1d4e89" stroke-width="2.5"/>
+<circle cx="300" cy="40" r="26" fill="#1d4e89"/><text x="300" y="45" text-anchor="middle" fill="#fff" font-weight="700">C</text>
+<circle cx="110" cy="290" r="26" fill="#c0561f"/><text x="110" y="295" text-anchor="middle" fill="#fff" font-weight="700">I</text>
+<circle cx="490" cy="290" r="26" fill="#2e8b57"/><text x="490" y="295" text-anchor="middle" fill="#fff" font-weight="700">A</text>
+<text x="340" y="36" fill="#1d4e89" font-weight="700">Confidentiality</text>
+<text x="340" y="54" fill="#5b6b67">only the right people see it</text>
+<text x="20" y="196" fill="#c0561f" font-weight="700">Integrity</text>
+<text x="20" y="214" fill="#5b6b67">nobody can quietly</text>
+<text x="20" y="232" fill="#5b6b67">change it</text>
+<text x="470" y="196" fill="#2e8b57" font-weight="700">Availability</text>
+<text x="470" y="214" fill="#5b6b67">there when</text>
+<text x="470" y="232" fill="#5b6b67">you need it</text>
+<text x="300" y="185" text-anchor="middle" fill="#1f2d2b" font-weight="700">The team's information</text>
+<text x="300" y="205" text-anchor="middle" fill="#5b6b67">families, orders, money</text>
+</svg>
+<figcaption>The CIA triad: the three pillars of security. Break one and the whole building leans.</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr>
+<th>Pillar</th>
+<th>Meaning</th>
+<th>Fundraiser example</th>
+<th>When it breaks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Confidentiality</strong></td>
+<td>Information reaches only people who are allowed to see it</td>
+<td>Parents' emails and phone numbers, buyers' addresses, Maya's password</td>
+<td>A scammer gets the parent list and starts texting families</td>
+</tr>
+<tr>
+<td><strong>Integrity</strong></td>
+<td>Information can't be changed without permission, and changes get noticed</td>
+<td>The Venmo handle on the website, T-shirt prices, the order records</td>
+<td>Someone quietly swaps the team's Venmo handle for their own, and money goes to the thief</td>
+</tr>
+<tr>
+<td><strong>Availability</strong></td>
+<td>Information and services are there when they're needed</td>
+<td>The website and Instagram working during launch week</td>
+<td>The site is down on launch night and buyers give up</td>
+</tr>
+</tbody>
+</table>
+<p>Maya translated it into school. "Confidentiality is my locker combination. Integrity is nobody changing my grade. Availability is the school bus actually showing up."</p>
+<p>"Exactly. And the three can pull against each other. Ten locks on your locker raise confidentiality, but if opening it takes three minutes, availability drops. Good security is a balance."</p>
+<div class="box think">
+<p><span class="t">Think it through</span></p>
+<p>Which CIA pillars broke during the account theft? Find one event for each.</p>
+<details>
+<summary>Show answer</summary>
+<p>All three.</p>
+<ul>
+<li><strong>Confidentiality:</strong> the thief got Maya's password and code, and could read private messages from parents in the team's inbox.</li>
+<li><strong>Integrity:</strong> the name changed and a fake post went up that parents believed.</li>
+<li><strong>Availability:</strong> the team couldn't get into its own account in its busiest week.</li>
+</ul>
+<p>One incident often breaks all three, which is why security planning looks at all three sides.</p>
+</details>
+</div>
+<h2 id="assets-threats-vulnerabilities-risk">Assets, threats, vulnerabilities, risk</h2>
+<p>"Four more words, and then you can talk like a security person," Sami said. She used the team's fundraiser for every example:</p>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>Fundraiser example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Asset</strong></td>
+<td>Something valuable enough to protect</td>
+<td>The Instagram account, the team Gmail, the website, the parent contact list, the team laptop</td>
+</tr>
+<tr>
+<td><strong>Threat</strong></td>
+<td>Someone or something that could cause harm</td>
+<td>Scam groups, malware, a stolen phone, even a fire or a flood</td>
+</tr>
+<tr>
+<td><strong>Vulnerability</strong></td>
+<td>A weakness that lets harm in</td>
+<td>The same password everywhere, a laptop that never gets updates, a "tap every link" habit</td>
+</tr>
+<tr>
+<td><strong>Risk</strong></td>
+<td>The chance that a threat uses a vulnerability to harm an asset, and how bad that harm would be</td>
+<td>The account getting stolen in launch week and families losing money</td>
+</tr>
+</tbody>
+</table>
+<p>"Use all four in one sentence," Sami said.</p>
+<p>Maya thought. "The <strong>Instagram account</strong> is the asset. The <strong>scammer</strong> is the threat. My <strong>rushing to tap the link</strong> was the vulnerability. And the <strong>chance of losing the account during launch week, plus how bad that would be</strong>, is the risk."</p>
+<p>"You pass."</p>
+<blockquote>
+<p>A vulnerability is a broken lock on a window. A threat is a burglar in the neighborhood. A broken lock and no burglar: low risk. A burglar but a strong lock: low risk. Both together, with something valuable inside: that's when risk is high.</p>
+</blockquote>
+<h3 id="a-rough-way-to-measure-risk">A rough way to measure risk</h3>
+<p>"We can't fix everything at once," Mom said. "Which first?" Spoken like a bookkeeper.</p>
+<p>"Ask two questions," Sami said. "One: how <strong>likely</strong> is it to happen? Two: if it happens, how big is the <strong>impact</strong>? Multiply them and you get a rough order."</p>
+<div class="box math">
+<p><span class="t">Key idea: a rough risk score</span></p>
+<p><strong>Risk ≈ Likelihood × Impact</strong></p>
+<p>Small organizations often score both from 1 to 5, where 1 means very low and 5 means very high. The bigger the product, the sooner you deal with that risk. It isn't precise math. It's a way to talk things through and agree on priorities.</p>
+</div>
+<p>They scored a few events together (the numbers are the family's own guesses, part of the story):</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Likelihood (1–5)</th>
+<th>Impact (1–5)</th>
+<th>Risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The account gets stolen again</td>
+<td>4</td>
+<td>5</td>
+<td><strong>20</strong></td>
+</tr>
+<tr>
+<td>The team laptop is stolen from the lab</td>
+<td>2</td>
+<td>3</td>
+<td>6</td>
+</tr>
+<tr>
+<td>The website is down for a day in launch week</td>
+<td>3</td>
+<td>3</td>
+<td>9</td>
+</tr>
+<tr>
+<td>A fire in the robotics lab</td>
+<td>1</td>
+<td>5</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p>"Account theft is at the top, so passwords and logins come first. A fire is unlikely but terrible, so we don't forget it either. We'll go much deeper in <a href="14-risk-law.html">Chapter 14</a>."</p>
+<div class="box think">
+<p><span class="t">Think it through</span></p>
+<p>Ayaan uses one password for all his game accounts. His game accounts hold no money, just some skins. Mom says, "His risk is low. Impact is 1." Is she right?</p>
+<details>
+<summary>Show answer</summary>
+<p>Not quite. The game account alone may have a low impact. But if Ayaan uses the <strong>same password</strong> for his email or the family laptop, then a leak from one game site lets a thief into his email too. And his email can probably reset lots of other accounts. When you measure risk, ask what <strong>else</strong> you lose when you lose one thing. That question is the whole next chapter.</p>
+</details>
+</div>
+<h2 id="who-attacks-and-why">Who attacks, and why</h2>
+<p>"Now your first question," Sami said to Mom. "Who would bother with a robotics team?"</p>
+<p>"Yes. I don't get it."</p>
+<p>"Aunty, when someone goes fishing with a big net, are they after one particular fish? No. They throw the net and keep whatever comes up. Most cybercriminals work like that. They send the same message to thousands of accounts. If one in a hundred taps the link, they win. Last night Maya was a fish in the net. Nobody picked the team on purpose."</p>
+<p>Mom was quiet. It was uncomfortable, but it was true.</p>
+<p>Sami listed the kinds of attackers:</p>
+<table>
+<thead>
+<tr>
+<th>Who</th>
+<th>What they want</th>
+<th>How they work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cybercriminals</strong></td>
+<td>Money</td>
+<td>Phishing, fake offers, stealing and selling accounts, ransomware. By far the most common.</td>
+</tr>
+<tr>
+<td><strong>Hacktivists</strong></td>
+<td>To push a political or social message</td>
+<td>Defacing websites, leaking data, knocking sites offline</td>
+</tr>
+<tr>
+<td><strong>Insiders</strong></td>
+<td>Revenge, greed, or plain carelessness</td>
+<td>A former volunteer whose password still works, or a teammate who sends a file to the wrong person</td>
+</tr>
+<tr>
+<td><strong>State-sponsored groups</strong></td>
+<td>Spying, money for a government, damage to another country's systems</td>
+<td>Long, patient, highly skilled attacks</td>
+</tr>
+<tr>
+<td><strong>Script kiddies</strong></td>
+<td>Fun, bragging rights</td>
+<td>Run tools they found online without understanding them. Low skill, but enough for an unprotected site</td>
+</tr>
+</tbody>
+</table>
+<p>"Are government hackers real?" Jess asked.</p>
+<p>Mom answered before Sami could. "I remember the news from Dhaka. 2016. Bangladesh Bank."</p>
+<p>Sami nodded. "Attackers got into the bank's own computers and used the SWIFT international payment system to send fake transfer orders. About 81 million dollars was lost, much of it never recovered. US investigators later tied it to a hacking group linked to North Korea. Bank SOCs still learn from it."</p>
+<p>"They won't come for a T-shirt sale," Mom said.</p>
+<p>"No. Your real danger is the first row: criminals after money. And the third row: an insider is usually not a bad person, just a careless one." Sami glanced at Leo on video call, who was at that moment opening a link promising free game credits. He saw her face and closed it.</p>
+<div class="box warn">
+<p><span class="t">Law and ethics</span></p>
+<p>In this book we learn how attacks work so we can stop them. But getting into someone's account, computer or network without permission, or even trying to, is a crime in the US and almost every other country. In the US that includes the federal Computer Fraud and Abuse Act and state laws. "I was just looking" or "it was a joke" is not a defense, and being a teenager does not make it legal. Practice what you learn only on your own devices, your own network, or on practice platforms built for exactly that purpose.</p>
+</div>
+<h2 id="defense-in-depth">Defense in depth</h2>
+<p>"Then buy a lock nobody can break," Mom said.</p>
+<p>Sami laughed. "That lock doesn't exist. Think about Maya's school. Locked front doors. Visitors check in at the front office for a badge. Students need a hall pass during class. Lockers have combinations. The bake sale money goes in the office safe.</p>
+<p>"An intruder has to get past all of those layers. Each one costs time and raises the chance of getting caught. If one fails, the next is still standing. That's <strong>defense in depth</strong> <em>(Defense in Depth)</em>."</p>
+<figure>
+<svg viewBox="0 0 600 330" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, system-ui, sans-serif" font-size="13">
+<rect x="20" y="20" width="560" height="290" rx="14" fill="#f3effa" stroke="#7b5cc4" stroke-width="2"/>
+<rect x="70" y="60" width="460" height="230" rx="12" fill="#fff6e8" stroke="#c0561f" stroke-width="2"/>
+<rect x="120" y="100" width="360" height="170" rx="10" fill="#e8eef7" stroke="#1d4e89" stroke-width="2"/>
+<rect x="170" y="140" width="260" height="110" rx="8" fill="#ffffff" stroke="#2e8b57" stroke-width="2"/>
+<text x="34" y="44" fill="#7b5cc4" font-weight="700">1. People and habits: check links, never share codes</text>
+<text x="84" y="84" fill="#c0561f" font-weight="700">2. Accounts: long passwords + MFA</text>
+<text x="134" y="124" fill="#1d4e89" font-weight="700">3. Devices: updates, screen lock</text>
+<text x="300" y="178" text-anchor="middle" fill="#2e8b57" font-weight="700">4. Data</text>
+<text x="300" y="198" text-anchor="middle" fill="#5b6b67">encryption, backups</text>
+<text x="300" y="232" text-anchor="middle" fill="#1f2d2b" font-weight="700">Families and orders</text>
+</svg>
+<figcaption>The team's digital "school building". Even if an outer layer fails, the inner layers stop or slow the intruder.</figcaption>
+</figure>
+
+<p>Sami matched school to screens:</p>
+<table>
+<thead>
+<tr>
+<th>At school</th>
+<th>In the team's digital world</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The front office that questions strangers</td>
+<td>The habit of questioning every link, call and message</td>
+<td>Chapter 3</td>
+</tr>
+<tr>
+<td>Locked doors and lockers with combinations</td>
+<td>Long passwords and two-step login (MFA)</td>
+<td>Chapter 2</td>
+</tr>
+<tr>
+<td>The fence around the school</td>
+<td>The router and firewall</td>
+<td>Chapters 4, 5</td>
+</tr>
+<tr>
+<td>Fixing a broken window</td>
+<td>Keeping laptops and phones updated</td>
+<td>Chapter 8</td>
+</tr>
+<tr>
+<td>The office safe</td>
+<td>Encrypting information</td>
+<td>Chapters 6, 7</td>
+</tr>
+<tr>
+<td>Security cameras in the halls</td>
+<td>Login alerts and monitoring</td>
+<td>Chapter 12</td>
+</tr>
+<tr>
+<td>Copies of the important records, kept off site</td>
+<td>Backups</td>
+<td>Chapters 11, 13</td>
+</tr>
+</tbody>
+</table>
+<p>"How many layers did the team have last night?" Sami asked.</p>
+<p>Maya went a little red. "One password and the code on my phone. And I typed the code into the thief's page myself."</p>
+<p>"Having the code turned on was a good thing. Why it didn't work this time, and which kind of login does work against this trick, is the next chapter."</p>
+<div class="box think">
+<p><span class="t">Think it through</span></p>
+<p>Suppose the team Gmail had a different password from the Instagram account, and the thief never got into the Gmail. In defense-in-depth terms, how did that different password save the team?</p>
+<details>
+<summary>Show answer</summary>
+<p>The Instagram layer fell, but the Gmail layer was still standing, and the Gmail was the key to getting Instagram back. With the Gmail, the thief could have changed the account's recovery email, and getting the account back would have been far harder. The point of defense in depth is that one failure shouldn't bring everything down. That's why the recovery email deserves the strongest protection of all.</p>
+</details>
+</div>
+<h2 id="security-you-can-touch-the-physical-layer">Security you can touch: the physical layer</h2>
+<p>"Is it all screens and passwords?" Jess asked.</p>
+<p>"No. Some of the easiest attacks are physical." Sami counted on her fingers.</p>
+<ul>
+<li><strong>The lab laptop.</strong> Logged in to the team accounts, on a bench, door propped open after school. Anyone could post as the team or carry it out. Lock the screen and the door.</li>
+<li><strong>Sticky notes.</strong> A password on the monitor belongs to everyone who walks in.</li>
+<li><strong>Shoulder surfing.</strong> Typing a password while someone stands behind you.</li>
+<li><strong>Paper.</strong> Printed order lists with home addresses in the recycling bin. Shred them.</li>
+<li><strong>Tailgating.</strong> Following someone through a locked door. People hold doors to be polite, and attackers count on it.</li>
+</ul>
+<p>"A stolen laptop with no screen lock beats the strongest password in the world," Sami said.</p>
+<h2 id="people-process-technology">People, process, technology</h2>
+<p>Jess had been taking notes the whole time. "So if the team buys really good antivirus, are we done?"</p>
+<p>"Antivirus is one layer. Security stands on three legs, like a stool."</p>
+<ul>
+<li><strong>People</strong>: what they know and do. If Leo taps every link, the most expensive software will lose.</li>
+<li><strong>Process</strong>: the team's rules, like "Orders only through the website" and "Only two people have Instagram admin access."</li>
+<li><strong>Technology</strong>: password managers, MFA, updates, firewalls, backups.</li>
+</ul>
+<p>"If one leg is short, the stool wobbles. Security isn't bought once. It's a habit, like brushing your teeth."</p>
+<h2 id="a-map-for-the-whole-job-the-nist-cybersecurity-framework">A map for the whole job: the NIST Cybersecurity Framework</h2>
+<p>"At the bank, we don't just react," Sami said. "We use a map so we don't forget whole areas of the job. A popular one is the <strong>NIST Cybersecurity Framework</strong> <em>(CSF)</em>. NIST is the US National Institute of Standards and Technology. Version 2.0 came out in February 2024, and it's meant for every kind of organization, from huge companies to small schools and nonprofits. It sorts the work into six functions."</p>
+<figure>
+<svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, system-ui, sans-serif" font-size="13">
+<circle cx="300" cy="160" r="135" fill="#f3effa" stroke="#7b5cc4" stroke-width="2"/>
+<circle cx="300" cy="160" r="52" fill="#7b5cc4"/>
+<text x="300" y="156" text-anchor="middle" fill="#fff" font-weight="700">Govern</text>
+<text x="300" y="174" text-anchor="middle" fill="#fff" font-size="12">who decides</text>
+<rect x="250" y="22" width="100" height="36" rx="8" fill="#e8eef7" stroke="#1d4e89"/><text x="300" y="45" text-anchor="middle" fill="#1d4e89" font-weight="700">Identify</text>
+<rect x="375" y="92" width="100" height="36" rx="8" fill="#e8eef7" stroke="#1d4e89"/><text x="425" y="115" text-anchor="middle" fill="#1d4e89" font-weight="700">Protect</text>
+<rect x="375" y="192" width="100" height="36" rx="8" fill="#fff6e8" stroke="#c0561f"/><text x="425" y="215" text-anchor="middle" fill="#c0561f" font-weight="700">Detect</text>
+<rect x="250" y="262" width="100" height="36" rx="8" fill="#fff6e8" stroke="#c0561f"/><text x="300" y="285" text-anchor="middle" fill="#c0561f" font-weight="700">Respond</text>
+<rect x="125" y="192" width="100" height="36" rx="8" fill="#ffffff" stroke="#2e8b57"/><text x="175" y="215" text-anchor="middle" fill="#2e8b57" font-weight="700">Recover</text>
+<text x="370" y="36" fill="#5b6b67" font-size="12">before: know and</text>
+<text x="370" y="52" fill="#5b6b67" font-size="12">protect what you have</text>
+<text x="20" y="270" fill="#5b6b67" font-size="12">after: notice, act,</text>
+<text x="20" y="286" fill="#5b6b67" font-size="12">get back to normal</text>
+</svg>
+<figcaption>The six functions of the NIST Cybersecurity Framework 2.0. Govern sits in the middle because it steers all the others.</figcaption>
+</figure>
+
+<p>Sami mapped the weekend onto it:</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Question it asks</th>
+<th>The team's version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Govern</strong></td>
+<td>Who is in charge, and what are the rules?</td>
+<td>Ms. Carter and Maya decide who gets admin access and write the team's security rules</td>
+</tr>
+<tr>
+<td><strong>Identify</strong></td>
+<td>What do we have, and what could go wrong?</td>
+<td>A list of the team's accounts, devices and data, and the risk table above</td>
+</tr>
+<tr>
+<td><strong>Protect</strong></td>
+<td>How do we keep it safe?</td>
+<td>Unique passwords, stronger logins, updates, a locked lab</td>
+</tr>
+<tr>
+<td><strong>Detect</strong></td>
+<td>How would we notice trouble?</td>
+<td>Login alerts, and friends like Jess who say "this looks wrong" at 6:40 a.m.</td>
+</tr>
+<tr>
+<td><strong>Respond</strong></td>
+<td>What do we do when it happens?</td>
+<td>Sami's five steps: secure the email, recover, throw the thief out, warn, report</td>
+</tr>
+<tr>
+<td><strong>Recover</strong></td>
+<td>How do we get back to normal and learn?</td>
+<td>The account restored, families refunded, trust rebuilt, rules improved</td>
+</tr>
+</tbody>
+</table>
+<p>"Last night the team only had a bit of Protect," Sami said. "Today we did Respond and Recover the hard way. The goal is to do the other four before the next trouble comes."</p>
+<div class="box lab">
+<p><span class="t">Hands-on: make your own asset list</span></p>
+<p>Take a notebook or a notes app. Give it fifteen minutes. This is the Identify step, for your own life.</p>
+<ol>
+<li>
+<p>Write down all your <strong>digital assets</strong>: email, social media, messaging apps, payment apps, game accounts, school accounts, your phone, your laptop, your photo backups.</p>
+</li>
+<li>
+<p>Next to each one, write: if I lost this, <strong>what would it cost me</strong>? (Money? Embarrassment? Schoolwork?)</p>
+</li>
+<li>
+<p>Next to each one, write: if I lost this, <strong>what would I need to get it back</strong>? (Which email? Which phone number?)</p>
+</li>
+<li>
+<p>Circle in red the email addresses and phone numbers that keep coming up. Those are your "master keys". In the next chapter you'll make those stronger first.</p>
+</li>
+</ol>
+<p>Do not write any passwords on this list. Just the account names.</p>
+</div>
+<h2 id="mayas-first-rule">Maya's first rule</h2>
+<p>That night Maya wrote on the whiteboard in the robotics lab, in big letters, and took a photo for the family fridge:</p>
+<blockquote>
+<p>"Maple Ridge Bots, Rule 1: If someone rushes you, stop. 'Your account will be deleted', 'your payment failed', 'offer ends tonight': before you do anything, check with someone else, using a phone number or app you already know."</p>
+</blockquote>
+<p>"That's the most valuable rule there is," Sami said. "Last night's thief didn't look for a weakness in a computer. They used fear and hurry. There's a whole chapter on that."</p>
+<section class="quiz"><h2 id="quiz">Quick quiz: check yourself</h2><p class="quiz-note">Tap an answer. You'll see right away whether it's right, and why.</p><div class="q"><p class="qt"><b>1.</b> Which is an example of a broken &quot;integrity&quot; pillar?</p><div class="opts"><button type="button" data-ok="0">The team website is down for a few hours on launch night</button><button type="button" data-ok="0">The parent contact list ends up with a stranger</button><button type="button" data-ok="1">Someone quietly replaces the team&#x27;s Venmo handle on the website with their own</button><button type="button" data-ok="0">The team laptop&#x27;s charger gets lost</button></div><p class="why" hidden><b>Why:</b> Integrity means information can&#x27;t be changed without permission. Swapping the payment handle breaks integrity directly. The first option is availability and the second is confidentiality.</p></div><div class="q"><p class="qt"><b>2.</b> &quot;Using the same password for every account&quot; is which of the four words?</p><div class="opts"><button type="button" data-ok="0">Asset</button><button type="button" data-ok="1">Vulnerability</button><button type="button" data-ok="0">Threat</button><button type="button" data-ok="0">Impact</button></div><p class="why" hidden><b>Why:</b> It&#x27;s a weakness that lets a threat (like a scammer) in to harm an asset, so it&#x27;s a vulnerability.</p></div><div class="q"><p class="qt"><b>3.</b> One event has likelihood 4 and impact 2. Another has likelihood 2 and impact 5. By the rough method, which should you handle first?</p><div class="opts"><button type="button" data-ok="1">The second, because 2 × 5 = 10 is more than 4 × 2 = 8</button><button type="button" data-ok="0">The first, because it happens more often</button><button type="button" data-ok="0">They&#x27;re equal, because their sums are the same</button><button type="button" data-ok="0">Neither, low-likelihood events aren&#x27;t worth thinking about</button></div><p class="why" hidden><b>Why:</b> Risk ≈ likelihood × impact. The second scores 10, the first 8. It&#x27;s a way to discuss priorities, not exact math.</p></div><div class="q"><p class="qt"><b>4.</b> Why do so many small groups, like a school team, get hit by cyberattacks?</p><div class="opts"><button type="button" data-ok="0">Hackers search specifically for small teams</button><button type="button" data-ok="0">Small groups always have old computers</button><button type="button" data-ok="0">Cybersecurity laws don&#x27;t apply to small groups</button><button type="button" data-ok="1">Many attacks are like a fishing net sent to thousands at once, and whoever falls for it becomes the victim</button></div><p class="why" hidden><b>Why:</b> Criminals after money usually send the same trap to huge numbers of people. You don&#x27;t have to be a special target to get caught in the net.</p></div><div class="q"><p class="qt"><b>5.</b> Which NIST Cybersecurity Framework 2.0 function covers &quot;who is in charge, and what are the rules&quot;?</p><div class="opts"><button type="button" data-ok="0">Identify</button><button type="button" data-ok="1">Govern</button><button type="button" data-ok="0">Detect</button><button type="button" data-ok="0">Recover</button></div><p class="why" hidden><b>Why:</b> Govern, the function added in version 2.0, is about decisions, roles and policies, and it steers the other five functions.</p></div><p class="score" hidden></p></section>
+<div class="box sum">
+<p><span class="t">Chapter summary</span></p>
+<ul>
+<li><strong>Cybersecurity</strong> protects devices, networks and information from theft, damage, misuse and outages. It's technology, human habits and physical security together.</li>
+<li>The three pillars, <strong>CIA</strong>: <strong>confidentiality</strong> (only the right people see it), <strong>integrity</strong> (no changes without permission), <strong>availability</strong> (there when you need it).</li>
+<li>Four words: <strong>asset</strong>, <strong>threat</strong>, <strong>vulnerability</strong>, <strong>risk</strong>. Roughly, <strong>risk ≈ likelihood × impact</strong>.</li>
+<li>Attackers include criminals, hacktivists, insiders, state-sponsored groups and script kiddies. For small groups the big danger is criminals throwing a wide net.</li>
+<li><strong>Defense in depth</strong>: several layers, like a school's locked doors, front office, hall passes and lockers. Security has three legs: <strong>people, process, technology</strong>.</li>
+<li>The <strong>NIST CSF 2.0</strong> gives six functions to organize the job: <strong>Govern, Identify, Protect, Detect, Respond, Recover</strong>.</li>
+<li>If you lose an account, use only the <strong>official</strong> recovery route and save the recovery email first. People who offer "recovery" for money are almost always scammers.</li>
+</ul>
+</div>
+<p class="cliff">At the front door, car keys in hand, Sami turned around. "Maya, one more thing. What was the Instagram password? Don't tell me. Just tell me: is it different from the team Gmail?" Maya shrugged. "It's the same everywhere. And Mom's is worse." From the kitchen came Mom's voice: "I heard that." Sami put her keys back in her pocket and came back to the table.</p><section class="deep-box"><h2 id="deeper">Go deeper</h2><p>Deep dives on this chapter's ideas:</p><div class="deep-grid"><a class="deep-card" data-page="t-11-threat-model" href="t-11-threat-model.html"><b>Threat modeling</b><small>Four questions, one drawing and STRIDE to find the weak spots in a system</small></a></div></section><div class="done-row"><button id="done-btn" data-slug="01-what-is-security" type="button">I've finished this page ✓</button></div><div class="pager"><a class="" href="index.html"><small>← Previous</small>Introduction</a><a class="next" href="02-password.html"><small>Next →</small>Passwords and MFA</a></div></main></div>
+<script>
+(function(){
+  var KEY='lcs-done',LANG='lcs-lang',DIG='0123456789',T={on:'✓ Finished (press again to unmark)',off:"I've finished this page ✓",prog:'chapters done',all:'All chapters done! Now explore the deep dives',score:['out of', 'correct.', 'Excellent! Full marks.', 'Nice work. Read the explanations for the ones you missed.', 'No worries. Skim the chapter again and have another go.'],count:'{n} terms',bn:false};
+  var N=function(s){return String(s).replace(/\d/g,function(d){return DIG[d]})};
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+  function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  document.querySelectorAll('a.lang').forEach(function(a){a.addEventListener('click',function(){
+    try{localStorage.setItem(LANG,a.dataset.lang)}catch(e){}})});
+  function paint(){
+    var done=load();
+    document.querySelectorAll('[data-page]').forEach(function(a){
+      a.classList.toggle('done',done.indexOf(a.dataset.page)>=0)});
+    var b=document.getElementById('done-btn');
+    if(b){var on=done.indexOf(b.dataset.slug)>=0;b.textContent=on?T.on:T.off;b.classList.toggle('on',on)}
+    var bar=document.getElementById('prog-bar');
+    if(bar){var total=+bar.dataset.total,n=done.filter(function(s){return /^\d\d-/.test(s)}).length;
+      bar.style.width=Math.round(100*n/total)+'%';
+      document.getElementById('prog-text').textContent=N(n+' / '+total)+' '+T.prog;
+      var next=document.querySelector('[data-chapter]:not(.done)');
+      var go=document.getElementById('continue');
+      if(go&&next){go.href=next.getAttribute('href');go.querySelector('span').textContent=next.dataset.title;}
+      if(go&&!next){go.querySelector('span').textContent=T.all;go.href='#deep';}
+    }
+  }
+  var b=document.getElementById('done-btn');
+  if(b)b.onclick=function(){var d=load(),i=d.indexOf(b.dataset.slug);
+    if(i>=0)d.splice(i,1);else d.push(b.dataset.slug);save(d);paint();};
+  paint();
+  document.querySelectorAll('.quiz').forEach(function(sec){
+    var qs=sec.querySelectorAll('.q'),score=sec.querySelector('.score');
+    qs.forEach(function(q){
+      q.querySelectorAll('button').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          if(q.classList.contains('answered'))return;
+          q.classList.add('answered');
+          var right=btn.dataset.ok==='1';
+          q.classList.add(right?'right':'wrong');
+          btn.classList.add(right?'yes':'no');
+          q.querySelectorAll('button').forEach(function(o){o.disabled=true;if(o.dataset.ok==='1')o.classList.add('yes')});
+          var w=q.querySelector('.why');if(w)w.hidden=false;
+          if(score&&sec.querySelectorAll('.q.answered').length===qs.length){
+            var r=sec.querySelectorAll('.q.right').length,s=T.score;
+            score.hidden=false;
+            score.textContent=(T.bn?N(qs.length)+s[0]+' '+N(r)+s[1]:N(r)+' '+s[0]+' '+N(qs.length)+' '+s[1])+' '+(r===qs.length?s[2]:(r>=qs.length/2?s[3]:s[4]));
+          }
+        });
+      });
+    });
+  });
+  var gs=document.getElementById('gsearch');
+  if(gs)gs.addEventListener('input',function(){
+    var v=gs.value.trim().toLowerCase(),shown=0;
+    document.querySelectorAll('.term').forEach(function(t){
+      var on=!v||t.textContent.toLowerCase().indexOf(v)>=0;t.hidden=!on;if(on)shown++});
+    document.getElementById('gcount').textContent=T.count.replace('{n}',N(shown));
+  });
+  var side=document.querySelector('nav.side');
+  document.querySelectorAll('nav.side a').forEach(function(a){a.addEventListener('click',function(){side&&side.classList.remove('open')})});
+})();
+</script>
+</body></html>

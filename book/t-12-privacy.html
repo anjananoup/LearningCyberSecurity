@@ -1,141 +1,139 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ব্যক্তিগত গোপনীয়তা আর ডিজিটাল পদচিহ্ন · নাজমা খালার সাইবার পাঠশালা</title><meta name="description" content="বাংলায় গল্পে গল্পে সাইবার নিরাপত্তা শেখো, একদম শুরু থেকে">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy and Your Digital Footprint · Maya's Cyber School</title><meta name="description" content="Learn cybersecurity from zero through a story: passwords, phishing, networks, cryptography, web, cloud, incident response and ethical hacking.">
+<link rel="alternate" hreflang="en" href="t-12-privacy.html"><link rel="alternate" hreflang="bn" href="../bn/book/t-12-privacy.html"><script>(function(){try{var p=localStorage.getItem('lcs-lang');var l=document.documentElement.lang;
+if(p&&p!==l){var a=document.querySelector('link[rel=alternate][hreflang="'+p+'"]');if(a)location.replace(a.getAttribute('href')+location.hash);}}catch(e){}})();</script>
 <link rel="stylesheet" href="style.css"></head>
-<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><a href="../index.html"><b>নাজমা খালার সাইবার পাঠশালা</b></a></div>
-<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="../index.html">নাজমা খালার <span>সাইবার</span> পাঠশালা</a><small>গল্পে গল্পে সাইবার নিরাপত্তা</small><ol><li><a data-page="index" href="index.html"><b></b><span>ভূমিকা</span></a></li>
-<li class="part">প্রথম ভাগ · ভিত্তি</li>
-<li><a data-page="01-security-ki" href="01-security-ki.html"><b>১</b><span>সাইবার নিরাপত্তা কী</span></a></li>
-<li><a data-page="02-password" href="02-password.html"><b>২</b><span>পাসওয়ার্ড আর MFA</span></a></li>
-<li><a data-page="03-phishing" href="03-phishing.html"><b>৩</b><span>ফিশিং আর প্রতারণা</span></a></li>
-<li class="part">দ্বিতীয় ভাগ · নেটওয়ার্ক</li>
-<li><a data-page="04-internet" href="04-internet.html"><b>৪</b><span>ইন্টারনেট কীভাবে চলে</span></a></li>
-<li><a data-page="05-network" href="05-network.html"><b>৫</b><span>নেটওয়ার্কের নিরাপত্তা</span></a></li>
-<li class="part">তৃতীয় ভাগ · ক্রিপ্টোগ্রাফি</li>
-<li><a data-page="06-crypto" href="06-crypto.html"><b>৬</b><span>ক্রিপ্টোগ্রাফি</span></a></li>
-<li><a data-page="07-https" href="07-https.html"><b>৭</b><span>HTTPS আর সার্টিফিকেট</span></a></li>
-<li class="part">চতুর্থ ভাগ · যন্ত্র আর অ্যাপ</li>
-<li><a data-page="08-device" href="08-device.html"><b>৮</b><span>যন্ত্রের নিরাপত্তা</span></a></li>
-<li><a data-page="09-malware" href="09-malware.html"><b>৯</b><span>ম্যালওয়্যার</span></a></li>
-<li><a data-page="10-web" href="10-web.html"><b>১০</b><span>ওয়েব অ্যাপের নিরাপত্তা</span></a></li>
-<li><a data-page="11-cloud" href="11-cloud.html"><b>১১</b><span>ক্লাউড আর ব্যাকআপ</span></a></li>
-<li class="part">পঞ্চম ভাগ · প্রতিরক্ষা</li>
-<li><a data-page="12-soc" href="12-soc.html"><b>১২</b><span>লগ, মনিটরিং আর SOC</span></a></li>
-<li><a data-page="13-incident" href="13-incident.html"><b>১৩</b><span>ইনসিডেন্ট রেসপন্স</span></a></li>
-<li><a data-page="14-risk-law" href="14-risk-law.html"><b>১৪</b><span>ঝুঁকি, নীতি আর আইন</span></a></li>
-<li class="part">ষষ্ঠ ভাগ · আক্রমণকারীর চোখে আর সামনের পথ</li>
-<li><a data-page="15-ethical-hacking" href="15-ethical-hacking.html"><b>১৫</b><span>এথিক্যাল হ্যাকিং</span></a></li>
-<li><a data-page="16-career" href="16-career.html"><b>১৬</b><span>ক্যারিয়ার</span></a></li>
-<li class="part deep">গভীরে যাও · বিস্তারিত শাখা</li>
-<li><a data-page="t-1-encoding" href="t-1-encoding.html"><b>◆</b><span>সংখ্যা আর এনকোডিং</span></a></li>
-<li><a data-page="t-2-linux" href="t-2-linux.html"><b>◆</b><span>Linux কমান্ড লাইন</span></a></li>
-<li><a data-page="t-3-hash" href="t-3-hash.html"><b>◆</b><span>হ্যাশ আর পাসওয়ার্ড</span></a></li>
-<li><a data-page="t-4-rsa" href="t-4-rsa.html"><b>◆</b><span>পাবলিক কী-র অঙ্ক</span></a></li>
-<li><a data-page="t-5-wireshark" href="t-5-wireshark.html"><b>◆</b><span>প্যাকেট ধরে দেখা</span></a></li>
-<li><a data-page="t-6-sqli" href="t-6-sqli.html"><b>◆</b><span>SQL ইনজেকশন</span></a></li>
-<li><a data-page="t-7-xss" href="t-7-xss.html"><b>◆</b><span>XSS আর ব্রাউজার</span></a></li>
-<li><a data-page="t-8-mobile" href="t-8-mobile.html"><b>◆</b><span>মোবাইল নিরাপত্তা</span></a></li>
-<li><a data-page="t-9-wireless-iot" href="t-9-wireless-iot.html"><b>◆</b><span>ওয়্যারলেস আর IoT</span></a></li>
-<li><a data-page="t-10-forensics" href="t-10-forensics.html"><b>◆</b><span>ডিজিটাল ফরেনসিক</span></a></li>
-<li><a data-page="t-11-threat-model" href="t-11-threat-model.html"><b>◆</b><span>থ্রেট মডেলিং</span></a></li>
-<li><a data-page="t-12-privacy" href="t-12-privacy.html" aria-current="page"><b>◆</b><span>গোপনীয়তা ও পদচিহ্ন</span></a></li>
-<li><a data-page="t-13-ai-security" href="t-13-ai-security.html"><b>◆</b><span>AI আর নিরাপত্তা</span></a></li>
-<li><a data-page="t-14-secure-code" href="t-14-secure-code.html"><b>◆</b><span>নিরাপদ কোড</span></a></li></ol>
-<p class="side-links"><a href="../index.html">⌂ মূল পাতা</a><a href="glossary.html">📚 শব্দের মানে</a><a href="quiz.html">✏️ সব কুইজ এক জায়গায়</a><a href="https://github.com/anjananoup/LearningCyberSecurity">GitHub</a></p></nav>
-<main><div class="kicker">গভীরে যাও · শাখা ১২</div><h1>ব্যক্তিগত গোপনীয়তা আর ডিজিটাল পদচিহ্ন</h1><p class="subtitle">অনলাইনে কী কী রেখে যাও, কে তা জোড়া দিতে পারে, আর বিপদে কোথায় সাহায্য পাবে</p><p class="backlinks">যুক্ত অধ্যায়: <a href="03-phishing.html">অধ্যায় ৩: ফিশিং আর প্রতারণা</a> · <a href="14-risk-law.html">অধ্যায় ১৪: ঝুঁকি, নীতি আর আইন</a></p><div class="box sum">
-<p><span class="t">এই পাতা কাদের জন্য</span></p>
-<p>তৃতীয় অধ্যায় (সোশ্যাল ইঞ্জিনিয়ারিং, স্পিয়ার ফিশিং) পড়া থাকলে সবচেয়ে ভালো। কোনো প্রযুক্তিগত জ্ঞান লাগবে না। শিখবে: ডিজিটাল পদচিহ্ন কী, ছবির ভেতরের লুকানো তথ্য, ছোট ছোট তথ্য জোড়া লেগে কীভাবে পুরো ছবি হয়, নিজের সম্পর্কে অনলাইনে কী আছে খোঁজা, ফেসবুক আর ব্রাউজারের গোপনীয়তা, খদ্দেরের তথ্যের যত্ন, আর ডক্সিং বা সেক্সটর্শনের মতো বিপদে কী করবে, কোথায় সাহায্য পাবে। পড়তে লাগবে ২০ মিনিট।</p>
+<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="List of chapters">☰ Chapters</button><a href="../index.html"><b>Maya's Cyber School</b></a><a class="lang" data-lang="bn" hreflang="bn" href="../bn/book/t-12-privacy.html" aria-label="Read this page in Bangla">🌐 বাংলা</a></div>
+<div class="layout"><nav class="side" aria-label="Chapters"><a class="brand" href="../index.html">Maya's <span>Cyber</span> School</a><small>Cybersecurity through a story</small><div class="lang-row"><a class="lang" data-lang="bn" hreflang="bn" href="../bn/book/t-12-privacy.html" aria-label="Read this page in Bangla">🌐 বাংলা</a></div><ol><li><a data-page="index" href="index.html"><b></b><span>Introduction</span></a></li>
+<li class="part">Part 1 · Foundations</li>
+<li><a data-page="01-what-is-security" href="01-what-is-security.html"><b>1</b><span>What is security</span></a></li>
+<li><a data-page="02-password" href="02-password.html"><b>2</b><span>Passwords and MFA</span></a></li>
+<li><a data-page="03-phishing" href="03-phishing.html"><b>3</b><span>Phishing and scams</span></a></li>
+<li class="part">Part 2 · Networks</li>
+<li><a data-page="04-internet" href="04-internet.html"><b>4</b><span>How the Internet Works</span></a></li>
+<li><a data-page="05-network" href="05-network.html"><b>5</b><span>Network Security</span></a></li>
+<li class="part">Part 3 · Cryptography</li>
+<li><a data-page="06-crypto" href="06-crypto.html"><b>6</b><span>Cryptography</span></a></li>
+<li><a data-page="07-https" href="07-https.html"><b>7</b><span>HTTPS and certificates</span></a></li>
+<li class="part">Part 4 · Devices and apps</li>
+<li><a data-page="08-device" href="08-device.html"><b>8</b><span>Device security</span></a></li>
+<li><a data-page="09-malware" href="09-malware.html"><b>9</b><span>Malware</span></a></li>
+<li><a data-page="10-web" href="10-web.html"><b>10</b><span>Web app security</span></a></li>
+<li><a data-page="11-cloud" href="11-cloud.html"><b>11</b><span>Cloud and backups</span></a></li>
+<li class="part">Part 5 · Defense</li>
+<li><a data-page="12-soc" href="12-soc.html"><b>12</b><span>Logs, monitoring, SOC</span></a></li>
+<li><a data-page="13-incident" href="13-incident.html"><b>13</b><span>Incident response</span></a></li>
+<li><a data-page="14-risk-law" href="14-risk-law.html"><b>14</b><span>Risk, rules and law</span></a></li>
+<li class="part">Part 6 · Through the attacker's eyes, and what's next</li>
+<li><a data-page="15-ethical-hacking" href="15-ethical-hacking.html"><b>15</b><span>Ethical hacking</span></a></li>
+<li><a data-page="16-career" href="16-career.html"><b>16</b><span>Careers</span></a></li>
+<li class="part deep">Go deeper · deep dives</li>
+<li><a data-page="t-1-encoding" href="t-1-encoding.html"><b>◆</b><span>Numbers and Encoding</span></a></li>
+<li><a data-page="t-2-linux" href="t-2-linux.html"><b>◆</b><span>Linux command line</span></a></li>
+<li><a data-page="t-3-hash" href="t-3-hash.html"><b>◆</b><span>Hashing and passwords</span></a></li>
+<li><a data-page="t-4-rsa" href="t-4-rsa.html"><b>◆</b><span>Public-key math</span></a></li>
+<li><a data-page="t-5-wireshark" href="t-5-wireshark.html"><b>◆</b><span>Looking inside packets</span></a></li>
+<li><a data-page="t-6-sqli" href="t-6-sqli.html"><b>◆</b><span>SQL injection</span></a></li>
+<li><a data-page="t-7-xss" href="t-7-xss.html"><b>◆</b><span>XSS and the browser</span></a></li>
+<li><a data-page="t-8-mobile" href="t-8-mobile.html"><b>◆</b><span>Mobile security</span></a></li>
+<li><a data-page="t-9-wireless-iot" href="t-9-wireless-iot.html"><b>◆</b><span>Wireless and IoT</span></a></li>
+<li><a data-page="t-10-forensics" href="t-10-forensics.html"><b>◆</b><span>Digital forensics</span></a></li>
+<li><a data-page="t-11-threat-model" href="t-11-threat-model.html"><b>◆</b><span>Threat modeling</span></a></li>
+<li><a data-page="t-12-privacy" href="t-12-privacy.html" aria-current="page"><b>◆</b><span>Privacy and footprints</span></a></li>
+<li><a data-page="t-13-ai-security" href="t-13-ai-security.html"><b>◆</b><span>AI and security</span></a></li>
+<li><a data-page="t-14-secure-code" href="t-14-secure-code.html"><b>◆</b><span>Secure code</span></a></li></ol>
+<p class="side-links"><a href="../index.html">⌂ Home</a><a href="glossary.html">📚 Glossary</a><a href="quiz.html">✏️ All quizzes</a><a href="https://github.com/anjananoup/LearningCyberSecurity">GitHub</a></p></nav>
+<main><div class="kicker">Go deeper · deep dive 12</div><h1>Privacy and Your Digital Footprint</h1><p class="subtitle">What you leave behind online, who can piece it together, and where to get help</p><p class="backlinks">Related chapters: <a href="03-phishing.html">Chapter 3: Phishing and scams</a> · <a href="14-risk-law.html">Chapter 14: Risk, rules and law</a></p><div class="box sum">
+<p><span class="t">Who this page is for</span></p>
+<p>Best after <a href="03-phishing.html">Chapter 3</a>. No technical knowledge needed. You'll learn how small posts add up, how location and photo data give you away, how to lock down accounts and get off people-search sites, what COPPA means, how to protect customers' data, and what to do about doxxing or sextortion, including where to get help. Reading time: about 15 minutes.</p>
 </div>
-<p>শুক্রবার দুপুরে মিতু খালার বাসায় এসে দেখে, শিউলির মুখ শুকনো।</p>
-<p>"কী হয়েছে?"</p>
-<p>শিউলি ফোনটা এগিয়ে দিল। অচেনা একটা আইডি থেকে মেসেজ: "তুমি তো মিরপুর ১০-এর কলেজে পড়ো, তাই না? প্রতিদিন বিকাল পাঁচটায় বাসে ওঠো দেখি। একদিন দেখা করো।"</p>
-<p>"আমি তো একে চিনি না, আপু! ও এসব জানল কীভাবে?"</p>
-<p>মিতু শিউলির প্রোফাইলটা একটা অপরিচিত মানুষের চোখে দেখল, মানে লগ আউট অবস্থায় যেমন দেখায়। সেখানে সবার জন্য খোলা: কলেজের নাম, "বর্তমান শহর: মিরপুর", তিন মাস আগে কলেজের গেটে বন্ধুদের সঙ্গে তোলা ছবি, আর প্রায় প্রতিদিন বিকেলে বাসস্ট্যান্ডের কাছের এক চায়ের দোকানে "চেক-ইন"।</p>
-<p>"ও তোমার পিছু নেয়নি, শিউলি," মিতু শান্ত গলায় বলল। "তুমিই ওকে সব বলে দিয়েছ, অল্প অল্প করে, নিজের অজান্তে। এটা তোমার দোষ না। কিন্তু আজ থেকে আমরা এটা বন্ধ করব।"</p>
-<p>মিতু আগে শিউলিকে বলল মেসেজের উত্তর না দিতে, স্ক্রিনশট রেখে আইডিটা রিপোর্ট আর ব্লক করতে। তারপর পুরো দুপুর লাগল একটা জিনিস বোঝাতে: <strong>ডিজিটাল পদচিহ্ন</strong>।</p>
-<h2 id="_1">ডিজিটাল পদচিহ্ন কী</h2>
+<p>On a Friday after practice, Maya found Jess sitting on the curb outside school, staring at her phone.</p>
+<p>"What's wrong?"</p>
+<p>Jess held out the phone. A DM from an account with no photo: "You go to Maple Ridge High, right? Robotics girl. Saw you at the coffee shop on Main again after practice. We should hang out sometime."</p>
+<p>"I don't know this person," Jess said quietly. "How do they know all that?"</p>
+<p>Maya opened Jess's profile logged out, the way a stranger sees it. Public: team hoodie photos with "MAPLE RIDGE ROBOTICS" on the front, a bio saying "Maple Ridge, OH | MRHS | robotics", a dozen stories tagged at the same coffee shop around 5:30 p.m. And in a map app, Jess's live location was shared with "friends" she'd added at a tournament and barely knew.</p>
+<p>"Nobody had to follow you, Jess," Maya said gently. "You told them, a little at a time, without meaning to. That's not your fault. But we can fix it today."</p>
+<p>First, Maya had Jess screenshot the message and profile, report and block the account, and plan to show her mom that evening. Then she called Sami, and they spent the afternoon on one idea: the <strong>digital footprint</strong>.</p>
+<h2 id="what-a-digital-footprint-is">What a digital footprint is</h2>
 <div class="box math">
-<p><span class="t">মূল ধারণা: ডিজিটাল পদচিহ্ন</span></p>
-<p><strong>ডিজিটাল পদচিহ্ন</strong> <em>(Digital Footprint)</em> হলো অনলাইনে তোমার রেখে যাওয়া সব চিহ্ন। দুই রকম:</p>
+<p><span class="t">Key idea: digital footprint</span></p>
+<p>Your <strong>digital footprint</strong> is every trace you leave online. It comes in two kinds:</p>
 <ul>
-<li><strong>সক্রিয় পদচিহ্ন</strong> <em>(Active)</em>: যা তুমি জেনে-বুঝে দাও। পোস্ট, ছবি, কমেন্ট, চেক-ইন, প্রোফাইলের তথ্য।</li>
-<li><strong>নিষ্ক্রিয় পদচিহ্ন</strong> <em>(Passive)</em>: যা তোমার অজান্তে জমে। কোন ওয়েবসাইটে গেলে, ফোনের অবস্থান, অ্যাপ কী তথ্য সংগ্রহ করে, ছবির ভেতরের লুকানো তথ্য।</li>
+<li><strong>Active footprint:</strong> what you share on purpose. Posts, photos, comments, check-ins, your bio.</li>
+<li><strong>Passive footprint:</strong> what piles up without you noticing. Which sites you visit, your phone's location, what apps collect, hidden data inside photos.</li>
 </ul>
-<p>কাদামাটিতে হাঁটলে পায়ের ছাপ থাকে। ইন্টারনেটের কাদা কখনো শুকায় না: একবার পোস্ট করা জিনিস মুছে দিলেও কেউ আগেই স্ক্রিনশট নিয়ে রাখতে পারে।</p>
+<p>Walk across wet sand and you leave footprints. Online, the sand never dries: even a deleted post may already be in someone's screenshots.</p>
 </div>
-<h2 id="_2">না জেনে কী কী বলে দাও</h2>
-<p>মিতু একটা তালিকা করল। বাম দিকে সাধারণ, নিরীহ পোস্ট। ডান দিকে একজন অচেনা লোক তা থেকে কী জানে।</p>
+<h2 id="what-you-give-away-without-knowing">What you give away without knowing</h2>
+<p>Sami made a list. On the left, ordinary posts. On the right, what a stranger learns from them.</p>
 <table>
 <thead>
 <tr>
-<th>যা পোস্ট করো</th>
-<th>অচেনা লোক যা জানে</th>
+<th>What you post</th>
+<th>What a stranger learns</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>স্কুল বা কলেজের ইউনিফর্মে ছবি, গেটের সাইনবোর্ড দেখা যায়</td>
-<td>কোথায় পড়ো, দিনের কোন সময়ে কোথায় থাকো</td>
+<td>Photos in a school or team hoodie</td>
+<td>Where you go to school</td>
 </tr>
 <tr>
-<td>নিয়মিত একই জায়গায় চেক-ইন</td>
-<td>তোমার দৈনিক রুটিন, কখন কোথায় পাওয়া যাবে</td>
+<td>Tags at the same place most days</td>
+<td>Your routine: where to find you, and when</td>
 </tr>
 <tr>
-<td>"সবাই মিলে কক্সবাজার যাচ্ছি এক সপ্তাহের জন্য!"</td>
-<td>বাসা এক সপ্তাহ খালি</td>
+<td>"Family beach trip all next week!"</td>
+<td>The house is empty for a week</td>
 </tr>
 <tr>
-<td>বাসার বারান্দা থেকে তোলা ছবি, পাশের ভবন বা দোকানের নাম দেখা যায়</td>
-<td>বাসা কোন এলাকায়, কোন রাস্তায়</td>
+<td>A view from your window with a street sign</td>
+<td>Roughly where you live</td>
 </tr>
 <tr>
-<td>জন্মদিনের পোস্ট, "আজ আমার ১৯তম জন্মদিন"</td>
-<td>পুরো জন্মতারিখ, যা অনেক জায়গায় পরিচয় যাচাইয়ে লাগে</td>
+<td>"Sweet 16 today!"</td>
+<td>Your full birth date, often used to confirm identity</td>
 </tr>
 <tr>
-<td>পোষা বিড়ালের নাম, প্রথম স্কুলের নাম, মায়ের বাবার বাড়ির জেলা</td>
-<td>পুরোনো ধাঁচের "গোপন প্রশ্নের" উত্তর</td>
+<td>Your pet's name, your first school</td>
+<td>Answers to old "security questions"</td>
 </tr>
 <tr>
-<td>সবার জন্য খোলা বন্ধু তালিকা</td>
-<td>তোমার পরিবার, কাছের মানুষ কারা। প্রতারকের জন্য "আপনার ভাতিজা বিপদে পড়েছে" গল্প বানানোর উপকরণ</td>
-</tr>
-<tr>
-<td>নতুন ফোন বা গয়নার ছবি, বিলসহ</td>
-<td>কী দামি জিনিস আছে, কখনো কখনো বিলে ঠিকানা আর ফোন নম্বরও</td>
+<td>A public friend list</td>
+<td>Your family: material for a "your cousin is in trouble" scam</td>
 </tr>
 </tbody>
 </table>
-<p>রাফি পাশ থেকে বলল, "আমি তো গেমের স্ক্রিনশট দিই শুধু।"</p>
-<p>মিতু রাফির পোস্ট খুলল। একটা গেমের স্ক্রিনশট, পাশে লেখা: "আম্মু ঈদের পর দুইদিন চট্টগ্রাম যাবে, পুরো বাসা আমার, সারা রাত গেম!" নিচে রাফির ইউজারনেম, যেটা তার গেমের অ্যাকাউন্টেরও নাম।</p>
-<p>খালা চোখ বড় বড় করে তাকালেন। রাফি তাড়াতাড়ি পোস্টটা মুছে দিল।</p>
-<h2 id="_3">টুকরো জোড়া দিলে পুরো ছবি</h2>
-<p>"একটা একটা পোস্ট দেখলে কিছুই মনে হয় না," মিতু বলল। "বিপদ হয় যখন কেউ টুকরোগুলো জোড়া দেয়।"</p>
+<p>Ayaan, doing homework at the kitchen table, said, "I just post game clips."</p>
+<p>Sami pulled up his latest: "Dad's on night shift all week and Mom's at a client's Saturday. House to myself, all-night gaming!" His username matched his gaming account and his email.</p>
+<p>Mom looked at him over her glasses. Ayaan deleted the post very quickly.</p>
+<h2 id="small-pieces-one-big-picture">Small pieces, one big picture</h2>
+<p>"One post on its own seems harmless," Sami said. "The danger is when someone puts the pieces together."</p>
 <figure>
-<svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
+<svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, system-ui, sans-serif" font-size="13">
 <defs><marker id="ah12" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5b6b67"/></marker></defs>
 <rect x="10" y="20" width="160" height="50" rx="8" fill="#e8eef7" stroke="#1d4e89"/>
-<text x="90" y="42" text-anchor="middle" font-size="12">কলেজ গেটে ছবি</text>
-<text x="90" y="60" text-anchor="middle" font-size="11" fill="#5b6b67">কোথায় পড়ে</text>
+<text x="90" y="42" text-anchor="middle" font-size="12">Team hoodie photos</text>
+<text x="90" y="60" text-anchor="middle" font-size="11" fill="#5b6b67">which school</text>
 <rect x="10" y="100" width="160" height="50" rx="8" fill="#e8eef7" stroke="#1d4e89"/>
-<text x="90" y="122" text-anchor="middle" font-size="12">রোজ বিকেলে চেক-ইন</text>
-<text x="90" y="140" text-anchor="middle" font-size="11" fill="#5b6b67">কখন কোথায় থাকে</text>
+<text x="90" y="122" text-anchor="middle" font-size="12">Coffee shop tags</text>
+<text x="90" y="140" text-anchor="middle" font-size="11" fill="#5b6b67">when and where</text>
 <rect x="10" y="180" width="160" height="50" rx="8" fill="#e8eef7" stroke="#1d4e89"/>
-<text x="90" y="202" text-anchor="middle" font-size="12">"বর্তমান শহর: মিরপুর"</text>
-<text x="90" y="220" text-anchor="middle" font-size="11" fill="#5b6b67">কোন এলাকায় থাকে</text>
+<text x="90" y="202" text-anchor="middle" font-size="12">Bio: Maple Ridge, OH</text>
+<text x="90" y="220" text-anchor="middle" font-size="11" fill="#5b6b67">which town</text>
 <rect x="430" y="20" width="160" height="50" rx="8" fill="#f3effa" stroke="#7b5cc4"/>
-<text x="510" y="42" text-anchor="middle" font-size="12">খোলা বন্ধু তালিকা</text>
-<text x="510" y="60" text-anchor="middle" font-size="11" fill="#5b6b67">কাছের মানুষ কারা</text>
+<text x="510" y="42" text-anchor="middle" font-size="12">Public friend list</text>
+<text x="510" y="60" text-anchor="middle" font-size="11" fill="#5b6b67">who is close to her</text>
 <rect x="430" y="100" width="160" height="50" rx="8" fill="#f3effa" stroke="#7b5cc4"/>
-<text x="510" y="122" text-anchor="middle" font-size="12">জন্মদিনের পোস্ট</text>
-<text x="510" y="140" text-anchor="middle" font-size="11" fill="#5b6b67">পুরো জন্মতারিখ</text>
+<text x="510" y="122" text-anchor="middle" font-size="12">Live location shared</text>
+<text x="510" y="140" text-anchor="middle" font-size="11" fill="#5b6b67">where she is right now</text>
 <rect x="430" y="180" width="160" height="50" rx="8" fill="#f3effa" stroke="#7b5cc4"/>
-<text x="510" y="202" text-anchor="middle" font-size="12">একই ইউজারনেম সবখানে</text>
-<text x="510" y="220" text-anchor="middle" font-size="11" fill="#5b6b67">অন্য অ্যাকাউন্টও খুঁজে পাওয়া</text>
+<text x="510" y="202" text-anchor="middle" font-size="12">One username everywhere</text>
+<text x="510" y="220" text-anchor="middle" font-size="11" fill="#5b6b67">other accounts found</text>
 <rect x="215" y="85" width="170" height="80" rx="12" fill="#fff6e8" stroke="#c0561f" stroke-width="2.5"/>
-<text x="300" y="112" text-anchor="middle" font-weight="700" fill="#c0561f">অচেনা লোকের হাতে</text>
-<text x="300" y="132" text-anchor="middle" font-weight="700" fill="#c0561f">পুরো একটা মানুষের</text>
-<text x="300" y="152" text-anchor="middle" font-weight="700" fill="#c0561f">ছবি</text>
+<text x="300" y="112" text-anchor="middle" font-weight="700" fill="#c0561f">A stranger gets</text>
+<text x="300" y="132" text-anchor="middle" font-weight="700" fill="#c0561f">the whole picture</text>
+<text x="300" y="152" text-anchor="middle" font-weight="700" fill="#c0561f">of one person</text>
 <g stroke="#5b6b67" stroke-width="1.4" fill="none">
 <line x1="170" y1="45" x2="213" y2="95" marker-end="url(#ah12)"/>
 <line x1="170" y1="125" x2="212" y2="125" marker-end="url(#ah12)"/>
@@ -144,237 +142,234 @@
 <line x1="430" y1="125" x2="388" y2="125" marker-end="url(#ah12)"/>
 <line x1="430" y1="205" x2="387" y2="157" marker-end="url(#ah12)"/>
 </g>
-<text x="300" y="262" text-anchor="middle" fill="#5b6b67" font-size="12">প্রতিটা টুকরো নিরীহ, একসঙ্গে বিপজ্জনক</text>
+<text x="300" y="262" text-anchor="middle" fill="#5b6b67" font-size="12">Each piece is harmless. Together, they are not.</text>
 </svg>
-<figcaption>ছোট ছোট সাধারণ তথ্য জোড়া লেগে একজন মানুষের রুটিন, ঠিকানা আর কাছের মানুষের পুরো ছবি তৈরি হয়। শিউলির অচেনা মেসেজদাতা ঠিক এটাই করেছে।</figcaption>
+<figcaption>Small, ordinary details add up to a person's routine, location and close circle. That's exactly what Jess's stranger did.</figcaption>
 </figure>
 
-<p>প্রকাশ্যে পাওয়া যায় এমন তথ্য জোগাড় করে বিশ্লেষণ করার নাম <strong>OSINT</strong> <em>(Open Source Intelligence)</em>। সাংবাদিক, গবেষক, নিরাপত্তা দল এটা ভালো কাজে ব্যবহার করে। প্রতারক আর হয়রানিকারীরাও করে, বিশেষ করে <a href="03-phishing.html">স্পিয়ার ফিশিং</a>-এর আগে। প্রতিরক্ষার দিক থেকে OSINT-এর সবচেয়ে ভালো ব্যবহার হলো <strong>নিজের ওপর চালানো</strong>: আমার সম্পর্কে অনলাইনে কী আছে, সেটা আগে আমিই জানি।</p>
+<p>Gathering public information like this is called <strong>OSINT</strong> (Open Source Intelligence). Journalists and security teams use it for good; scammers use it before <a href="03-phishing.html">spear phishing</a>. Its best defensive use is <strong>on yourself</strong>: find out what's out there before someone else does.</p>
 <div class="box warn">
-<p><span class="t">আইন ও নৈতিকতা</span></p>
-<p>এই পাতার কৌশল শুধু নিজের সম্পর্কে খোঁজার জন্য, অথবা পরিবারের কারও অনুমতি নিয়ে তাকে সাহায্য করার জন্য। কারও অজান্তে তার তথ্য জোড়া দিয়ে নজরদারি করা, পিছু নেওয়া বা প্রকাশ করা হয়রানি, আর অনেক ক্ষেত্রে অপরাধ। পেশাদার নিরাপত্তা দল OSINT করে লিখিত অনুমতি আর নির্দিষ্ট সীমার মধ্যে।</p>
+<p><span class="t">Law and ethics</span></p>
+<p>These techniques are only for looking yourself up, or helping a family member who asked. Piecing together someone's information behind their back to watch, follow or expose them is harassment and can be a crime under stalking laws. Professionals do OSINT only with written permission and a clear scope.</p>
 </div>
 <div class="box lab">
-<p><span class="t">হাতে-কলমে: নিজের খোঁজ নিজে নাও</span></p>
+<p><span class="t">Hands-on: look yourself up</span></p>
 <ol>
 <li>
-<p>ব্রাউজারের প্রাইভেট বা ইনকগনিটো উইন্ডো খোলো (যাতে তোমার লগইন করা অবস্থা ফলাফলে প্রভাব না ফেলে)। সার্চ ইঞ্জিনে নিজের পুরো নাম লেখো, তারপর নাম আর এলাকা, নাম আর স্কুল বা অফিস, নিজের ফোন নম্বর, নিজের ইউজারনেম। প্রথম দুই পাতার ফল দেখো।</p>
+<p>In a private browser window, search your full name, your name plus town or school, your phone number and your usernames. Check the first two pages.</p>
 </li>
 <li>
-<p>ফেসবুকে নিজের প্রোফাইল অন্যের চোখে দেখো। প্রোফাইলের সেটিংসে সাধারণত এমন একটা অপশন থাকে যা দেখায় পাবলিক বা অচেনা কেউ তোমার প্রোফাইল কেমন দেখে।</p>
+<p>View your profiles logged out, as a stranger would.</p>
 </li>
 <li>
-<p>একটা কাগজে লেখো: একজন অচেনা মানুষ শুধু এসব দেখে তোমার সম্পর্কে কী কী জানতে পারল? কোথায় থাকো, কোথায় পড়ো বা কাজ করো, কখন কোথায় থাকো, পরিবারে কে আছে?</p>
+<p>Write down what a stranger now knows: where you live, go to school, hang out, and who your family is.</p>
 </li>
 <li>
-<p>যেগুলো জানানো তুমি চাও না, সেগুলোর পাশে দাগ দাও। নিচের অংশে দেখবে কীভাবে সরাবে বা লুকাবে।</p>
+<p>Circle what you want hidden. The sections below show how.</p>
 </li>
 </ol>
 </div>
-<h2 id="_4">ছবির ভেতরের লুকানো তথ্য</h2>
-<p>"আরেকটা জিনিস," মিতু বলল, "যেটা চোখে দেখা যায় না।"</p>
-<p>ফোনের ক্যামেরা ছবির সঙ্গে আরও কিছু তথ্য জুড়ে দেয়, যাকে বলে <strong>মেটাডেটা</strong> <em>(Metadata)</em>, ছবির ক্ষেত্রে প্রায়ই <strong>EXIF</strong> নামে। এতে থাকতে পারে:</p>
+<h2 id="location-the-most-dangerous-detail">Location: the most dangerous detail</h2>
+<p>"If you change just one thing today," Sami told Jess, "make it location."</p>
 <ul>
-<li>ছবি তোলার তারিখ আর সময়</li>
-<li>ফোনের মডেল</li>
-<li>ক্যামেরায় লোকেশন চালু থাকলে, ঠিক কোথায় তোলা, তার <strong>অক্ষাংশ-দ্রাঘিমাংশ</strong> (GPS)</li>
+<li><strong>Live location sharing</strong> goes only to people you'd trust with your house key, usually family and one or two close friends. Review the list often.</li>
+<li><strong>Post after you leave.</strong> "Here right now" means someone could show up right now.</li>
+<li><strong>Turn off location tags</strong> by default, and review tags so friends can't reveal where you are.</li>
+<li><strong>Check app permissions.</strong> A game doesn't need your precise location. Most phones let you allow location only while the app is open, or share an approximate location.</li>
+<li><strong>Unknown trackers:</strong> iPhones and Android phones can alert you if an unknown Bluetooth tracker seems to be moving with you. Take that alert seriously and tell a trusted adult. Tracking apps hidden on someone's phone ("stalkerware") are covered in <a href="t-8-mobile.html">Deep dive: mobile security</a>.</li>
 </ul>
-<p>বাসার ভেতরে তোলা একটা ছবিতে যদি GPS থাকে, তাহলে ছবিটা হাতে পাওয়া যে কেউ বাসার প্রায় সঠিক অবস্থান জেনে যেতে পারে।</p>
-<p>ভালো খবর: ফেসবুকের মতো অনেক বড় সামাজিক মাধ্যম ছবি আপলোডের সময় এই তথ্যের বড় অংশ মুছে দেয়। কিন্তু ছবি <strong>ফাইল হিসেবে</strong> পাঠালে, যেমন ইমেইলে সংযুক্তি, ক্লাউড ড্রাইভের লিংক, বা মেসেঞ্জার অ্যাপে "ডকুমেন্ট" হিসেবে, তখন মেটাডেটা সাধারণত থেকে যায়।</p>
+<h2 id="hidden-data-inside-photos">Hidden data inside photos</h2>
+<p>Your camera attaches hidden information to each photo, called <strong>metadata</strong> (often in a format called <strong>EXIF</strong>): the date and time, the phone model and, if camera location is on, the exact <strong>GPS coordinates</strong>. A photo taken at home can reveal roughly where you live.</p>
+<p>Big social platforms typically strip most of this on upload. But a photo sent <strong>as a file</strong> (an email attachment, a cloud link, "send as document" in a chat app) usually keeps it.</p>
 <div class="box lab">
-<p><span class="t">হাতে-কলমে: নিজের ছবির মেটাডেটা দেখো</span></p>
+<p><span class="t">Hands-on: check your own photo's metadata</span></p>
 <ol>
 <li>
-<p>ফোনের গ্যালারিতে নিজের তোলা একটা ছবি খোলো। "তথ্য", "Details" বা "i" চিহ্নে চাপো। তারিখ, ফোনের মডেল, আর লোকেশন বা মানচিত্র দেখাচ্ছে কিনা দেখো।</p>
+<p>Open one of your photos in your phone's gallery and tap "i" or "Details". Is there a date, phone model, or map?</p>
 </li>
 <li>
-<p>কম্পিউটারে Windows হলে ছবির ফাইলে ডান-ক্লিক করে Properties, তারপর Details ট্যাবে একই তথ্য দেখা যায়।</p>
+<p>On Windows, right-click a photo file, then Properties, then Details. On a Mac, open it in Preview, then Tools, then Show Inspector.</p>
 </li>
 <li>
-<p>লোকেশন না চাইলে ক্যামেরা অ্যাপের সেটিংসে লোকেশন বা জিও-ট্যাগ বন্ধ করো। অনেক ফোনে শেয়ার করার সময় "লোকেশন সরিয়ে দাও" ধরনের অপশনও থাকে।</p>
+<p>To stop saving locations, turn off location for the camera app. Many phones can also remove location when you share.</p>
 </li>
 </ol>
-<p>এটা শুধু নিজের ছবিতে করো।</p>
+<p>Do this only with your own photos.</p>
 </div>
-<h2 id="_5">ফেসবুকের গোপনীয়তা: একটা চেকলিস্ট</h2>
-<p>মিতু আর শিউলি মিলে শিউলির ফেসবুক সাজাল। মেনুর নাম আর জায়গা ফেসবুক মাঝে মাঝে বদলায়, তাই নিচে কাজগুলো লেখা হলো, বোতামের হুবহু নাম না। সেটিংসের ভেতরে <strong>প্রাইভেসি চেকআপ</strong> <em>(Privacy Checkup)</em> ধরনের একটা সহায়ক অংশ থাকে, যা ধাপে ধাপে এগুলো দেখায়।</p>
+<h2 id="lock-down-your-accounts-a-checklist">Lock down your accounts: a checklist</h2>
+<p>Maya and Jess went through Jess's Instagram. Menus move around, so these are jobs, not button names; most apps have a privacy checkup that walks you through them.</p>
 <table>
 <thead>
 <tr>
-<th>কী করবে</th>
-<th>কেন</th>
+<th>What to do</th>
+<th>Why</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>ভবিষ্যতের পোস্টের দর্শক "পাবলিক" থেকে "ফ্রেন্ডস" বা আরও ছোট দলে</td>
-<td>অচেনা কেউ যেন রোজকার পোস্ট না দেখে</td>
+<td>Make the account private</td>
+<td>Strangers can't see your daily life</td>
 </tr>
 <tr>
-<td>পুরোনো সব পাবলিক পোস্ট একসঙ্গে সীমিত করার অপশন ব্যবহার</td>
-<td>বছরের পর বছরের পুরোনো পাবলিক পোস্ট এক চাপে ফ্রেন্ডসে নামানো যায়</td>
+<td>Limit who can find you by phone or email</td>
+<td>A leaked number brings scam calls</td>
 </tr>
 <tr>
-<td>বন্ধু তালিকা কারা দেখবে: "শুধু আমি" বা "ফ্রেন্ডস"</td>
-<td>প্রতারকেরা পরিবারের নাম জেনে গল্প বানায়</td>
+<td>Remove school, town and grade from your bio</td>
+<td>That's how Jess's stranger found her</td>
 </tr>
 <tr>
-<td>ফোন নম্বর আর ইমেইল দিয়ে কে তোমাকে খুঁজে পাবে: সীমিত করো; প্রোফাইলে ফোন নম্বর "শুধু আমি"</td>
-<td>নম্বর ফাঁস হলে হয়রানি আর প্রতারণার ফোন</td>
+<td>Review tags before they appear</td>
+<td>Friends can't reveal where you are</td>
 </tr>
 <tr>
-<td>প্রোফাইলের স্কুল, কর্মস্থল, শহর: দরকার না হলে লুকাও</td>
-<td>শিউলির ঘটনার মূল উৎস</td>
+<td>Filter message requests from strangers</td>
+<td>Fewer creepy DMs reach you</td>
 </tr>
 <tr>
-<td>অন্যের ট্যাগ করা পোস্ট প্রোফাইলে আসার আগে নিজে দেখে অনুমোদন</td>
-<td>বন্ধু যেন অজান্তে তোমার অবস্থান না জানিয়ে দেয়</td>
+<td>Turn on MFA and login alerts</td>
+<td>Privacy needs the account to stay yours (<a href="02-password.html">Chapter 2</a>)</td>
 </tr>
 <tr>
-<td>চেক-ইন আর লাইভ লোকেশন শেয়ার এড়িয়ে চলো, দিতে চাইলে জায়গা ছেড়ে আসার পরে দাও</td>
-<td>"এখন এখানে আছি" মানে কেউ এখনই আসতে পারে</td>
-</tr>
-<tr>
-<td>অচেনা লগইনের সতর্কবার্তা আর MFA চালু</td>
-<td>গোপনীয়তার প্রথম শর্ত অ্যাকাউন্টটা নিজের হাতে থাকা (<a href="02-password.html">অধ্যায় ২</a>)</td>
-</tr>
-<tr>
-<td>পুরোনো "কুইজ" বা গেমের অ্যাপ যেগুলোকে ফেসবুক দিয়ে লগইনের অনুমতি দিয়েছিলে, সেগুলো সরাও</td>
-<td>"তোমার নামের অর্থ জানো" ধরনের অ্যাপ অনেক সময় প্রোফাইলের তথ্য সংগ্রহ করে</td>
+<td>Remove old apps you logged into with your social account</td>
+<td>Some collect profile data</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p>গোপনীয়তার সেটিং হলো বাসার জানালার পর্দা। জানালা থাকবে, আলো-বাতাস আসবে, কিন্তু রাস্তার যে কেউ ভেতরে উঁকি দিতে পারবে না।</p>
+<p>Privacy settings are curtains on your windows. Light and air still come in, but people on the street can't stare inside.</p>
 </blockquote>
-<p>একটা নিয়ম সবকিছুর ওপরে: <strong>যা সবাইকে জানাতে রাজি নও, তা অনলাইনে দিও না, সেটিং যা-ই হোক।</strong> "ফ্রেন্ডস"-এর একজনও স্ক্রিনশট নিয়ে অন্য কোথাও দিতে পারে।</p>
-<h2 id="_6">দোকানের খদ্দেরের গোপনীয়তা</h2>
-<p>এবার খালার পালা। মিতু খালার পেজ ঘাঁটতে গিয়ে একটা পোস্ট দেখাল: "আলহামদুলিল্লাহ, আজ ৪০টা পার্সেল গেল!" সঙ্গে ছবি, পার্সেলের স্তূপ। কাছ থেকে জুম করলে প্রতিটা লেবেলে খদ্দেরের নাম, পুরো ঠিকানা আর ফোন নম্বর পড়া যায়।</p>
-<p>খালা জিভ কাটলেন। "আমি তো খুশিতে দিয়েছিলাম!"</p>
-<p>"খুশি দেখাও, খালা, তথ্য না। এই ছবি থেকে একজন প্রতারক ৪০ জনকে ফোন করে বলতে পারে, 'আমি নাজমার শাড়িঘর থেকে বলছি, আপনার পার্সেলে সমস্যা, ডেলিভারি চার্জ আবার পাঠান।' খদ্দের নাম, ঠিকানা, অর্ডারের কথা মিলে যেতে দেখে বিশ্বাস করবে।"</p>
-<p>খালার দোকানের জন্য নতুন নিয়ম হলো:</p>
+<p>One rule beats every setting: <strong>if you wouldn't want everyone to know it, don't post it.</strong> One "friend" can screenshot it.</p>
+<h2 id="protecting-the-teams-customers">Protecting the team's customers</h2>
+<p>Then it was Maya's turn. Her draft post for @mapleridgebots said "40 orders packed!" over a photo of T-shirt mailers. Sami zoomed in: every label showed a buyer's name and home address.</p>
+<p>"Share the excitement, not the data," Sami said. "A scammer could email forty families: 'Problem with your Maple Ridge Robotics order, re-enter your card here.' Name, address and order would all match."</p>
+<p>The team's new rules:</p>
 <ul>
-<li>পার্সেল, অর্ডারের স্লিপ, চ্যাটের স্ক্রিনশট পোস্ট করার আগে নাম, ঠিকানা, ফোন নম্বর <strong>ঢেকে বা ঝাপসা করে</strong> দেওয়া।</li>
-<li>খদ্দেরের কাছ থেকে <strong>যতটুকু দরকার ততটুকুই</strong> নেওয়া। ডেলিভারির জন্য জন্মতারিখ বা জাতীয় পরিচয়পত্রের ছবি লাগে না।</li>
-<li>অর্ডারের Google Sheet শুধু যাদের দরকার তাদের সঙ্গে শেয়ার, "লিংক থাকলে যে কেউ দেখবে" নয়।</li>
-<li>পুরোনো অর্ডারের তথ্য নির্দিষ্ট সময় পর মুছে ফেলা বা আলাদা করে সংরক্ষণ। যে তথ্য রাখোই না, তা ফাঁসও হয় না। এ নিয়ে <a href="14-risk-law.html">অধ্যায় ১৪</a>-এ আরও কথা আছে।</li>
+<li><strong>Blur</strong> names, addresses, emails and phone numbers before posting packages, screenshots or spreadsheets.</li>
+<li><strong>Collect only what you need.</strong> Orders need a name, shipping address and email, not a birthday or phone number, so those optional checkout fields went.</li>
+<li>Share the orders spreadsheet only with people who need it, never "anyone with the link."</li>
+<li>Delete old order details after the season. Data you don't keep can't leak (<a href="14-risk-law.html">Chapter 14</a>).</li>
 </ul>
-<h2 id="_7">ডক্সিং আর সেক্সটর্শন: বিপদে কী করবে</h2>
-<p>এবার একটা কঠিন অংশ। মিতু শিউলি আর খালাকে আলাদা করে বসিয়ে কথাগুলো বলল, কারণ এগুলো জানা থাকলে বিপদের দিনে মাথা ঠান্ডা রাখা সহজ হয়।</p>
-<p><strong>ডক্সিং</strong> <em>(Doxxing)</em> মানে কারও ব্যক্তিগত তথ্য, যেমন বাসার ঠিকানা, ফোন নম্বর, কর্মস্থল, পরিবারের তথ্য, তার অনুমতি ছাড়া জোগাড় করে প্রকাশ্যে ছড়িয়ে দেওয়া, সাধারণত হয়রানি বা ভয় দেখানোর জন্য।</p>
-<p><strong>সেক্সটর্শন</strong> <em>(Sextortion)</em> মানে কারও অন্তরঙ্গ ছবি বা ভিডিও (আসল, চুরি করা, বা এডিট করে বানানো) ছড়িয়ে দেওয়ার হুমকি দিয়ে টাকা, আরও ছবি বা অন্য কিছু আদায় করা। অনেক সময় এটা শুরু হয় একটা বন্ধুত্বপূর্ণ অচেনা প্রোফাইল দিয়ে, যে দ্রুত ঘনিষ্ঠ হতে চায় আর ভিডিও কলে টানে। এখন AI দিয়ে নকল ছবি বানিয়েও হুমকি দেওয়া হয়।</p>
-<p>"প্রথম কথা," মিতু বলল, "এমন কিছু ঘটলে <strong>লজ্জা বা দোষ ভুক্তভোগীর না</strong>। দোষ শুধু যে হুমকি দিচ্ছে তার। আর তুমি একা না, এমন পরিস্থিতিতে সাহায্য পাওয়ার জায়গা আছে।"</p>
+<h2 id="your-data-in-other-peoples-hands">Your data in other people's hands</h2>
+<p>Some of your data sits with companies, and it leaks or gets sold from there.</p>
+<p><strong>Data breaches.</strong> When a service is hacked, names, emails and sometimes passwords spill out. Check your email at <a href="https://haveibeenpwned.com">haveibeenpwned.com</a> (<a href="02-password.html">Chapter 2</a>).</p>
+<p><strong>People-search sites.</strong> That evening, Mom searched her own name. Three "people search" sites showed her home address, phone number, age, and Dad, Maya and Ayaan as "possible relatives." Mom went pale.</p>
+<p><strong>Data brokers</strong> collect information from public records, social media and other sources, build profiles and sell them. The <a href="https://consumer.ftc.gov/articles/what-know-about-people-search-sites-sell-your-information">FTC's advice</a> on people-search sites:</p>
+<ul>
+<li>Most have an <strong>opt-out</strong> process. It's free but slow, one site at a time, and some ask you to verify your identity.</li>
+<li>Opting out isn't permanent. Your information can <strong>reappear</strong> when public records change, so check every few months.</li>
+<li>Before paying a removal service, check how many sites it covers, whether it reports what it did, and how often it re-checks.</li>
+</ul>
+<p>Mom spent an hour on opt-outs and set a reminder for three months later. Two more everyday habits: use a <strong>separate email</strong> for shopping and sign-ups, and <strong>delete accounts you no longer use</strong>, because forgotten accounts get breached too.</p>
+<h2 id="kids-under-13-and-coppa">Kids under 13 and COPPA</h2>
+<p>"Wait," Ayaan said. "Is that why the game made me ask Mom before I could chat?"</p>
+<p>"Probably," Sami said. Under the US <strong>Children's Online Privacy Protection Act (COPPA)</strong> and the FTC's rule, sites and apps aimed at children under 13, or that know they're collecting a child's information, must first get <strong>verifiable parental consent</strong>. A 2025 update added separate parental consent before sharing kids' data with third parties, such as for targeted ads, and limits on how long it's kept. It's one reason many social apps require users to be 13 or older. For families: set up kids' accounts together, use console and app-store parental controls, and keep Ayaan's gamer tag different from his email and real name.</p>
+<h2 id="doxxing-and-sextortion-what-to-do">Doxxing and sextortion: what to do</h2>
+<p>Now the hard part. Sami talked it through calmly with Maya and Jess, because knowing this ahead of time makes it easier to keep a clear head.</p>
+<p><strong>Doxxing</strong> means posting someone's private information, like a home address, phone number or school, without permission, usually to harass or scare them.</p>
+<p><strong>Sextortion</strong> means threatening to share intimate images of someone (real, stolen, or faked with AI) unless they pay or send more. It often starts with a friendly stranger, sometimes posing as a teen, who gets close fast. Teens are frequent targets of scammers demanding money.</p>
+<p>"If this ever happens," Sami said, "<strong>it is not your fault</strong>, and you're not in trouble for asking for help. The person making threats is committing a crime. You're not alone."</p>
 <div class="box warn">
-<p><span class="t">ডক্সিং বা সেক্সটর্শনের হুমকি পেলে</span></p>
+<p><span class="t">Careful: if you're threatened with doxxing or sextortion</span></p>
 <ol>
 <li>
-<p><strong>টাকা বা আর কোনো ছবি দিও না, দর-কষাকষি কোরো না।</strong> অভিজ্ঞতা বলে, একবার দিলে দাবি সাধারণত বাড়ে, থামে না।</p>
+<p><strong>Don't pay or send anything more.</strong> Paying rarely stops it; demands usually grow.</p>
 </li>
 <li>
-<p><strong>উত্তর দেওয়া বন্ধ করো</strong>, কিন্তু সঙ্গে সঙ্গে অ্যাকাউন্ট মুছে ফেলো না।</p>
+<p><strong>Stop replying</strong>, but <strong>don't delete</strong> your account or messages yet. They're evidence.</p>
 </li>
 <li>
-<p><strong>প্রমাণ রাখো:</strong> হুমকির মেসেজ, প্রোফাইলের লিংক আর নাম, ফোন নম্বর, তারিখ-সময়সহ স্ক্রিনশট। টাকা চাওয়া হলে সেই নম্বরও।</p>
+<p><strong>Save screenshots</strong> of messages, the profile and link, payment demands and dates.</p>
 </li>
 <li>
-<p>তারপর প্ল্যাটফর্মে <strong>রিপোর্ট আর ব্লক</strong> করো। বেশির ভাগ সামাজিক মাধ্যমে অন্তরঙ্গ ছবি ছড়ানো বা হুমকির জন্য আলাদা রিপোর্টের অপশন আছে।</p>
+<p><strong>Report and block</strong> the account on the platform.</p>
 </li>
 <li>
-<p><strong>বিশ্বাসী একজন মানুষকে বলো:</strong> পরিবারের কেউ, বন্ধু, শিক্ষক। একা বয়ে বেড়ানো সবচেয়ে কঠিন।</p>
+<p><strong>Tell a trusted adult:</strong> a parent, relative, teacher or school counselor.</p>
 </li>
 <li>
-<p><strong>নিজের অ্যাকাউন্ট সুরক্ষিত করো:</strong> পাসওয়ার্ড বদল, MFA, গোপনীয়তার সেটিং কড়া।</p>
+<p><strong>Secure your accounts:</strong> new passwords, MFA, tighter privacy.</p>
 </li>
 <li>
-<p><strong>আইনি সাহায্য নাও</strong> (নিচে দেখো)। আর তাৎক্ষণিক শারীরিক বিপদের আশঙ্কা থাকলে সঙ্গে সঙ্গে জাতীয় জরুরি সেবা <strong>৯৯৯</strong>-এ ফোন করো।</p>
+<p><strong>Get help from the services below.</strong> In immediate danger, call <strong>911</strong>.</p>
 </li>
 </ol>
 </div>
-<h3 id="_8">কোথায় সাহায্য পাবে</h3>
-<p>নিচের তথ্যগুলো লেখার সময় (ডিসেম্বর ২০২৬) সরকারি বা প্রতিষ্ঠানের নিজস্ব পাতায় যাচাই করা হয়েছে। নম্বর আর ঠিকানা বদলাতে পারে, তাই ব্যবহারের আগে অফিসিয়াল উৎসে সর্বশেষ তথ্য দেখে নিও।</p>
+<h3 id="where-to-get-help-in-the-us">Where to get help in the US</h3>
+<p>Checked on the organizations' own sites in December 2026; confirm there before use.</p>
 <ul>
-<li><strong>পুলিশ সাইবার সাপোর্ট ফর উইমেন (PCSW):</strong> বাংলাদেশ পুলিশের একটা সেবা, সাইবার অপরাধের শিকার নারীদের জন্য, ২০২০ সালের নভেম্বরে চালু। পুলিশ সদর দপ্তরের ওয়েবসাইটের তথ্য অনুযায়ী এখানে আইনি ও প্রযুক্তিগত সাহায্য দেওয়া হয়, নারী কর্মকর্তারা পরামর্শ দেন, আর দরকারে নিকটস্থ থানা বা ভিকটিম সাপোর্ট সেন্টারে পাঠানো হয়। হটলাইন: <strong>01320000888</strong>। ফেসবুক পেজ: <code>facebook.com/PCSW.PHQ</code>।</li>
-<li><strong>জাতীয় জরুরি সেবা ৯৯৯:</strong> তাৎক্ষণিক বিপদে পুলিশ, ফায়ার সার্ভিস বা অ্যাম্বুলেন্সের জন্য।</li>
-<li><strong>নিকটস্থ থানা:</strong> সাধারণ ডায়েরি (জিডি) বা মামলা করার জন্য। সঙ্গে প্রমাণের স্ক্রিনশট নিয়ে যাও।</li>
-<li><strong>অন্তরঙ্গ ছবি ছড়ানো ঠেকাতে, প্রাপ্তবয়স্কদের জন্য:</strong> StopNCII.org নামের একটা আন্তর্জাতিক সেবা আছে। এতে ছবিটা তোমার ফোন বা কম্পিউটার থেকে কোথাও যায় না। তোমার যন্ত্রেই ছবির একটা ডিজিটাল "আঙুলের ছাপ" (হ্যাশ) তৈরি হয়, শুধু সেই ছাপটা অংশীদার প্ল্যাটফর্মগুলোর কাছে যায়, যাতে তারা একই ছবি আপলোড হলে চিনে আটকাতে পারে। এটা শুধু ১৮ বছরের বেশি বয়সীর নিজের ছবির জন্য।</li>
-<li><strong>ছবিটা ১৮ বছরের কম বয়সে তোলা হলে:</strong> StopNCII নিজেই Take It Down (takeitdown.ncmec.org) নামের সেবায় পাঠায়, যা অপ্রাপ্তবয়স্কদের ছবির জন্য বানানো।</li>
+<li><strong>NCMEC's CyberTipline:</strong> the National Center for Missing &amp; Exploited Children takes reports of child sextortion at <code>report.cybertip.org</code> or <strong>1-800-THE-LOST</strong> (1-800-843-5678), and offers support at that number. See its <a href="https://www.missingkids.org/theissues/sextortion">sextortion page</a>.</li>
+<li><strong>Take It Down</strong> (<a href="https://takeitdown.ncmec.org/">takeitdown.ncmec.org</a>): a free NCMEC service for explicit images taken <strong>before you turned 18</strong>, even if you're an adult now, and you don't have to live in the US. You never upload the image: your device makes a fingerprint (a <strong>hash</strong>, see <a href="t-3-hash.html">Deep dive: hashing</a>), and participating platforms use it to find and remove copies. It can't reach every site or encrypted chats.</li>
+<li><strong>StopNCII.org:</strong> a similar service for images of adults.</li>
+<li><strong>The TAKE IT DOWN Act:</strong> a federal law, enforced by the FTC since May 2026, requiring covered platforms to remove nonconsensual intimate images, including AI deepfakes, within <strong>48 hours</strong> of a valid request. Report platforms that don't at <code>TakeItDown.ftc.gov</code>. (The law and NCMEC's service are different things.)</li>
+<li><strong>The FBI</strong> (<code>tips.fbi.gov</code>, 1-800-CALL-FBI) or <strong>local police</strong>.</li>
+<li><strong>If it feels like too much:</strong> call or text <strong>988</strong>, the Suicide &amp; Crisis Lifeline, any time.</li>
 </ul>
+<div class="box local">
+<p><span class="t">Outside the US</span></p>
+<p>Most countries have their own cybercrime reporting portal, police cyber unit and data-protection law; look them up on your government's official website. Take It Down and StopNCII work outside the US too. (Readers in Bangladesh: switch to the Bangla version for local help lines and laws.)</p>
+</div>
 <div class="box think">
-<p><span class="t">নিজে ভাবো</span></p>
-<p>শিউলির এক বান্ধবীকে একজন হুমকি দিচ্ছে: "দুই হাজার টাকা বিকাশ না করলে তোর এডিট করা ছবি সবাইকে পাঠাব।" বান্ধবী ভয়ে বলছে, "টাকাটা দিয়ে দিই, ঝামেলা শেষ হোক। আর আইডিটা এখনই ডিলিট করে দিই।" তুমি হলে কী বলবে?</p>
+<p><span class="t">Think it through</span></p>
+<p>A friend of Jess's is being threatened: "Send $200 by gift card or I'll send your edited photos to everyone at your school." The friend is panicking: "I'll just pay so it ends. And I'm deleting my account right now." What would you say?</p>
 <details>
-<summary>উত্তর দেখো</summary>
-<p>দুটো কাজই ক্ষতিকর হতে পারে।</p>
-<p><strong>টাকা দিলে</strong> ঝামেলা শেষ হয় না বললেই চলে। হুমকিদাতা জেনে যায় তুমি টাকা দাও, তখন দাবি সাধারণত বাড়ে।</p>
-<p><strong>আইডি এখনই মুছে দিলে</strong> হুমকির মেসেজ আর প্রোফাইলের প্রমাণ হারিয়ে যেতে পারে, যা রিপোর্ট আর আইনি ব্যবস্থার জন্য দরকার।</p>
-<p>বলবে: উত্তর দেওয়া বন্ধ করো, টাকা দিও না। মেসেজ, প্রোফাইলের লিংক, নম্বর, তারিখের স্ক্রিনশট রাখো। তারপর রিপোর্ট আর ব্লক করো। বাসার কাউকে বা বিশ্বাসী কাউকে জানাও। PCSW-এর হটলাইনে বা ফেসবুক পেজে যোগাযোগ করো, বা থানায় যাও। আর বান্ধবীকে বারবার মনে করিয়ে দাও: এটা তার দোষ না।</p>
+<summary>Show answer</summary>
+<p>Both steps can make it worse. <strong>Paying</strong> teaches the blackmailer that you pay, so demands usually grow. <strong>Deleting now</strong> destroys evidence that platforms, NCMEC and police need.</p>
+<p>Instead: stop replying, don't pay, screenshot everything, report and block, tell a trusted adult today, and report to NCMEC's CyberTipline (plus Take It Down if images exist). And keep saying it: <strong>this is not your fault, and you're not alone.</strong></p>
 </details>
 </div>
-<h2 id="_9">তোমার তথ্য, অন্যের হাতে</h2>
-<p>সব পদচিহ্ন তুমি নিজে রেখে যাও না। কিছু তথ্য অন্যদের কাছে জমা থাকে, আর সেখান থেকে ফাঁস হয়।</p>
+<h2 id="browser-privacy">Browser privacy</h2>
+<p>Last, the browser, since the team's laptop gets passed around.</p>
 <ul>
-<li><strong>তথ্য ফাঁস</strong> <em>(Data Breach)</em>: কোনো অনলাইন সেবার ডেটাবেস চুরি হলে তোমার নাম, ইমেইল, ফোন, কখনো পাসওয়ার্ড বাইরে চলে যায়। <a href="https://haveibeenpwned.com">haveibeenpwned.com</a>-এ ইমেইল দিয়ে দেখতে পারো জানা কোনো ফাঁসে তুমি ছিলে কিনা (<a href="02-password.html">অধ্যায় ২</a>)।</li>
-<li><strong>তথ্য ব্যবসায়ী</strong> <em>(Data Brokers)</em>: কিছু দেশে এমন প্রতিষ্ঠান আছে যারা নানা উৎস থেকে মানুষের তথ্য জোগাড় করে প্রোফাইল বানিয়ে বিক্রি করে। আমাদের দেশে এত সংগঠিত রূপে না দেখা গেলেও, কেনাকাটা বা নিবন্ধনের সময় দেওয়া ফোন নম্বর অচেনা বিজ্ঞাপনদাতা আর প্রতারকের হাতে পৌঁছে যাওয়ার অভিজ্ঞতা অনেকেরই আছে।</li>
-<li><strong>অ্যাপের অনুমতি:</strong> টর্চলাইট অ্যাপ কেন তোমার কন্টাক্ট তালিকা চায়? যে অনুমতি অ্যাপের কাজের সঙ্গে মেলে না, সেটা দিও না (<a href="08-device.html">অধ্যায় ৮</a>)।</li>
+<li><strong>Incognito isn't invisible.</strong> It only stops <strong>your own device</strong> from saving history, cookies and form data. Your network and the sites you visit still see you, and logging in tells the site exactly who you are.</li>
+<li><strong>Third-party cookies</strong> let ad and analytics companies follow you across sites. Block or limit them in settings, and choose "necessary only" on cookie banners.</li>
+<li><strong>Site permissions:</strong> a random site asking for notifications, location or camera usually doesn't need them. Review old permissions in settings.</li>
+<li><strong>Extensions</strong> can often read every page you visit. Keep only ones you need.</li>
+<li><strong>Shared computers:</strong> log out, and never click "remember password."</li>
+<li><strong>A VPN isn't magic.</strong> Your data then passes through the VPN company, and sites still know you when you log in (<a href="05-network.html">Chapter 5</a>).</li>
 </ul>
-<p>কী করতে পারো:</p>
-<ul>
-<li>কেনাকাটা, অফার আর নিবন্ধনের জন্য <strong>আলাদা একটা ইমেইল</strong> রাখো। মূল ইমেইল রাখো ব্যাংক, কাজ আর কাছের মানুষের জন্য।</li>
-<li>ফর্মে <strong>বাধ্যতামূলক না হলে</strong> জন্মতারিখ, ঠিকানা, পরিচয়পত্রের নম্বর দিও না।</li>
-<li>জাতীয় পরিচয়পত্রের ছবি কাউকে পাঠাতেই হলে, সম্ভব হলে ছবির ওপর লিখে দাও কোন কাজে, কাকে দেওয়া হলো, আর তারিখ। এতে অন্য কাজে অপব্যবহার কিছুটা কঠিন হয়।</li>
-<li>যে অ্যাকাউন্ট আর ব্যবহার করো না, সেটা <strong>মুছে ফেলো</strong>। ঘুমন্ত অ্যাকাউন্টও ফাঁস হয়, যেমনটা খালার ক্ষেত্রে হয়েছিল।</li>
-</ul>
-<h2 id="_10">ব্রাউজারের গোপনীয়তা</h2>
-<p>শেষে মিতু ল্যাপটপের ব্রাউজার নিয়ে কয়েকটা কথা বলল, কারণ শিউলি দোকানের কাজের ফাঁকে সেখান থেকে নিজের ফেসবুকও খোলে।</p>
-<p><strong>ইনকগনিটো মানে অদৃশ্য না।</strong> ব্রাউজারের প্রাইভেট বা ইনকগনিটো মোড শুধু <strong>তোমার নিজের যন্ত্রে</strong> ইতিহাস, কুকি আর ফর্মের তথ্য জমা রাখে না। কিন্তু তুমি কোন সাইটে যাচ্ছ, তা তোমার ইন্টারনেট সেবাদাতা, অফিস বা স্কুলের নেটওয়ার্ক, আর যে সাইটে যাচ্ছ তারা ঠিকই জানতে পারে। আর সাইটে লগইন করলে তো সাইট জানেই তুমি কে।</p>
-<p><strong>কুকি আর ট্র্যাকার।</strong> কুকি হলো সাইটের রাখা ছোট নোট, যা দিয়ে সাইট মনে রাখে তুমি লগইন করা আছ কিনা বা কার্টে কী আছে। কিছু কুকি আর স্ক্রিপ্ট আসে বিজ্ঞাপন বা বিশ্লেষণের প্রতিষ্ঠান থেকে, যারা অনেক সাইটে তোমাকে অনুসরণ করে আগ্রহের প্রোফাইল বানায়। ব্রাউজারের সেটিংসে <strong>তৃতীয় পক্ষের কুকি</strong> <em>(Third-party cookies)</em> বন্ধ বা সীমিত করার অপশন থাকে। কুকির ব্যানারে "শুধু প্রয়োজনীয়" বেছে নেওয়ার অভ্যাস করো।</p>
-<p><strong>সাইটের অনুমতি।</strong> কোনো সাইট লোকেশন, ক্যামেরা, মাইক্রোফোন বা নোটিফিকেশনের অনুমতি চাইলে ভাবো, দরকার আছে কি? অচেনা সাইটের "নোটিফিকেশন চালু করুন" প্রায়ই পরে ভুয়া সতর্কবার্তা আর বিজ্ঞাপনের ফাঁদ হয়। ব্রাউজারের সেটিংসে আগে দেওয়া অনুমতিও দেখে সরানো যায়।</p>
-<p><strong>এক্সটেনশন।</strong> ব্রাউজারের এক্সটেনশন বা অ্যাড-অন অনেক সময় তুমি যে সব পাতা দেখো তার সবকিছু পড়তে পারে। শুধু দরকারি আর পরিচিত এক্সটেনশন রাখো, বাকিগুলো সরাও।</p>
-<p><strong>অন্যের বা সবার কম্পিউটার।</strong> সাইবার ক্যাফে বা অন্যের কম্পিউটারে লগইন করলে কাজ শেষে <strong>লগ আউট</strong> করো, "পাসওয়ার্ড মনে রাখো" চাপবে না। সম্ভব হলে এমন কম্পিউটারে গুরুত্বপূর্ণ অ্যাকাউন্টে না ঢোকাই ভালো।</p>
-<p><strong>VPN সব সমাধান না।</strong> VPN তোমার ইন্টারনেট সেবাদাতা আর স্থানীয় নেটওয়ার্ক থেকে কিছুটা আড়াল দেয়, কিন্তু তোমার তথ্য তখন VPN প্রতিষ্ঠানের হাত দিয়ে যায়, আর লগইন করা সাইট তোমাকে চেনেই। এর ভালো-মন্দ <a href="05-network.html">অধ্যায় ৫</a>-এ।</p>
-<p>সন্ধ্যায় শিউলির প্রোফাইল অচেনা মানুষের চোখে দেখে মিতু সন্তুষ্ট হলো। কলেজ, শহর, চেক-ইন, বন্ধু তালিকা, কিছুই আর খোলা নেই। শিউলি বলল, "আপু, কেমন একটা হালকা লাগছে। যেন বাসার জানালায় পর্দা লাগল।"</p>
-<section class="quiz"><h2 id="quiz">ছোট্ট কুইজ: নিজেকে যাচাই করো</h2><p class="quiz-note">উত্তরে চাপ দাও। সঙ্গে সঙ্গে দেখবে ঠিক হলো কিনা, আর কেন।</p><div class="q"><p class="qt"><b>১.</b> ব্রাউজারের ইনকগনিটো বা প্রাইভেট মোড আসলে কী করে?</p><div class="opts"><button type="button" data-ok="0">ইন্টারনেট সেবাদাতা আর সব ওয়েবসাইট থেকে তোমাকে পুরোপুরি লুকিয়ে ফেলে</button><button type="button" data-ok="1">শুধু তোমার নিজের যন্ত্রে ইতিহাস, কুকি আর ফর্মের তথ্য জমা রাখে না</button><button type="button" data-ok="0">সব ভাইরাস আর ফিশিং পাতা আটকে দেয়</button><button type="button" data-ok="0">তোমার অবস্থান অন্য দেশে দেখায়</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> ইনকগনিটো স্থানীয় যন্ত্রের চিহ্ন মোছে। তুমি কোন সাইটে যাচ্ছ তা নেটওয়ার্ক আর সাইট ঠিকই জানতে পারে, আর লগইন করলে সাইট তোমাকে চেনে।</p></div><div class="q"><p class="qt"><b>২.</b> কেউ অন্তরঙ্গ ছবি ছড়িয়ে দেওয়ার হুমকি দিয়ে টাকা চাইছে। নিচের কোনটা সবচেয়ে ভালো প্রথম পদক্ষেপ?</p><div class="opts"><button type="button" data-ok="0">দ্রুত টাকা পাঠিয়ে দেওয়া, যাতে ব্যাপারটা শেষ হয়</button><button type="button" data-ok="0">সঙ্গে সঙ্গে নিজের অ্যাকাউন্ট আর সব মেসেজ মুছে ফেলা</button><button type="button" data-ok="1">উত্তর দেওয়া বন্ধ করা, টাকা না দেওয়া, প্রমাণের স্ক্রিনশট রেখে রিপোর্ট করা আর বিশ্বাসী কাউকে জানানো</button><button type="button" data-ok="0">হুমকিদাতাকে পাল্টা হুমকি দেওয়া</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> টাকা দিলে দাবি সাধারণত বাড়ে, আর আগে মুছে ফেললে প্রমাণ হারায়। প্রমাণ রেখে রিপোর্ট করা আর সাহায্য নেওয়াই নিরাপদ পথ।</p></div><div class="q"><p class="qt"><b>৩.</b> ফেসবুকে পার্সেলের স্তূপের ছবি পোস্ট করার আগে খালার কী করা উচিত?</p><div class="opts"><button type="button" data-ok="0">ছবিটা উচ্চ রেজোলিউশনে দেওয়া, যাতে খদ্দের নিজের পার্সেল চিনতে পারে</button><button type="button" data-ok="1">লেবেলের নাম, ঠিকানা আর ফোন নম্বর ঢেকে বা ঝাপসা করে দেওয়া</button><button type="button" data-ok="0">পোস্টের দর্শক &quot;পাবলিক&quot; রাখা</button><button type="button" data-ok="0">কিছু করার দরকার নেই, পার্সেলের লেবেল তো সবাই দেখে</button></div><p class="why" hidden><b>ব্যাখ্যা:</b> লেবেলের তথ্য দিয়ে প্রতারক খদ্দেরদের ফোন করে বিশ্বাসযোগ্য গল্প বানাতে পারে। খদ্দেরের তথ্য রক্ষা করা দোকানের দায়িত্ব।</p></div><p class="score" hidden></p></section>
+<p>By evening, Jess's profile showed strangers a first name and a robot emoji. No school, no town, no coffee shop, no live location. "It feels lighter," Jess said. "Like I finally put up curtains."</p>
+<section class="quiz"><h2 id="quiz">Quick quiz: check yourself</h2><p class="quiz-note">Tap an answer. You'll see right away whether it's right, and why.</p><div class="q"><p class="qt"><b>1.</b> What does a browser&#x27;s incognito or private mode actually do?</p><div class="opts"><button type="button" data-ok="1">It stops your own device from saving history, cookies and form data</button><button type="button" data-ok="0">It completely hides you from your internet provider and every website</button><button type="button" data-ok="0">It blocks all viruses and phishing pages</button><button type="button" data-ok="0">It makes you appear to be in another country</button></div><p class="why" hidden><b>Why:</b> Incognito only removes the traces on your own device. The network and the sites can still see what you visit, and once you log in, the site knows who you are.</p></div><div class="q"><p class="qt"><b>2.</b> Someone threatens to share intimate images unless you pay. Which is the best first step?</p><div class="opts"><button type="button" data-ok="0">Pay quickly so it ends</button><button type="button" data-ok="0">Delete your account and all the messages right away</button><button type="button" data-ok="0">Threaten them back</button><button type="button" data-ok="1">Stop replying, don&#x27;t pay, save screenshots, report and block, and tell a trusted adult</button></div><p class="why" hidden><b>Why:</b> Paying usually makes the demands grow, and deleting first destroys evidence. Saving proof, reporting (including to NCMEC&#x27;s CyberTipline) and getting help is the safe path.</p></div><div class="q"><p class="qt"><b>3.</b> Before posting a photo of packed T-shirt orders on the team&#x27;s Instagram, what should Maya do?</p><div class="opts"><button type="button" data-ok="0">Post it in high resolution so buyers can find their own package</button><button type="button" data-ok="0">Make sure the post is public so more people see it</button><button type="button" data-ok="1">Cover or blur the names, addresses and other details on the shipping labels</button><button type="button" data-ok="0">Nothing; everyone sees shipping labels anyway</button></div><p class="why" hidden><b>Why:</b> Label details let a scammer send believable &quot;problem with your order&quot; messages to every buyer. Protecting customer data is the team&#x27;s responsibility.</p></div><p class="score" hidden></p></section>
 <div class="box sum">
-<p><span class="t">এই শাখার সারকথা</span></p>
+<p><span class="t">Topic summary</span></p>
 <ul>
-<li><strong>ডিজিটাল পদচিহ্ন</strong> দুই রকম: যা জেনে দাও (<strong>সক্রিয়</strong>) আর যা অজান্তে জমে (<strong>নিষ্ক্রিয়</strong>)। একবার অনলাইনে গেলে পুরোপুরি মোছা কঠিন।</li>
-<li>আলাদা আলাদা নিরীহ পোস্ট <strong>জোড়া লাগলে</strong> রুটিন, ঠিকানা, পরিবারের পুরো ছবি হয়। <strong>OSINT</strong> প্রথমে নিজের ওপর চালাও, অন্যের ওপর অনুমতি ছাড়া নয়।</li>
-<li>ছবির <strong>মেটাডেটা</strong>-তে তারিখ, ফোন আর লোকেশন থাকতে পারে। ক্যামেরার লোকেশন বন্ধ রাখো, ফাইল হিসেবে পাঠানোর সময় সাবধান।</li>
-<li>ফেসবুকে পোস্টের দর্শক, বন্ধু তালিকা, ফোন-ইমেইলে খোঁজা, প্রোফাইলের তথ্য, ট্যাগ অনুমোদন, চেক-ইন: সব সীমিত করো। যা সবাইকে জানাতে রাজি নও, তা দিও না।</li>
-<li>দোকানে খদ্দেরের তথ্য ঢেকে পোস্ট করো, <strong>কম নাও, কম রাখো</strong>।</li>
-<li><strong>ডক্সিং বা সেক্সটর্শনে</strong>: টাকা দিও না, উত্তর বন্ধ, প্রমাণ রাখো, রিপোর্ট আর ব্লক, বিশ্বাসী কাউকে বলো। সাহায্য: <strong>PCSW হটলাইন 01320000888</strong>, তাৎক্ষণিক বিপদে <strong>৯৯৯</strong>, থানা। প্রাপ্তবয়স্কের অন্তরঙ্গ ছবির জন্য StopNCII, অপ্রাপ্তবয়স্কের জন্য Take It Down। দোষ ভুক্তভোগীর না।</li>
-<li><strong>ইনকগনিটো মানে অদৃশ্য না।</strong> তৃতীয় পক্ষের কুকি, সাইটের অনুমতি আর এক্সটেনশন নিয়ন্ত্রণ করো, সবার কম্পিউটারে লগ আউট ভুলো না।</li>
+<li>Your <strong>digital footprint</strong> is what you share (<strong>active</strong>) plus what piles up unnoticed (<strong>passive</strong>). Harmless posts <strong>add up</strong> to your routine, location and family. Run <strong>OSINT</strong> only on yourself.</li>
+<li><strong>Location</strong> is the most dangerous detail: share live location only with people you'd trust with your house key, and post after you leave. Photo <strong>metadata</strong> can hold GPS data.</li>
+<li>Lock down accounts: private profile, no school or town in your bio, tag review, message filters, MFA. If you wouldn't tell everyone, don't post it.</li>
+<li>Protect customers: blur labels, <strong>collect less, keep less</strong>. Opt out of <strong>people-search sites</strong> and re-check.</li>
+<li><strong>COPPA</strong> requires parental consent for kids under 13.</li>
+<li><strong>Doxxing or sextortion:</strong> don't pay, stop replying, keep evidence, report and block, tell a trusted adult. Help: <strong>NCMEC CyberTipline</strong> (1-800-THE-LOST), <strong>Take It Down</strong>, StopNCII, the <strong>TAKE IT DOWN Act</strong>, the FBI, <strong>911</strong>, <strong>988</strong>. It is never the victim's fault.</li>
+<li><strong>Incognito isn't invisible.</strong> Limit third-party cookies, permissions and extensions.</li>
 </ul>
-</div><div class="done-row"><button id="done-btn" data-slug="t-12-privacy" type="button">এই পাতা পড়া শেষ ✓</button></div><div class="pager"><a class="" href="t-11-threat-model.html"><small>← আগে</small>থ্রেট মডেলিং</a><a class="next" href="t-13-ai-security.html"><small>পরে →</small>AI আর নিরাপত্তা</a></div></main></div>
+</div><div class="done-row"><button id="done-btn" data-slug="t-12-privacy" type="button">I've finished this page ✓</button></div><div class="pager"><a class="" href="t-11-threat-model.html"><small>← Previous</small>Threat modeling</a><a class="next" href="t-13-ai-security.html"><small>Next →</small>AI and security</a></div></main></div>
 <script>
 (function(){
-  var KEY='lcs-done';
-  var BN=function(s){return String(s).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})};
+  var KEY='lcs-done',LANG='lcs-lang',DIG='0123456789',T={on:'✓ Finished (press again to unmark)',off:"I've finished this page ✓",prog:'chapters done',all:'All chapters done! Now explore the deep dives',score:['out of', 'correct.', 'Excellent! Full marks.', 'Nice work. Read the explanations for the ones you missed.', 'No worries. Skim the chapter again and have another go.'],count:'{n} terms',bn:false};
+  var N=function(s){return String(s).replace(/\d/g,function(d){return DIG[d]})};
   function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
   function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  document.querySelectorAll('a.lang').forEach(function(a){a.addEventListener('click',function(){
+    try{localStorage.setItem(LANG,a.dataset.lang)}catch(e){}})});
   function paint(){
     var done=load();
     document.querySelectorAll('[data-page]').forEach(function(a){
       a.classList.toggle('done',done.indexOf(a.dataset.page)>=0)});
     var b=document.getElementById('done-btn');
-    if(b){var on=done.indexOf(b.dataset.slug)>=0;
-      b.textContent=on?'✓ পড়া শেষ (আবার না-পড়া করতে চাপো)':'এই পাতা পড়া শেষ ✓';
-      b.classList.toggle('on',on)}
+    if(b){var on=done.indexOf(b.dataset.slug)>=0;b.textContent=on?T.on:T.off;b.classList.toggle('on',on)}
     var bar=document.getElementById('prog-bar');
     if(bar){var total=+bar.dataset.total,n=done.filter(function(s){return /^\d\d-/.test(s)}).length;
       bar.style.width=Math.round(100*n/total)+'%';
-      document.getElementById('prog-text').textContent=BN(n+' / '+total)+' অধ্যায় শেষ';
+      document.getElementById('prog-text').textContent=N(n+' / '+total)+' '+T.prog;
       var next=document.querySelector('[data-chapter]:not(.done)');
       var go=document.getElementById('continue');
       if(go&&next){go.href=next.getAttribute('href');go.querySelector('span').textContent=next.dataset.title;}
-      if(go&&!next){go.querySelector('span').textContent='সব অধ্যায় শেষ! এবার শাখাগুলো ঘুরে দেখো';go.href='#deep';}
+      if(go&&!next){go.querySelector('span').textContent=T.all;go.href='#deep';}
     }
   }
   var b=document.getElementById('done-btn');
   if(b)b.onclick=function(){var d=load(),i=d.indexOf(b.dataset.slug);
     if(i>=0)d.splice(i,1);else d.push(b.dataset.slug);save(d);paint();};
   paint();
-  // quizzes
   document.querySelectorAll('.quiz').forEach(function(sec){
     var qs=sec.querySelectorAll('.q'),score=sec.querySelector('.score');
     qs.forEach(function(q){
@@ -387,23 +382,21 @@
           btn.classList.add(right?'yes':'no');
           q.querySelectorAll('button').forEach(function(o){o.disabled=true;if(o.dataset.ok==='1')o.classList.add('yes')});
           var w=q.querySelector('.why');if(w)w.hidden=false;
-          var answered=sec.querySelectorAll('.q.answered').length;
-          if(score&&answered===qs.length){
-            var r=sec.querySelectorAll('.q.right').length;
+          if(score&&sec.querySelectorAll('.q.answered').length===qs.length){
+            var r=sec.querySelectorAll('.q.right').length,s=T.score;
             score.hidden=false;
-            score.textContent=BN(qs.length)+'টির মধ্যে '+BN(r)+'টি ঠিক। '+(r===qs.length?'দারুণ! পুরো নম্বর।':(r>=qs.length/2?'ভালো হয়েছে। ভুলগুলোর ব্যাখ্যা আরেকবার পড়ে নাও।':'চিন্তা নেই, অধ্যায়টা আরেকবার চোখ বুলিয়ে আবার চেষ্টা করো।'));
+            score.textContent=(T.bn?N(qs.length)+s[0]+' '+N(r)+s[1]:N(r)+' '+s[0]+' '+N(qs.length)+' '+s[1])+' '+(r===qs.length?s[2]:(r>=qs.length/2?s[3]:s[4]));
           }
         });
       });
     });
   });
-  // glossary search
   var gs=document.getElementById('gsearch');
   if(gs)gs.addEventListener('input',function(){
     var v=gs.value.trim().toLowerCase(),shown=0;
     document.querySelectorAll('.term').forEach(function(t){
       var on=!v||t.textContent.toLowerCase().indexOf(v)>=0;t.hidden=!on;if(on)shown++});
-    document.getElementById('gcount').textContent=BN(shown)+'টি শব্দ';
+    document.getElementById('gcount').textContent=T.count.replace('{n}',N(shown));
   });
   var side=document.querySelector('nav.side');
   document.querySelectorAll('nav.side a').forEach(function(a){a.addEventListener('click',function(){side&&side.classList.remove('open')})});
